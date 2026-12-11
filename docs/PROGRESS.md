@@ -1,0 +1,77 @@
+# 考易通 EasyExam - 项目进度
+
+## 当前阶段
+
+**Stage 0：三端项目骨架 + 数据库初始化 + 本地启动验证**
+
+状态：**PARTIAL（小程序运行 BLOCKED，其余 PASS）**
+
+## 已完成
+
+- [x] PRE-0 环境审计，确认 JDK 21 / Maven / Node 22 / MySQL 8 / Git / 微信开发者工具
+- [x] 创建 V1.0 目录结构：`easyexam-server`、`easyexam-web`、`easyexam-miniprogram`
+- [x] 创建 `easyexam` 数据库与 `easyexam_dev` 专用账号
+- [x] 创建 9 张核心表：`sys_user`、`subject`、`question`、`paper`、`paper_question`、`exam`、`exam_record`、`answer_record`、`announcement`
+- [x] 写入演示教师、学生、课程、5 道题、1 套试卷、1 场考试、1 条成绩记录、1 条公告
+- [x] 验证 `easyexam_dev` 只能访问 `easyexam`，访问 `easyread` 被拒绝
+- [x] Spring Boot 3.5.16 后端最小工程，Java 17 编译目标
+- [x] 后端 Maven 构建、单元测试、启动、健康检查、数据库检查、OpenAPI
+- [x] Vue 3 + Vite + Element Plus + Pinia + Vue Router 管理端最小工程
+- [x] 管理端依赖安装、生产构建、开发服务器启动、真实 API 代理
+- [x] Playwright 实际打开管理端，确认页面渲染、后端/数据库状态显示、0 控制台错误
+- [x] 微信原生小程序骨架、JSON/JS 静态校验、请求封装 mock 测试
+- [x] `scripts/env.ps1` 固定 Node 22.23.2，已在 Windows PowerShell 5.1 下验证
+- [x] `scripts/run-server.ps1`、`scripts/run-web.ps1` 实际启动验证
+- [x] Git 初始化、仓库级身份、`.gitignore`、首次提交
+
+## 未完成 / 阻塞
+
+- [ ] **微信小程序运行验证：BLOCKED**
+  - 原因：微信开发者工具服务端口仍处于关闭状态，`cli islogin` 返回 `IDE service port disabled`。
+  - 解除方式：打开微信开发者工具 → 登录 → 设置 → 安全设置 → 开启服务端口。
+  - 解除后执行：打开 `easyexam-miniprogram`，确认页面显示后端/数据库状态。
+- [ ] 小程序真实 AppID / 正式微信登录：按计划暂不要求，不阻塞开发。
+- [ ] 小程序域名校验豁免：需在开发者工具中手动勾选，项目本身已设置 `urlCheck: false`。
+
+## 已运行测试
+
+| 测试 | 命令/方式 | 结果 |
+|---|---|---|
+| MySQL 专用账号连接 | `mysql -ueasyexam_dev easyexam` | PASS，`easyexam_dev@localhost` |
+| 表数量 | `information_schema.tables` | PASS，9 张 |
+| 表数据量 | `COUNT(*)` | PASS：用户 2、课程 1、题目 5、试卷 1、试卷题目 5、考试 1、考试记录 1、答题记录 5、公告 1 |
+| 越权访问 | `SELECT ... FROM easyread.sys_user` | PASS（被拒绝）：ERROR 1142 |
+| 后端构建 | `mvn -B -DskipTests package` | PASS，BUILD SUCCESS，01:26 min |
+| 字节码目标 | `javap -verbose ...` | PASS，major version 61（Java 17） |
+| 后端单元测试 | `mvn -B test` | PASS，2 tests，0 failures |
+| 后端启动 | `scripts/run-server.ps1` | PASS，Tomcat 8080，6.093 s |
+| 健康接口 | `GET /api/health` | PASS，HTTP 200，code=0 |
+| 数据库接口 | `GET /api/health/db` | PASS，HTTP 200，db=easyexam，MySQL 8.0.39 |
+| OpenAPI | `GET /v3/api-docs` | PASS，HTTP 200 |
+| 未授权接口 | `GET /api/unknown` | PASS（被拒绝），HTTP 403 |
+| CORS 预检 | `OPTIONS /api/health` | PASS，Allow-Origin=http://localhost:5173 |
+| 前端依赖 | `npm install` | PASS，100 packages |
+| 前端构建 | `npm run build` | PASS，2.02 s，有 chunk >500KB 警告 |
+| 前端启动 | `scripts/run-web.ps1` | PASS，Vite 5173，1.868 s |
+| 前端页面 | Playwright `http://127.0.0.1:5173/` | PASS，标题/状态/数据库信息渲染，0 控制台错误 |
+| 前端 API 代理 | `GET http://127.0.0.1:5173/api/health` | PASS，HTTP 200 |
+| 小程序 JSON 校验 | `ConvertFrom-Json` | PASS，4 个 JSON 文件 |
+| 小程序 JS 语法 | `node --check` | PASS，3 个 JS 文件 |
+| 小程序请求封装 | Node mock 调用 | PASS，成功分支返回 code=0 |
+| 小程序运行 | 微信开发者工具 CLI | **BLOCKED**，服务端口关闭 |
+
+## 技术验证记录
+
+- 后端 Jar：`easyexam-server-0.1.0-SNAPSHOT.jar`，35,949,725 bytes
+- Java 编译目标：`maven.compiler.release=17`，`javap` 显示 `major version: 61`
+- 运行 JDK：Temurin 21.0.13.1
+- Node：22.23.2 / npm 10.9.8（`scripts/env.ps1` 固定）
+- 管理端截图：`docs/evidence/stage0-web.png`
+- 当前后端/前端服务：验收时已实际启动；报告生成后按需停止，启动命令见 README
+
+## 下一步
+
+1. 用户开启微信开发者工具服务端口，补验小程序运行；Stage 0 整体转 PASS。
+2. 用户确认 Stage 0 验收报告。
+3. 进入 Day 1：登录与 JWT 权限、课程管理、题库 CRUD、试卷管理、考试发布、Vue 管理端对接真实接口。
+4. 保持 P0 范围，不进入 P2（AI 出题、人脸识别、在线编程判题等）。

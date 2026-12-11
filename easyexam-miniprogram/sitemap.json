@@ -1,0 +1,9 @@
+{
+  "desc": "考易通 EasyExam 学生端页面索引",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

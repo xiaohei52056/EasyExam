@@ -1,0 +1,133 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 40rpx 36rpx;
+  border-radius: 28rpx;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b3d91 0%, #1f6feb 58%, #38bdf8 100%);
+  box-shadow: 0 16rpx 40rpx rgba(11, 61, 145, 0.22);
+}
+
+.brand {
+  font-size: 48rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.brand text {
+  margin-left: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  opacity: 0.82;
+  letter-spacing: 3rpx;
+}
+
+.subtitle {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  opacity: 0.86;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 24rpx;
+  padding: 8rpx 20rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.42);
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.card {
+  margin-top: 26rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.badge {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.badge.ok {
+  color: #067647;
+  background: #d1fadf;
+}
+
+.badge.checking {
+  color: #93370d;
+  background: #fef0c7;
+}
+
+.badge.down {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f2f4f7;
+  font-size: 26rpx;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #667085;
+  flex: none;
+}
+
+.value {
+  color: #1f2937;
+  text-align: right;
+  word-break: break-all;
+}
+
+.alert {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 18rpx;
+  color: #b42318;
+  background: #fee4e2;
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.refresh {
+  margin-top: 30rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: #1f6feb;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.hint {
+  margin-top: 28rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.9;
+  text-align: center;
+}

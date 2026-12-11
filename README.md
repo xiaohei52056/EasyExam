@@ -1,0 +1,149 @@
+# 考易通 EasyExam
+
+面向 Vue 与微信小程序课程期末考试的在线考试管理系统。项目由三个独立工程组成：
+
+- `easyexam-server`：Spring Boot 3.5.16 后端
+- `easyexam-web`：Vue 3 + Vite 教师管理端
+- `easyexam-miniprogram`：微信原生小程序学生端
+
+当前进度：**Stage 0（三端骨架 + 数据库初始化 + 本地启动验证）**。
+
+## 1. 技术栈与版本
+
+| 层 | 技术 | 版本 |
+|---|---|---|
+| 后端 | Java（编译目标） | 17 |
+| 后端 | JDK（本机运行） | 21.0.13.1 |
+| 后端 | Spring Boot | 3.5.16 |
+| 后端 | MyBatis-Plus | 3.5.19 |
+| 后端 | Springdoc OpenAPI | 2.8.17 |
+| 数据库 | MySQL | 8.0.39 |
+| 前端 | Node.js | 22.23.2 |
+| 前端 | npm | 10.9.8 |
+| 前端 | Vue | 3.5.47 |
+| 前端 | Vite | 8.4.2 |
+| 前端 | Element Plus | 2.14.9 |
+| 前端 | Pinia | 3.0.4 |
+| 前端 | Vue Router | 4.6.3 |
+| 前端 | Axios | 1.22.0 |
+| 前端 | ECharts | 6.1.0 |
+
+> Node 版本固定为 22.23.2 / npm 10.9.8。`scripts/env.ps1` 会把当前 Agent 沙箱中的 Node 22 放到 PATH 最前面，避免误用系统 Node 26。
+
+## 2. 目录结构
+
+```text
+EasyExam/
+├── easyexam-server/          Spring Boot 后端
+├── easyexam-web/             Vue 3 管理端
+├── easyexam-miniprogram/     微信原生小程序
+├── database/
+│   ├── 00_create_database.sql
+│   ├── 01_schema.sql
+│   └── 02_seed.sql
+├── docs/
+│   ├── PRE_0_ENVIRONMENT_AUDIT.md
+│   ├── API_CONTRACT.md
+│   ├── DATABASE_DESIGN.md
+│   ├── PROGRESS.md
+│   └── STAGE_0_ACCEPTANCE.md
+├── scripts/
+│   ├── env.ps1
+│   ├── run-server.ps1
+│   ├── run-web.ps1
+│   ├── check-ports.ps1
+│   ├── .env.example
+│   └── .env.local            # 本地密钥，Git 忽略
+├── logs/                     # 本地日志，Git 忽略
+├── .gitignore
+└── README.md
+```
+
+## 3. 数据库初始化
+
+本机已经创建：
+
+- 数据库：`easyexam`
+- 应用账号：`easyexam_dev`
+- 9 张核心表与演示数据
+
+如需在另一台机器复现：
+
+1. 复制 `scripts/.env.example` 为 `scripts/.env.local`，填写强密码。
+2. 将 `database/00_create_database.sql` 中的 `__EASYEXAM_DB_PASSWORD__` 替换为同一密码后执行。
+3. 执行表结构与演示数据：
+
+```powershell
+mysql -uroot easyexam < database/01_schema.sql
+mysql -ueasyexam_dev -p easyexam < database/02_seed.sql
+```
+
+> `easyexam_dev` 只拥有 `easyexam.*` 权限，不授予全局权限。不要修改 root 密码、MySQL 端口、bind-address 或 EasyRead 配置。
+
+## 4. 启动后端
+
+```powershell
+.\scripts\run-server.ps1
+```
+
+脚本会读取 `scripts/.env.local`，把 `DB_*` 注入当前进程，然后执行 `mvn spring-boot:run`。
+
+- 健康检查：<http://localhost:8080/api/health>
+- 数据库检查：<http://localhost:8080/api/health/db>
+- OpenAPI：<http://localhost:8080/v3/api-docs>
+- Swagger UI：<http://localhost:8080/swagger-ui.html>
+
+Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JDK 21。已通过 `javap` 验证字节码 `major version 61`。
+
+## 5. 启动 Vue 管理端
+
+```powershell
+.\scripts\run-web.ps1
+```
+
+- 访问：<http://localhost:5173>
+- Vite 会把 `/api` 代理到 `http://127.0.0.1:8080`
+- 页面会实时调用 `/api/health` 与 `/api/health/db`，展示后端和数据库状态
+
+## 6. 运行微信小程序
+
+1. 打开微信开发者工具并登录。
+2. 导入项目目录：`easyexam-miniprogram`。
+3. 在 **设置 → 安全设置** 开启服务端口（需要 CLI 调试时）。
+4. 在 **详情 → 本地设置** 勾选“不校验合法域名、web-view、TLS 版本以及 HTTPS 证书”。
+5. 项目已配置 `appid: touristappid`，无需正式 AppID；本地 API 基址为 `http://localhost:8080`。
+
+## 7. 测试账号
+
+| 角色 | 用户名 | 密码位置 |
+|---|---|---|
+| 教师 | `teacher01` | `scripts/.env.local` 中的 `DEMO_TEACHER_PASSWORD` |
+| 学生 | `student01` | `scripts/.env.local` 中的 `DEMO_STUDENT_PASSWORD` |
+
+真实密码只保存在本地 Git 忽略文件中，不写入 README、报告或提交记录。
+
+## 8. Git
+
+- Git 可执行文件：`D:\Git\cmd\git.exe`（未修改系统 PATH）
+- 仓库级身份：`EasyExam Dev <easyexam@local.dev>`
+- 首次提交：Stage 0 骨架与验证材料
+- `scripts/.env.local`、`target/`、`node_modules/`、`dist/`、`logs/` 均已忽略
+
+## 9. 常用命令
+
+```powershell
+# 检查端口
+.\scripts\check-ports.ps1
+
+# 后端测试
+cd easyexam-server
+mvn test
+
+# 前端构建
+cd easyexam-web
+npm run build
+```
+
+## 10. Stage 0 验收
+
+详细结果见 `docs/STAGE_0_ACCEPTANCE.md`。未实际运行的项目会标记为 `BLOCKED` 或 `PARTIAL`，不虚报 PASS。

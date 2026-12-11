@@ -1,0 +1,224 @@
+# 考易通 EasyExam - API 约定（Stage 0 / v0.1）
+
+## 1. 基础约定
+
+| 项目 | 约定 |
+|---|---|
+| 后端地址 | `http://localhost:8080` |
+| API 前缀 | `/api` |
+| 请求体 | `application/json` |
+| 字符集 | UTF-8 |
+| 时间格式 | ISO-8601，例如 `2026-12-11T17:11:04+08:00` |
+| 时区 | `Asia/Shanghai`（UTC+08:00） |
+| JSON 字段 | `camelCase` |
+| 数据库字段 | `snake_case` |
+| 认证方式 | `Authorization: Bearer <JWT>`（Day 1 接入） |
+
+开发环境下，Vue 通过 Vite 代理 `/api` 到 `http://127.0.0.1:8080`；小程序直接请求 `http://localhost:8080`，并在开发者工具中关闭合法域名校验。
+
+## 2. 统一响应结构
+
+所有业务接口统一返回：
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {}
+}
+```
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `code` | int | `0` 表示成功，非 `0` 表示失败 |
+| `message` | string | 提示信息，成功时为 `OK` |
+| `data` | any | 业务数据，失败时可为 `null` |
+
+### 2.1 业务码预留
+
+| code | 含义 |
+|---|---|
+| `0` | 成功 |
+| `400` | 参数校验失败 |
+| `401` | 未登录或 Token 失效 |
+| `403` | 无权限 |
+| `404` | 资源不存在 |
+| `409` | 状态冲突（重复交卷、重复开始等） |
+| `500` | 服务器内部错误 |
+
+## 3. 分页约定
+
+列表接口统一使用：
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "page": 1,
+    "size": 10,
+    "total": 0,
+    "records": []
+  }
+}
+```
+
+请求参数：`page`（从 1 开始）、`size`（默认 10，最大 100）。
+
+## 4. Stage 0 已实现接口
+
+### 4.1 服务健康检查
+
+`GET /api/health`
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "app": "easyexam-server",
+    "status": "UP",
+    "version": "0.1.0-stage0",
+    "time": "2026-12-11T17:11:04.931784700+08:00"
+  }
+}
+```
+
+### 4.2 数据库健康检查
+
+`GET /api/health/db`
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "db": "easyexam",
+    "version": "8.0.39",
+    "current_user_name": "easyexam_dev@127.0.0.1",
+    "status": "UP"
+  }
+}
+```
+
+## 5. P0 业务接口规划（Day 1–Day 3）
+
+> 以下为接口契约，Stage 0 尚未实现。字段和路径在实现时保持稳定；如需调整，先更新本文件。
+
+### 5.1 认证与用户
+
+| 方法 | 路径 | 说明 | 角色 |
+|---|---|---|---|
+| POST | `/api/auth/login` | 登录，返回 JWT 与用户信息 | 公开 |
+| GET | `/api/auth/me` | 当前登录用户 | 登录用户 |
+| POST | `/api/auth/logout` | 退出（前端清 Token，后端可选黑名单） | 登录用户 |
+
+登录响应：
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "token": "<jwt>",
+    "user": {
+      "id": 1,
+      "username": "teacher01",
+      "realName": "张老师",
+      "role": "TEACHER"
+    }
+  }
+}
+```
+
+### 5.2 课程管理（教师）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/subjects` | 课程列表（分页） |
+| POST | `/api/subjects` | 新建课程 |
+| GET | `/api/subjects/{id}` | 课程详情 |
+| PUT | `/api/subjects/{id}` | 修改课程 |
+| DELETE | `/api/subjects/{id}` | 逻辑删除课程 |
+
+### 5.3 题库管理（教师）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/questions` | 题目列表（按课程、题型、关键词筛选） |
+| POST | `/api/questions` | 新建题目 |
+| GET | `/api/questions/{id}` | 题目详情（教师可见答案） |
+| PUT | `/api/questions/{id}` | 修改题目 |
+| DELETE | `/api/questions/{id}` | 逻辑删除题目 |
+
+题型仅支持：`SINGLE`、`MULTIPLE`、`JUDGE`。
+
+### 5.4 试卷管理（教师）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/papers` | 试卷列表 |
+| POST | `/api/papers` | 新建试卷 |
+| GET | `/api/papers/{id}` | 试卷详情（含题目与分值） |
+| PUT | `/api/papers/{id}` | 修改试卷基本信息 |
+| PUT | `/api/papers/{id}/questions` | 设置试卷题目与分值 |
+| DELETE | `/api/papers/{id}` | 逻辑删除试卷 |
+
+### 5.5 考试管理（教师）
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/exams` | 考试列表 |
+| POST | `/api/exams` | 创建考试 |
+| GET | `/api/exams/{id}` | 考试详情 |
+| PUT | `/api/exams/{id}` | 修改考试 |
+| POST | `/api/exams/{id}/publish` | 发布考试 |
+| POST | `/api/exams/{id}/close` | 关闭考试 |
+| GET | `/api/exams/{id}/records` | 成绩列表 |
+| GET | `/api/exams/{id}/statistics` | 成绩统计 |
+
+### 5.6 学生考试
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/student/exams` | 可参加的考试大厅 |
+| GET | `/api/student/exams/{id}` | 考试详情（不含标准答案） |
+| POST | `/api/student/exams/{id}/start` | 开始考试，创建 exam_record |
+| GET | `/api/student/records/{recordId}` | 恢复答题（题目快照 + 已保存答案） |
+| PUT | `/api/student/records/{recordId}/answers` | 保存单题/批量答案 |
+| POST | `/api/student/records/{recordId}/submit` | 提交答卷并自动阅卷 |
+| GET | `/api/student/records` | 我的历史考试 |
+| GET | `/api/student/records/{recordId}/result` | 我的成绩与答题详情 |
+
+### 5.7 公告
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/announcements` | 公告列表 |
+| POST | `/api/announcements` | 发布公告（教师） |
+
+## 6. 安全与数据边界
+
+1. 学生端接口**绝不返回** `question.answer`、`question.analysis` 等标准答案字段。
+2. 学生只能访问自己的 `exam_record`；后端必须用当前 JWT 用户 ID 校验归属。
+3. 成绩由后端计算，客户端不得提交最终成绩。
+4. 提交接口必须幂等：已提交的 `exam_record` 再次提交返回 `409`，不得重复评分。
+5. 同一学生同一考试只能有一条有效 `exam_record`，由数据库唯一键兜底。
+6. 超时后由服务端判定并锁定答案，客户端时间不可信。
+7. 教师接口必须校验 `TEACHER` 角色；学生接口必须校验 `STUDENT` 角色。
+8. JWT 具有有效期；密码使用 BCrypt 存储。
+
+## 7. 开发联调约定
+
+- 后端端口：`8080`
+- 前端端口：`5173`
+- 前端代理：`/api` → `http://127.0.0.1:8080`
+- 小程序 API 基址：`http://localhost:8080`
+- 小程序本地调试：开发者工具中关闭“合法域名、web-view、TLS、HTTPS 证书”校验。
+- 所有新增接口先更新本文件，再实现后端与前端，避免字段漂移。
+
+## 8. 变更记录
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-11 | v0.1 | Stage 0 初始化：统一响应、健康检查、P0 接口规划 |

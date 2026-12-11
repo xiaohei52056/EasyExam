@@ -1,0 +1,14 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "考易通",
+    "navigationBarBackgroundColor": "#0b3d91",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#eef3fb",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
