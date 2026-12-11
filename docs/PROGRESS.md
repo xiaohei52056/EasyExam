@@ -137,6 +137,22 @@ Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不�
 
 ### D1-E 考试发布
 
+状态：**PASS**
+
+- [x] 后端考试分页/筛选、新建草稿、详情、修改、发布、关闭
+- [x] 服务端时间校验：开始早于结束、时长不超过时间窗口、发布时结束时间晚于服务端当前时间
+- [x] 发布时生成 `exam.paper_snapshot`，冻结题目、选项、答案、分值与排序
+- [x] 已发布考试禁止修改；已发布试卷锁定；关闭后不能重新发布
+- [x] 数据库增量：`database/03_day1_migration.sql` 新增 `exam.paper_snapshot`，回填已有发布考试快照
+- [x] Vue 考试管理页：列表、详情、新建/编辑草稿、发布确认、关闭确认
+- [x] 真实接口验证：创建草稿、发布成功（4 题/45 分/快照 4 项）、已发布修改 409、已发布试卷修改 409、时间顺序 400、时长超窗口 400、学生访问 403
+- [x] Playwright 真实 UI：新建考试草稿、发布、详情显示“试卷快照已冻结”、关闭考试
+- [x] 数据库直查：考试 id=2 状态 PUBLISHED、`paper_snapshot` 4 项、答案 `B/A,C/T/B`、分值 `12/18/5/10`；试卷 id=2 状态 PUBLISHED
+- [x] 后端 `mvn -B test` PASS，13 tests / 0 failures；前端 `npm run build` 成功
+- [x] 证据：`docs/evidence/day1-d1e-exams.png`、`docs/evidence/day1-d1e-exam-detail.png`
+
+### Day 1 验收报告
+
 状态：**PENDING**
 
 ## 下一步

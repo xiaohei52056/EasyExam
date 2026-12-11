@@ -239,14 +239,36 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/exams` | 考试列表 |
-| POST | `/api/exams` | 创建考试 |
+| GET | `/api/exams` | 考试列表（按课程、标题、状态筛选） |
+| POST | `/api/exams` | 从试卷创建考试草稿 |
 | GET | `/api/exams/{id}` | 考试详情 |
-| PUT | `/api/exams/{id}` | 修改考试 |
-| POST | `/api/exams/{id}/publish` | 发布考试 |
-| POST | `/api/exams/{id}/close` | 关闭考试 |
-| GET | `/api/exams/{id}/records` | 成绩列表 |
-| GET | `/api/exams/{id}/statistics` | 成绩统计 |
+| PUT | `/api/exams/{id}` | 修改草稿考试 |
+| POST | `/api/exams/{id}/publish` | 发布考试并冻结试卷快照 |
+| POST | `/api/exams/{id}/close` | 关闭已发布考试 |
+| GET | `/api/exams/{id}/records` | 成绩列表（Day 3 计划） |
+| GET | `/api/exams/{id}/statistics` | 成绩统计（Day 3 计划） |
+
+请求体：
+
+```json
+{
+  "paperId": 2,
+  "title": "DAY1-E 核心闭环考试",
+  "description": "Day 1 教师发布考试验收",
+  "startTime": "2026-12-11 18:10:55",
+  "endTime": "2026-12-13 18:00:55",
+  "durationMinutes": 60
+}
+```
+
+规则：
+
+- 时间格式统一为 `yyyy-MM-dd HH:mm:ss`，以服务端 `Asia/Shanghai` 时间为准。
+- 开始时间必须早于结束时间，考试时长必须小于等于时间窗口，且为 1–600 分钟。
+- 新建考试状态为 `DRAFT`；只有草稿可以修改，已发布/已关闭考试修改返回 HTTP 409。
+- 发布时校验结束时间晚于当前服务端时间；把试卷题目、选项、答案、分值与排序写入 `exam.paper_snapshot`，同时把试卷状态置为 `PUBLISHED`。
+- 发布后试卷锁定，不能继续编辑或删除；已发布考试可以关闭，关闭后不能重新发布。
+- 学生账号访问教师考试接口返回 HTTP 403。
 
 ### 5.6 学生考试
 

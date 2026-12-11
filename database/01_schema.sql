@@ -113,6 +113,7 @@ CREATE TABLE IF NOT EXISTS `exam` (
   `subject_id` BIGINT NOT NULL COMMENT '课程 ID',
   `title` VARCHAR(200) NOT NULL COMMENT '考试标题',
   `description` VARCHAR(500) NOT NULL DEFAULT '' COMMENT '考试说明',
+  `paper_snapshot` JSON NULL COMMENT '发布时冻结的试卷题目与分值快照',
   `start_time` DATETIME NOT NULL COMMENT '允许开始时间',
   `end_time` DATETIME NOT NULL COMMENT '最晚结束时间',
   `duration_minutes` INT NOT NULL DEFAULT 60 COMMENT '考试时长（分钟）',

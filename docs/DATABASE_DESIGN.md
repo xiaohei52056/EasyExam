@@ -1,4 +1,4 @@
-# 考易通 EasyExam - 数据库设计（Stage 0）
+# 考易通 EasyExam - 数据库设计（Stage 0 + Day 1）
 
 ## 1. 基本信息
 
@@ -18,6 +18,7 @@
 database/00_create_database.sql   创建数据库与专用账号（模板）
 database/01_schema.sql            创建 9 张核心表
 database/02_seed.sql              写入演示用户、课程、题目、试卷、考试、成绩
+database/03_day1_migration.sql    Day 1 增量：exam.paper_snapshot 与已发布考试快照回填
 ```
 
 ## 2. 设计约定
@@ -151,6 +152,7 @@ sys_user (教师) 1 ─── n announcement
 | `subject_id` | BIGINT FK | 课程 |
 | `title` | VARCHAR(200) | 考试标题 |
 | `description` | VARCHAR(500) | 说明 |
+| `paper_snapshot` | JSON | 发布考试时冻结的题目、选项、答案、分值与排序 |
 | `start_time` | DATETIME | 允许开始时间 |
 | `end_time` | DATETIME | 最晚结束时间 |
 | `duration_minutes` | INT | 考试时长 |
@@ -161,6 +163,8 @@ sys_user (教师) 1 ─── n announcement
 | `deleted` | TINYINT | 逻辑删除 |
 
 索引：`idx_exam_paper`、`idx_exam_subject`、`idx_exam_status`、`idx_exam_time(start_time, end_time)`。
+
+快照策略：发布考试时把试卷题目、选项、答案、分值和排序写入 `exam.paper_snapshot`；学生开始考试时再把该快照复制到 `exam_record.paper_snapshot`。这样教师后续修改题库或试卷不会影响已发布考试。
 
 ### 4.7 `exam_record` 考试记录表
 
@@ -246,7 +250,6 @@ sys_user (教师) 1 ─── n announcement
 
 Day 1–Day 3 在不改变核心表的前提下补充：
 
-- 试卷发布状态流转。
 - 考试统计查询索引（如 `exam_record(exam_id, total_score)`）。
 - 成绩导出所需的查询视图或聚合 SQL。
 - 如需性能优化，再根据真实慢查询增加索引，不预先堆索引。
