@@ -22,7 +22,7 @@
 - [x] 微信原生小程序骨架、JSON/JS 静态校验、请求封装 mock 测试
 - [x] `scripts/env.ps1` 固定 Node 22.23.2，已在 Windows PowerShell 5.1 下验证
 - [x] `scripts/run-server.ps1`、`scripts/run-web.ps1` 实际启动验证
-- [x] Git 初始化、仓库级身份、`.gitignore`、首次提交
+- [x] Git 初始化、仓库级身份、`.gitignore`、首次提交（`1cf22e9`）
 
 ## 未完成 / 阻塞
 
@@ -62,7 +62,7 @@
 
 ## 技术验证记录
 
-- 后端 Jar：`easyexam-server-0.1.0-SNAPSHOT.jar`，35,949,725 bytes
+- 后端 Jar：`easyexam-server-0.1.0-SNAPSHOT.jar`，35,949,786 bytes（最终重建）
 - Java 编译目标：`maven.compiler.release=17`，`javap` 显示 `major version: 61`
 - 运行 JDK：Temurin 21.0.13.1
 - Node：22.23.2 / npm 10.9.8（`scripts/env.ps1` 固定）

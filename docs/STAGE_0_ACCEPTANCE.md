@@ -139,11 +139,13 @@ BUILD SUCCESS
 Total time: 01:26 min
 ```
 
-产物：
+首次全量构建包含依赖下载，耗时 01:26；配置变更后增量重建耗时 7.561 s。
+
+最终产物：
 
 ```text
 easyexam-server-0.1.0-SNAPSHOT.jar
-35,949,725 bytes
+35,949,786 bytes
 ```
 
 ### 4.2 Java 17 编译目标
@@ -360,7 +362,9 @@ or manually open IDE -> Settings -> Security Settings, and set Service Port On.
   - `application-local.yml`
   - IDE / 系统文件
 - 首次提交信息：`chore: initialize EasyExam stage 0 skeleton`
-- 首次提交哈希：见 `git log --oneline -1`
+- 首次提交哈希：`1cf22e9`
+- 首次提交文件数：46
+- 后续文档更新：`docs: record stage 0 acceptance results`
 
 > `scripts/.env.local` 包含数据库密码与演示账号密码，已被 Git 忽略，未进入提交。
 
