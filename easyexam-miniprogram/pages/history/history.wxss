@@ -1,0 +1,48 @@
+.history-hero {
+  padding: 34rpx;
+}
+
+.record-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16rpx;
+}
+
+.record-title {
+  flex: 1;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.record-score {
+  margin-top: 18rpx;
+  color: #0b3d91;
+  font-size: 56rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.record-score text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+.record-meta,
+.record-time {
+  margin-top: 8rpx;
+  color: #667085;
+  font-size: 24rpx;
+}
+
+.empty {
+  text-align: center;
+}
+
+.hint {
+  margin-top: 24rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  text-align: center;
+}

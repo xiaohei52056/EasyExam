@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 1：教师端核心业务闭环**
+**Day 2：学生端真实考试闭环**
 
-状态：**Day 1 完成（D1-A ~ D1-E 全部 PASS，阶段报告已生成），等待用户确认后再进入 Day 2**
+状态：**Day 2 后端与小程序静态开发完成，真实小程序运行仍 BLOCKED，等待负责人验收**
 
-Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不因 Day 1 推进改为 PASS。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不因 Day 1 / Day 2 推进改为 PASS。
 
 ## 已完成
 
@@ -164,11 +164,101 @@ Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不�
 - [x] 阶段报告：`docs/DAY1_REPORT.md`
 - [x] Stage 0 整体保持 PARTIAL；小程序运行保持 BLOCKED，未虚报
 
+## Day 2
+
+### D2-P0 学生接口答案隔离与安全基线
+
+状态：**PASS（真实 HTTP 验证）**
+
+- [x] 新增学生专用 DTO：`StudentExamSummary`、`StudentExamDetail`、`StudentPaperQuestion`、`StudentExamPaper`、`StudentSavedAnswer`、`StudentAnswerSaveRequest`、`StudentAnswerSaveResult`、`StudentResult`
+- [x] 学生题目 DTO 只含题目 ID、题型、题干、选项、分值、排序、已选答案、是否已答；不含 `answer`、`correctAnswer`、`analysis`、`paperSnapshot`、`standardAnswer`、`referenceAnswer`
+- [x] 考试大厅、考试详情、开始考试、恢复答题、保存答案、提交、成绩、历史全部走学生 DTO
+- [x] `/api/student/**` 仅允许 `ROLE_STUDENT`；教师访问 403，未登录 401，过期 Token 401
+- [x] 跨学生读取记录 404、跨学生读成绩 404、跨学生改答案 404
+- [x] 交卷后保存答案 409；重复提交返回相同成绩
+- [x] `scripts/verify-day2-security.ps1` 真实 HTTP 检查 17 项 + 6 类响应禁止字段检查，全部 PASS
+- [x] 证据：`docs/evidence/day2-security-evidence.md`、`docs/evidence/day2-security-evidence.json`
+
+### D2-A / D2-B 考试大厅、详情、开始考试与记录
+
+状态：**PASS（后端真实接口）**
+
+- [x] 考试大厅只返回 `PUBLISHED` 考试，并按学生记录计算 `NOT_STARTED` / `AVAILABLE` / `IN_PROGRESS` / `SUBMITTED` / `ENDED`
+- [x] 考试详情不返回题目；草稿 404；已关闭且无本人记录 404
+- [x] 开始考试使用服务端时间；同一学生同一考试只创建一条 `exam_record`
+- [x] 重复开始返回同一 `recordId`；已交卷 409；已超时自动交卷后 409
+- [x] `deadline = min(start + duration, exam.endTime)`；`exam.paper_snapshot` 复制到 `exam_record.paper_snapshot`
+- [x] 未来考试开始 409；已结束考试开始 409；学生列表状态正确
+- [x] 证据：`docs/evidence/day2-edge-evidence.md`
+
+### D2-C / D2-D 答题保存、倒计时与交卷
+
+状态：**PASS（后端真实接口）；小程序页面静态完成，真实运行 BLOCKED**
+
+- [x] 单题/批量保存答案，最多 100 题，拒绝同请求重复题目、非快照题目、非法选项/判断格式
+- [x] 多选答案统一为 `A,C`；判断题统一为 `T/F`；空答案清除
+- [x] 保存校验记录归属、`IN_PROGRESS`、服务端 `deadline`
+- [x] 恢复答题返回题目、选项、分值、已选答案、已答/未答统计
+- [x] 手动交卷；超时自动交卷；交卷后答案锁定
+- [x] 重复提交幂等，不重复评分
+- [x] 小程序登录、考试大厅、考试详情、答题页、答题卡、结果页、历史页代码完成
+- [x] 小程序静态检查：12 个 JS、10 个 JSON、7 个 WXML、8 个 WXSS，PASS
+- [ ] 微信开发者工具真实运行：**BLOCKED**，CLI 仍返回 `IDE service port disabled`
+
+### D2-E 自动阅卷、成绩与历史考试
+
+状态：**PASS（后端真实接口）**
+
+- [x] 单选题完全匹配得分；判断题完全匹配得分；多选题集合完全一致得分，否则 0 分；未答 0 分
+- [x] 成绩依据 `exam_record.paper_snapshot` 计算，全部由后端完成
+- [x] 事务内写 `answer_record` 评分与 `exam_record` 汇总
+- [x] 成绩返回总分、正确数、错误数、未答数、题目数
+- [x] 历史考试只返回本人已交卷记录
+- [x] 全对测试：45 分 / 正确 4 / 错误 0 / 未答 0
+- [x] 部分错误测试：12 分 / 正确 1 / 错误 2 / 未答 1 / TIMEOUT_SUBMITTED
+- [x] 数据库证据：`docs/evidence/day2-db-evidence.md`
+
+### D2-F 微信小程序学生端
+
+状态：**PARTIAL（代码与静态检查完成；真实运行 BLOCKED）**
+
+- [x] 登录页：真实 `/api/auth/login`、学生角色校验、Token 保存
+- [x] 考试大厅：真实列表、状态徽章、下拉刷新、进入详情/答题/成绩、历史考试、退出
+- [x] 考试详情：真实详情、服务端时间、开始/继续/查看成绩
+- [x] 答题页：单选/多选/判断、上一题/下一题、答题卡、自动保存防抖与重试、倒计时、超时自动交卷、手动交卷
+- [x] 结果页：真实成绩、正确/错误/未答、交卷时间
+- [x] 历史考试页：真实历史记录、下拉刷新
+- [x] `scripts/check-miniprogram.js`：JS 语法、JSON 解析、WXML 标签、页面文件完整性，PASS
+- [ ] 微信开发者工具打开项目并真实走通闭环：**BLOCKED**
+  - 原因：CLI `islogin` 仍返回 `IDE service port disabled`
+  - 解除：打开微信开发者工具 → 登录 → 设置 → 安全设置 → 开启服务端口
+  - 解除后：打开 `easyexam-miniprogram`，确认 `urlCheck:false`，使用 `student01` 登录并完成考试
+
+### D2-G 真实闭环测试与 Day 2 报告
+
+状态：**PARTIAL**
+
+- [x] 后端真实 HTTP 闭环：教师发布考试 → 学生大厅 → 详情 → 开始 → 保存 → 恢复 → 提交 → 阅卷 → 成绩 → 历史
+- [x] 安全测试：答案隔离、越权、未登录、教师冒充、过期 Token、重复提交、交卷后修改
+- [x] 边界测试：未开始、已结束、超时、多选部分匹配、判断题错误、未答
+- [x] 自动化测试：21 tests / 0 failures
+- [x] 后端编译：`mvn -B -DskipTests compile` BUILD SUCCESS
+- [x] 后端最终打包：`mvn -B -DskipTests package` BUILD SUCCESS
+- [x] Vue 生产构建回归：`npm run build` PASS（2.11 s，存在 chunk >500KB 警告）
+- [x] 小程序静态检查：PASS（12 JS / 10 JSON / 7 WXML / 8 WXSS）
+- [x] Day 2 报告：`docs/DAY2_REPORT.md`
+- [x] API 清单：`docs/DAY2_API_LIST.md`
+- [x] 业务规则：`docs/DAY2_BUSINESS_RULES.md`
+- [x] 数据库变更：`docs/DAY2_DB_CHANGES.md`
+- [x] 测试报告：`docs/DAY2_TEST_REPORT.md`
+- [ ] 小程序真实运行截图与完整闭环：**BLOCKED**
+- [ ] Day 2 Git 提交：待执行
+
 ## 下一步
 
-Day 1 已完成并停止，等待用户确认后再进入 Day 2。Day 2 计划：
+Day 2 后端与小程序静态开发已完成，等待：
 
-1. 后端考试记录：开始考试、保存答案、恢复答题、提交、幂等与自动阅卷。
-2. 微信小程序登录、考试大厅、考试详情、在线答题、答题卡、倒计时。
-3. 学生成绩查询与历史考试。
-4. 微信开发者工具服务端口开启后，完成小程序真实运行验收。
+1. 用户开启微信开发者工具服务端口，完成小程序真实运行验收。
+2. 执行最终 `mvn package`、小程序静态复查、Git 提交。
+3. 生成 `docs/DAY2_REPORT.md` 并提交负责人验收。
+4. 未经负责人确认，不进入 Day 3。

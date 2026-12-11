@@ -1,0 +1,41 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card">
+    <view class="muted">正在加载考试详情...</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="alert">{{error}}</view>
+
+  <view wx:elif="{{exam}}">
+    <view class="hero">
+      <view class="detail-head">
+        <view class="hero-title">{{exam.title}}</view>
+        <view class="badge {{exam.stateClass}}">{{exam.stateLabel}}</view>
+      </view>
+      <view class="hero-subtitle">{{exam.subjectName || '-'}} · {{exam.paperTitle || '-'}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row"><text class="label">题目数量</text><text class="value">{{exam.questionCount}} 题</text></view>
+      <view class="row"><text class="label">试卷总分</text><text class="value">{{exam.totalScore}} 分</text></view>
+      <view class="row"><text class="label">考试时长</text><text class="value">{{exam.durationMinutes}} 分钟</text></view>
+      <view class="row"><text class="label">开始时间</text><text class="value">{{exam.startText}}</text></view>
+      <view class="row"><text class="label">结束时间</text><text class="value">{{exam.endText}}</text></view>
+      <view wx:if="{{exam.deadline}}" class="row"><text class="label">答题截止</text><text class="value">{{exam.deadlineText}}</text></view>
+      <view class="row"><text class="label">服务端时间</text><text class="value">{{exam.serverText}}</text></view>
+    </view>
+
+    <view class="card" wx:if="{{exam.description}}">
+      <view class="card-title">考试说明</view>
+      <view class="muted">{{exam.description}}</view>
+    </view>
+
+    <view class="card safety">
+      <view class="card-title">答题须知</view>
+      <view class="muted">考试以服务端时间为准，倒计时结束会自动交卷。</view>
+      <view class="muted">答案会自动保存，退出后可从考试大厅继续答题。</view>
+      <view class="muted">交卷后答案锁定，不能再次修改。</view>
+    </view>
+
+    <button class="btn" loading="{{actionLoading}}" disabled="{{buttonDisabled}}" bindtap="action">{{buttonLabel}}</button>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+.result-hero {
+  padding: 40rpx 34rpx;
+  text-align: center;
+}
+
+.result-score {
+  margin-top: 18rpx;
+  font-size: 92rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.result-total {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  opacity: 0.82;
+}
+
+.result-state {
+  display: inline-block;
+  margin-top: 20rpx;
+  padding: 8rpx 22rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.4);
+  border-radius: 999rpx;
+  font-size: 23rpx;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.tip-card {
+  background: #f8fbff;
+}
+
+.tip-card .muted {
+  margin-top: 8rpx;
+}

@@ -19,6 +19,7 @@ database/00_create_database.sql   创建数据库与专用账号（模板）
 database/01_schema.sql            创建 9 张核心表
 database/02_seed.sql              写入演示用户、课程、题目、试卷、考试、成绩
 database/03_day1_migration.sql    Day 1 增量：exam.paper_snapshot 与已发布考试快照回填
+database/04_day2_migration.sql    Day 2 增量：exam_record.wrong_count / unanswered_count
 ```
 
 ## 2. 设计约定
@@ -182,6 +183,8 @@ sys_user (教师) 1 ─── n announcement
 | `objective_score` | DECIMAL(6,2) | 客观题得分 |
 | `total_score` | DECIMAL(6,2) | 总得分 |
 | `correct_count` | INT | 答对题数 |
+| `wrong_count` | INT | 答错题数（Day 2 新增） |
+| `unanswered_count` | INT | 未答题数（Day 2 新增） |
 | `question_count` | INT | 题目总数 |
 | `created_at` / `updated_at` | DATETIME | 时间戳 |
 | `deleted` | TINYINT | 逻辑删除 |
@@ -246,7 +249,50 @@ sys_user (教师) 1 ─── n announcement
 - 不修改 root 密码、端口、bind-address、datadir 或 EasyRead 配置。
 - 重要业务数据通过逻辑删除保留；考试记录与答题记录不做物理删除。
 
-## 7. 后续扩展
+## 7. Day 2 增量与考试数据流
+
+### 7.1 `04_day2_migration.sql`
+
+已实际执行，幂等增加：
+
+```sql
+ALTER TABLE exam_record
+  ADD COLUMN wrong_count INT NOT NULL DEFAULT 0 AFTER correct_count,
+  ADD COLUMN unanswered_count INT NOT NULL DEFAULT 0 AFTER wrong_count;
+```
+
+`01_schema.sql` 已同步这两列，保证全新初始化与增量迁移结果一致。迁移脚本对已存在的 `SUBMITTED` / `TIMEOUT_SUBMITTED` 记录回填答错和未答数量。
+
+### 7.2 开始考试的数据写入
+
+1. 校验考试为 `PUBLISHED`，服务端时间在考试窗口内。
+2. 同一学生同一考试只允许一条 `exam_record`，由 `uk_exam_record_student(exam_id, student_id)` 兜底。
+3. `start_time` 使用服务端时间，`deadline = min(start_time + duration_minutes, exam.end_time)`。
+4. 将 `exam.paper_snapshot` 复制到 `exam_record.paper_snapshot`，保证本场考试与后续题库修改隔离。
+5. 按快照逐题创建空的 `answer_record`，唯一键 `uk_answer_record(exam_record_id, question_id)` 防止重复。
+
+### 7.3 保存与阅卷
+
+- 保存答案只更新 `answer_record.answer`，同时更新 `exam_record.updated_at`。
+- 空答案删除对应 `answer_record`；非空答案 upsert。
+- 提交时在事务内按 `paper_snapshot` 逐题评分，写入 `answer_record.is_correct`、`answer_record.score`，并汇总 `exam_record.objective_score`、`total_score`、`correct_count`、`wrong_count`、`unanswered_count`、`question_count`。
+- 手动交卷状态 `SUBMITTED`；服务端判定超时交卷状态 `TIMEOUT_SUBMITTED`。
+- 重复提交直接返回已保存成绩，不重复评分。
+
+### 7.4 当前本地验证数据
+
+| 数据 | 说明 |
+|---|---|
+| `exam_record` id=1 | 种子数据，exam 1 / student 2，SUBMITTED，80 分，正确 4，错误 1，未答 0 |
+| `exam_record` id=2 | exam 2 / student 2，SUBMITTED，45 分，正确 4，错误 0，未答 0 |
+| `exam_record` id=3 | 首轮 D2-P0 安全隔离测试，exam 4 / student 3，SUBMITTED，12 分，正确 1，错误 1，未答 2 |
+| `exam_record` id=4 | 首轮超时测试，exam 6 / student 2，TIMEOUT_SUBMITTED，12 分，正确 1，错误 2，未答 1 |
+| `exam_record` id=5 | 重启后 D2-P0 复测，exam 8 / student 3，SUBMITTED，12 分，正确 1，错误 1，未答 2 |
+| `exam_record` id=6 | 重启后超时复测，exam 10 / student 2，TIMEOUT_SUBMITTED，12 分，正确 1，错误 2，未答 1 |
+
+`student02`（id=3，王同学）是 Day 2 跨学生越权测试 fixture，当前只存在于本地数据库，尚未写入 `02_seed.sql`。后续可决定正式加入演示数据，或让测试脚本自建并在结束后清理。
+
+## 8. 后续扩展
 
 Day 1–Day 3 在不改变核心表的前提下补充：
 

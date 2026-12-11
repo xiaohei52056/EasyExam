@@ -1,41 +1,6 @@
 <view class="page">
-  <view class="hero">
-    <view class="brand">考易通 <text>EasyExam</text></view>
-    <view class="subtitle">学生端 · Stage 0 启动验证</view>
-    <view class="tag">本地调试</view>
-  </view>
-
-  <view wx:if="{{error}}" class="alert">{{error}}</view>
-
   <view class="card">
-    <view class="card-head">
-      <text>后端服务</text>
-      <text class="badge {{hasBackend ? 'ok' : (loading ? 'checking' : 'down')}}">
-        {{hasBackend ? 'UP' : (loading ? 'CHECKING' : 'DOWN')}}
-      </text>
-    </view>
-    <view class="row"><text class="label">地址</text><text class="value">http://localhost:8080</text></view>
-    <view class="row"><text class="label">应用</text><text class="value">{{backend.app || '-'}}</text></view>
-    <view class="row"><text class="label">版本</text><text class="value">{{backend.version || '-'}}</text></view>
-    <view class="row"><text class="label">服务端时间</text><text class="value">{{backend.time || '-'}}</text></view>
-  </view>
-
-  <view class="card">
-    <view class="card-head">
-      <text>数据库</text>
-      <text class="badge {{hasDatabase ? 'ok' : (loading ? 'checking' : 'down')}}">
-        {{hasDatabase ? 'UP' : (loading ? 'CHECKING' : 'DOWN')}}
-      </text>
-    </view>
-    <view class="row"><text class="label">数据库</text><text class="value">{{database.db || '-'}}</text></view>
-    <view class="row"><text class="label">MySQL 版本</text><text class="value">{{database.version || '-'}}</text></view>
-    <view class="row"><text class="label">当前账号</text><text class="value">{{database.current_user_name || '-'}}</text></view>
-  </view>
-
-  <button class="refresh" loading="{{loading}}" bindtap="checkHealth">重新检测</button>
-
-  <view class="hint">
-    <view>Stage 0 仅验证学生端骨架与后端连通性。</view>
-    <view>后续将开放登录、考试大厅、在线答题、答题卡、交卷与成绩查询。</view>
+    <view class="card-title">考易通 EasyExam</view>
+    <view class="muted">正在进入学生端...</view>
   </view>
 </view>

@@ -12,12 +12,14 @@ SET NAMES utf8mb4;
 -- 演示用户：
 --   teacher01（密码见本地 scripts/.env.local）
 --   student01（密码见本地 scripts/.env.local）
+--   student02（Day 2 跨学生越权测试账号，密码同 student01）
 -- 注意：以下为 BCrypt 哈希，仅用于本地演示；上线前必须更换密码。
 INSERT IGNORE INTO `sys_user`
   (`id`, `username`, `password`, `real_name`, `role`, `status`)
 VALUES
   (1, 'teacher01', '$2b$10$UiuYMynOxumRde9Stl.RhOr62rd.b.4/dcBG1sYifF1WnpATQfYTq', '张老师', 'TEACHER', 1),
-  (2, 'student01', '$2b$10$AZfSx/k4s4X4bSo8hl0SY.39bVvy9DwjrNbZxpoIuahNnWmKz61M6', '李同学', 'STUDENT', 1);
+  (2, 'student01', '$2b$10$AZfSx/k4s4X4bSo8hl0SY.39bVvy9DwjrNbZxpoIuahNnWmKz61M6', '李同学', 'STUDENT', 1),
+  (3, 'student02', '$2b$10$AZfSx/k4s4X4bSo8hl0SY.39bVvy9DwjrNbZxpoIuahNnWmKz61M6', '王同学', 'STUDENT', 1);
 
 -- 演示课程
 INSERT IGNORE INTO `subject`

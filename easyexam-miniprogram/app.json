@@ -1,5 +1,11 @@
 {
   "pages": [
+    "pages/login/login",
+    "pages/hall/hall",
+    "pages/detail/detail",
+    "pages/answer/answer",
+    "pages/result/result",
+    "pages/history/history",
     "pages/index/index"
   ],
   "window": {

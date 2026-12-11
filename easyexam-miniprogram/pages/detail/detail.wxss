@@ -1,0 +1,20 @@
+.detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.detail-head .hero-title {
+  flex: 1;
+  font-size: 38rpx;
+  line-height: 1.45;
+}
+
+.safety {
+  background: #f8fbff;
+}
+
+.safety .muted {
+  margin-top: 8rpx;
+}

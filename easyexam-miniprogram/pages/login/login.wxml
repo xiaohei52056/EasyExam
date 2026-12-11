@@ -1,0 +1,29 @@
+<view class="page login-page">
+  <view class="hero">
+    <view class="hero-title">考易通 <text class="brand-en">EasyExam</text></view>
+    <view class="hero-subtitle">学生端 · 在线考试</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">学生登录</view>
+    <view class="muted">使用教师发放的学生账号进入考试大厅。</view>
+
+    <view class="field">
+      <text class="field-label">用户名</text>
+      <input class="field-input" value="{{username}}" placeholder="请输入用户名" bindinput="bindUsername" />
+    </view>
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input class="field-input" password="{{true}}" value="{{password}}" placeholder="请输入密码" bindinput="bindPassword" />
+    </view>
+
+    <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+    <button class="btn" loading="{{loading}}" bindtap="submit">登录学生端</button>
+  </view>
+
+  <view class="hint">
+    <view>本地演示账号：student01</view>
+    <view>密码只保存在项目本地 scripts/.env.local，不在页面展示。</view>
+  </view>
+</view>

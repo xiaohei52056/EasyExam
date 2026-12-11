@@ -1,0 +1,39 @@
+.login-page {
+  padding-top: 70rpx;
+}
+
+.brand-en {
+  margin-left: 8rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+  opacity: 0.8;
+  letter-spacing: 2rpx;
+}
+
+.field {
+  margin-top: 24rpx;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #475467;
+  font-size: 25rpx;
+}
+
+.field-input {
+  height: 84rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid #d0d5dd;
+  border-radius: 14rpx;
+  background: #f9fafb;
+  font-size: 28rpx;
+}
+
+.hint {
+  margin-top: 28rpx;
+  color: #667085;
+  font-size: 23rpx;
+  line-height: 1.8;
+  text-align: center;
+}

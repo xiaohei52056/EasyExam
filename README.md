@@ -6,7 +6,7 @@
 - `easyexam-web`：Vue 3 + Vite 教师管理端
 - `easyexam-miniprogram`：微信原生小程序学生端
 
-当前进度：**Day 1（教师端登录、课程、题库、试卷、考试发布已完成）**。Stage 0 整体仍为 **PARTIAL**，微信小程序真实运行等待开发者工具服务端口。
+当前进度：**Day 2（学生端考试闭环后端完成，小程序页面与静态检查完成；微信开发者工具真实运行仍 BLOCKED）**。Day 1 教师端闭环已 PASS，Stage 0 整体仍为 **PARTIAL**。
 
 ## 1. 技术栈与版本
 
@@ -41,7 +41,8 @@ EasyExam/
 │   ├── 00_create_database.sql
 │   ├── 01_schema.sql
 │   ├── 02_seed.sql
-│   └── 03_day1_migration.sql
+│   ├── 03_day1_migration.sql
+│   └── 04_day2_migration.sql
 ├── docs/
 │   ├── PRE_0_ENVIRONMENT_AUDIT.md
 │   ├── API_CONTRACT.md
@@ -78,6 +79,7 @@ EasyExam/
 mysql -uroot easyexam < database/01_schema.sql
 mysql -ueasyexam_dev -p easyexam < database/02_seed.sql
 mysql -ueasyexam_dev -p easyexam < database/03_day1_migration.sql
+mysql -ueasyexam_dev -p easyexam < database/04_day2_migration.sql
 ```
 
 > `easyexam_dev` 只拥有 `easyexam.*` 权限，不授予全局权限。不要修改 root 密码、MySQL 端口、bind-address 或 EasyRead 配置。
@@ -120,6 +122,21 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 | 试卷管理 | `/papers` | 手动选题组卷、后端计算总分 |
 | 考试管理 | `/exams` | 创建草稿、发布、关闭、快照冻结 |
 
+### Day 2 学生端接口
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| GET | `/api/student/exams` | 考试大厅 |
+| GET | `/api/student/exams/{examId}` | 考试详情（不含题目/答案） |
+| POST | `/api/student/exams/{examId}/start` | 开始考试 |
+| GET | `/api/student/exam-records/{recordId}` | 恢复答题 |
+| PUT | `/api/student/exam-records/{recordId}/answers` | 保存答案 |
+| POST | `/api/student/exam-records/{recordId}/submit` | 交卷与自动阅卷 |
+| GET | `/api/student/exam-records/{recordId}/result` | 成绩 |
+| GET | `/api/student/history` | 历史考试 |
+
+学生端 DTO 不返回 `answer`、`analysis`、`paperSnapshot` 等内部字段；详细字段见 `docs/API_CONTRACT.md` 第 10 节。
+
 ## 6. 运行微信小程序
 
 1. 打开微信开发者工具并登录。
@@ -128,12 +145,32 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 4. 在 **详情 → 本地设置** 勾选“不校验合法域名、web-view、TLS 版本以及 HTTPS 证书”。
 5. 项目已配置 `appid: touristappid`，无需正式 AppID；本地 API 基址为 `http://localhost:8080`。
 
+学生端页面：
+
+| 页面 | 路径 | 说明 |
+|---|---|---|
+| 登录 | `pages/login/login` | 学生账号登录，校验 STUDENT 角色 |
+| 考试大厅 | `pages/hall/hall` | 可参加考试、状态、历史考试、退出 |
+| 考试详情 | `pages/detail/detail` | 时间、状态、开始/继续/查看成绩 |
+| 在线答题 | `pages/answer/answer` | 单选/多选/判断、答题卡、倒计时、自动保存、交卷 |
+| 成绩 | `pages/result/result` | 总分、正确/错误/未答、交卷时间 |
+| 历史考试 | `pages/history/history` | 本人已交卷记录 |
+
+静态检查：
+
+```powershell
+node .\scripts\check-miniprogram.js
+```
+
+当前微信开发者工具 CLI 仍返回 `IDE service port disabled`，因此小程序真实运行与完整闭环标记为 **BLOCKED**，不得用静态检查替代真实运行验收。
+
 ## 7. 测试账号
 
 | 角色 | 用户名 | 密码位置 |
 |---|---|---|
 | 教师 | `teacher01` | `scripts/.env.local` 中的 `DEMO_TEACHER_PASSWORD` |
 | 学生 | `student01` | `scripts/.env.local` 中的 `DEMO_STUDENT_PASSWORD` |
+| 学生（越权测试） | `student02` | 同上，密码与 `student01` 相同 |
 
 真实密码只保存在本地 Git 忽略文件中，不写入 README、报告或提交记录。
 
@@ -163,4 +200,6 @@ npm run build
 
 - Stage 0：**PARTIAL**，小程序运行 BLOCKED，其余通过。详见 `docs/STAGE_0_ACCEPTANCE.md`。
 - Day 1：**PASS**，教师端登录 → 课程 → 题库 → 试卷 → 考试发布闭环完成。详见 `docs/DAY1_REPORT.md` 与 `docs/PROGRESS.md`。
+- Day 2：**PARTIAL**，学生端后端真实闭环、答案隔离与越权测试 PASS；小程序页面与静态检查完成，真实运行 BLOCKED。详见 `docs/DAY2_REPORT.md` 与 `docs/PROGRESS.md`。
 - Day 1 真实证据：`docs/evidence/` 下的截图，API/数据库证据见 `docs/evidence/day1-api-evidence.md`、`docs/evidence/day1-db-evidence.md`。
+- Day 2 真实证据：`docs/evidence/day2-security-evidence.md`、`docs/evidence/day2-edge-evidence.md`、`docs/evidence/day2-db-evidence.md`。

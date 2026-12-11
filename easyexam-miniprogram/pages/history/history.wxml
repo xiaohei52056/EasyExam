@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="hero history-hero">
+    <view class="hero-title">历史考试</view>
+    <view class="hero-subtitle">这里只显示当前账号已经交卷的考试。</view>
+  </view>
+
+  <view wx:if="{{error}}" class="alert">{{error}}</view>
+
+  <view wx:if="{{loading}}" class="card">
+    <view class="muted">正在加载历史考试...</view>
+  </view>
+
+  <view wx:elif="{{records.length === 0}}" class="card empty">
+    <view class="card-title">暂无历史考试</view>
+    <view class="muted">完成并交卷后，成绩会显示在这里。</view>
+  </view>
+
+  <view wx:for="{{records}}" wx:key="recordId" class="card record-card" data-id="{{item.recordId}}" bindtap="openResult">
+    <view class="record-head">
+      <view class="record-title">{{item.examTitle}}</view>
+      <view class="badge state-done">{{item.statusLabel}}</view>
+    </view>
+    <view class="record-score">{{item.totalScore}} <text>分</text></view>
+    <view class="record-meta">答对 {{item.correctCount}} · 答错 {{item.wrongCount}} · 未答 {{item.unansweredCount}}</view>
+    <view class="record-time">交卷：{{item.submitText}}</view>
+  </view>
+
+  <button class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
+  <view class="hint">下拉刷新历史记录</view>
+</view>

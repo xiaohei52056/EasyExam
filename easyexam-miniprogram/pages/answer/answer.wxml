@@ -1,0 +1,72 @@
+<view class="page answer-page">
+  <view wx:if="{{loading}}" class="card">
+    <view class="muted">正在加载答题页...</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="alert">{{error}}</view>
+
+  <view wx:elif="{{paper}}">
+    <view class="hero answer-hero">
+      <view class="answer-title">{{paper.examTitle}}</view>
+      <view class="answer-sub">{{paper.paperTitle}}</view>
+      <view class="countdown {{urgent ? 'urgent' : ''}}">
+        <text class="countdown-label">剩余时间</text>
+        <text class="countdown-value">{{countdownText}}</text>
+      </view>
+      <view class="answer-progress">已答 {{answeredCount}} / {{paper.questionCount}} · 未答 {{unansweredCount}}</view>
+    </view>
+
+    <view class="card question-card" wx:if="{{current}}">
+      <view class="q-head">
+        <text class="q-index">第 {{currentIndex + 1}} 题</text>
+        <text class="q-score">{{current.score}} 分</text>
+      </view>
+      <view class="q-type">{{current.type === 'SINGLE' ? '单选题' : (current.type === 'MULTIPLE' ? '多选题' : '判断题')}}</view>
+      <view class="q-content">{{current.content}}</view>
+
+      <radio-group wx:if="{{current.type === 'SINGLE'}}" class="option-list" bindchange="selectSingle">
+        <label class="option" wx:for="{{current.options}}" wx:key="key">
+          <radio value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
+          <text class="option-key">{{item.key}}</text>
+          <text class="option-text">{{item.text}}</text>
+        </label>
+      </radio-group>
+
+      <checkbox-group wx:elif="{{current.type === 'MULTIPLE'}}" class="option-list" bindchange="selectMultiple">
+        <label class="option" wx:for="{{current.options}}" wx:key="key">
+          <checkbox value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
+          <text class="option-key">{{item.key}}</text>
+          <text class="option-text">{{item.text}}</text>
+        </label>
+      </checkbox-group>
+
+      <view wx:elif="{{current.type === 'JUDGE'}}" class="judge-row">
+        <view class="judge-btn {{current.selectedAnswer === 'T' ? 'active' : ''}}" data-value="T" bindtap="selectJudge">正确</view>
+        <view class="judge-btn {{current.selectedAnswer === 'F' ? 'active' : ''}}" data-value="F" bindtap="selectJudge">错误</view>
+      </view>
+
+      <view class="save-line">{{saveStatus || '答案会自动保存'}}</view>
+    </view>
+
+    <view class="answer-actions">
+      <button class="btn btn-ghost action-btn" bindtap="prev" disabled="{{currentIndex === 0}}">上一题</button>
+      <button class="btn btn-secondary action-btn" bindtap="toggleCard">答题卡</button>
+      <button class="btn btn-secondary action-btn" bindtap="next" disabled="{{currentIndex === questions.length - 1}}">下一题</button>
+    </view>
+
+    <button class="btn submit-btn" bindtap="manualSubmit" loading="{{submitting}}">交卷</button>
+
+    <view wx:if="{{showCard}}" class="card-mask" bindtap="toggleCard">
+      <view class="card-panel" catchtap="noop">
+        <view class="card-head">
+          <text>答题卡</text>
+          <text class="close" bindtap="toggleCard">×</text>
+        </view>
+        <view class="card-grid">
+          <view wx:for="{{questions}}" wx:key="questionId" class="card-item {{item.answered ? 'done' : ''}} {{index === currentIndex ? 'current' : ''}}" data-index="{{index}}" bindtap="jump">{{index + 1}}</view>
+        </view>
+        <view class="muted">蓝色为已答，灰色为未答。</view>
+      </view>
+    </view>
+  </view>
+</view>

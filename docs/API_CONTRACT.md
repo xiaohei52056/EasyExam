@@ -1,4 +1,4 @@
-# 考易通 EasyExam - API 约定（Stage 0 / v0.1）
+# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3）
 
 ## 1. 基础约定
 
@@ -275,13 +275,13 @@
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | GET | `/api/student/exams` | 可参加的考试大厅 |
-| GET | `/api/student/exams/{id}` | 考试详情（不含标准答案） |
-| POST | `/api/student/exams/{id}/start` | 开始考试，创建 exam_record |
-| GET | `/api/student/records/{recordId}` | 恢复答题（题目快照 + 已保存答案） |
-| PUT | `/api/student/records/{recordId}/answers` | 保存单题/批量答案 |
-| POST | `/api/student/records/{recordId}/submit` | 提交答卷并自动阅卷 |
-| GET | `/api/student/records` | 我的历史考试 |
-| GET | `/api/student/records/{recordId}/result` | 我的成绩与答题详情 |
+| GET | `/api/student/exams/{examId}` | 考试详情（不含标准答案与题目） |
+| POST | `/api/student/exams/{examId}/start` | 开始考试，创建或返回 exam_record |
+| GET | `/api/student/exam-records/{recordId}` | 恢复答题（题目快照 + 已保存答案） |
+| PUT | `/api/student/exam-records/{recordId}/answers` | 批量保存答案 |
+| POST | `/api/student/exam-records/{recordId}/submit` | 提交答卷并自动阅卷 |
+| GET | `/api/student/history` | 我的历史考试（已交卷） |
+| GET | `/api/student/exam-records/{recordId}/result` | 我的成绩 |
 
 ### 5.7 公告
 
@@ -391,3 +391,148 @@
 - 学生账号不能访问教师接口：`/api/subjects/**`、`/api/questions/**`、`/api/papers/**`、`/api/exams/**` 要求 `ROLE_TEACHER`，否则返回 HTTP 403。
 - 教师账号不能访问学生接口：`/api/student/**` 要求 `ROLE_STUDENT`。
 - `scripts/.env.local` 保存真实 `JWT_SECRET` 与演示密码，禁止提交到 Git 或写入报告。
+
+## 10. Day 2 学生考试接口（已实现）
+
+所有 `/api/student/**` 接口要求 `ROLE_STUDENT`。教师访问返回 HTTP 403，未登录返回 HTTP 401，Token 过期返回 HTTP 401。服务层还会再次校验当前 JWT 用户是否为记录所属学生，越权按资源不存在处理（HTTP 404）。
+
+### 10.1 考试大厅
+
+`GET /api/student/exams`
+
+返回当前学生可见的 `PUBLISHED` 考试。`state` 取值：
+
+| state | 含义 |
+|---|---|
+| `NOT_STARTED` | 未到开始时间 |
+| `AVAILABLE` | 可开始，尚未创建记录 |
+| `IN_PROGRESS` | 已有进行中的考试记录 |
+| `SUBMITTED` | 已交卷（含超时交卷） |
+| `ENDED` | 考试已结束且本人没有记录 |
+
+条目字段：`examId`、`title`、`paperTitle`、`subjectName`、`startTime`、`endTime`、`durationMinutes`、`totalScore`、`questionCount`、`state`、`recordId`、`deadline`、`remainingSeconds`。
+
+### 10.2 考试详情
+
+`GET /api/student/exams/{examId}`
+
+返回考试基本信息与服务端当前时间；不返回题目，不返回 `answer`、`analysis`、`paperSnapshot`。草稿考试返回 404；已关闭且本人没有记录的考试返回 404。
+
+### 10.3 开始考试
+
+`POST /api/student/exams/{examId}/start`
+
+规则：
+
+- 只允许 `PUBLISHED` 考试，且服务端当前时间必须在 `[startTime, endTime]` 内。
+- 同一学生同一考试只创建一条 `exam_record`；重复开始返回同一条记录。
+- 已交卷返回 409；已超时则先自动交卷，再返回 409。
+- 开始时间以服务端为准；`deadline = min(开始时间 + 时长, 考试结束时间)`。
+- 把 `exam.paper_snapshot` 复制到 `exam_record.paper_snapshot`，按快照题生成空的 `answer_record`。
+
+响应：`recordId`、`examId`、`examTitle`、`paperTitle`、`startTime`、`deadline`、`serverTime`、`remainingSeconds`、`questionCount`、`totalScore`、`status`。
+
+### 10.4 恢复答题
+
+`GET /api/student/exam-records/{recordId}`
+
+只允许记录所属学生。返回：
+
+```json
+{
+  "recordId": 2,
+  "examId": 2,
+  "examTitle": "DAY1-E 核心闭环考试",
+  "paperTitle": "DAY1-D 核心闭环试卷",
+  "startTime": "2026-12-11 18:10:55",
+  "deadline": "2026-12-11 19:10:55",
+  "serverTime": "2026-12-11 18:20:00",
+  "remainingSeconds": 3055,
+  "questionCount": 4,
+  "answeredCount": 2,
+  "unansweredCount": 2,
+  "totalScore": 45,
+  "status": "IN_PROGRESS",
+  "questions": [
+    {
+      "questionId": 6,
+      "type": "SINGLE",
+      "content": "题干",
+      "options": [{ "key": "A", "text": "选项 A" }],
+      "score": 12,
+      "sortOrder": 1,
+      "selectedAnswer": "B",
+      "answered": true
+    }
+  ]
+}
+```
+
+学生题目 DTO 只有：`questionId`、`type`、`content`、`options`、`score`、`sortOrder`、`selectedAnswer`、`answered`。**没有** `answer`、`correctAnswer`、`analysis`、`paperSnapshot`、`standardAnswer`、`referenceAnswer`。
+
+已交卷返回 409；超时则自动交卷并返回 409。
+
+### 10.5 保存答案
+
+`PUT /api/student/exam-records/{recordId}/answers`
+
+请求：
+
+```json
+{
+  "answers": [
+    { "questionId": 6, "answer": "B" },
+    { "questionId": 7, "answer": "A,C" },
+    { "questionId": 8, "answer": "T" }
+  ]
+}
+```
+
+规则：
+
+- 每次最多 100 题；同一请求不能重复 `questionId`。
+- `questionId` 必须属于当前考试记录的试卷快照。
+- 单选题答案必须是选项之一；多选题接受 `A,C`、`c,a`、`A C` 等写法，服务端去重排序统一为 `A,C`；判断题接受 `T/TRUE/正确/1` 与 `F/FALSE/错误/0`，统一为 `T/F`。
+- 空答案视为清除该题答案。
+- 只接受 `questionId` 与 `answer`，不接受分值、正确答案或成绩字段。
+- 每次保存都校验记录归属、`IN_PROGRESS` 状态和服务端 `deadline`。
+
+响应：`recordId`、`answeredCount`、`unansweredCount`、`answers`（已保存答案）、`serverTime`。
+
+### 10.6 提交与阅卷
+
+`POST /api/student/exam-records/{recordId}/submit`
+
+规则：
+
+- 使用 `SELECT ... FOR UPDATE` 行锁，重复提交返回已有成绩，不重复评分。
+- 手动交卷状态为 `SUBMITTED`；超过服务端 `deadline` 自动交卷状态为 `TIMEOUT_SUBMITTED`。
+- 事务内逐题阅卷，更新 `answer_record` 和 `exam_record`。
+- 单选题、判断题答案完全匹配得满分；多选题选项集合完全一致得满分，否则 0 分；未答 0 分。
+- 成绩只依据 `exam_record.paper_snapshot` 计算，不信任客户端分数或答案。
+
+响应：`recordId`、`examId`、`examTitle`、`status`、`startTime`、`deadline`、`submitTime`、`objectiveScore`、`totalScore`、`correctCount`、`wrongCount`、`unansweredCount`、`questionCount`。
+
+### 10.7 成绩查询与历史考试
+
+`GET /api/student/exam-records/{recordId}/result`
+
+只允许记录所属学生。未交卷且未超时返回 409；已超时则自动交卷后返回成绩。响应字段与提交响应一致。
+
+`GET /api/student/history?page=1&size=20`
+
+只返回当前学生的 `SUBMITTED` / `TIMEOUT_SUBMITTED` 记录，分页结构遵循统一分页约定。
+
+### 10.8 学生接口安全边界
+
+1. 学生详情、开始考试、恢复答题、保存答案、提交、成绩、历史响应均经过 DTO 层，绝不包含标准答案、解析或快照原文。
+2. 学生只能读取和修改自己的 `exam_record`；跨学生访问统一返回 404。
+3. 教师不能调用学生接口（403）；学生不能调用教师接口（403）。
+4. 交卷后答案锁定；再次保存返回 409。
+5. 超时判定只使用服务端时间，客户端倒计时仅用于展示。
+
+## 11. 变更记录（Day 2）
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-11 | v0.3 | Day 2：新增学生考试大厅、详情、开始、恢复、保存、提交、成绩、历史接口；学生 DTO 剥离标准答案 |

@@ -7,3 +7,141 @@ page {
 button::after {
   border: none;
 }
+
+.page {
+  min-height: 100vh;
+  padding: 28rpx 28rpx 60rpx;
+  box-sizing: border-box;
+}
+
+.hero {
+  padding: 38rpx 34rpx;
+  border-radius: 28rpx;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b3d91 0%, #1f6feb 60%, #38bdf8 100%);
+  box-shadow: 0 16rpx 40rpx rgba(11, 61, 145, 0.22);
+}
+
+.hero-title {
+  font-size: 44rpx;
+  font-weight: 800;
+  letter-spacing: 1rpx;
+}
+
+.hero-subtitle {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  opacity: 0.88;
+  line-height: 1.6;
+}
+
+.card {
+  margin-top: 24rpx;
+  padding: 26rpx;
+  border-radius: 22rpx;
+  background: #ffffff;
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.muted {
+  color: #667085;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid #f2f4f7;
+  font-size: 26rpx;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+.label {
+  color: #667085;
+  flex: none;
+}
+
+.value {
+  color: #1f2937;
+  text-align: right;
+  word-break: break-all;
+}
+
+.btn {
+  margin-top: 26rpx;
+  border-radius: 999rpx;
+  color: #ffffff;
+  background: #1f6feb;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  color: #0b3d91;
+  background: #e8f1ff;
+}
+
+.btn-ghost {
+  color: #475467;
+  background: #f2f4f7;
+}
+
+.btn-danger {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.alert {
+  margin-top: 20rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  color: #b42318;
+  background: #fee4e2;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.state-ready {
+  color: #067647;
+  background: #d1fadf;
+}
+
+.state-progress {
+  color: #0b3d91;
+  background: #e8f1ff;
+}
+
+.state-wait {
+  color: #93370d;
+  background: #fef0c7;
+}
+
+.state-done {
+  color: #475467;
+  background: #f2f4f7;
+}
+
+.state-ended {
+  color: #b42318;
+  background: #fee4e2;
+}
