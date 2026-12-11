@@ -103,7 +103,7 @@
 
 ## 5. P0 业务接口规划（Day 1–Day 3）
 
-> 以下为接口契约，Stage 0 尚未实现。字段和路径在实现时保持稳定；如需调整，先更新本文件。
+> Stage 0 已实现基础接口；Day 1 起按本契约实现教师端业务接口。字段和路径保持稳定；如需调整，先更新本文件。
 
 ### 5.1 认证与用户
 
@@ -140,6 +140,21 @@
 | GET | `/api/subjects/{id}` | 课程详情 |
 | PUT | `/api/subjects/{id}` | 修改课程 |
 | DELETE | `/api/subjects/{id}` | 逻辑删除课程 |
+
+列表参数：`page`（默认 1）、`size`（默认 10，最大 100）、`keyword`（名称/编码模糊）、`status`（0 停用 / 1 启用）。
+
+请求体：
+
+```json
+{
+  "name": "Day1 核心闭环课程",
+  "code": "DAY1-CORE-001",
+  "description": "Day 1 教师端核心业务闭环验收课程",
+  "status": 1
+}
+```
+
+响应字段：`id`、`name`、`code`、`description`、`teacherId`、`status`、`createdAt`、`updatedAt`。课程编码服务端统一转为大写；同一教师下编码唯一，重复返回 HTTP 409。课程仅允许创建者本人查询和修改，越权按不存在处理（HTTP 404）。课程下存在未删除的题目、试卷或考试时，删除返回 HTTP 409，应改为停用。
 
 ### 5.3 题库管理（教师）
 

@@ -28,6 +28,7 @@ async function handleLogout() {
 
         <nav class="top-nav" aria-label="主导航">
           <RouterLink to="/" class="top-nav-link">工作台</RouterLink>
+          <RouterLink to="/subjects" class="top-nav-link">课程管理</RouterLink>
         </nav>
       </div>
 
