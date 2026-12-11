@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/auth'
 import DashboardView from '../views/DashboardView.vue'
 import LoginView from '../views/LoginView.vue'
 import SubjectView from '../views/SubjectView.vue'
+import QuestionView from '../views/QuestionView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -24,6 +25,12 @@ const router = createRouter({
       name: 'subjects',
       component: SubjectView,
       meta: { title: '课程管理' }
+    },
+    {
+      path: '/questions',
+      name: 'questions',
+      component: QuestionView,
+      meta: { title: '题库管理' }
     },
     {
       path: '/:pathMatch(.*)*',

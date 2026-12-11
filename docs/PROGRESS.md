@@ -108,7 +108,17 @@ Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不�
 
 ### D1-C 题库管理
 
-状态：**PENDING**
+状态：**PASS**
+
+- [x] 后端单选、多选、判断题 CRUD；课程归属校验；题型/选项/答案/难度/分值校验
+- [x] 选项 JSON 落库；多选答案统一去重排序为 `A,C`；判断题统一 `T/F`
+- [x] 题目启用/停用；删除被试卷引用题目返回 409
+- [x] Vue 题库管理页：课程/题型/状态筛选、分页、题目表格、三种题型表单、动态选项、答案选择
+- [x] 真实接口验证：创建 3 类题目、编辑分值、停用、非法答案/重复选项 400、引用删除 409、学生访问 403
+- [x] 数据库直查：题目 6/7/8 已落库，`options` JSON 正确、答案与分值正确
+- [x] Playwright 真实 UI：新增题目、编辑题干与分值、刷新后持久化、状态开关、列表真实数据
+- [x] 后端 `mvn -B test` PASS，13 tests / 0 failures；前端 `npm run build` 成功
+- [x] 证据：`docs/evidence/day1-d1c-questions.png`、`docs/evidence/day1-d1c-question-dialog.png`
 
 ### D1-D 试卷管理
 

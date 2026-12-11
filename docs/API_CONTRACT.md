@@ -160,13 +160,46 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/questions` | 题目列表（按课程、题型、关键词筛选） |
+| GET | `/api/questions` | 题目列表（按课程、题型、关键词、状态、难度筛选） |
 | POST | `/api/questions` | 新建题目 |
 | GET | `/api/questions/{id}` | 题目详情（教师可见答案） |
 | PUT | `/api/questions/{id}` | 修改题目 |
+| PATCH | `/api/questions/{id}/status?status=1` | 启用/停用题目 |
 | DELETE | `/api/questions/{id}` | 逻辑删除题目 |
 
 题型仅支持：`SINGLE`、`MULTIPLE`、`JUDGE`。
+
+列表参数：`page`、`size`、`subjectId`、`type`、`keyword`（题干模糊）、`status`、`difficulty`。
+
+请求体：
+
+```json
+{
+  "subjectId": 3,
+  "type": "MULTIPLE",
+  "content": "以下哪些属于 Vue 3 Composition API？",
+  "options": [
+    { "key": "A", "text": "ref" },
+    { "key": "B", "text": "reactive" },
+    { "key": "C", "text": "computed" },
+    { "key": "D", "text": "document.querySelector" }
+  ],
+  "answer": "A,C",
+  "analysis": "A、B、C 均为 Composition API。",
+  "difficulty": 3,
+  "defaultScore": 8,
+  "status": 1
+}
+```
+
+规则：
+
+- 单选题：2–8 个选项，选项标识 A–H 且不重复，答案必须是其中一个选项。
+- 多选题：答案至少 2 个选项，服务端去重、排序后保存为 `A,C`。
+- 判断题：不需要选项，答案统一为 `T` 或 `F`。
+- 题目必须属于当前教师负责的课程；跨教师访问按不存在处理（HTTP 404）。
+- 题目被 `paper_question` 引用时删除返回 HTTP 409，应改为停用。
+- 教师接口返回标准答案；后续学生考试接口必须使用独立 DTO，不返回答案。
 
 ### 5.4 试卷管理（教师）
 
