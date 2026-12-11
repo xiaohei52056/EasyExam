@@ -1,15 +1,41 @@
 <script setup>
-import { RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from './stores/auth'
+
+const route = useRoute()
+const router = useRouter()
+const auth = useAuthStore()
+
+const showShell = computed(() => !route.meta.public)
+
+async function handleLogout() {
+  await auth.logout()
+  await router.replace('/login')
+}
 </script>
 
 <template>
-  <div class="app-shell">
+  <RouterView v-if="!showShell" />
+
+  <div v-else class="app-shell">
     <header class="app-header">
-      <div class="brand-block">
-        <div class="brand">考易通 <span>EasyExam</span></div>
-        <div class="subtitle">Vue 3 管理端 · Stage 0 启动验证</div>
+      <div class="header-left">
+        <div class="brand-block">
+          <div class="brand">考易通 <span>EasyExam</span></div>
+          <div class="subtitle">教师管理端 · Day 1</div>
+        </div>
+
+        <nav class="top-nav" aria-label="主导航">
+          <RouterLink to="/" class="top-nav-link">工作台</RouterLink>
+        </nav>
       </div>
-      <el-tag type="success" effect="dark" round>Stage 0</el-tag>
+
+      <div class="header-user">
+        <el-tag type="success" effect="dark" round>教师</el-tag>
+        <span class="header-user-name">{{ auth.user?.realName || auth.user?.username || '-' }}</span>
+        <el-button link class="header-logout" @click="handleLogout">退出登录</el-button>
+      </div>
     </header>
 
     <main class="app-main">

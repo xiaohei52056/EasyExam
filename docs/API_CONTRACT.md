@@ -8,7 +8,7 @@
 | API 前缀 | `/api` |
 | 请求体 | `application/json` |
 | 字符集 | UTF-8 |
-| 时间格式 | ISO-8601，例如 `2026-12-11T17:11:04+08:00` |
+| 时间格式 | `yyyy-MM-dd HH:mm:ss`，例如 `2026-12-11 17:11:04` |
 | 时区 | `Asia/Shanghai`（UTC+08:00） |
 | JSON 字段 | `camelCase` |
 | 数据库字段 | `snake_case` |
@@ -222,3 +222,79 @@
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-11 | v0.1 | Stage 0 初始化：统一响应、健康检查、P0 接口规划 |
+| 2026-12-11 | v0.2 | Day 1 D1-A：登录、JWT、当前用户、角色边界；时间格式统一为 `yyyy-MM-dd HH:mm:ss` |
+
+## 9. Day 1 认证接口（已实现）
+
+### 9.1 登录
+
+`POST /api/auth/login`（公开）
+
+请求：
+
+```json
+{
+  "username": "teacher01",
+  "password": "******"
+}
+```
+
+响应：
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "token": "<jwt>",
+    "tokenType": "Bearer",
+    "expiresIn": 7200,
+    "user": {
+      "id": 1,
+      "username": "teacher01",
+      "realName": "张老师",
+      "role": "TEACHER"
+    }
+  }
+}
+```
+
+错误：
+
+| HTTP | code | 场景 |
+|---|---|---|
+| 401 | 401 | 用户名不存在或密码错误 |
+| 403 | 403 | 账号被禁用或角色无效 |
+| 400 | 400 | 用户名为空、密码为空等参数错误 |
+
+### 9.2 当前用户
+
+`GET /api/auth/me`（需要 Bearer Token）
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "id": 1,
+    "username": "teacher01",
+    "realName": "张老师",
+    "role": "TEACHER"
+  }
+}
+```
+
+### 9.3 退出
+
+`POST /api/auth/logout`（需要 Bearer Token）
+
+后端 JWT 无状态，退出由前端清除本地 Token；接口返回成功，便于前端统一调用。
+
+### 9.4 JWT 与权限边界
+
+- Token 放在 `Authorization: Bearer <jwt>`。
+- JWT 使用 `JWT_SECRET` 签名，`JWT_EXPIRE_MINUTES` 控制有效期，默认 120 分钟。
+- Token 过期、签名无效、用户被禁用或不存在时返回 HTTP 401。
+- 学生账号不能访问教师接口：`/api/subjects/**`、`/api/questions/**`、`/api/papers/**`、`/api/exams/**` 要求 `ROLE_TEACHER`，否则返回 HTTP 403。
+- 教师账号不能访问学生接口：`/api/student/**` 要求 `ROLE_STUDENT`。
+- `scripts/.env.local` 保存真实 `JWT_SECRET` 与演示密码，禁止提交到 Git 或写入报告。

@@ -1,16 +1,58 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 import DashboardView from '../views/DashboardView.vue'
+import LoginView from '../views/LoginView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
+      path: '/login',
+      name: 'login',
+      component: LoginView,
+      meta: { title: '教师登录', public: true }
+    },
+    {
       path: '/',
       name: 'dashboard',
       component: DashboardView,
-      meta: { title: '系统状态' }
+      meta: { title: '教师工作台' }
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
     }
   ]
+})
+
+router.beforeEach(async (to) => {
+  const auth = useAuthStore()
+
+  if (to.meta.public) {
+    if (auth.isAuthenticated && to.name === 'login') {
+      return { name: 'dashboard' }
+    }
+    return true
+  }
+
+  if (!auth.isAuthenticated) {
+    return { name: 'login', query: { redirect: to.fullPath } }
+  }
+
+  if (!auth.user) {
+    try {
+      await auth.fetchMe()
+    } catch {
+      return { name: 'login', query: { redirect: to.fullPath } }
+    }
+  }
+
+  if (auth.user?.role !== 'TEACHER') {
+    auth.clearSession()
+    return { name: 'login' }
+  }
+
+  return true
 })
 
 router.afterEach((to) => {

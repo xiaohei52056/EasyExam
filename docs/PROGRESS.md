@@ -70,9 +70,45 @@
 - 当前后端/前端服务：验收时已实际启动，验收后已停止；8080/5173 已释放，MySQL 3306 仍运行
 - 重新启动：`scripts/run-server.ps1`、`scripts/run-web.ps1`
 
+## Day 1
+
+### D1-A 登录与 JWT 权限
+
+状态：**PASS**
+
+- [x] 后端 BCrypt 登录、JWT 签发/校验、过期处理
+- [x] Spring Security 401/403 JSON 响应
+- [x] 教师/学生角色边界：学生访问教师接口返回 403
+- [x] Vue 登录页、Axios Token 拦截器、Pinia 登录状态
+- [x] 路由保护：未登录访问 `/` 跳转 `/login?redirect=/`
+- [x] 刷新页面后登录状态恢复
+- [x] 退出登录后清除 Token
+- [x] 单元测试 9 个全部通过
+- [x] 前端生产构建通过
+- [x] 真实接口验证：正确登录、错误密码 401、无 Token 401、篡改 Token 401
+
+证据：`docs/evidence/day1-d1a-dashboard.png`、`logs/day1-d1a-test.log`（日志已忽略）。
+
+### D1-B 课程管理
+
+状态：**PENDING**
+
+### D1-C 题库管理
+
+状态：**PENDING**
+
+### D1-D 试卷管理
+
+状态：**PENDING**
+
+### D1-E 考试发布
+
+状态：**PENDING**
+
 ## 下一步
 
-1. 用户开启微信开发者工具服务端口，补验小程序运行；Stage 0 整体转 PASS。
-2. 用户确认 Stage 0 验收报告。
-3. 进入 Day 1：登录与 JWT 权限、课程管理、题库 CRUD、试卷管理、考试发布、Vue 管理端对接真实接口。
-4. 保持 P0 范围，不进入 P2（AI 出题、人脸识别、在线编程判题等）。
+1. D1-B：课程管理后端接口与 Vue 页面。
+2. D1-C：题库三类题型 CRUD 与 Vue 页面。
+3. D1-D：试卷手动组卷、分值后端计算。
+4. D1-E：考试创建/发布/关闭与发布快照。
+5. Day 1 验收报告。

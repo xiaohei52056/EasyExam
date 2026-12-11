@@ -4,11 +4,22 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 import App from './App.vue'
 import router from './router'
+import { useAuthStore } from './stores/auth'
 import './styles.css'
 
-const app = createApp(App)
+async function bootstrap() {
+  const app = createApp(App)
+  const pinia = createPinia()
 
-app.use(createPinia())
-app.use(router)
-app.use(ElementPlus)
-app.mount('#app')
+  app.use(pinia)
+  app.use(ElementPlus)
+
+  const auth = useAuthStore(pinia)
+  await auth.restore()
+
+  app.use(router)
+  await router.isReady()
+  app.mount('#app')
+}
+
+bootstrap()

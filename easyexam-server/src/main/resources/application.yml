@@ -35,7 +35,10 @@ springdoc:
     path: /swagger-ui.html
 
 app:
-  version: 0.1.0-stage0
+  version: 0.2.0-day1
+  jwt:
+    secret: ${JWT_SECRET:}
+    expire-minutes: ${JWT_EXPIRE_MINUTES:120}
 
 logging:
   level:
