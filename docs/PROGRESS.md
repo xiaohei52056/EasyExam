@@ -4,7 +4,7 @@
 
 **Day 1：教师端核心业务闭环**
 
-状态：**进行中（D1-A、D1-B PASS；D1-C/D/E PENDING）**
+状态：**Day 1 完成（D1-A ~ D1-E 全部 PASS，阶段报告已生成），等待用户确认后再进入 Day 2**
 
 Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不因 Day 1 推进改为 PASS。
 
@@ -153,11 +153,22 @@ Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不�
 
 ### Day 1 验收报告
 
-状态：**PENDING**
+状态：**PASS**
+
+- [x] 教师登录、错误密码、无 Token、过期 Token、角色越权实测
+- [x] 课程、三类题目、试卷、考试发布真实落库
+- [x] 刷新持久化、退出登录路由守卫、后端重启后数据仍存在
+- [x] API 证据：`docs/evidence/day1-api-evidence.md`
+- [x] 数据库证据：`docs/evidence/day1-db-evidence.md`
+- [x] 后端 13 tests / 0 failures；后端 package BUILD SUCCESS；前端生产构建成功
+- [x] 阶段报告：`docs/DAY1_REPORT.md`
+- [x] Stage 0 整体保持 PARTIAL；小程序运行保持 BLOCKED，未虚报
 
 ## 下一步
 
-1. D1-C：题库三类题型 CRUD 与 Vue 页面。
-2. D1-D：试卷手动组卷、分值后端计算。
-3. D1-E：考试创建/发布/关闭与发布快照。
-4. Day 1 验收报告。
+Day 1 已完成并停止，等待用户确认后再进入 Day 2。Day 2 计划：
+
+1. 后端考试记录：开始考试、保存答案、恢复答题、提交、幂等与自动阅卷。
+2. 微信小程序登录、考试大厅、考试详情、在线答题、答题卡、倒计时。
+3. 学生成绩查询与历史考试。
+4. 微信开发者工具服务端口开启后，完成小程序真实运行验收。

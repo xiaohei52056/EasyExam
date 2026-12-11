@@ -1,0 +1,79 @@
+{
+  "teacher_login": {
+    "status": 200,
+    "role": "TEACHER",
+    "expiresIn": 7200
+  },
+  "wrong_password": {
+    "status": 401
+  },
+  "me": {
+    "status": 200
+  },
+  "no_token_subjects": {
+    "status": 401
+  },
+  "expired_token_subjects": {
+    "status": 401
+  },
+  "student_to_teacher_subjects": {
+    "status": 403
+  },
+  "teacher_to_student_area": {
+    "status": 403
+  },
+  "teacher_subjects": {
+    "status": 200,
+    "total": 2,
+    "records": [
+      "3:DAY1-CORE-001",
+      "1:VUE-MP-001"
+    ]
+  },
+  "teacher_questions_subject3": {
+    "status": 200,
+    "total": 4,
+    "ids": [
+      10,
+      8,
+      7,
+      6
+    ]
+  },
+  "teacher_papers": {
+    "status": 200,
+    "total": 2
+  },
+  "paper2": {
+    "status": 200,
+    "title": "DAY1-D 核心闭环试卷（已更新）",
+    "totalScore": 45.0,
+    "questionCount": 4,
+    "statusValue": "PUBLISHED",
+    "questionIds": [
+      6,
+      7,
+      8,
+      10
+    ]
+  },
+  "teacher_exams": {
+    "status": 200,
+    "total": 3,
+    "published": [
+      2,
+      1
+    ]
+  },
+  "exam2": {
+    "status": 200,
+    "title": "DAY1-E 核心闭环考试",
+    "statusValue": "PUBLISHED",
+    "hasSnapshot": true,
+    "totalScore": 45.0,
+    "questionCount": 4
+  },
+  "student_to_teacher_exams": {
+    "status": 403
+  }
+}

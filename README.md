@@ -6,7 +6,7 @@
 - `easyexam-web`：Vue 3 + Vite 教师管理端
 - `easyexam-miniprogram`：微信原生小程序学生端
 
-当前进度：**Stage 0（三端骨架 + 数据库初始化 + 本地启动验证）**。
+当前进度：**Day 1（教师端登录、课程、题库、试卷、考试发布已完成）**。Stage 0 整体仍为 **PARTIAL**，微信小程序真实运行等待开发者工具服务端口。
 
 ## 1. 技术栈与版本
 
@@ -40,7 +40,8 @@ EasyExam/
 ├── database/
 │   ├── 00_create_database.sql
 │   ├── 01_schema.sql
-│   └── 02_seed.sql
+│   ├── 02_seed.sql
+│   └── 03_day1_migration.sql
 ├── docs/
 │   ├── PRE_0_ENVIRONMENT_AUDIT.md
 │   ├── API_CONTRACT.md
@@ -76,6 +77,7 @@ EasyExam/
 ```powershell
 mysql -uroot easyexam < database/01_schema.sql
 mysql -ueasyexam_dev -p easyexam < database/02_seed.sql
+mysql -ueasyexam_dev -p easyexam < database/03_day1_migration.sql
 ```
 
 > `easyexam_dev` 只拥有 `easyexam.*` 权限，不授予全局权限。不要修改 root 密码、MySQL 端口、bind-address 或 EasyRead 配置。
@@ -86,7 +88,7 @@ mysql -ueasyexam_dev -p easyexam < database/02_seed.sql
 .\scripts\run-server.ps1
 ```
 
-脚本会读取 `scripts/.env.local`，把 `DB_*` 注入当前进程，然后执行 `mvn spring-boot:run`。
+脚本会读取 `scripts/.env.local`，把 `DB_*`、`JWT_SECRET`、`JWT_EXPIRE_MINUTES` 注入当前进程，然后执行 `mvn spring-boot:run`。`JWT_SECRET` 必须是至少 32 字节的随机值，只写入本地 `.env.local`。
 
 - 健康检查：<http://localhost:8080/api/health>
 - 数据库检查：<http://localhost:8080/api/health/db>
@@ -102,8 +104,21 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 ```
 
 - 访问：<http://localhost:5173>
+- 登录页：<http://localhost:5173/login>
 - Vite 会把 `/api` 代理到 `http://127.0.0.1:8080`
-- 页面会实时调用 `/api/health` 与 `/api/health/db`，展示后端和数据库状态
+- 教师登录后可使用：工作台、课程管理、题库管理、试卷管理、考试管理
+- 前端 Token 持久化在浏览器 localStorage，401 会自动清理并跳转登录页
+
+### Day 1 教师端入口
+
+| 页面 | 地址 | 说明 |
+|---|---|---|
+| 登录 | `/login` | 教师账号密码登录，BCrypt + JWT |
+| 工作台 | `/` | 登录后首页 |
+| 课程管理 | `/subjects` | 课程 CRUD、启停、删除保护 |
+| 题库管理 | `/questions` | 单选/多选/判断 CRUD、答案与解析 |
+| 试卷管理 | `/papers` | 手动选题组卷、后端计算总分 |
+| 考试管理 | `/exams` | 创建草稿、发布、关闭、快照冻结 |
 
 ## 6. 运行微信小程序
 
@@ -144,6 +159,8 @@ cd easyexam-web
 npm run build
 ```
 
-## 10. Stage 0 验收
+## 10. 验收状态
 
-详细结果见 `docs/STAGE_0_ACCEPTANCE.md`。未实际运行的项目会标记为 `BLOCKED` 或 `PARTIAL`，不虚报 PASS。
+- Stage 0：**PARTIAL**，小程序运行 BLOCKED，其余通过。详见 `docs/STAGE_0_ACCEPTANCE.md`。
+- Day 1：**PASS**，教师端登录 → 课程 → 题库 → 试卷 → 考试发布闭环完成。详见 `docs/DAY1_REPORT.md` 与 `docs/PROGRESS.md`。
+- Day 1 真实证据：`docs/evidence/` 下的截图，API/数据库证据见 `docs/evidence/day1-api-evidence.md`、`docs/evidence/day1-db-evidence.md`。
