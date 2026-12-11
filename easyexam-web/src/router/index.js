@@ -4,6 +4,7 @@ import DashboardView from '../views/DashboardView.vue'
 import LoginView from '../views/LoginView.vue'
 import SubjectView from '../views/SubjectView.vue'
 import QuestionView from '../views/QuestionView.vue'
+import PaperView from '../views/PaperView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -31,6 +32,12 @@ const router = createRouter({
       name: 'questions',
       component: QuestionView,
       meta: { title: '题库管理' }
+    },
+    {
+      path: '/papers',
+      name: 'papers',
+      component: PaperView,
+      meta: { title: '试卷管理' }
     },
     {
       path: '/:pathMatch(.*)*',

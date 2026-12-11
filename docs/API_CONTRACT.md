@@ -205,12 +205,35 @@
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/papers` | 试卷列表 |
-| POST | `/api/papers` | 新建试卷 |
-| GET | `/api/papers/{id}` | 试卷详情（含题目与分值） |
-| PUT | `/api/papers/{id}` | 修改试卷基本信息 |
-| PUT | `/api/papers/{id}/questions` | 设置试卷题目与分值 |
+| GET | `/api/papers` | 试卷列表（按课程、标题、状态筛选） |
+| POST | `/api/papers` | 新建试卷并手动选题 |
+| GET | `/api/papers/{id}` | 试卷详情（含题目、分值、教师可见答案） |
+| PUT | `/api/papers/{id}` | 修改试卷基本信息与题目分值 |
 | DELETE | `/api/papers/{id}` | 逻辑删除试卷 |
+
+请求体：
+
+```json
+{
+  "subjectId": 3,
+  "title": "DAY1-D 核心闭环试卷",
+  "description": "D1-D 手动组卷验收",
+  "durationMinutes": 60,
+  "questions": [
+    { "questionId": 6, "score": 12 },
+    { "questionId": 7, "score": 18 },
+    { "questionId": 8, "score": 5 }
+  ]
+}
+```
+
+规则：
+
+- 题目必须属于试卷所选课程，且属于当前教师；重复题目返回 HTTP 400。
+- `totalScore` 与 `questionCount` 由后端按题目分值重新计算，不信任前端传入值。
+- 新建试卷状态为 `DRAFT`；只有草稿试卷可以编辑或删除。
+- 试卷已被发布考试引用时，编辑/删除返回 HTTP 409。
+- 删除试卷时同步删除 `paper_question` 关联；试卷本身逻辑删除。
 
 ### 5.5 考试管理（教师）
 
