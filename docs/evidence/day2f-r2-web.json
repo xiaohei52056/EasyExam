@@ -1,0 +1,45 @@
+{
+  "index": {
+    "status": 200,
+    "hasApp": true,
+    "title": "考易通 EasyExam 管理端"
+  },
+  "mainJs": {
+    "status": 200,
+    "length": 3567
+  },
+  "proxyLogin": {
+    "code": 0,
+    "role": "TEACHER"
+  },
+  "proxySubjects": {
+    "code": 0,
+    "total": 2
+  },
+  "page/subjects": {
+    "status": 200,
+    "spa": true
+  },
+  "page/questions": {
+    "status": 200,
+    "spa": true
+  },
+  "page/papers": {
+    "status": 200,
+    "spa": true
+  },
+  "page/exams": {
+    "status": 200,
+    "spa": true
+  },
+  "checkedAt": "2026-12-11 22:51:17",
+  "render": {
+    "tool": "playwright-mcp",
+    "dashboardTitle": "教师工作台 · 考易通 EasyExam",
+    "dashboardHealth": "UP / 0.3.0-day2 / MySQL 8.0.39",
+    "examsPageTitle": "考试管理 · 考易通 EasyExam",
+    "examsTotal": 21,
+    "screenshot": "docs/evidence/day2f-r2-web-exams.png",
+    "at": "2026-12-11 22:52:51"
+  }
+}

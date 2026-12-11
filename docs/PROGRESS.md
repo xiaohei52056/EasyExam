@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 2-F-R1：微信小程序真实运行补验**
+**Day 2-F-R2：真实交互补证与最终收口**
 
-状态：**PASS（真实运行与考试闭环完成，等待负责人验收）**
+状态：**PASS（A/B/C 三项全部取得真实证据，等待负责人验收；未进入 Day 3）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2-F-R1 已完成微信开发者工具服务端口解阻、真实小程序编译运行、学生登录、考试大厅、详情、开始考试、三类题目作答、自动保存、退出恢复、答题卡、交卷、自动阅卷、成绩与历史考试。Stage 0 按负责人决定继续保持 **PARTIAL**；Day 2-F-R1 的真实运行结果单独记录，不追改 Stage 0 历史结论。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷。Day 2-F-R1 遗留的两个 PARTIAL（原生确认弹窗、60 分钟超时）已在 Day 2-F-R2 补齐：原生 `wx.showModal` 弹窗由真实 OS 鼠标事件点中“确定”，同一秒后端落库并阅卷（答卷 17，80 分）；超时边界用 6 个可控时钟单测 + 1 分钟真实考试双重验证。Stage 0 按负责人决定继续保持 **PARTIAL**，不追改历史结论。
 
 ## 已完成
 
@@ -279,8 +279,22 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2-F-R1 已完成微信开发�
   - 当前 DevTools 3.18.2 的 `miniprogram-automator.native().confirmModal()` 对 `wx.showModal` 不生效；最终通过测试脚本 mock 返回 `confirm:true` 驱动确认动作，交卷 HTTP、评分、落库、成绩页均为真实结果
   - 该限制不影响业务代码；未把它虚报为“原生按钮点击 PASS”
 
+### D2-F-R2 真实交互补证与最终收口（2026-12-11 22:20–23:05）
+
+状态：**PASS（A/B/C 全部 PASS，未进入 Day 3）**
+
+- [x] 根因定位：模拟器 `request:fail` 不是域名校验，而是后端 Java 进程已退出、8080 无监听；重启后恢复
+- [x] 修正闭环脚本：答题页 `paper=null` 竞态加等待；人工确认窗口 300s→600s
+- [x] A 原生交卷弹窗：答卷 17，22:42:25 弹窗渲染，22:43:01 真实鼠标点“确定”，同秒落库 80 分（4 对 1 错）
+- [x] A 证据：`docs/evidence/day2f-r2-ui.json` + 12 张模拟器截图（含 `day2f-r2-submit-confirm.png`、`day2f-r2-result.png`）
+- [x] B1 超时单测：`StudentExamTimeoutTest` 6/6 通过（时长与窗口取小、恰好到点、超时 1 秒、幂等交卷）
+- [x] B2 真实挂钟：1 分钟考试 22:48:42 截止，22:48:47 保存返回 409，成绩 `TIMEOUT_SUBMITTED` 45 分
+- [x] C HTTP 回归：`scripts/verify-day2f-r2.ps1` 30/30 通过（`docs/evidence/day2f-r2-regression.json`）
+- [x] C 教师端：Vite 200、代理登录 TEACHER、4 路由 200、Playwright 渲染工作台与考试管理（21 场，截图 `day2f-r2-web-exams.png`）
+- [x] 文档：`DAY_2_F_R2_IMPLEMENTATION_REPORT.md`、`DAY_2_F_R2_REAL_RUNTIME_EVIDENCE.md`、`DAY_2_F_R2_REGRESSION_REPORT.md`、`DAY_2_FINAL_ACCEPTANCE_REPORT.md`
+- [x] 业务代码零改动；未改数据库结构；未删除历史数据
+- [ ] 教师成绩管理、ECharts 统计、Excel 导出、学生历史答题详情：Day 3 范围，未开工
+
 ## 下一步
 
-Day 2-F-R1 已完成真实小程序运行与考试闭环补验，等待负责人验收。未经负责人确认，不进入 Day 3。
-
-验收后可继续：Day 3 统计、导出、完整回归、最终交付文档与期末演示；不得重做 Day 2 已完成模块。
+Day 2-F-R2 已收口，等待负责人验收后再进入 Day 3（教师成绩管理、首页统计、导出、答辩材料）。未经确认不进入 Day 3，不重做 Day 2 已完成模块。

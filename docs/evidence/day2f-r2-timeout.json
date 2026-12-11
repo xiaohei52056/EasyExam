@@ -1,0 +1,82 @@
+{
+  "startedAt": "2026-12-11 22:47:41",
+  "kind": "real-wall-clock",
+  "steps": [
+    {
+      "step": "create-and-publish",
+      "examId": 19,
+      "durationMinutes": 1,
+      "status": "PUBLISHED"
+    },
+    {
+      "step": "start",
+      "recordId": 19,
+      "startTime": "2026-12-11 22:47:42",
+      "deadline": "2026-12-11 22:48:42",
+      "remainingSeconds": 60
+    },
+    {
+      "step": "save-before-deadline",
+      "status": 200,
+      "answeredCount": 4
+    },
+    {
+      "step": "save-after-deadline",
+      "at": "2026-12-11 22:48:47",
+      "deadline": "2026-12-11 22:48:42",
+      "status": 409,
+      "code": 409,
+      "message": "考试已超时，系统已自动交卷"
+    },
+    {
+      "step": "result",
+      "status": 200
+    },
+    {
+      "step": "reopen-after-timeout",
+      "status": 409,
+      "message": "本场考试已交卷"
+    }
+  ],
+  "examId": 19,
+  "recordId": 19,
+  "waitMs": 64883,
+  "result": {
+    "recordId": 19,
+    "examId": 19,
+    "examTitle": "DAY2-F-R2 真实超时等待考试 224741",
+    "status": "TIMEOUT_SUBMITTED",
+    "startTime": "2026-12-11 22:47:42",
+    "deadline": "2026-12-11 22:48:42",
+    "submitTime": "2026-12-11 22:48:47",
+    "objectiveScore": 45.0,
+    "totalScore": 45.0,
+    "correctCount": 4,
+    "wrongCount": 0,
+    "unansweredCount": 0,
+    "questionCount": 4
+  },
+  "finishedAt": "2026-12-11 22:48:47",
+  "checks": [
+    {
+      "name": "超时后保存被拒绝(409)",
+      "pass": true,
+      "actual": "HTTP 409 考试已超时，系统已自动交卷"
+    },
+    {
+      "name": "超时后状态为 TIMEOUT_SUBMITTED",
+      "pass": true,
+      "actual": "TIMEOUT_SUBMITTED"
+    },
+    {
+      "name": "超时后成绩由后端计算(45)",
+      "pass": true,
+      "actual": 45.0
+    },
+    {
+      "name": "超时后不能重新进入答题",
+      "pass": true,
+      "actual": "HTTP 409"
+    }
+  ]
+}

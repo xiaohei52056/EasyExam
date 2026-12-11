@@ -1,0 +1,190 @@
+{
+  "startedAt": "2026-12-11T12:13:57.981Z",
+  "examId": 12,
+  "phase": "ERROR",
+  "steps": [
+    {
+      "at": "2026-12-11T12:14:03.773Z",
+      "name": "login-and-hall",
+      "data": {
+        "username": "student01",
+        "examCount": 12
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:05.442Z",
+      "name": "hall-target",
+      "data": {
+        "examId": 12,
+        "title": "DAY2-F-R2 真实交互验收考试 200100",
+        "paperTitle": "Vue 与小程序期末考试卷（演示）",
+        "subjectName": "Vue 与微信小程序开发",
+        "startTime": "2026-12-11 19:59:00",
+        "endTime": "2026-12-11 23:01:00",
+        "durationMinutes": 30,
+        "totalScore": 100,
+        "questionCount": 5,
+        "examStatus": "PUBLISHED",
+        "state": "AVAILABLE",
+        "recordId": null,
+        "recordStatus": null,
+        "deadline": null,
+        "remainingSeconds": null,
+        "stateLabel": "可参加",
+        "stateClass": "state-ready",
+        "startText": "2026-12-11 19:59",
+        "endText": "2026-12-11 23:01"
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:07.167Z",
+      "name": "detail",
+      "data": {
+        "examId": 12,
+        "state": "AVAILABLE",
+        "stateLabel": "可参加",
+        "durationMinutes": 30,
+        "serverText": "2026-12-11 20:14",
+        "buttonLabel": "开始考试"
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:10.908Z",
+      "name": "start-exam",
+      "data": {
+        "recordId": "13",
+        "questionCount": 5,
+        "remainingSeconds": 1798,
+        "startTime": "2026-12-11 20:14:09",
+        "deadline": "2026-12-11 20:44:09"
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:13.593Z",
+      "name": "answer-q1",
+      "data": {
+        "questionId": 1,
+        "type": "SINGLE",
+        "selectedAnswer": "B",
+        "saveStatus": "已保存 20:14:13",
+        "answeredCount": 1
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:15.515Z",
+      "name": "answer-q2",
+      "data": {
+        "questionId": 2,
+        "type": "SINGLE",
+        "selectedAnswer": "A",
+        "saveStatus": "已保存 20:14:13",
+        "answeredCount": 2
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:16.813Z",
+      "name": "answer-q3",
+      "data": {
+        "questionId": 3,
+        "type": "MULTIPLE",
+        "selectedAnswer": "A,B,D",
+        "saveStatus": "已保存 20:14:15",
+        "answeredCount": 3
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:18.514Z",
+      "name": "answer-q4",
+      "data": {
+        "questionId": 4,
+        "type": "JUDGE",
+        "selectedAnswer": "F",
+        "saveStatus": "已保存 20:14:17",
+        "answeredCount": 4
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:20.297Z",
+      "name": "answer-q5",
+      "data": {
+        "questionId": 5,
+        "type": "SINGLE",
+        "selectedAnswer": "A",
+        "saveStatus": "已保存 20:14:18",
+        "answeredCount": 5
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:20.314Z",
+      "name": "answer-complete",
+      "data": {
+        "answeredCount": 5,
+        "unansweredCount": 0
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:21.957Z",
+      "name": "answer-card",
+      "data": {
+        "count": 5,
+        "classes": [
+          "card-item done",
+          "card-item done",
+          "card-item done",
+          "card-item done",
+          "card-item done current"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T12:14:26.877Z",
+      "name": "hall-after-exit",
+      "data": {
+        "examId": 12,
+        "title": "DAY2-F-R2 真实交互验收考试 200100",
+        "paperTitle": "Vue 与小程序期末考试卷（演示）",
+        "subjectName": "Vue 与微信小程序开发",
+        "startTime": "2026-12-11 19:59:00",
+        "endTime": "2026-12-11 23:01:00",
+        "durationMinutes": 30,
+        "totalScore": 100,
+        "questionCount": 5,
+        "examStatus": "PUBLISHED",
+        "state": "IN_PROGRESS",
+        "recordId": 13,
+        "recordStatus": "IN_PROGRESS",
+        "deadline": "2026-12-11 20:44:09",
+        "remainingSeconds": 1785,
+        "stateLabel": "进行中",
+        "stateClass": "state-progress",
+        "startText": "2026-12-11 19:59",
+        "endText": "2026-12-11 23:01"
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/evidence/day2f-r2-login.png",
+    "docs/evidence/day2f-r2-hall.png",
+    "docs/evidence/day2f-r2-detail.png",
+    "docs/evidence/day2f-r2-answer-start.png",
+    "docs/evidence/day2f-r2-answer-single.png",
+    "docs/evidence/day2f-r2-answer-multiple.png",
+    "docs/evidence/day2f-r2-answer-judge.png",
+    "docs/evidence/day2f-r2-answer-final.png",
+    "docs/evidence/day2f-r2-answer-card.png"
+  ],
+  "confirm": null,
+  "result": null,
+  "history": null,
+  "error": "Error: 等待页面超时: pages/detail/detail，当前: pages/answer/answer\n    at waitPath (D:\\vibe coding\\EasyExam\\scripts\\verify-day2f-r2-ui.js:83:9)\n    at async run (D:\\vibe coding\\EasyExam\\scripts\\verify-day2f-r2-ui.js:257:10)",
+  "runtime": {
+    "platform": "devtools",
+    "model": "iPhone 14/15 Pro Max",
+    "SDKVersion": "3.18.2",
+    "ws": "ws://127.0.0.1:9420"
+  },
+  "recordId": "13",
+  "examTitle": "DAY2-F-R2 真实交互验收考试 200100",
+  "deadline": "2026-12-11 20:44:09",
+  "startTime": "2026-12-11 20:14:09"
+}

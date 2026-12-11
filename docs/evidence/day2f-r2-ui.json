@@ -1,0 +1,339 @@
+{
+  "startedAt": "2026-12-11T14:41:52.006Z",
+  "examId": 17,
+  "phase": "DONE",
+  "steps": [
+    {
+      "at": "2026-12-11T14:41:58.164Z",
+      "name": "login-and-hall",
+      "data": {
+        "username": "student01",
+        "examCount": 16
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:00.741Z",
+      "name": "detail",
+      "data": {
+        "examId": 17,
+        "state": "AVAILABLE",
+        "stateLabel": "可参加",
+        "durationMinutes": 30,
+        "serverText": "2026-12-11 22:42",
+        "buttonLabel": "开始考试"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:03.985Z",
+      "name": "start-exam",
+      "data": {
+        "recordId": "17",
+        "questionCount": 5,
+        "remainingSeconds": 1799,
+        "startTime": "2026-12-11 22:42:03",
+        "deadline": "2026-12-11 23:12:03"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:06.413Z",
+      "name": "q1",
+      "data": {
+        "questionId": 1,
+        "type": "SINGLE",
+        "selectedAnswer": "B",
+        "saveStatus": "已保存 22:42:06",
+        "answeredCount": 1,
+        "action": "answered"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:08.331Z",
+      "name": "q2",
+      "data": {
+        "questionId": 2,
+        "type": "SINGLE",
+        "selectedAnswer": "A",
+        "saveStatus": "已保存 22:42:06",
+        "answeredCount": 2,
+        "action": "answered"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:09.608Z",
+      "name": "q3",
+      "data": {
+        "questionId": 3,
+        "type": "MULTIPLE",
+        "selectedAnswer": "A,B,D",
+        "saveStatus": "已保存 22:42:08",
+        "answeredCount": 3,
+        "action": "answered"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:11.544Z",
+      "name": "q4",
+      "data": {
+        "questionId": 4,
+        "type": "JUDGE",
+        "selectedAnswer": "F",
+        "saveStatus": "已保存 22:42:09",
+        "answeredCount": 4,
+        "action": "answered"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:13.453Z",
+      "name": "q5",
+      "data": {
+        "questionId": 5,
+        "type": "SINGLE",
+        "selectedAnswer": "A",
+        "saveStatus": "已保存 22:42:11",
+        "answeredCount": 5,
+        "action": "answered"
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:13.47Z",
+      "name": "answer-complete",
+      "data": {
+        "answeredCount": 5,
+        "unansweredCount": 0
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:15.319Z",
+      "name": "answer-card",
+      "data": {
+        "count": 5,
+        "done": 5,
+        "classes": [
+          "card-item done",
+          "card-item done",
+          "card-item done",
+          "card-item done",
+          "card-item done current"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:20.416Z",
+      "name": "hall-after-exit",
+      "data": {
+        "state": "IN_PROGRESS",
+        "recordId": 17,
+        "recordStatus": "IN_PROGRESS",
+        "remainingSeconds": 1785
+      }
+    },
+    {
+      "at": "2026-12-11T14:42:21.192Z",
+      "name": "resume",
+      "data": {
+        "recordId": "17",
+        "answeredCount": 5,
+        "restored": [
+          {
+            "questionId": 1,
+            "selected": "B",
+            "answered": true
+          },
+          {
+            "questionId": 2,
+            "selected": "A",
+            "answered": true
+          },
+          {
+            "questionId": 3,
+            "selected": "A,B,D",
+            "answered": true
+          },
+          {
+            "questionId": 4,
+            "selected": "F",
+            "answered": true
+          },
+          {
+            "questionId": 5,
+            "selected": "A",
+            "answered": true
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-11T14:43:01.87Z",
+      "name": "native-confirm",
+      "data": {
+        "method": "os-level-mouse-click",
+        "clickedBy": "agent-os-input",
+        "note": "真实鼠标事件点击模拟器原生弹窗“确定”，非 wx.showModal mock、非 IDE confirmModal API",
+        "ok": true,
+        "error": null,
+        "observedAt": "2026-12-11T14:43:01.87Z",
+        "waitedMs": 36015
+      }
+    },
+    {
+      "at": "2026-12-11T14:43:01.935Z",
+      "name": "result",
+      "data": {
+        "recordId": 17,
+        "examId": 17,
+        "examTitle": "DAY2-F-R2 原生交卷弹窗验收考试 224136",
+        "status": "SUBMITTED",
+        "startTime": "2026-12-11 22:42:03",
+        "deadline": "2026-12-11 23:12:03",
+        "submitTime": "2026-12-11 22:43:01",
+        "objectiveScore": 80,
+        "totalScore": 80,
+        "correctCount": 4,
+        "wrongCount": 1,
+        "unansweredCount": 0,
+        "questionCount": 5,
+        "statusLabel": "已交卷",
+        "submitText": "2026-12-11 22:43",
+        "startText": "2026-12-11 22:42",
+        "deadlineText": "2026-12-11 23:12"
+      }
+    },
+    {
+      "at": "2026-12-11T14:43:08.201Z",
+      "name": "history",
+      "data": {
+        "count": 12,
+        "records": [
+          {
+            "recordId": 17,
+            "examId": 17,
+            "totalScore": 80,
+            "status": "SUBMITTED",
+            "submitTime": "2026-12-11 22:43:01"
+          },
+          {
+            "recordId": 16,
+            "examId": 16,
+            "totalScore": 80,
+            "status": "SUBMITTED",
+            "submitTime": "2026-12-11 22:40:58"
+          },
+          {
+            "recordId": 14,
+            "examId": 14,
+            "totalScore": 0,
+            "status": "TIMEOUT_SUBMITTED",
+            "submitTime": "2026-12-11 22:37:36"
+          },
+          {
+            "recordId": 15,
+            "examId": 15,
+            "totalScore": 80,
+            "status": "SUBMITTED",
+            "submitTime": "2026-12-11 22:34:33"
+          },
+          {
+            "recordId": 13,
+            "examId": 12,
+            "totalScore": 80,
+            "status": "SUBMITTED",
+            "submitTime": "2026-12-11 20:44:09"
+          }
+        ]
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/evidence/day2f-r2-login.png",
+    "docs/evidence/day2f-r2-hall.png",
+    "docs/evidence/day2f-r2-detail.png",
+    "docs/evidence/day2f-r2-answer-start.png",
+    "docs/evidence/day2f-r2-answer-single.png",
+    "docs/evidence/day2f-r2-answer-multiple.png",
+    "docs/evidence/day2f-r2-answer-judge.png",
+    "docs/evidence/day2f-r2-answer-final.png",
+    "docs/evidence/day2f-r2-answer-card.png",
+    "docs/evidence/day2f-r2-resume.png",
+    "docs/evidence/day2f-r2-submit-confirm.png",
+    "docs/evidence/day2f-r2-result.png",
+    "docs/evidence/day2f-r2-history.png"
+  ],
+  "confirm": {
+    "method": "os-level-mouse-click",
+    "clickedBy": "agent-os-input",
+    "note": "真实鼠标事件点击模拟器原生弹窗“确定”，非 wx.showModal mock、非 IDE confirmModal API",
+    "ok": true,
+    "error": null,
+    "observedAt": "2026-12-11T14:43:01.87Z",
+    "waitedMs": 36015
+  },
+  "result": {
+    "recordId": 17,
+    "examId": 17,
+    "examTitle": "DAY2-F-R2 原生交卷弹窗验收考试 224136",
+    "status": "SUBMITTED",
+    "startTime": "2026-12-11 22:42:03",
+    "deadline": "2026-12-11 23:12:03",
+    "submitTime": "2026-12-11 22:43:01",
+    "objectiveScore": 80,
+    "totalScore": 80,
+    "correctCount": 4,
+    "wrongCount": 1,
+    "unansweredCount": 0,
+    "questionCount": 5,
+    "statusLabel": "已交卷",
+    "submitText": "2026-12-11 22:43",
+    "startText": "2026-12-11 22:42",
+    "deadlineText": "2026-12-11 23:12"
+  },
+  "history": {
+    "count": 12,
+    "records": [
+      {
+        "recordId": 17,
+        "examId": 17,
+        "totalScore": 80,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-11 22:43:01"
+      },
+      {
+        "recordId": 16,
+        "examId": 16,
+        "totalScore": 80,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-11 22:40:58"
+      },
+      {
+        "recordId": 14,
+        "examId": 14,
+        "totalScore": 0,
+        "status": "TIMEOUT_SUBMITTED",
+        "submitTime": "2026-12-11 22:37:36"
+      },
+      {
+        "recordId": 15,
+        "examId": 15,
+        "totalScore": 80,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-11 22:34:33"
+      },
+      {
+        "recordId": 13,
+        "examId": 12,
+        "totalScore": 80,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-11 20:44:09"
+      }
+    ]
+  },
+  "error": null,
+  "runtime": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.18.2",
+    "ws": "ws://127.0.0.1:9420"
+  },
+  "recordId": "17",
+  "examTitle": "DAY2-F-R2 原生交卷弹窗验收考试 224136",
+  "finishedAt": "2026-12-11T14:43:09.985Z"
+}
