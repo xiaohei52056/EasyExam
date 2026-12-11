@@ -67,7 +67,8 @@
 - 运行 JDK：Temurin 21.0.13.1
 - Node：22.23.2 / npm 10.9.8（`scripts/env.ps1` 固定）
 - 管理端截图：`docs/evidence/stage0-web.png`
-- 当前后端/前端服务：验收时已实际启动；报告生成后按需停止，启动命令见 README
+- 当前后端/前端服务：验收时已实际启动，验收后已停止；8080/5173 已释放，MySQL 3306 仍运行
+- 重新启动：`scripts/run-server.ps1`、`scripts/run-web.ps1`
 
 ## 下一步
 
