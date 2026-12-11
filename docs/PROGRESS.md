@@ -252,7 +252,7 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小
 - [x] 数据库变更：`docs/DAY2_DB_CHANGES.md`
 - [x] 测试报告：`docs/DAY2_TEST_REPORT.md`
 - [ ] 小程序真实运行截图与完整闭环：**BLOCKED**
-- [ ] Day 2 Git 提交：待执行
+- [x] Day 2 Git 提交：`bbde25a6eca43da29b0e38340462b9820aa52ede`（学生后端、数据库迁移、小程序页面、脚本、文档与证据）
 
 ## 下一步
 
