@@ -1,0 +1,11 @@
+{
+  "platform": "devtools",
+  "model": "iPhone 14/15 Pro Max",
+  "system": "iOS 10.0.1",
+  "SDKVersion": "3.18.2",
+  "currentPage": "pages/history/history",
+  "pageStack": [
+    "pages/hall/hall",
+    "pages/history/history"
+  ]
+}

@@ -6,7 +6,7 @@
 - `easyexam-web`：Vue 3 + Vite 教师管理端
 - `easyexam-miniprogram`：微信原生小程序学生端
 
-当前进度：**Day 2（学生端考试闭环后端完成，小程序页面与静态检查完成；微信开发者工具真实运行仍 BLOCKED）**。Day 1 教师端闭环已 PASS，Stage 0 整体仍为 **PARTIAL**。
+当前进度：**Day 2-F-R1（微信小程序真实运行与考试闭环补验完成，等待负责人验收）**。Day 1 教师端闭环为 **PASS**；Day 2 学生端后端与真实小程序闭环为 **PASS**；Stage 0 按负责人决定保持 **PARTIAL**。
 
 ## 1. 技术栈与版本
 
@@ -143,7 +143,7 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 2. 导入项目目录：`easyexam-miniprogram`。
 3. 在 **设置 → 安全设置** 开启服务端口（需要 CLI 调试时）。
 4. 在 **详情 → 本地设置** 勾选“不校验合法域名、web-view、TLS 版本以及 HTTPS 证书”。
-5. 项目已配置 `appid: touristappid`，无需正式 AppID；本地 API 基址为 `http://localhost:8080`。
+5. `project.config.json` 当前使用本机开发者工具已登录的 AppID（`wxa4c6d651463a521f`）；如无正式 AppID，可改回 `touristappid` 后重新打开。本地 API 基址为 `http://127.0.0.1:8080`。
 
 学生端页面：
 
@@ -162,7 +162,7 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 node .\scripts\check-miniprogram.js
 ```
 
-当前微信开发者工具 CLI 仍返回 `IDE service port disabled`，因此小程序真实运行与完整闭环标记为 **BLOCKED**，不得用静态检查替代真实运行验收。
+当前微信开发者工具服务端口已开启，真实运行补验已完成：CLI `islogin` 成功，`cli auto` 自动化端口 `9420` 可用，已使用真实后端与 MySQL 走通登录、考试大厅、详情、开始考试、单选/多选/判断作答、自动保存、退出恢复、答题卡、交卷、自动阅卷、成绩与历史考试。真实截图与 HTTP 证据见 `docs/evidence/day2f-r1-*`；阶段报告见 `docs/DAY2_F_R1_REPORT.md`。
 
 ## 7. 测试账号
 
@@ -198,8 +198,9 @@ npm run build
 
 ## 10. 验收状态
 
-- Stage 0：**PARTIAL**，小程序运行 BLOCKED，其余通过。详见 `docs/STAGE_0_ACCEPTANCE.md`。
+- Stage 0：**PARTIAL**（按负责人决定保持；小程序运行阻断已由 Day 2-F-R1 解除，但不追改 Stage 0 历史结论）。
 - Day 1：**PASS**，教师端登录 → 课程 → 题库 → 试卷 → 考试发布闭环完成。详见 `docs/DAY1_REPORT.md` 与 `docs/PROGRESS.md`。
-- Day 2：**PARTIAL**，学生端后端真实闭环、答案隔离与越权测试 PASS；小程序页面与静态检查完成，真实运行 BLOCKED。详见 `docs/DAY2_REPORT.md` 与 `docs/PROGRESS.md`。
+- Day 2：**PASS（核心闭环）**，学生端后端真实闭环、答案隔离与越权测试 PASS；小程序真实运行与完整考试闭环已在 Day 2-F-R1 完成。交卷确认弹窗的真实按钮点击受 DevTools 自动化能力限制，标记 PARTIAL；详见 `docs/DAY2_F_R1_REPORT.md`。
 - Day 1 真实证据：`docs/evidence/` 下的截图，API/数据库证据见 `docs/evidence/day1-api-evidence.md`、`docs/evidence/day1-db-evidence.md`。
 - Day 2 真实证据：`docs/evidence/day2-security-evidence.md`、`docs/evidence/day2-edge-evidence.md`、`docs/evidence/day2-db-evidence.md`。
+- Day 2-F-R1 真实证据：`docs/evidence/day2f-r1-api.md`、`docs/evidence/day2f-r1-api.json`、`docs/evidence/day2f-r1-runtime.json` 及 `docs/evidence/day2f-r1-*.png`。

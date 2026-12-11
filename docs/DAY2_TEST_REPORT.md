@@ -86,30 +86,17 @@
 
 ## 6. 微信开发者工具真实运行
 
-状态：**BLOCKED**
+状态：**PASS（Day 2-F-R1 补验完成）**
 
-实测命令：
+Day 2 首次验收时服务端口关闭，曾标记 BLOCKED。用户随后手动开启服务端口，Day 2-F-R1 已完成：
 
-```powershell
-D:\微信web开发者工具\cli.bat islogin
-```
+- `cli islogin` 成功，`IDE=59562`
+- `cli open` 成功打开 `easyexam-miniprogram`
+- `cli auto --auto-port 9420` 成功，SDK 3.18.2
+- 真实登录、考试大厅、详情、开始考试、三类题目作答、自动保存、退出恢复、答题卡、交卷、成绩、历史考试
+- 真实截图与 HTTP 证据见 `docs/DAY2_F_R1_REPORT.md` 与 `docs/evidence/day2f-r1-*`
 
-实际输出：
-
-```text
-[error] IDE service port disabled. To use CLI Call, please enter y to confirm enabling CLI capability, or manually open IDE -> Settings -> Security Settings, and set Service Port On.
-[error] 工具的服务端口已关闭。
-```
-
-因此以下项目未验证，不能标记 PASS：
-
-- 微信开发者工具编译小程序
-- 学生真实登录并进入考试大厅
-- 小程序真实答题、自动保存、恢复、交卷
-- 小程序真实成绩与历史页面
-- 小程序完整闭环截图
-
-解除方式：打开微信开发者工具 → 登录 → 设置 → 安全设置 → 开启服务端口；然后导入 `easyexam-miniprogram`，确认 `urlCheck:false`，使用 `student01` 登录。
+仍然保留的限制：`wx.showModal` 原生确认按钮在当前 DevTools 下无法由 `miniprogram-automator.native().confirmModal()` 点击；最终确认动作使用测试 mock 驱动，但弹窗、提交接口、评分和数据库均为真实结果。
 
 ## 7. 执行注意
 
@@ -125,5 +112,5 @@ D:\微信web开发者工具\cli.bat islogin
 | 自动阅卷与成绩 | PASS |
 | 数据库落库 | PASS |
 | 小程序静态检查 | PASS |
-| 小程序真实运行 | BLOCKED |
-| Day 2 整体 | PARTIAL |
+| 小程序真实运行 | PASS（Day 2-F-R1） |
+| Day 2 整体 | PASS（原生确认按钮自动化 PARTIAL，见 R1 报告） |

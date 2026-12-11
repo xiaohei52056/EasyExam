@@ -4,9 +4,9 @@
 工程目录：`D:\vibe coding\EasyExam`  
 执行模式：单 Agent 顺序开发  
 报告时间：2026-12-11  
-总体状态：**PARTIAL（后端闭环与安全验收 PASS；微信小程序真实运行 BLOCKED）**
+总体状态：**PARTIAL（Day 2 首次验收时；随后 Day 2-F-R1 已完成真实小程序运行补验）**
 
-> Day 1 保持 PASS，Stage 0 保持 PARTIAL。Day 2 不虚报小程序运行通过，不进入 Day 3。
+> Day 1 保持 PASS，Stage 0 保持 PARTIAL。Day 2 首次验收未虚报小程序运行通过；后续 Day 2-F-R1 已解除微信开发者工具阻断，真实运行结果见 `docs/DAY2_F_R1_REPORT.md`。本报告保留首次验收时的历史状态，不追改当时的 BLOCKED 结论。
 
 ## 1. 本阶段结论
 

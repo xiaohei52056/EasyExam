@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 2：学生端真实考试闭环**
+**Day 2-F-R1：微信小程序真实运行补验**
 
-状态：**Day 2 后端与小程序静态开发完成，真实小程序运行仍 BLOCKED，等待负责人验收**
+状态：**PASS（真实运行与考试闭环完成，等待负责人验收）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小程序运行 BLOCKED，其余 PASS）**，不因 Day 1 / Day 2 推进改为 PASS。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2-F-R1 已完成微信开发者工具服务端口解阻、真实小程序编译运行、学生登录、考试大厅、详情、开始考试、三类题目作答、自动保存、退出恢复、答题卡、交卷、自动阅卷、成绩与历史考试。Stage 0 按负责人决定继续保持 **PARTIAL**；Day 2-F-R1 的真实运行结果单独记录，不追改 Stage 0 历史结论。
 
 ## 已完成
 
@@ -28,12 +28,13 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小
 
 ## 未完成 / 阻塞
 
-- [ ] **微信小程序运行验证：BLOCKED**
-  - 原因：微信开发者工具服务端口仍处于关闭状态，`cli islogin` 返回 `IDE service port disabled`。
-  - 解除方式：打开微信开发者工具 → 登录 → 设置 → 安全设置 → 开启服务端口。
-  - 解除后执行：打开 `easyexam-miniprogram`，确认页面显示后端/数据库状态。
-- [ ] 小程序真实 AppID / 正式微信登录：按计划暂不要求，不阻塞开发。
-- [ ] 小程序域名校验豁免：需在开发者工具中手动勾选，项目本身已设置 `urlCheck: false`。
+- [x] **微信小程序运行验证：已解除 BLOCKED**
+  - 用户已手动在开发者工具“设置 → 安全设置”开启服务端口。
+  - CLI `islogin` 返回 `IDE server has started, listening on http://127.0.0.1:59562` 与 `{"login":true}`。
+  - `cli open` 成功打开 `easyexam-miniprogram`，`cli auto --auto-port 9420` 启动自动化端口。
+  - `miniprogram-automator` 已连接真实模拟器，完成页面运行与考试闭环。
+- [ ] 小程序正式微信登录 / 生产域名：按 MVP 范围暂不要求；当前为本地开发演示。
+- [x] 小程序域名校验豁免：`project.private.config.json` 与 `project.config.json` 均为 `urlCheck:false`，本机已真实请求后端。
 
 ## 已运行测试
 
@@ -220,7 +221,7 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小
 
 ### D2-F 微信小程序学生端
 
-状态：**PARTIAL（代码与静态检查完成；真实运行 BLOCKED）**
+状态：**PASS（真实运行补验完成；详见 D2-F-R1）**
 
 - [x] 登录页：真实 `/api/auth/login`、学生角色校验、Token 保存
 - [x] 考试大厅：真实列表、状态徽章、下拉刷新、进入详情/答题/成绩、历史考试、退出
@@ -229,14 +230,14 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小
 - [x] 结果页：真实成绩、正确/错误/未答、交卷时间
 - [x] 历史考试页：真实历史记录、下拉刷新
 - [x] `scripts/check-miniprogram.js`：JS 语法、JSON 解析、WXML 标签、页面文件完整性，PASS
-- [ ] 微信开发者工具打开项目并真实走通闭环：**BLOCKED**
-  - 原因：CLI `islogin` 仍返回 `IDE service port disabled`
-  - 解除：打开微信开发者工具 → 登录 → 设置 → 安全设置 → 开启服务端口
-  - 解除后：打开 `easyexam-miniprogram`，确认 `urlCheck:false`，使用 `student01` 登录并完成考试
+- [x] 微信开发者工具打开项目并真实走通闭环：**PASS**
+  - 服务端口：`59562`；自动化端口：`9420`；SDK：3.18.2
+  - 真实截图：`docs/evidence/day2f-r1-*.png`
+  - 真实 HTTP 证据：`docs/evidence/day2f-r1-api.md`（17 PASS / 0 FAIL）
 
 ### D2-G 真实闭环测试与 Day 2 报告
 
-状态：**PARTIAL**
+状态：**PASS（核心闭环）；交卷确认按钮自动化 PARTIAL（详见 D2-F-R1）**
 
 - [x] 后端真实 HTTP 闭环：教师发布考试 → 学生大厅 → 详情 → 开始 → 保存 → 恢复 → 提交 → 阅卷 → 成绩 → 历史
 - [x] 安全测试：答案隔离、越权、未登录、教师冒充、过期 Token、重复提交、交卷后修改
@@ -251,14 +252,35 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Stage 0 仍保持 **PARTIAL（小
 - [x] 业务规则：`docs/DAY2_BUSINESS_RULES.md`
 - [x] 数据库变更：`docs/DAY2_DB_CHANGES.md`
 - [x] 测试报告：`docs/DAY2_TEST_REPORT.md`
-- [ ] 小程序真实运行截图与完整闭环：**BLOCKED**
+- [x] 小程序真实运行截图与完整闭环：**PASS（D2-F-R1）**
 - [x] Day 2 Git 提交：`bbde25a6eca43da29b0e38340462b9820aa52ede`（学生后端、数据库迁移、小程序页面、脚本、文档与证据）
+
+### D2-F-R1 微信小程序真实运行补验
+
+状态：**PASS（核心闭环）；原生确认弹窗自动化点击标记 PARTIAL（工具限制，业务提交真实完成）**
+
+- [x] 开发者工具服务端口：`IDE=59562`、`CLI=3799`、自动化端口 `9420` 监听
+- [x] CLI：`islogin` 成功、`open` 成功、`auto` 成功；真实 SDK 3.18.2、机型 iPhone 14/15 Pro Max
+- [x] 小程序真实编译并加载：登录 → 大厅 → 详情 → 开始考试 → 答题 → 答题卡 → 退出恢复 → 交卷 → 成绩 → 历史
+- [x] 真实答题记录：`examId=8` / `recordId=7`，单选 A、多选 A,B,C、判断 T、单选 B；交卷后 15 分 / 正确 2 / 错误 2 / 未答 0
+- [x] 自动保存落库：`answer_record` 4 条，答案 `6:A | 7:A,B,C | 8:T | 10:B`
+- [x] 退出大厅再进入后恢复 4 题已答状态，答题卡 4 题全为已答
+- [x] 真实后端 HTTP 回归：`scripts/verify-day2f-r1.ps1`，17 PASS / 0 FAIL
+- [x] 重复交卷幂等：成绩仍 15、交卷时间不变；交卷后修改 409、重新开始 409
+- [x] 越权：学生02读/改学生01记录 404；未登录 401；教师访问/冒充学生 403
+- [x] 答案隔离：开始、恢复、保存、成绩、历史响应禁止字段 `NONE`
+- [x] 网络中断恢复：停后端后显示“保存失败，正在重试...”；恢复后再次作答触发保存成功“已保存 19:04:46”
+- [x] 超时记录：`recordId=6` 状态 `TIMEOUT_SUBMITTED`，成绩 12 分（正确 1 / 错误 2 / 未答 1）
+- [x] 真实截图：`docs/evidence/day2f-r1-login.png`、`-hall.png`、`-detail.png`、`-answer-*.png`、`-answer-card.png`、`-resume.png`、`-submit-confirm.png`、`-result.png`、`-history.png`、`-timeout-result.png`、`-network-fail.png`、`-network-recovered.png`
+- [x] 运行信息：`docs/evidence/day2f-r1-runtime.json`
+- [x] HTTP/数据库证据：`docs/evidence/day2f-r1-api.md`、`docs/evidence/day2f-r1-api.json`
+- [ ] 原生确认弹窗按钮的自动化点击：**PARTIAL**
+  - `wx.showModal` 已真实渲染并截图（`day2f-r1-submit-confirm.png`）
+  - 当前 DevTools 3.18.2 的 `miniprogram-automator.native().confirmModal()` 对 `wx.showModal` 不生效；最终通过测试脚本 mock 返回 `confirm:true` 驱动确认动作，交卷 HTTP、评分、落库、成绩页均为真实结果
+  - 该限制不影响业务代码；未把它虚报为“原生按钮点击 PASS”
 
 ## 下一步
 
-Day 2 后端与小程序静态开发已完成，等待：
+Day 2-F-R1 已完成真实小程序运行与考试闭环补验，等待负责人验收。未经负责人确认，不进入 Day 3。
 
-1. 用户开启微信开发者工具服务端口，完成小程序真实运行验收。
-2. 执行最终 `mvn package`、小程序静态复查、Git 提交。
-3. 生成 `docs/DAY2_REPORT.md` 并提交负责人验收。
-4. 未经负责人确认，不进入 Day 3。
+验收后可继续：Day 3 统计、导出、完整回归、最终交付文档与期末演示；不得重做 Day 2 已完成模块。

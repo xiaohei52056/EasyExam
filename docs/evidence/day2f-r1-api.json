@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-12-11 19:02:01",
+  "backend": "http://127.0.0.1:8080",
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "后端健康检查",
+      "passed": true,
+      "evidence": "HTTP 200 version=0.3.0-day2"
+    },
+    {
+      "name": "学生01查询本人成绩",
+      "passed": true,
+      "evidence": "HTTP 200 score=15 correct=2 wrong=2 unanswered=0"
+    },
+    {
+      "name": "历史考试包含本次记录",
+      "passed": true,
+      "evidence": "HTTP 200 total=5"
+    },
+    {
+      "name": "重复交卷幂等且不改变成绩",
+      "passed": true,
+      "evidence": "HTTP 200 score=15 submitTime=2026-12-11 18:59:43"
+    },
+    {
+      "name": "交卷后禁止修改答案",
+      "passed": true,
+      "evidence": "HTTP 409 message=本场考试已交卷，答案已锁定"
+    },
+    {
+      "name": "已交卷考试不能重新开始",
+      "passed": true,
+      "evidence": "HTTP 409 message=本场考试已交卷"
+    },
+    {
+      "name": "学生02不能查看学生01成绩",
+      "passed": true,
+      "evidence": "HTTP 404 message=考试记录不存在"
+    },
+    {
+      "name": "学生02不能修改学生01答案",
+      "passed": true,
+      "evidence": "HTTP 404 message=考试记录不存在"
+    },
+    {
+      "name": "未登录不能访问学生接口",
+      "passed": true,
+      "evidence": "HTTP 401 message=未登录或登录已过期"
+    },
+    {
+      "name": "教师不能访问学生考试接口",
+      "passed": true,
+      "evidence": "HTTP 403 message=无权限访问该资源"
+    },
+    {
+      "name": "教师不能冒充学生开始考试",
+      "passed": true,
+      "evidence": "HTTP 403 message=无权限访问该资源"
+    },
+    {
+      "name": "不存在的考试不能被访问",
+      "passed": true,
+      "evidence": "HTTP 404 message=考试不存在"
+    },
+    {
+      "name": "学生答题响应不包含正确答案/解析/快照",
+      "passed": true,
+      "evidence": "probeExam=6 record=10 forbidden=NONE"
+    },
+    {
+      "name": "答题响应扫描记录可正常交卷清理",
+      "passed": true,
+      "evidence": "HTTP 200 score=0"
+    },
+    {
+      "name": "record 7 已落库且快照存在",
+      "passed": true,
+      "evidence": "id\texam_id\tstudent_id\tstatus\ttotal_score\tobjective_score\tcorrect_count\twrong_count\tunanswered_count\tquestion_count\tsubmit_time\thas_snapshot / 7\t8\t2\tSUBMITTED\t15.00\t15.00\t2\t2\t0\t4\t2026-12-11 18:59:43\t1"
+    },
+    {
+      "name": "record 7 答题记录落库",
+      "passed": true,
+      "evidence": "answer_rows\tsaved_answers / 4\t6:A | 7:A,B,C | 8:T | 10:B"
+    },
+    {
+      "name": "同一学生同一考试只有一份记录",
+      "passed": true,
+      "evidence": "records_for_student_exam / 1"
+    }
+  ],
+  "probe": {
+    "examId": 6,
+    "recordId": 10,
+    "start": {
+      "status": 200,
+      "code": 0,
+      "recordId": 10,
+      "questionCount": 4,
+      "forbidden": null
+    },
+    "get": {
+      "status": 200,
+      "code": 0,
+      "questionCount": 4,
+      "forbidden": null
+    },
+    "save": {
+      "status": 200,
+      "code": 0,
+      "answeredCount": 1,
+      "forbidden": null
+    },
+    "getAfterSave": {
+      "status": 200,
+      "code": 0,
+      "answeredCount": 1,
+      "forbidden": null
+    },
+    "forbiddenKeys": [],
+    "submitted": {
+      "status": 200,
+      "code": 0,
+      "score": 0
+    }
+  },
+  "db": {
+    "record": "id\texam_id\tstudent_id\tstatus\ttotal_score\tobjective_score\tcorrect_count\twrong_count\tunanswered_count\tquestion_count\tsubmit_time\thas_snapshot\n7\t8\t2\tSUBMITTED\t15.00\t15.00\t2\t2\t0\t4\t2026-12-11 18:59:43\t1",
+    "answers": "answer_rows\tsaved_answers\n4\t6:A | 7:A,B,C | 8:T | 10:B",
+    "unique": "records_for_student_exam\n1"
+  }
+}
