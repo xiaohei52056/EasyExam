@@ -1,4 +1,4 @@
-# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3）
+# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3 / Day 3-A）
 
 ## 1. 基础约定
 
@@ -536,3 +536,58 @@
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-11 | v0.3 | Day 2：新增学生考试大厅、详情、开始、恢复、保存、提交、成绩、历史接口；学生 DTO 剥离标准答案 |
+
+## 12. 教师成绩管理（Day 3-A）
+
+> 权限：`TEACHER`，且考试必须属于当前登录教师。教师 ID 只从 JWT 认证上下文读取，不接受 `publisherId` 参数。完整 DTO 与响应示例见 `docs/DAY_3_A_API_AND_DTO_REPORT.md`。
+
+### 12.1 成绩列表
+
+`GET /api/exams/{examId}/records`
+
+| 参数 | 位置 | 必填 | 默认 | 说明 |
+|---|---|---|---|---|
+| `examId` | path | 是 | — | 考试 ID，必须属于当前教师 |
+| `page` | query | 否 | 1 | 页码 |
+| `size` | query | 否 | 10 | 每页 1～100 |
+| `keyword` | query | 否 | — | 学生姓名/用户名模糊匹配 |
+| `status` | query | 否 | 全部 | `IN_PROGRESS` / `SUBMITTED` / `TIMEOUT_SUBMITTED` |
+| `minScore` | query | 否 | — | 总分下限 |
+| `maxScore` | query | 否 | — | 总分上限，不得小于 `minScore` |
+| `sortBy` | query | 否 | `submitTime` | `score` / `startTime` / `submitTime` |
+| `order` | query | 否 | `desc` | `asc` / `desc` |
+
+响应：统一分页结构，`records` 为 `ExamRecordView`：`recordId`、`examId`、`examTitle`、`studentId`、`studentName`、`studentUsername`、`status`、`startTime`、`deadline`、`submitTime`、`objectiveScore`、`totalScore`、`correctCount`、`wrongCount`、`unansweredCount`、`questionCount`。
+
+列表**不包含** `questions`、`correctAnswer`、`analysis`、`paperSnapshot`。
+
+`IN_PROGRESS` 记录 `submitTime=null`、`totalScore` 不参与排序作为有效成绩展示（前端显示“—”）。
+
+### 12.2 成绩详情
+
+`GET /api/exams/{examId}/records/{recordId}`
+
+- 校验考试归属，再校验 `record.examId == examId`。
+- 逐题内容来自 `exam_record.paper_snapshot`，不读取当前题库。
+- 返回 `ExamRecordDetail`：在列表字段上增加 `paperId`、`paperTotalScore`、`questions`。
+- `ExamRecordQuestion`：`questionId`、`type`、`content`、`options`、`studentAnswer`、`correctAnswer`、`isCorrect`、`score`、`questionScore`、`sortOrder`、`analysis`。
+- `SUBMITTED` / `TIMEOUT_SUBMITTED` 返回真实对错与得分；`IN_PROGRESS` 时 `isCorrect`、`score` 均为 `null`。
+
+### 12.3 错误
+
+| HTTP | 场景 |
+|---|---|
+| 400 | 非法 `status` / `sortBy`、分数为负、`minScore > maxScore`、关键字超 50 字 |
+| 401 | 未登录或 Token 失效 |
+| 403 | 学生访问 |
+| 404 | 考试不存在、不属于当前教师、记录不属于该考试 |
+
+### 12.4 学生成绩接口边界（不变）
+
+`GET /api/student/exam-records/{recordId}/result` 仍只返回汇总成绩字段，不包含 `correctAnswer`、`analysis`、`questions`。Day 3-A 未修改任何学生 DTO。
+
+### 12.5 变更记录（Day 3-A）
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-12 | v0.4 | Day 3-A：新增教师成绩列表、成绩详情接口；统计 DTO 预留但未开放接口；数据库无变更 |

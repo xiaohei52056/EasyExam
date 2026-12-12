@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 2-F-R2：真实交互补证与最终收口**
+**Day 3-A：教师成绩管理（按考试维度）**
 
-状态：**PASS（A/B/C 三项全部取得真实证据，等待负责人验收；未进入 Day 3）**
+状态：**PASS（等待负责人验收；D3-B/C/D 未开工）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷。Day 2-F-R1 遗留的两个 PARTIAL（原生确认弹窗、60 分钟超时）已在 Day 2-F-R2 补齐：原生 `wx.showModal` 弹窗由真实 OS 鼠标事件点中“确定”，同一秒后端落库并阅卷（答卷 17，80 分）；超时边界用 6 个可控时钟单测 + 1 分钟真实考试双重验证。Stage 0 按负责人决定继续保持 **PARTIAL**，不追改历史结论。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计并提交 5 份文档（`462c109`）。Day 3-A 在既有后端与数据库上新增教师成绩列表/详情接口和成绩管理页，完成 46 项 HTTP、30 项 Day 2 回归、27 项单测与 5 张真实截图，代码提交 `914cba5`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变，未追改。
 
 ## 已完成
 
@@ -295,6 +295,40 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭
 - [x] 业务代码零改动；未改数据库结构；未删除历史数据
 - [ ] 教师成绩管理、ECharts 统计、Excel 导出、学生历史答题详情：Day 3 范围，未开工
 
+### Day 3-0 现状审计（2026-12-12 14:30–15:20）
+
+状态：**PASS（只读审计，未改代码/库/接口/依赖）**
+
+- [x] 教师端审计：6 个业务路由、6 个页面，无成绩管理页；API 封装 `src/api/*` 统一 Axios
+- [x] 后端审计：70 个主代码类，无 grade/score/statistics/export 包；无教师侧读取 `exam_record` 的接口
+- [x] 数据库审计：9 张表；`exam_record` 已有 `total_score/correct_count/wrong_count/unanswered_count/question_count`；`answer_record` 有逐题得分
+- [x] 技术栈审计：Vue 3.5.47 / Vite 8.4.2 / ECharts 6.1.0（零引用）；无 Excel/下载依赖；后端无 POI/EasyExcel
+- [x] 四模块可行性：D3-A 可直接复用阅卷结果；D3-B 需统计接口；D3-C 走 CSV 即可；D3-D 需独立 DTO
+- [x] 文档：`DAY_3_0_PROJECT_AUDIT.md`、`DAY_3_0_DATABASE_AUDIT.md`、`DAY_3_0_TECH_STACK_AUDIT.md`、`DAY_3_0_MODULE_FEASIBILITY.md`、`DAY_3_IMPLEMENTATION_PLAN.md`
+- [x] Git 提交：`462c109`（仅 5 份文档；提交后工作区干净）
+
+### Day 3-A 教师成绩管理（2026-12-12 15:20–15:45）
+
+状态：**PASS**
+
+- [x] 后端新增 `com.easyexam.grade`：`GradeController`（2 接口）、`GradeService`（311 行）、5 个 DTO
+- [x] `GET /api/exams/{examId}/records`：分页、姓名/状态/分数筛选、成绩/时间排序
+- [x] `GET /api/exams/{examId}/records/{recordId}`：逐题明细 + 标准答案 + 解析，逐题按快照顺序
+- [x] 归属校验：`exam.publisher_id == SecurityUtils.currentUserId()`，否则 404；不接受前端 `publisherId`
+- [x] 未交卷记录：`IN_PROGRESS` 详情 `isCorrect=null`、`score=null`，不误报 0 分
+- [x] 前端：`/grades` 路由、顶部导航“成绩管理”、考试管理页“成绩”入口、`GradesView.vue`（456 行）
+- [x] DTO 隔离：列表无答案字段；教师详情允许答案；`ExamStatistics`/`ScoreBucket` 为 D3-B 预留（无接口）
+- [x] 数据库零变更；未改自动阅卷、未改 Day 2 学生流程、未装新依赖
+- [x] HTTP 验收：`scripts/verify-day3a.ps1` 46/46 PASS（`docs/evidence/day3a-http.json`）
+- [x] Day 2 回归：30/30 PASS（另存 `docs/evidence/day3a-day2-regression.json`，未覆盖原证据）
+- [x] 单元测试：27/27 PASS；后端编译、前端构建均通过
+- [x] 页面截图：成绩列表、详情、考试页入口、空状态、错误状态共 5 张（`docs/evidence/day3a-*.png`）
+- [x] 数据库一致性：题数/总分/答对数三项校验异常 0
+- [x] 文档：`DAY_3_A_IMPLEMENTATION_REPORT.md`、`DAY_3_A_API_AND_DTO_REPORT.md`、`DAY_3_A_SECURITY_TEST_REPORT.md`、`DAY_3_A_RUNTIME_ACCEPTANCE_REPORT.md`
+- [x] 代码提交：`914cba5`
+- [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
+- [ ] D3-B ECharts 统计、D3-C CSV 导出、D3-D 学生历史答题详情：按任务书停止，未开工
+
 ## 下一步
 
-Day 2-F-R2 已收口，等待负责人验收后再进入 Day 3（教师成绩管理、首页统计、导出、答辩材料）。未经确认不进入 Day 3，不重做 Day 2 已完成模块。
+Day 3-A 已完成并 PASS，停止等待负责人验收。验收通过后再进入 D3-B（成绩管理页内 ECharts 统计：参考人数、平均/最高/最低分、及格率、优秀率、成绩分布、题目正确率）；未经确认不提前开发 B/C/D。
