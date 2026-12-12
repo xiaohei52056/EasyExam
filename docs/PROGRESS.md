@@ -12,7 +12,7 @@ Day 3-F 修复重复交卷 `submit_time` 的秒级精度问题：`StudentExamSer
 
 Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeCsvWriter.text()` 先 `stripLeading()`，再检查首个非空白字符；真实导出覆盖 7 类危险输入和 505 行分批读取，全部通过。安全边界复核 22/22、数据库一致性 12/12、D3-D 409 页面真实截图完成。
 
-本阶段提交历史：代码修复、测试脚本和文档分别提交；最终提交哈希见 `git log` 及 `DAY_3_FINAL_ACCEPTANCE_REPORT.md`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
+本阶段提交：代码 `8b2c92d`、`7569246`、`c8ca9f5`；文档 `a232e34`；哈希记录收尾见 `git log`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
 
 ## 已完成
 
@@ -52,7 +52,7 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 | 越权访问 | `SELECT ... FROM easyread.sys_user` | PASS（被拒绝）：ERROR 1142 |
 | 后端构建 | `mvn -B -DskipTests package` | PASS，BUILD SUCCESS，01:26 min |
 | 字节码目标 | `javap -verbose ...` | PASS，major version 61（Java 17） |
-| 后端单元测试 | `mvn -B test` | PASS，2 tests，0 failures |
+| 后端单元测试 | `mvn -B test` | PASS，44 tests，0 failures（10 个套件，Day 3-F 最终） |
 | 后端启动 | `scripts/run-server.ps1` | PASS，Tomcat 8080，6.093 s |
 | 健康接口 | `GET /api/health` | PASS，HTTP 200，code=0 |
 | 数据库接口 | `GET /api/health/db` | PASS，HTTP 200，db=easyexam，MySQL 8.0.39 |
@@ -362,8 +362,8 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 文档：`DAY_3_B_IMPLEMENTATION_REPORT.md`、`DAY_3_B_STATISTICS_API_DTO.md`、`DAY_3_B_STATISTICS_TEST_REPORT.md`、`DAY_3_B_RUNTIME_ACCEPTANCE_REPORT.md`
 - [x] 代码/证据提交：`057def6`
 - [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
-- [ ] 既有风险：Day 2 首次回归 29/30，重复交卷 `submitTime` 因 MySQL DATETIME 秒级四舍五入偶发 +1 秒；分数不变，复跑 30/30；按要求未改学生核心流程
-- [ ] D3-C CSV 导出、D3-D 学生历史答题详情：按任务书停止，未开工
+- [x] 既有风险已关闭：Day 3-F 在 `StudentExamService.gradeAndSubmit()` 写库前截断到秒（`8b2c92d`），真实 HTTP/MySQL 首次、重复、超时、并发均保持同一 `submitTime` 和成绩；Day 2 最终 30/30
+- [x] D3-C CSV 导出、D3-D 学生历史答题详情：后续阶段均已完成，见对应章节
 
 ### Day 3-C 教师成绩 CSV 导出（2026-12-12 16:15–17:10）
 
@@ -426,6 +426,29 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [ ] 既有风险：Day 2 回归 29/30，根因是首次交卷 `LocalDateTime` 纳秒被 JSON 截断、MySQL `DATETIME(0)` 四舍五入到下一秒；未改学生核心流程
 - [ ] D3-D 页面未单独截图“成绩尚未开放”409 分支；该分支由真实 HTTP 覆盖，页面错误处理已实现
 
+### Day 3-F 最终修复、全量回归与交付收口（2026-12-12 18:55–20:10）
+
+状态：**PASS（Day 2 30/30；D3-A 46/46、D3-B 57/57、D3-C 43/43 + 页面 21/21、D3-D 98/98；后端单测 44/44；幂等 18/18；CSV 19/19；安全 22/22；数据库 12/12）**
+
+- [x] 前置审计：`docs/DAY_3_F_PRE_AUDIT.md`，确认起始 HEAD `20b3b03`、代码基线 `c5dc4fd`、工作区 clean；审计前未改代码
+- [x] 根因定位：`submit_time` 先写带纳秒的 `LocalDateTime`，再经 Jackson 秒级序列化和 MySQL `DATETIME(0)` 四舍五入，首次响应与重复提交读取可能差 1 秒
+- [x] 修复：`StudentExamService.gradeAndSubmit()` 写库前 `truncatedTo(ChronoUnit.SECONDS)`，覆盖手动/超时/成绩/历史自动交卷；重复提交分支不阅卷、不改时间
+- [x] 单测：新增 `StudentExamTimeoutTest.B7` 纳秒时钟用例；后端 44/44 PASS（10 套件）
+- [x] 真实 HTTP/MySQL 幂等：`scripts/verify-day3f-idempotency.ps1` 18/18 PASS；首次、立即、间隔 2 秒、连续多次、超时、5 路并发均为同一 `submitTime` 和 45 分；答题记录不增加（`day3f-idempotency.json`）
+- [x] Day 2 最终回归：30/30 PASS（`day3f-final-day2.json`）
+- [x] D3-A 46/46、D3-B 57/57、D3-C 43/43、D3-C 页面 21/21、D3-D 98/98 全部 PASS；D3-D 小程序 phase DONE、10 步、7 截图
+- [x] CSV 修复：`GradeCsvWriter.text()` 对 `stripLeading()` 后首字符检测公式前缀，并支持前导换行；7 类危险输入全部转义，可信数字不误转义
+- [x] CSV 真实导出：505 行、59,173 bytes、UTF-8 BOM、无重复/遗漏；`scripts/verify-day3f-csv.ps1` 19/19 PASS（`day3f-csv.json`、`day3f-csv-export.csv`）
+- [x] 安全复核：22/22 PASS；学生/教师越权、进行中/未阅卷泄漏、敏感字段扫描全部通过（`day3f-security.json`）
+- [x] 409 页面：真实 HTTP 409 + 小程序页面“成绩尚未开放，暂不能查看答题详情”+ 截图（`day3f-ui-409.json`、`day3f-review-409.png`）；夹具已清理
+- [x] 数据库一致性：12/12 PASS；基线 exam 44、exam_record 48、answer_record 220、sys_user 3；孤立/重复/快照/归属/汇总均无异常（`day3f-db.json`）
+- [x] 前端生产构建 PASS，主 chunk 1,665.10 kB（gzip 543.89 kB），Vite >500 kB 警告记录为非阻塞 P2
+- [x] 文档：`DAY_3_F_IDEMPOTENCY_FIX_REPORT.md`、`DAY_3_F_FULL_REGRESSION_REPORT.md`、`DAY_3_F_SECURITY_ACCEPTANCE_REPORT.md`、`DAY_3_F_RUNTIME_ACCEPTANCE_REPORT.md`、`DAY_3_FINAL_ACCEPTANCE_REPORT.md`、`KNOWN_ISSUES.md`、`TEST_GUIDE.md`
+- [x] 代码提交：`8b2c92d`（交卷时间）、`7569246`（CSV 公式注入）、`c8ca9f5`（D3-F 验收脚本）
+- [x] 文档提交：`a232e34`（D3-F 报告、API 契约、进度和证据）
+- [x] 临时服务停止：8080 后端、5173 前端已释放；MySQL 3306 保留
+- [ ] 非阻塞：前端 chunk 未拆包；本地演示未配置公网 HTTPS/微信正式域名；考试公告等 P1 增强未在 D3-F 展开
+
 ## 下一步
 
-Day 3-D 已完成并 PASS（Day 2 回归 29/30 已如实记录），停止等待负责人验收。未经确认不进入 Day 3-F，不修改学生核心流程，不引入新依赖。
+Day 3-F 已完成并 PASS，停止开发，等待负责人最终验收。未经再次授权，不进入新功能开发阶段。

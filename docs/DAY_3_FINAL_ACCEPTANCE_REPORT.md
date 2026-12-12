@@ -119,9 +119,9 @@ sys_user=3
 | `75692465498e3e563b5e2fac8a0d9278abb1b363` | `fix: prevent csv formula injection after leading whitespace` |
 | `c8ca9f5fba9beccb3c17b754f40ab61bda83ed21` | `test: add day 3-f acceptance scripts` |
 
-文档提交：本报告所在的 `docs: complete day 3 final acceptance` 提交；提交哈希以最终 `git log -1` 和负责人收到的最终回复为准。
+文档提交：`a232e3458b9bf7b9746320c378cf4536ad2e766c` — `docs: complete day 3 final acceptance`。该提交包含本报告、五份 D3-F 报告、API 契约、进度文档和全部 D3-F 证据。
 
-代码提交后工作区仅剩文档和证据文件；文档提交后应为 clean。最终验收前再次执行 `git status --short` 确认。
+文档提交后工作区 clean；最终验收前再次执行 `git status --short` 确认。
 
 ## 6. 风险与未完成项
 
