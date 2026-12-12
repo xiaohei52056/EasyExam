@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -395,6 +396,9 @@ public class StudentExamService {
     }
 
     private void gradeAndSubmit(ExamRecord record, LocalDateTime now, boolean timeout) {
+        // 数据库 submit_time 是 DATETIME(0)，响应也按秒序列化。
+        // 在写入前统一截断，避免首次响应与 MySQL 四舍五入后的重复提交响应差 1 秒。
+        now = now.truncatedTo(ChronoUnit.SECONDS);
         List<PaperSnapshotItem> snapshot = parseSnapshot(record.getPaperSnapshot());
         Map<Long, AnswerRecord> answerMap = listAnswers(record.getId()).stream()
                 .collect(java.util.stream.Collectors.toMap(AnswerRecord::getQuestionId, answer -> answer,

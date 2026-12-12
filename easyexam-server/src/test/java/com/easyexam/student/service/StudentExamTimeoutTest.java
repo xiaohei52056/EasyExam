@@ -207,6 +207,25 @@ class StudentExamTimeoutTest {
         verify(examRecordMapper, times(1)).updateById(record);
     }
 
+    @Test
+    @DisplayName("B7 交卷时间截断到秒：首次与重复提交一致")
+    void submitTimeIsTruncatedToSecondsAndIdempotent() throws Exception {
+        clock.setTime(BASE.withNano(987_654_321));
+        ExamRecord record = inProgressRecord(BASE.plusMinutes(30));
+        AnswerRecord answer = answerRecord("B");
+        when(examRecordMapper.selectOne(any())).thenReturn(record);
+        when(examMapper.selectById(EXAM_ID)).thenReturn(publishedExam(BASE.plusHours(2), 60));
+        when(answerRecordMapper.selectList(any())).thenReturn(List.of(answer));
+
+        StudentResult first = service.submit(RECORD_ID);
+        StudentResult second = service.submit(RECORD_ID);
+
+        assertThat(first.submitTime().getNano()).isZero();
+        assertThat(second.submitTime()).isEqualTo(first.submitTime());
+        assertThat(second.totalScore()).isEqualByComparingTo("20");
+        verify(examRecordMapper, times(1)).updateById(record);
+    }
+
     private ExamRecord captureInsertedRecord() {
         ArgumentCaptor<ExamRecord> captor = ArgumentCaptor.forClass(ExamRecord.class);
         verify(examRecordMapper).insert(captor.capture());
@@ -284,6 +303,10 @@ class StudentExamTimeoutTest {
         private MutableClock(LocalDateTime time, ZoneId zone) {
             this.instant = time.atZone(zone).toInstant();
             this.zone = zone;
+        }
+
+        private void setTime(LocalDateTime time) {
+            this.instant = time.atZone(zone).toInstant();
         }
 
         @Override
