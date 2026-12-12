@@ -87,7 +87,8 @@ public final class GradeCsvWriter {
 
     private static String text(String value) {
         String safe = value == null ? "" : value;
-        if (!safe.isEmpty() && isFormulaPrefix(safe.charAt(0))) {
+        String leadingTrimmed = safe.stripLeading();
+        if (!leadingTrimmed.isEmpty() && isFormulaPrefix(leadingTrimmed.charAt(0))) {
             safe = "'" + safe;
         }
         return quote(safe);
@@ -95,7 +96,7 @@ public final class GradeCsvWriter {
 
     private static boolean isFormulaPrefix(char value) {
         return value == '=' || value == '+' || value == '-' || value == '@'
-                || value == '\t' || value == '\r';
+                || value == '\t' || value == '\r' || value == '\n';
     }
 
     private static String quote(String value) {

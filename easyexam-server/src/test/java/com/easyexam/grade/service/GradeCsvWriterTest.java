@@ -61,6 +61,27 @@ class GradeCsvWriterTest {
     }
 
     @Test
+    void escapesFormulaPrefixAfterLeadingWhitespace() throws Exception {
+        String[] dangerous = {
+                "=SUM(1,1)",
+                "+SUM(1,1)",
+                "-1+2",
+                "@SUM(1,1)",
+                " =SUM(1,1)",
+                "\t=SUM(1,1)",
+                "\n=SUM(1,1)"
+        };
+        for (String value : dangerous) {
+            String line = writeRecord(recordWithStudentName(value), new BigDecimal("100"));
+            assertTrue(line.contains("'" + value), "未防护: " + value);
+        }
+
+        String line = writeRecord(recordWithStudentName("李同学"), new BigDecimal("100"));
+        String[] fields = line.stripTrailing().split(",", -1);
+        assertEquals("80.5", fields[2]);
+    }
+
+    @Test
     void fileNamesRemoveIllegalCharactersAndEncodeChinese() {
         String fileName = GradeCsvWriter.buildFileName("考试:2026/12/12?* 测试");
 
@@ -75,6 +96,14 @@ class GradeCsvWriterTest {
         assertTrue(disposition.startsWith("attachment; filename=\"exam-scores-"));
         assertTrue(disposition.contains("filename*=UTF-8''"));
         assertTrue(disposition.contains("%E8%80%83%E8%AF%95"));
+    }
+
+    private ExamRecordView recordWithStudentName(String studentName) {
+        return new ExamRecordView(
+                1L, 2L, "安全测试考试", 3L, studentName, "student01",
+                "SUBMITTED", LocalDateTime.of(2026, 12, 12, 10, 0, 0),
+                LocalDateTime.of(2026, 12, 12, 11, 0, 0), LocalDateTime.of(2026, 12, 12, 11, 0, 0),
+                new BigDecimal("80.50"), new BigDecimal("80.50"), 3, 1, 1, 5);
     }
 
     private String writeRecord(ExamRecordView record, BigDecimal paperTotal) throws Exception {
