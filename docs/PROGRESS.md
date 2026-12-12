@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 3-A：教师成绩管理（按考试维度）**
+**Day 3-B：教师成绩页面 ECharts 统计**
 
-状态：**PASS（等待负责人验收；D3-B/C/D 未开工）**
+状态：**PASS（等待负责人验收；D3-C/D 未开工）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计并提交 5 份文档（`462c109`）。Day 3-A 在既有后端与数据库上新增教师成绩列表/详情接口和成绩管理页，完成 46 项 HTTP、30 项 Day 2 回归、27 项单测与 5 张真实截图，代码提交 `914cba5`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变，未追改。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计（`462c109`）。Day 3-A 完成教师成绩列表/详情与成绩页（`914cba5`、文档 `0735389`）。Day 3-B 新增 `GET /api/exams/{examId}/statistics`、统计计算器、成绩页概览与两张 ECharts 图，完成 57 项 HTTP、28 项 UI 断言、32 项单测、46 项 Day 3-A 回归、30 项 Day 2 复跑，代码与证据提交 `057def6`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
 
 ## 已完成
 
@@ -329,6 +329,36 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭
 - [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
 - [ ] D3-B ECharts 统计、D3-C CSV 导出、D3-D 学生历史答题详情：按任务书停止，未开工
 
+### Day 3-B 教师成绩统计（2026-12-12 15:50–16:10）
+
+状态：**PASS（含 1 项既有时间精度风险）**
+
+- [x] 后端新增 `GradeStatisticsCalculator`（215 行纯计算器）与 `QuestionStatistics` DTO
+- [x] `GET /api/exams/{examId}/statistics`：概览、分布、逐题正确率，统一 `ExamStatistics`
+- [x] 归属校验复用 D3-A：JWT 教师 + `exam.publisher_id`，其他教师/不存在考试均 404
+- [x] 查询策略：考试 1 次、成绩记录 1 次、答题记录 1 次批量查询，无 N+1，不重新阅卷
+- [x] 统计口径：参考=全部记录；已交卷=SUBMITTED/TIMEOUT；有效成绩才参与平均/最高/最低/比率
+- [x] 及格线=试卷总分×60%，优秀线=×85%；分母 0 返回 null，不伪造 0%
+- [x] 分布按实际总分折百分比：0-59/60-69/70-79/80-89/90-100，边界用整数乘法比较
+- [x] 题目正确率：按快照顺序、题号从 1 开始、未答不计入分母、多选沿用阅卷 is_correct
+- [x] 不返回标准答案、解析、题干、选项、学生答案、快照原文
+- [x] 前端 `GradeStatisticsPanel.vue`（465 行）：8 张概览卡片 + 2 张 ECharts 柱状图
+- [x] ECharts 6.1.0 按需引入，无新依赖；单实例 setOption、ResizeObserver、卸载 dispose、请求序号防竞态
+- [x] 成绩页考试选择移至统计区顶部，切换考试统计与列表同步刷新；统计失败不影响列表
+- [x] 空考试、进行中考试、接口错误、loading、重试、响应式均有真实页面状态
+- [x] 统计 HTTP：`scripts/verify-day3b.ps1` 57/57 PASS（`docs/evidence/day3b-http.json`）
+- [x] UI/图表：`scripts/capture-day3b.js` 28/28 true（`docs/evidence/day3b-ui.json`）
+- [x] 单测：32/32 PASS（新增 5 项统计口径测试）
+- [x] Day 3-A 回归：46/46 PASS（另存 `day3b-day3a-regression.json`）
+- [x] Day 2 回归：复跑 30/30 PASS（`day3b-day2-regression.json`）
+- [x] 数据库核对：记录数/已交卷/平均/最高/最低/第 3 题人数与接口一致
+- [x] 真实截图：正常、进行中、空考试、统计错误共 4 张
+- [x] 文档：`DAY_3_B_IMPLEMENTATION_REPORT.md`、`DAY_3_B_STATISTICS_API_DTO.md`、`DAY_3_B_STATISTICS_TEST_REPORT.md`、`DAY_3_B_RUNTIME_ACCEPTANCE_REPORT.md`
+- [x] 代码/证据提交：`057def6`
+- [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
+- [ ] 既有风险：Day 2 首次回归 29/30，重复交卷 `submitTime` 因 MySQL DATETIME 秒级四舍五入偶发 +1 秒；分数不变，复跑 30/30；按要求未改学生核心流程
+- [ ] D3-C CSV 导出、D3-D 学生历史答题详情：按任务书停止，未开工
+
 ## 下一步
 
-Day 3-A 已完成并 PASS，停止等待负责人验收。验收通过后再进入 D3-B（成绩管理页内 ECharts 统计：参考人数、平均/最高/最低分、及格率、优秀率、成绩分布、题目正确率）；未经确认不提前开发 B/C/D。
+Day 3-B 已完成并 PASS，停止等待负责人验收。验收通过后再进入 D3-C（成绩 CSV 导出：UTF-8 BOM、不安装 POI、导出字段与页面查询一致）；未经确认不提前开发 D3-D。

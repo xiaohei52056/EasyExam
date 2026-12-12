@@ -1,4 +1,4 @@
-# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3 / Day 3-A）
+# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3 / Day 3-A / Day 3-B）
 
 ## 1. 基础约定
 
@@ -591,3 +591,77 @@
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-12 | v0.4 | Day 3-A：新增教师成绩列表、成绩详情接口；统计 DTO 预留但未开放接口；数据库无变更 |
+
+## 13. 教师成绩统计（Day 3-B）
+
+### 13.1 接口
+
+`GET /api/exams/{examId}/statistics`
+
+- 权限：`TEACHER`，且考试 `publisher_id` 必须等于当前登录教师。
+- 无查询参数、无请求体；教师身份只从 JWT 读取。
+- 不存在考试或不属于当前教师统一返回 404“考试不存在”。
+- 学生 403、未登录 401。
+
+### 13.2 响应
+
+`data` 为 `ExamStatistics`：
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `examId` / `examTitle` | Long / String | 考试 |
+| `paperTotalScore` | decimal | 快照试卷总分 |
+| `recordCount` | int | 参考人数（全部考试记录） |
+| `submittedCount` | int | 已交卷（SUBMITTED + TIMEOUT_SUBMITTED） |
+| `unsubmittedCount` | int | 未交卷 |
+| `timeoutCount` | int | 超时交卷 |
+| `avgScore` / `maxScore` / `minScore` | decimal/null | 仅有效成绩 |
+| `passScore` | decimal | 试卷总分 × 60% |
+| `excellentScore` | decimal | 试卷总分 × 85% |
+| `passRate` / `excellentRate` | decimal/null | 百分制；分母 0 为 null |
+| `scoreBuckets` | array | 5 段：label/min/max/count |
+| `questions` | array | 题号、题型、答题人数、正确人数、正确率 |
+
+`scoreBuckets`：`0-59%`、`60-69%`、`70-79%`、`80-89%`、`90-100%`，按实际总分折算，不假定 100。
+
+`questions`：只含 `questionId`、`questionNo`、`type`、`answeredCount`、`correctCount`、`correctRate`；不含题干、选项、标准答案、解析、学生答案。未作答不计入 `answeredCount`；多选沿用 `answer_record.is_correct`。
+
+### 13.3 示例
+
+```json
+{
+  "code": 0,
+  "message": "OK",
+  "data": {
+    "examId": 25,
+    "examTitle": "DAY3-B 统计验收考试A 155315",
+    "paperTotalScore": 100.0,
+    "recordCount": 2,
+    "submittedCount": 2,
+    "unsubmittedCount": 0,
+    "timeoutCount": 0,
+    "avgScore": 80.0,
+    "maxScore": 100.0,
+    "minScore": 60.0,
+    "passScore": 60.0,
+    "excellentScore": 85.0,
+    "passRate": 100.0,
+    "excellentRate": 50.0,
+    "scoreBuckets": [
+      { "label": "60-69%", "min": 60, "max": 70, "count": 1 },
+      { "label": "90-100%", "min": 90, "max": 100, "count": 1 }
+    ],
+    "questions": [
+      { "questionId": 3, "questionNo": 3, "type": "MULTIPLE", "answeredCount": 2, "correctCount": 1, "correctRate": 50.0 }
+    ]
+  }
+}
+```
+
+> 示例省略空分数段与其余题目，完整结构见 `docs/DAY_3_B_STATISTICS_API_DTO.md`。
+
+### 13.4 变更记录（Day 3-B）
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-12 | v0.5 | Day 3-B：新增教师统计接口 `GET /api/exams/{examId}/statistics`；数据库无变更 |
