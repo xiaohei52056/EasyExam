@@ -1,18 +1,18 @@
 {
-  "startedAt": "2026-12-12T10:51:43.030Z",
+  "startedAt": "2026-12-12T11:22:40.246Z",
   "recordId": 27,
   "username": "student02",
   "phase": "DONE",
   "steps": [
     {
-      "at": "2026-12-12T10:51:43.070Z",
+      "at": "2026-12-12T11:22:40.282Z",
       "name": "automator-connected",
       "data": {
         "ws": "ws://127.0.0.1:9420"
       }
     },
     {
-      "at": "2026-12-12T10:51:43.095Z",
+      "at": "2026-12-12T11:22:40.293Z",
       "name": "system-info",
       "data": {
         "platform": "devtools",
@@ -22,14 +22,14 @@
       }
     },
     {
-      "at": "2026-12-12T10:51:46.984Z",
+      "at": "2026-12-12T11:22:44.511Z",
       "name": "login-page-ready",
       "data": {
         "path": "pages/login/login"
       }
     },
     {
-      "at": "2026-12-12T10:51:49.264Z",
+      "at": "2026-12-12T11:22:46.608Z",
       "name": "login-and-hall",
       "data": {
         "username": "student02",
@@ -37,11 +37,11 @@
       }
     },
     {
-      "at": "2026-12-12T10:51:52.578Z",
+      "at": "2026-12-12T11:22:49.532Z",
       "name": "history",
       "data": {
-        "count": 17,
-        "index": 10,
+        "count": 19,
+        "index": 12,
         "target": {
           "recordId": 27,
           "examId": 25,
@@ -54,7 +54,7 @@
       }
     },
     {
-      "at": "2026-12-12T10:51:56.362Z",
+      "at": "2026-12-12T11:22:52.701Z",
       "name": "result",
       "data": {
         "recordId": 27,
@@ -66,7 +66,7 @@
       }
     },
     {
-      "at": "2026-12-12T10:51:59.939Z",
+      "at": "2026-12-12T11:22:56.010Z",
       "name": "review",
       "data": {
         "examTitle": "DAY3-B 统计验收考试A 155315",
@@ -138,21 +138,21 @@
       }
     },
     {
-      "at": "2026-12-12T10:52:03.247Z",
+      "at": "2026-12-12T11:22:58.414Z",
       "name": "review-scroll-mid",
       "data": {
         "scrollTop": 900
       }
     },
     {
-      "at": "2026-12-12T10:52:04.964Z",
+      "at": "2026-12-12T11:23:00.081Z",
       "name": "review-scroll-bottom",
       "data": {
         "scrollTop": 1700
       }
     },
     {
-      "at": "2026-12-12T10:52:09.788Z",
+      "at": "2026-12-12T11:23:04.835Z",
       "name": "review-denied",
       "data": {
         "error": "无权访问该考试记录，或记录不存在",
@@ -170,8 +170,8 @@
     "docs/evidence/day3d-review-denied.png"
   ],
   "history": {
-    "count": 17,
-    "index": 10,
+    "count": 19,
+    "index": 12,
     "target": {
       "recordId": 27,
       "examId": 25,
@@ -269,5 +269,5 @@
     "SDKVersion": "3.18.2",
     "ws": "ws://127.0.0.1:9420"
   },
-  "finishedAt": "2026-12-12T10:52:10.838Z"
+  "finishedAt": "2026-12-12T11:23:05.805Z"
 }

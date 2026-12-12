@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T09:04:14.708Z",
+  "generatedAt": "2026-12-12T11:22:28.668Z",
   "baseWeb": "http://127.0.0.1:5173",
   "examId": 25,
   "initialChecks": {
@@ -32,7 +32,7 @@
     "buttonRecovered": true
   },
   "downloaded": {
-    "name": "考试成绩_DAY3-B 统计验收考试A 155315_20261212_170408.csv",
+    "name": "考试成绩_DAY3-B 统计验收考试A 155315_20261212_192222.csv",
     "size": 243,
     "hasBom": true,
     "header": "考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间",

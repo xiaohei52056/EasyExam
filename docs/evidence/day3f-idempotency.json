@@ -1,0 +1,279 @@
+{
+  "runAt": "2026-12-12 19:06:38",
+  "finishedAt": "2026-12-12 19:07:51",
+  "base": "http://127.0.0.1:8080",
+  "exams": {
+    "normal": 56,
+    "timeout": 57,
+    "concurrent": 58
+  },
+  "records": {
+    "normal": 98,
+    "timeout": 99,
+    "concurrent": 100
+  },
+  "normal": {
+    "firstResponse": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "immediateResponse": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "afterTwoSecondsResponse": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "repeat2Response": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "repeat3Response": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "dbBefore": "SUBMITTED|2026-12-12 19:06:40|45.00|4|0|0|4",
+    "dbAfter": "SUBMITTED|2026-12-12 19:06:40|45.00|4|0|0|4",
+    "reloadResponse": {
+      "recordId": 98,
+      "examId": 56,
+      "examTitle": "D3F-IDEMP-A-190638",
+      "status": "SUBMITTED",
+      "startTime": "2026-12-12 19:06:40",
+      "deadline": "2026-12-12 19:36:40",
+      "submitTime": "2026-12-12 19:06:40",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "saveAfterStatus": 409
+  },
+  "timeout": {
+    "firstResponse": {
+      "recordId": 99,
+      "examId": 57,
+      "examTitle": "D3F-IDEMP-B-190638",
+      "status": "TIMEOUT_SUBMITTED",
+      "startTime": "2026-12-12 19:06:43",
+      "deadline": "2026-12-12 19:07:43",
+      "submitTime": "2026-12-12 19:07:48",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "repeatResponse": {
+      "recordId": 99,
+      "examId": 57,
+      "examTitle": "D3F-IDEMP-B-190638",
+      "status": "TIMEOUT_SUBMITTED",
+      "startTime": "2026-12-12 19:06:43",
+      "deadline": "2026-12-12 19:07:43",
+      "submitTime": "2026-12-12 19:07:48",
+      "objectiveScore": 45.0,
+      "totalScore": 45.0,
+      "correctCount": 4,
+      "wrongCount": 0,
+      "unansweredCount": 0,
+      "questionCount": 4
+    },
+    "dbBefore": "TIMEOUT_SUBMITTED|2026-12-12 19:07:48|45.00|4|0|0|4",
+    "dbAfter": "TIMEOUT_SUBMITTED|2026-12-12 19:07:48|45.00|4|0|0|4"
+  },
+  "concurrent": {
+    "responses": [
+      {
+        "status": 200,
+        "code": 0,
+        "message": "OK",
+        "submitTime": "2026-12-12 19:07:50",
+        "totalScore": 45.0
+      },
+      {
+        "status": 200,
+        "code": 0,
+        "message": "OK",
+        "submitTime": "2026-12-12 19:07:50",
+        "totalScore": 45.0
+      },
+      {
+        "status": 200,
+        "code": 0,
+        "message": "OK",
+        "submitTime": "2026-12-12 19:07:50",
+        "totalScore": 45.0
+      },
+      {
+        "status": 200,
+        "code": 0,
+        "message": "OK",
+        "submitTime": "2026-12-12 19:07:50",
+        "totalScore": 45.0
+      },
+      {
+        "status": 200,
+        "code": 0,
+        "message": "OK",
+        "submitTime": "2026-12-12 19:07:50",
+        "totalScore": 45.0
+      }
+    ],
+    "dbAfter": "SUBMITTED|2026-12-12 19:07:50|45.00|4|0|0|4"
+  },
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "A1 首次交卷成功并阅卷 45 分",
+      "passed": true,
+      "evidence": "HTTP 200 status=SUBMITTED score=45 time=2026-12-12 19:06:40"
+    },
+    {
+      "name": "A2 首次响应交卷时间为整秒",
+      "passed": true,
+      "evidence": "time=2026-12-12 19:06:40"
+    },
+    {
+      "name": "A3 立即重复交卷 HTTP 200",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "A4 立即重复交卷成绩和交卷时间不变",
+      "passed": true,
+      "evidence": "score=45 time=2026-12-12 19:06:40"
+    },
+    {
+      "name": "A5 间隔 2 秒重复交卷时间不变",
+      "passed": true,
+      "evidence": "HTTP 200 time=2026-12-12 19:06:40"
+    },
+    {
+      "name": "A6 连续多次重复交卷时间不变",
+      "passed": true,
+      "evidence": "times=2026-12-12 19:06:40,2026-12-12 19:06:40,2026-12-12 19:06:40,2026-12-12 19:06:40"
+    },
+    {
+      "name": "A7 数据库 submit_time 与首次响应一致",
+      "passed": true,
+      "evidence": "db=SUBMITTED|2026-12-12 19:06:40|45.00|4|0|0|4"
+    },
+    {
+      "name": "A8 重复交卷前后数据库记录完全一致",
+      "passed": true,
+      "evidence": "before=SUBMITTED|2026-12-12 19:06:40|45.00|4|0|0|4 after=SUBMITTED|2026-12-12 19:06:40|45.00|4|0|0|4"
+    },
+    {
+      "name": "A9 重复交卷不新增答题记录",
+      "passed": true,
+      "evidence": "answer_rows=4"
+    },
+    {
+      "name": "A10 数据库重新读取与首次结果一致",
+      "passed": true,
+      "evidence": "HTTP 200 time=2026-12-12 19:06:40 score=45"
+    },
+    {
+      "name": "A11 交卷后修改答案被拒绝",
+      "passed": true,
+      "evidence": "HTTP 409"
+    },
+    {
+      "name": "B1 超时交卷状态为 TIMEOUT_SUBMITTED",
+      "passed": true,
+      "evidence": "HTTP 200 status=TIMEOUT_SUBMITTED time=2026-12-12 19:07:48"
+    },
+    {
+      "name": "B2 超时重复交卷状态、成绩、时间不变",
+      "passed": true,
+      "evidence": "status=TIMEOUT_SUBMITTED score=45 time=2026-12-12 19:07:48"
+    },
+    {
+      "name": "B3 超时重复前后数据库记录一致",
+      "passed": true,
+      "evidence": "before=TIMEOUT_SUBMITTED|2026-12-12 19:07:48|45.00|4|0|0|4 after=TIMEOUT_SUBMITTED|2026-12-12 19:07:48|45.00|4|0|0|4"
+    },
+    {
+      "name": "C1 5 个并发交卷请求全部 HTTP 200",
+      "passed": true,
+      "evidence": "http200=5 times=2026-12-12 19:07:50"
+    },
+    {
+      "name": "C2 并发交卷返回唯一交卷时间",
+      "passed": true,
+      "evidence": "unique=1 values=2026-12-12 19:07:50"
+    },
+    {
+      "name": "C3 并发交卷分数一致为 45",
+      "passed": true,
+      "evidence": "scores=45,45,45,45,45"
+    },
+    {
+      "name": "C4 并发只产生一份有效答卷和 4 条答题记录",
+      "passed": true,
+      "evidence": "db=SUBMITTED|2026-12-12 19:07:50|45.00|4|0|0|4"
+    }
+  ]
+}

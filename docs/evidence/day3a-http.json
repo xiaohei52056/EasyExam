@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-12 15:35:05",
+  "generatedAt": "2026-12-12 19:21:52",
   "baseUrl": "http://127.0.0.1:8080",
   "fixtures": {
-    "examA": 22,
-    "examTitleA": "DAY3-A 成绩验收考试A 153503",
-    "examB": 23,
-    "examTitleB": "DAY3-A 成绩验收考试B 153503",
-    "recordA1": 22,
-    "recordA2": 23,
-    "recordB": 24,
+    "examA": 75,
+    "examTitleA": "DAY3-A 成绩验收考试A 192150",
+    "examB": 76,
+    "examTitleB": "DAY3-A 成绩验收考试B 192150",
+    "recordA1": 640,
+    "recordA2": 641,
+    "recordB": 642,
     "timeoutExam": 19
   },
   "summary": {
@@ -35,7 +35,7 @@
     {
       "name": "考试A：两名学生开局",
       "pass": true,
-      "detail": "record1=22, record2=23"
+      "detail": "record1=640, record2=641"
     },
     {
       "name": "考试A：student01 交卷得分 100",
@@ -60,7 +60,7 @@
     {
       "name": "考试B：student02 开局未交卷",
       "pass": true,
-      "detail": "record=24"
+      "detail": "record=642"
     },
     {
       "name": "成绩列表：HTTP 200",
@@ -135,7 +135,7 @@
     {
       "name": "分页：两页记录不同",
       "pass": true,
-      "detail": "p1=23, p2=22"
+      "detail": "p1=641, p2=640"
     },
     {
       "name": "成绩详情：HTTP 200",

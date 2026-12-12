@@ -1,0 +1,62 @@
+[
+  {
+    "name": "基础表数量可读取",
+    "passed": true,
+    "evidence": "totals=44\t48\t220\t3"
+  },
+  {
+    "name": "考试记录状态分布",
+    "passed": true,
+    "evidence": "status=IN_PROGRESS\t2|SUBMITTED\t36|TIMEOUT_SUBMITTED\t10"
+  },
+  {
+    "name": "答题记录不存在孤立外键",
+    "passed": true,
+    "evidence": "orphan=0"
+  },
+  {
+    "name": "同一考试同一学生只有一份答卷",
+    "passed": true,
+    "evidence": "duplicates=0"
+  },
+  {
+    "name": "考试记录快照有效且题数一致",
+    "passed": true,
+    "evidence": "invalid=0"
+  },
+  {
+    "name": "考试记录学生归属有效",
+    "passed": true,
+    "evidence": "invalid=0"
+  },
+  {
+    "name": "考试发布教师归属有效",
+    "passed": true,
+    "evidence": "invalid=0"
+  },
+  {
+    "name": "已发布考试均有试卷快照",
+    "passed": true,
+    "evidence": "missing=0"
+  },
+  {
+    "name": "已交卷记录均有交卷时间",
+    "passed": true,
+    "evidence": "missing=0"
+  },
+  {
+    "name": "同一答卷同一题只有一条答题记录",
+    "passed": true,
+    "evidence": "duplicates=0"
+  },
+  {
+    "name": "已交卷记录逐题得分/题数汇总一致",
+    "passed": true,
+    "evidence": "mismatch=0"
+  },
+  {
+    "name": "答题得分总和等于成绩总和",
+    "passed": true,
+    "evidence": "answers=2158.00 records=2158.00"
+  }
+]

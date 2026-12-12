@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-12 18:45:41",
+  "generatedAt": "2026-12-12 19:22:04",
   "fixtures": {
-    "examId": 54,
-    "examTitle": "DAY3-D 历史答题详情验收 184538",
-    "recordStudent1": 92,
-    "recordStudent2": 93,
-    "recordTimeout": 94,
-    "recordProgress": 95,
-    "recordUnreviewed": 96,
-    "testUserPrefix": "d3d184537"
+    "examId": 82,
+    "examTitle": "DAY3-D 历史答题详情验收 192202",
+    "recordStudent1": 658,
+    "recordStudent2": 659,
+    "recordTimeout": 660,
+    "recordProgress": 661,
+    "recordUnreviewed": 662,
+    "testUserPrefix": "d3d192201"
   },
   "assertions": [
     {
@@ -19,7 +19,7 @@
     {
       "name": "创建并发布详情验收考试",
       "pass": true,
-      "detail": "exam=54, paper=1"
+      "detail": "exam=82, paper=1"
     },
     {
       "name": "泄漏扫描：考试大厅无答案/解析/判题/逐题得分字段",
@@ -34,7 +34,7 @@
     {
       "name": "临时学生账号：超时/进行中/未阅卷账号可登录",
       "pass": true,
-      "detail": "prefix=d3d184537"
+      "detail": "prefix=d3d192201"
     },
     {
       "name": "开始考试：5 名学生各自生成一条记录",
@@ -44,7 +44,7 @@
     {
       "name": "开始考试：重复开始返回同一答卷",
       "pass": true,
-      "detail": "expected=92, actual=92"
+      "detail": "expected=658, actual=658"
     },
     {
       "name": "泄漏扫描：开始考试响应",
@@ -99,12 +99,12 @@
     {
       "name": "student01 详情：recordId",
       "pass": true,
-      "detail": "expected=92, actual=92"
+      "detail": "expected=658, actual=658"
     },
     {
       "name": "student01 详情：examTitle",
       "pass": true,
-      "detail": "expected=DAY3-D 历史答题详情验收 184538, actual=DAY3-D 历史答题详情验收 184538"
+      "detail": "expected=DAY3-D 历史答题详情验收 192202, actual=DAY3-D 历史答题详情验收 192202"
     },
     {
       "name": "student01 详情：学生姓名",
@@ -154,7 +154,7 @@
     {
       "name": "student01 详情：交卷时间非空",
       "pass": true,
-      "detail": "2026-12-12 18:45:40"
+      "detail": "2026-12-12 19:22:03"
     },
     {
       "name": "student01 Q1 单选错题：题型",
@@ -484,7 +484,7 @@
     {
       "name": "只读：重复查询前后答题记录与成绩不变",
       "pass": true,
-      "detail": "expected=25\t240.00\n92\tSUBMITTED\t80.00\t2026-12-12 18:45:40\n93\tSUBMITTED\t60.00\t2026-12-12 18:45:40\n94\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 18:45:40\n95\tIN_PROGRESS\t0.00\tNULL\n96\tSUBMITTED\t0.00\tNULL, actual=25\t240.00\n92\tSUBMITTED\t80.00\t2026-12-12 18:45:40\n93\tSUBMITTED\t60.00\t2026-12-12 18:45:40\n94\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 18:45:40\n95\tIN_PROGRESS\t0.00\tNULL\n96\tSUBMITTED\t0.00\tNULL"
+      "detail": "expected=25\t240.00\n658\tSUBMITTED\t80.00\t2026-12-12 19:22:03\n659\tSUBMITTED\t60.00\t2026-12-12 19:22:03\n660\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 19:22:03\n661\tIN_PROGRESS\t0.00\tNULL\n662\tSUBMITTED\t0.00\tNULL, actual=25\t240.00\n658\tSUBMITTED\t80.00\t2026-12-12 19:22:03\n659\tSUBMITTED\t60.00\t2026-12-12 19:22:03\n660\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 19:22:03\n661\tIN_PROGRESS\t0.00\tNULL\n662\tSUBMITTED\t0.00\tNULL"
     },
     {
       "name": "幂等：同一记录两次详情题目内容一致",
@@ -499,7 +499,7 @@
     {
       "name": "数据清理：测试考试、记录与临时账号已删除",
       "pass": true,
-      "detail": "exam=54, prefix=d3d184537"
+      "detail": "exam=82, prefix=d3d192201"
     }
   ],
   "passed": 98,

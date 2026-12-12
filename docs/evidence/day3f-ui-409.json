@@ -1,0 +1,110 @@
+{
+  "startedAt": "2026-12-12T11:13:01.862Z",
+  "fixture": {
+    "examId": 67,
+    "recordId": 124,
+    "title": "DAY3-F 成绩未开放验收 191230",
+    "username": "student02",
+    "db": "124\t67\t3\tSUBMITTED\tNULL\t0.00\t4",
+    "createdAt": "2026-12-12 19:12:30"
+  },
+  "phase": "DONE",
+  "http": {
+    "status": 409,
+    "body": {
+      "code": 409,
+      "message": "成绩尚未开放",
+      "data": null
+    }
+  },
+  "page": {
+    "path": "pages/review/review",
+    "error": "成绩尚未开放，暂不能查看答题详情",
+    "review": null
+  },
+  "screenshots": [
+    "docs/evidence/day3f-review-409-result.png",
+    "docs/evidence/day3f-review-409.png"
+  ],
+  "error": null,
+  "steps": [
+    {
+      "at": "2026-12-12T11:13:02.200Z",
+      "name": "http-409",
+      "data": {
+        "status": 409,
+        "body": {
+          "code": 409,
+          "message": "成绩尚未开放",
+          "data": null
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:02.228Z",
+      "name": "automator-connected",
+      "data": {
+        "ws": "ws://127.0.0.1:9420"
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:02.239Z",
+      "name": "system-info",
+      "data": {
+        "platform": "devtools",
+        "model": "iPhone 12/13 (Pro)",
+        "SDKVersion": "3.18.2"
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:06.670Z",
+      "name": "login-filled",
+      "data": {
+        "username": "student02"
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:11.119Z",
+      "name": "history",
+      "data": {
+        "count": 20,
+        "index": 19,
+        "recordId": 124
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:14.174Z",
+      "name": "result",
+      "data": {
+        "recordId": 124,
+        "status": "SUBMITTED",
+        "totalScore": 0
+      }
+    },
+    {
+      "at": "2026-12-12T11:13:18.008Z",
+      "name": "review-409-page",
+      "data": {
+        "path": "pages/review/review",
+        "error": "成绩尚未开放，暂不能查看答题详情",
+        "review": null
+      }
+    }
+  ],
+  "runtime": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.18.2"
+  },
+  "history": {
+    "count": 20,
+    "index": 19,
+    "recordId": 124
+  },
+  "result": {
+    "recordId": 124,
+    "status": "SUBMITTED",
+    "totalScore": 0
+  },
+  "finishedAt": "2026-12-12T11:13:20.336Z"
+}

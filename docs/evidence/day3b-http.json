@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-12 15:53:18",
+  "generatedAt": "2026-12-12 19:21:56",
   "baseUrl": "http://127.0.0.1:8080",
   "fixtures": {
-    "examA": 25,
-    "examB": 26,
-    "examC": 27,
-    "recordA1": 26,
-    "recordA2": 27,
-    "recordB": 28,
-    "examTitleA": "DAY3-B 统计验收考试A 155315"
+    "examA": 77,
+    "examB": 78,
+    "examC": 79,
+    "recordA1": 643,
+    "recordA2": 644,
+    "recordB": 645,
+    "examTitleA": "DAY3-B 统计验收考试A 192155"
   },
   "summary": {
     "pass": 57,
@@ -24,12 +24,12 @@
     {
       "name": "创建并发布 A/B/C 三场考试",
       "pass": true,
-      "detail": "A=25, B=26, C=27"
+      "detail": "A=77, B=78, C=79"
     },
     {
       "name": "考试A：两名学生开局",
       "pass": true,
-      "detail": "record1=26, record2=27"
+      "detail": "record1=643, record2=644"
     },
     {
       "name": "考试A：student01 得分 100",
@@ -49,7 +49,7 @@
     {
       "name": "考试B：student02 开局未交卷",
       "pass": true,
-      "detail": "record=28"
+      "detail": "record=645"
     },
     {
       "name": "统计A：HTTP 200",

@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-12 16:59:44",
+  "generatedAt": "2026-12-12 19:21:59",
   "fixtures": {
-    "examId": 36,
-    "emptyExamId": 37,
+    "examId": 80,
+    "emptyExamId": 81,
     "uiExamId": 25,
-    "examTitle": "DAY3-C 导出验收,\"特殊\"考试 165942",
-    "testUserPrefix": "d3c165942"
+    "examTitle": "DAY3-C 导出验收,\"特殊\"考试 192158",
+    "testUserPrefix": "d3c192157"
   },
   "http": {
     "status": 200,
     "contentType": "text/csv; charset=UTF-8",
-    "contentDisposition": "attachment; filename=\"exam-scores-20261212.csv\"; filename*=UTF-8''%E8%80%83%E8%AF%95%E6%88%90%E7%BB%A9_DAY3-C%20%E5%AF%BC%E5%87%BA%E9%AA%8C%E6%94%B6%2C_%E7%89%B9%E6%AE%8A_%E8%80%83%E8%AF%95%20165942_20261212_165943.csv",
-    "downloadName": "考试成绩_DAY3-C 导出验收,_特殊_考试 165942_20261212_165943.csv",
+    "contentDisposition": "attachment; filename=\"exam-scores-20261212.csv\"; filename*=UTF-8''%E8%80%83%E8%AF%95%E6%88%90%E7%BB%A9_DAY3-C%20%E5%AF%BC%E5%87%BA%E9%AA%8C%E6%94%B6%2C_%E7%89%B9%E6%AE%8A_%E8%80%83%E8%AF%95%20192158_20261212_192158.csv",
+    "downloadName": "考试成绩_DAY3-C 导出验收,_特殊_考试 192158_20261212_192158.csv",
     "csvBytes": 1574,
     "csvRows": 12,
     "csvPath": "docs/evidence/day3c-export.csv"
@@ -30,7 +30,7 @@
     {
       "name": "创建并发布导出验收考试与空考试",
       "pass": true,
-      "detail": "exam=36, empty=37"
+      "detail": "exam=80, empty=81"
     },
     {
       "name": "真实交卷：student01 得分 100",
@@ -75,12 +75,12 @@
     {
       "name": "导出：中文文件名存在",
       "pass": true,
-      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 165942_20261212_165943.csv"
+      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 192158_20261212_192158.csv"
     },
     {
       "name": "导出：文件名无非法字符",
       "pass": true,
-      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 165942_20261212_165943.csv"
+      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 192158_20261212_192158.csv"
     },
     {
       "name": "导出：CRLF 行尾",
@@ -130,7 +130,7 @@
     {
       "name": "CSV：考试名称特殊字符正确回读",
       "pass": true,
-      "detail": "expected=DAY3-C 导出验收,\"特殊\"考试 165942, actual=DAY3-C 导出验收,\"特殊\"考试 165942"
+      "detail": "expected=DAY3-C 导出验收,\"特殊\"考试 192158, actual=DAY3-C 导出验收,\"特殊\"考试 192158"
     },
     {
       "name": "CSV：试卷总分 100",
@@ -235,7 +235,7 @@
     {
       "name": "数据清理：测试考试、记录与临时账号已删除",
       "pass": true,
-      "detail": "exam=36,37"
+      "detail": "exam=80,81"
     }
   ],
   "passed": 43,

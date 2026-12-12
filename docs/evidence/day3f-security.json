@@ -1,0 +1,119 @@
+{
+  "runAt": "2026-12-12 19:20:39",
+  "teacher2": "d3fsec192034t2",
+  "newExamId": 72,
+  "checks": [
+    {
+      "name": "学生不能查看他人成绩",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "学生不能查看他人答题详情",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "修改 recordId 不能越权查看他人详情",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "学生成绩接口不信任前端 studentId",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "修改 studentId 仍不能读取他人未开放详情",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "学生历史接口不信任前端 studentId（student02）",
+      "passed": true,
+      "evidence": "records=10 foreign=0"
+    },
+    {
+      "name": "学生历史接口不信任前端 studentId（student01）",
+      "passed": true,
+      "evidence": "records=10"
+    },
+    {
+      "name": "进行中恢复答题不泄漏标准答案/解析",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "进行中记录不能获取标准答案/详情",
+      "passed": true,
+      "evidence": "HTTP 409 leak=False"
+    },
+    {
+      "name": "进行中成绩接口拒绝访问且不泄漏判题信息",
+      "passed": true,
+      "evidence": "HTTP 409 leak=False"
+    },
+    {
+      "name": "已交卷未阅卷不能获取详情",
+      "passed": true,
+      "evidence": "HTTP 409"
+    },
+    {
+      "name": "本人且成绩开放可查看详情",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "匿名访问详情 401",
+      "passed": true,
+      "evidence": "HTTP 401"
+    },
+    {
+      "name": "教师调用学生详情 403",
+      "passed": true,
+      "evidence": "HTTP 403"
+    },
+    {
+      "name": "其他教师不能查看成绩列表",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "其他教师不能导出 CSV",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "其他教师不能查看统计",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "其他教师不能查看单条成绩详情",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "考试所有者可查看成绩列表",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "考试所有者可导出 CSV",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "学生不能访问教师成绩接口",
+      "passed": true,
+      "evidence": "HTTP 403"
+    },
+    {
+      "name": "授权响应不泄漏密码/令牌/密钥",
+      "passed": true,
+      "evidence": "敏感字段扫描 0 命中"
+    }
+  ],
+  "passed": 22,
+  "total": 22
+}

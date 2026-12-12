@@ -1,9 +1,9 @@
 {
-  "runAt": "2026-12-11 22:50:41",
-  "finishedAt": "2026-12-11 22:50:43",
+  "runAt": "2026-12-12 19:21:44",
+  "finishedAt": "2026-12-12 19:21:48",
   "base": "http://127.0.0.1:8080",
-  "examId": 21,
-  "recordId": 21,
+  "examId": 74,
+  "recordId": 639,
   "total": 30,
   "passed": 30,
   "failed": 0,
@@ -51,7 +51,7 @@
     {
       "name": "教师创建考试",
       "passed": true,
-      "evidence": "HTTP 200 examId=21 status=DRAFT"
+      "evidence": "HTTP 200 examId=74 status=DRAFT"
     },
     {
       "name": "教师发布考试",
@@ -76,12 +76,12 @@
     {
       "name": "开始考试生成答卷且不泄漏答案",
       "passed": true,
-      "evidence": "recordId=21 remaining=1800s"
+      "evidence": "recordId=639 remaining=1800s"
     },
     {
       "name": "重复开始返回同一答卷",
       "passed": true,
-      "evidence": "recordId=21"
+      "evidence": "recordId=639"
     },
     {
       "name": "保存四道题答案",
@@ -111,7 +111,7 @@
     {
       "name": "重复交卷幂等（成绩与交卷时间不变）",
       "passed": true,
-      "evidence": "score=45 first=2026-12-11 22:50:43 second=2026-12-11 22:50:43"
+      "evidence": "score=45 first=2026-12-12 19:21:46 second=2026-12-12 19:21:46"
     },
     {
       "name": "交卷后禁止修改答案",

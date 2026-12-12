@@ -1,0 +1,144 @@
+{
+  "runAt": "2026-12-12 19:19:19",
+  "finishedAt": "2026-12-12 19:19:24",
+  "examId": 70,
+  "title": " =SUM(1,1) D3F CSV 批量 191918",
+  "prefix": "d3f191918csv",
+  "exportStatus": 200,
+  "csvBytes": 59173,
+  "csvRows": 505,
+  "uniqueStudents": 505,
+  "dangerousNames": [
+    "=SUM(1,1)",
+    "+SUM(1,1)",
+    "-1+2",
+    "@SUM(1,1)",
+    " =SUM(1,1)",
+    "\t=SUM(1,1)",
+    "\n=SUM(1,1)"
+  ],
+  "titleCell": "'=SUM(1,1) D3F CSV 批量 191918",
+  "firstRow": {
+    "考试名称": "'=SUM(1,1) D3F CSV 批量 191918",
+    "学生姓名": "'=SUM(1,1)",
+    "学生成绩": "45",
+    "试卷总分": "45",
+    "正确题数": "4",
+    "错误题数": "0",
+    "未答题数": "0",
+    "考试状态": "已交卷",
+    "开始时间": "2026-12-12 10:00:01",
+    "交卷时间": "2026-12-12 10:00:01"
+  },
+  "lastRow": {
+    "考试名称": "'=SUM(1,1) D3F CSV 批量 191918",
+    "学生姓名": "CSV批量同学498",
+    "学生成绩": "45",
+    "试卷总分": "45",
+    "正确题数": "4",
+    "错误题数": "0",
+    "未答题数": "0",
+    "考试状态": "已交卷",
+    "开始时间": "2026-12-12 10:08:25",
+    "交卷时间": "2026-12-12 10:08:25"
+  },
+  "checks": [
+    {
+      "name": "数据夹具：505 条考试记录且学生唯一",
+      "passed": true,
+      "evidence": "db=505\t505"
+    },
+    {
+      "name": "导出接口 HTTP 200",
+      "passed": true,
+      "evidence": "HTTP 200"
+    },
+    {
+      "name": "CSV 保留 UTF-8 BOM",
+      "passed": true,
+      "evidence": "bytes=59173 bom=True"
+    },
+    {
+      "name": "CSV 共 505 行数据",
+      "passed": true,
+      "evidence": "rows=505"
+    },
+    {
+      "name": "CSV 数据行无重复学生",
+      "passed": true,
+      "evidence": "unique=505"
+    },
+    {
+      "name": "CSV 表头字段完整",
+      "passed": true,
+      "evidence": "header=考试名称|学生姓名|学生成绩|试卷总分|正确题数|错误题数|未答题数|考试状态|开始时间|交卷时间"
+    },
+    {
+      "name": "CSV 可信成绩 45 未被转义",
+      "passed": true,
+      "evidence": "score=45"
+    },
+    {
+      "name": "CSV 可信试卷总分 45 未被转义",
+      "passed": true,
+      "evidence": "paperTotal=45"
+    },
+    {
+      "name": "公式注入防护：=SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护：+SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护：-1+2",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护：@SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护： =SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护：\\t=SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "公式注入防护：\\n=SUM(1,1)",
+      "passed": true,
+      "evidence": "escapedHits=1"
+    },
+    {
+      "name": "考试标题中的公式前缀已转义",
+      "passed": true,
+      "evidence": "titleCell='=SUM(1,1) D3F CSV 批量 191918 storedTitle==SUM(1,1) D3F CSV 批量 191918"
+    },
+    {
+      "name": "CSV 排序与 500+ 分批读取顺序一致",
+      "passed": true,
+      "evidence": "first='=SUM(1,1) last=CSV批量同学498"
+    },
+    {
+      "name": "CSV 无遗漏行",
+      "passed": true,
+      "evidence": "missing=0"
+    },
+    {
+      "name": "CSV 无多余行",
+      "passed": true,
+      "evidence": "extra=0"
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

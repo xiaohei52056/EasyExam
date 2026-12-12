@@ -6,7 +6,17 @@
 - `easyexam-web`：Vue 3 + Vite 教师管理端
 - `easyexam-miniprogram`：微信原生小程序学生端
 
-当前进度：**Day 3-D 学生历史答题详情完成（等待负责人验收）**。Day 1 教师端闭环为 **PASS**；Day 2 学生端后端与真实小程序闭环为 **PASS**；Day 3-A/B/C 已完成；Day 3-D 新增学生本人已开放成绩的逐题答题详情。Stage 0 按负责人决定保持 **PARTIAL**。
+当前进度：**Day 3-F 最终修复与交付收口完成（等待负责人验收）**。Day 2 核心回归 **30/30**；D3-A 46/46、D3-B 57/57、D3-C 43/43 + 页面下载 21/21、D3-D 98/98；后端单测 44/44。重复交卷已严格幂等，交卷时间统一为秒级；CSV 前导空白公式注入已修复并通过 505 行真实导出。Stage 0 按负责人决定保持 **PARTIAL**。
+
+Day 3-F 证据与报告：
+
+- `docs/DAY_3_F_PRE_AUDIT.md`
+- `docs/DAY_3_F_IDEMPOTENCY_FIX_REPORT.md`
+- `docs/DAY_3_F_FULL_REGRESSION_REPORT.md`
+- `docs/DAY_3_F_SECURITY_ACCEPTANCE_REPORT.md`
+- `docs/DAY_3_F_RUNTIME_ACCEPTANCE_REPORT.md`
+- `docs/DAY_3_FINAL_ACCEPTANCE_REPORT.md`
+- `docs/KNOWN_ISSUES.md`、`docs/TEST_GUIDE.md`
 
 ## 1. 技术栈与版本
 

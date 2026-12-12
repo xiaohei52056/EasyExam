@@ -1,7 +1,7 @@
 {
-  "recordId": 92,
-  "examId": 54,
-  "examTitle": "DAY3-D 历史答题详情验收 184538",
+  "recordId": 658,
+  "examId": 82,
+  "examTitle": "DAY3-D 历史答题详情验收 192202",
   "studentName": "李同学",
   "totalScore": 100.0,
   "earnedScore": 80.0,
@@ -9,7 +9,7 @@
   "wrongCount": 1,
   "unansweredCount": 0,
   "questionCount": 5,
-  "submitTime": "2026-12-12 18:45:40",
+  "submitTime": "2026-12-12 19:22:03",
   "reviewStatus": "COMPLETED",
   "questions": [
     {
