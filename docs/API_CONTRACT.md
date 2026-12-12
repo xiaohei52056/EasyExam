@@ -1,4 +1,4 @@
-# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3 / Day 3-A / Day 3-B）
+# 考易通 EasyExam - API 约定（Stage 0 / Day 1 / Day 2 v0.3 / Day 3-A / Day 3-B / Day 3-C v0.6）
 
 ## 1. 基础约定
 
@@ -665,3 +665,82 @@
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-12 | v0.5 | Day 3-B：新增教师统计接口 `GET /api/exams/{examId}/statistics`；数据库无变更 |
+
+## 14. 教师成绩 CSV 导出（Day 3-C）
+
+### 14.1 接口
+
+`GET /api/exams/{examId}/records/export`
+
+- 权限：`TEACHER`，且 `exam.publisher_id` 必须等于当前登录教师。
+- 不接收 `page`、`size`；始终导出当前筛选/排序下的全部匹配记录。
+- 请求参数与 12.1 成绩列表一致，只少分页参数：
+
+| 参数 | 位置 | 必填 | 默认 | 说明 |
+|---|---|---|---|---|
+| `examId` | path | 是 | — | 考试 ID，必须属于当前教师 |
+| `keyword` | query | 否 | — | 学生姓名/用户名模糊匹配，最多 50 字 |
+| `status` | query | 否 | 全部 | `IN_PROGRESS` / `SUBMITTED` / `TIMEOUT_SUBMITTED` |
+| `minScore` | query | 否 | — | 总分下限，不得为负 |
+| `maxScore` | query | 否 | — | 总分上限，不得为负且不得小于 `minScore` |
+| `sortBy` | query | 否 | `submitTime` | `score` / `startTime` / `submitTime` |
+| `order` | query | 否 | `desc` | `asc` / `desc` |
+
+### 14.2 响应
+
+成功时不是 JSON，而是 CSV 文件：
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/csv;charset=UTF-8
+Content-Disposition: attachment; filename="exam-scores-20261212.csv"; filename*=UTF-8''%E8%80%83%E8%AF%95%E6%88%90%E7%BB%A9_...csv
+X-Content-Type-Options: nosniff
+```
+
+CSV 规范：
+
+- UTF-8 + BOM（`EF BB BF`）。
+- CRLF 行尾。
+- RFC 4180 转义：逗号、双引号、CR、LF 加引号；内部双引号双写。
+- 文本字段首字符为 `=`、`+`、`-`、`@`、`\t`、`\r` 时前置单引号，防公式注入。
+- 文件名 `考试成绩_<清理后的考试名>_yyyyMMdd_HHmmss.csv`；Windows 非法字符替换为 `_`。
+
+固定表头：
+
+```text
+考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间
+```
+
+字段规则：
+
+- 学生成绩：`IN_PROGRESS` 为空；已交卷/超时交卷为实际总分。
+- 考试状态：`SUBMITTED` → 已交卷，`TIMEOUT_SUBMITTED` → 超时交卷，`IN_PROGRESS` → 进行中。
+- 时间：`yyyy-MM-dd HH:mm:ss`，空值输出空。
+- 试卷总分：优先考试记录 `paper_snapshot`，为空回退 `exam.paper_snapshot`。
+- 无匹配记录：仍返回 200、BOM、表头和 0 数据行。
+
+CSV **不包含**标准答案、解析、题干、选项、学生逐题作答、快照原文、密码、JWT、手机号或邮箱。
+
+### 14.3 示例
+
+```csv
+考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间
+DAY3-B 统计验收考试A 155315,李同学,100,100,5,0,0,已交卷,2026-12-12 15:53:16,2026-12-12 15:53:17
+```
+
+> 真实文件带 BOM；上例不显示 BOM。完整规范见 `docs/DAY_3_C_CSV_FORMAT_SPEC.md`。
+
+### 14.4 错误
+
+| HTTP | 场景 |
+|---|---|
+| 400 | 非法 `status` / `sortBy`、分数为负、`minScore > maxScore`、关键字超 50 字 |
+| 401 | 未登录或 Token 失效 |
+| 403 | 学生访问 |
+| 404 | 考试不存在、不属于当前教师 |
+
+### 14.5 变更记录（Day 3-C）
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-12 | v0.6 | Day 3-C：新增教师成绩 CSV 导出接口 `GET /api/exams/{examId}/records/export`；数据库无变更；未引入 POI |

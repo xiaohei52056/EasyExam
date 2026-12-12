@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 3-B：教师成绩页面 ECharts 统计**
+**Day 3-C：教师成绩 CSV 导出**
 
-状态：**PASS（等待负责人验收；D3-C/D 未开工）**
+状态：**PASS（D3-C 功能 43/43 + UI 21/21；Day 2 回归 29/30 为既有时间精度风险）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计（`462c109`）。Day 3-A 完成教师成绩列表/详情与成绩页（`914cba5`、文档 `0735389`）。Day 3-B 新增 `GET /api/exams/{examId}/statistics`、统计计算器、成绩页概览与两张 ECharts 图，完成 57 项 HTTP、28 项 UI 断言、32 项单测、46 项 Day 3-A 回归、30 项 Day 2 复跑，代码与证据提交 `057def6`。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计（`462c109`）。Day 3-A 完成教师成绩列表/详情与成绩页（`914cba5`、文档 `0735389`）。Day 3-B 新增统计接口、成绩页概览与两张 ECharts 图，代码与证据 `057def6`。Day 3-C 新增成绩 CSV 导出：后端流式写出、UTF-8 BOM、RFC 4180、公式注入防护、中文文件名、与列表一致的筛选/排序，前端真实下载与错误处理；43 项 HTTP/文件验收、21 项 UI/下载断言、36 项单测、46 项 Day 3-A 回归、57 项 Day 3-B 回归，代码/证据提交 `6b525e3`。Day 2 回归两次均为 29/30，失败项是既有重复交卷时间精度问题，详见 Day 3-C 章节。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
 
 ## 已完成
 
@@ -359,6 +359,33 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭
 - [ ] 既有风险：Day 2 首次回归 29/30，重复交卷 `submitTime` 因 MySQL DATETIME 秒级四舍五入偶发 +1 秒；分数不变，复跑 30/30；按要求未改学生核心流程
 - [ ] D3-C CSV 导出、D3-D 学生历史答题详情：按任务书停止，未开工
 
+### Day 3-C 教师成绩 CSV 导出（2026-12-12 16:15–17:10）
+
+状态：**PASS（D3-C 功能 43/43 + UI 21/21；Day 2 回归 29/30 为既有时间精度风险）**
+
+- [x] 后端新增 `GradeCsvExportService`：归属校验、复用 `buildRecordQuery`、500 条分批、`searchCount=false`
+- [x] 后端新增 `GradeCsvWriter`：UTF-8 BOM、固定表头、CRLF、RFC 4180、公式注入前缀、中文文件名清理
+- [x] `GradeController` 新增 `GET /api/exams/{examId}/records/export`，不接收 page/size
+- [x] `GradeService` 抽取 `buildRecordQuery`，列表与导出共用筛选/排序/参数校验；列表语义未变
+- [x] 试卷总分优先 `exam_record.paper_snapshot`，空则回退 `exam.paper_snapshot`；按快照缓存，不重复解析
+- [x] 导出不读 `answer_record`、不重新阅卷、不修改任何成绩；进行中成绩为空、超时状态正确
+- [x] 前端 `exportExamRecords` + Axios Blob 响应/错误体解析 + 成绩页“导出 CSV”按钮
+- [x] 真实浏览器下载中文文件名 CSV，成功 toast、失败提示、按钮 loading/恢复、筛选后仍可用
+- [x] HTTP/文件：`scripts/verify-day3c.ps1` 43/43 PASS（`docs/evidence/day3c-http.json`）
+- [x] UI/下载：`scripts/capture-day3c.js` 21 项断言全 true（`docs/evidence/day3c-ui.json`）
+- [x] 真实下载：243 bytes、BOM、表头、李同学 100、中文文件名；固定副本 `day3c-ui-download.csv`
+- [x] 单测：36/36 PASS（新增 4 项 CSV 写出器测试）；后端编译、前端构建 PASS
+- [x] Day 3-A 回归：46/46 PASS（`day3c-day3a-regression.json`）
+- [x] Day 3-B 回归：57/57 PASS（`day3c-day3b-regression.json`）
+- [x] Day 2 回归：两次均 29/30，失败项为重复交卷时间 +1 秒；score=45 不变，未重复阅卷（`day3c-day2-regression-run1/run2.json`）
+- [x] 数据库：D3-C 测试 exam 36/37、临时账号已清理；当前总计 38 考试/41 记录/186 答题，含回归夹具
+- [x] 截图：正常页、筛选页、错误页共 3 张（`docs/evidence/day3c-export-*.png`）
+- [x] 文档：`DAY_3_C_IMPLEMENTATION_REPORT.md`、`DAY_3_C_CSV_FORMAT_SPEC.md`、`DAY_3_C_SECURITY_TEST_REPORT.md`、`DAY_3_C_RUNTIME_ACCEPTANCE_REPORT.md`
+- [x] 代码、测试、脚本、证据提交：`6b525e3`
+- [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
+- [ ] 既有风险：Day 2 回归 29/30，根因是首次交卷 `LocalDateTime` 纳秒被 JSON 截断、MySQL `DATETIME(0)` 四舍五入到下一秒；按 D3-C 边界未改学生核心流程，需后续单独决策
+- [ ] D3-D 学生历史答题详情：未获授权，未开工
+
 ## 下一步
 
-Day 3-B 已完成并 PASS，停止等待负责人验收。验收通过后再进入 D3-C（成绩 CSV 导出：UTF-8 BOM、不安装 POI、导出字段与页面查询一致）；未经确认不提前开发 D3-D。
+Day 3-C 已完成并 PASS（Day 2 回归 29/30 已如实记录），停止等待负责人验收。未经确认不进入 D3-D，不修改学生核心流程，不引入 Excel/POI。
