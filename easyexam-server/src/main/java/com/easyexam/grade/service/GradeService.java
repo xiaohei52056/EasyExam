@@ -24,6 +24,7 @@ import com.easyexam.exam.mapper.ExamMapper;
 import com.easyexam.grade.dto.ExamRecordDetail;
 import com.easyexam.grade.dto.ExamRecordQuestion;
 import com.easyexam.grade.dto.ExamRecordView;
+import com.easyexam.grade.dto.ExamStatistics;
 import com.easyexam.security.SecurityUtils;
 import com.easyexam.student.entity.AnswerRecord;
 import com.easyexam.student.entity.ExamRecord;
@@ -53,14 +54,17 @@ public class GradeService {
     private final AnswerRecordMapper answerRecordMapper;
     private final SysUserMapper sysUserMapper;
     private final ObjectMapper objectMapper;
+    private final GradeStatisticsCalculator statisticsCalculator;
 
     public GradeService(ExamMapper examMapper, ExamRecordMapper examRecordMapper,
-            AnswerRecordMapper answerRecordMapper, SysUserMapper sysUserMapper, ObjectMapper objectMapper) {
+            AnswerRecordMapper answerRecordMapper, SysUserMapper sysUserMapper, ObjectMapper objectMapper,
+            GradeStatisticsCalculator statisticsCalculator) {
         this.examMapper = examMapper;
         this.examRecordMapper = examRecordMapper;
         this.answerRecordMapper = answerRecordMapper;
         this.sysUserMapper = sysUserMapper;
         this.objectMapper = objectMapper;
+        this.statisticsCalculator = statisticsCalculator;
     }
 
     /**
@@ -163,6 +167,30 @@ public class GradeService {
                 record.getUnansweredCount(),
                 record.getQuestionCount(),
                 questions);
+    }
+
+    /**
+     * 教师查看本人发布考试的统计。使用考试快照与现有阅卷结果聚合，不重新阅卷。
+     */
+    @Transactional(readOnly = true)
+    public ExamStatistics statistics(Long examId) {
+        Exam exam = requireOwnedExam(examId);
+        List<ExamRecord> records = examRecordMapper.selectList(Wrappers.<ExamRecord>lambdaQuery()
+                .eq(ExamRecord::getExamId, examId)
+                .orderByAsc(ExamRecord::getId));
+        List<PaperSnapshotItem> snapshot = parseSnapshot(exam.getPaperSnapshot());
+        if (snapshot.isEmpty()) {
+            snapshot = records.stream()
+                    .map(record -> parseSnapshot(record.getPaperSnapshot()))
+                    .filter(items -> !items.isEmpty())
+                    .findFirst()
+                    .orElse(List.of());
+        }
+        List<AnswerRecord> answers = records.isEmpty() ? List.of()
+                : answerRecordMapper.selectList(Wrappers.<AnswerRecord>lambdaQuery()
+                        .in(AnswerRecord::getExamRecordId,
+                                records.stream().map(ExamRecord::getId).toList()));
+        return statisticsCalculator.calculate(exam.getId(), exam.getTitle(), snapshot, records, answers);
     }
 
     private Exam requireOwnedExam(Long examId) {

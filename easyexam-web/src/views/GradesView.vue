@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import * as examApi from '../api/exams'
 import * as gradeApi from '../api/grades'
+import GradeStatisticsPanel from '../components/GradeStatisticsPanel.vue'
 
 const route = useRoute()
 
@@ -129,6 +130,11 @@ async function loadRecords() {
   }
 }
 
+function handleExamChange() {
+  query.page = 1
+  loadRecords()
+}
+
 function search() {
   query.page = 1
   loadRecords()
@@ -185,23 +191,33 @@ onMounted(async () => {
   <div class="page-heading">
     <div>
       <h1>成绩管理</h1>
-      <p>按考试查看学生成绩，支持姓名、分数区间、交卷状态筛选与成绩排序。</p>
+      <p>按考试查看学生成绩与统计，支持姓名、分数区间、交卷状态筛选与成绩排序。</p>
     </div>
     <el-tag type="info" effect="plain">共 {{ total }} 条记录</el-tag>
   </div>
 
+  <el-card class="page-card stats-card" shadow="never">
+    <div class="stats-toolbar">
+      <div>
+        <h2 class="section-title">考试统计</h2>
+        <p class="section-subtitle">按考试汇总真实阅卷结果，统计口径以试卷总分为基准。</p>
+      </div>
+      <el-select
+        v-model="query.examId"
+        placeholder="选择考试"
+        filterable
+        class="exam-select"
+        @change="handleExamChange"
+      >
+        <el-option v-for="exam in exams" :key="exam.id" :label="examOptionLabel(exam)" :value="exam.id" />
+      </el-select>
+    </div>
+    <GradeStatisticsPanel :exam-id="query.examId" />
+  </el-card>
+
   <el-card class="page-card" shadow="never">
     <div class="toolbar">
       <div class="toolbar-left grade-toolbar">
-        <el-select
-          v-model="query.examId"
-          placeholder="选择考试"
-          filterable
-          class="exam-select"
-          @change="search"
-        >
-          <el-option v-for="exam in exams" :key="exam.id" :label="examOptionLabel(exam)" :value="exam.id" />
-        </el-select>
         <el-input
           v-model="query.keyword"
           placeholder="学生姓名 / 用户名"
@@ -375,6 +391,30 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.stats-card {
+  margin-bottom: 18px;
+}
+
+.stats-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 17px;
+}
+
+.section-subtitle {
+  margin: 5px 0 0;
+  color: #667085;
+  font-size: 12px;
+}
+
 .grade-toolbar {
   flex-wrap: wrap;
   gap: 8px;
@@ -452,5 +492,16 @@ onMounted(async () => {
 .analysis-line {
   margin-top: 10px;
   color: #667085;
+}
+
+@media (max-width: 720px) {
+  .stats-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exam-select {
+    width: 100%;
+  }
 }
 </style>

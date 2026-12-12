@@ -1,0 +1,305 @@
+{
+  "generatedAt": "2026-12-12 15:53:18",
+  "baseUrl": "http://127.0.0.1:8080",
+  "fixtures": {
+    "examA": 25,
+    "examB": 26,
+    "examC": 27,
+    "recordA1": 26,
+    "recordA2": 27,
+    "recordB": 28,
+    "examTitleA": "DAY3-B 统计验收考试A 155315"
+  },
+  "summary": {
+    "pass": 57,
+    "fail": 0,
+    "total": 57
+  },
+  "results": [
+    {
+      "name": "登录：教师/学生账号可用",
+      "pass": true,
+      "detail": "teacher01/student01/student02 均取得 JWT"
+    },
+    {
+      "name": "创建并发布 A/B/C 三场考试",
+      "pass": true,
+      "detail": "A=25, B=26, C=27"
+    },
+    {
+      "name": "考试A：两名学生开局",
+      "pass": true,
+      "detail": "record1=26, record2=27"
+    },
+    {
+      "name": "考试A：student01 得分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "考试A：student02 得分 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "考试A：student02 未答 1 题",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "考试B：student02 开局未交卷",
+      "pass": true,
+      "detail": "record=28"
+    },
+    {
+      "name": "统计A：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "统计A：试卷总分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "统计A：参考人数 2",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "统计A：已交卷 2",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "统计A：未交卷 0",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "统计A：平均分 80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "统计A：最高分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "统计A：最低分 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "统计A：及格线 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "统计A：优秀线 85",
+      "pass": true,
+      "detail": "expected=85, actual=85"
+    },
+    {
+      "name": "统计A：及格率 100%（60 分恰好及格）",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "统计A：优秀率 50%",
+      "pass": true,
+      "detail": "expected=50, actual=50"
+    },
+    {
+      "name": "统计A：五个分数段",
+      "pass": true,
+      "detail": "expected=0-59%,60-69%,70-79%,80-89%,90-100%, actual=0-59%,60-69%,70-79%,80-89%,90-100%"
+    },
+    {
+      "name": "统计A：分数段人数 0,1,0,0,1",
+      "pass": true,
+      "detail": "expected=0,1,0,0,1, actual=0,1,0,0,1"
+    },
+    {
+      "name": "统计A：题目数 5",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "统计A：第1题答题2人正确2人",
+      "pass": true,
+      "detail": "expected=2/2, actual=2/2"
+    },
+    {
+      "name": "统计A：第1题正确率 100%",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "统计A：第3题多选答题2人正确1人",
+      "pass": true,
+      "detail": "expected=2/1, actual=2/1"
+    },
+    {
+      "name": "统计A：第3题多选正确率 50%",
+      "pass": true,
+      "detail": "expected=50, actual=50"
+    },
+    {
+      "name": "统计A：第5题未答不计入分母",
+      "pass": true,
+      "detail": "expected=1/1, actual=1/1"
+    },
+    {
+      "name": "统计A：第5题正确率 100%",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "统计A：不含标准答案/解析/学生答案字段",
+      "pass": true,
+      "detail": "字段扫描 0 命中"
+    },
+    {
+      "name": "统计A：无 NaN/Infinity",
+      "pass": true,
+      "detail": "数值序列化正常"
+    },
+    {
+      "name": "统计B：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "统计B：参考人数 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "统计B：已交卷 0",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "统计B：未交卷 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "统计B：平均分 null",
+      "pass": true,
+      "detail": "avgScore="
+    },
+    {
+      "name": "统计B：及格率 null",
+      "pass": true,
+      "detail": "passRate="
+    },
+    {
+      "name": "统计B：五个分数段全 0",
+      "pass": true,
+      "detail": "expected=0,0,0,0,0, actual=0,0,0,0,0"
+    },
+    {
+      "name": "统计B：无 NaN/Infinity",
+      "pass": true,
+      "detail": "数值序列化正常"
+    },
+    {
+      "name": "统计C：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "统计C：记录数 0",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "统计C：平均分 null",
+      "pass": true,
+      "detail": "avgScore="
+    },
+    {
+      "name": "统计C：最高/最低分 null",
+      "pass": true,
+      "detail": "max=, min="
+    },
+    {
+      "name": "统计C：及格率/优秀率 null",
+      "pass": true,
+      "detail": "passRate=, excellentRate="
+    },
+    {
+      "name": "统计C：五个分数段全 0",
+      "pass": true,
+      "detail": "expected=0,0,0,0,0, actual=0,0,0,0,0"
+    },
+    {
+      "name": "统计C：题目正确率均为 null",
+      "pass": true,
+      "detail": "questionCount=5"
+    },
+    {
+      "name": "统计C：无 NaN/Infinity",
+      "pass": true,
+      "detail": "数值序列化正常"
+    },
+    {
+      "name": "权限：未登录 401",
+      "pass": true,
+      "detail": "expected=401, actual=401"
+    },
+    {
+      "name": "权限：学生访问 403",
+      "pass": true,
+      "detail": "expected=403, actual=403"
+    },
+    {
+      "name": "权限：不存在考试 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：其他教师 404（修改 examId 无法越权）",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "数据库：考试A记录数 2",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "数据库：考试A已交卷 2",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "数据库：考试A平均分 80",
+      "pass": true,
+      "detail": "expected=80, actual=80.00"
+    },
+    {
+      "name": "数据库：考试A最高分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100.00"
+    },
+    {
+      "name": "数据库：考试A最低分 60",
+      "pass": true,
+      "detail": "expected=60, actual=60.00"
+    },
+    {
+      "name": "数据库：第3题答题2人",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "数据库：第3题正确1人",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    }
+  ]
+}

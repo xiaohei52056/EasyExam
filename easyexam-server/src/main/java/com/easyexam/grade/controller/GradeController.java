@@ -12,6 +12,7 @@ import com.easyexam.common.ApiResponse;
 import com.easyexam.common.PageResult;
 import com.easyexam.grade.dto.ExamRecordDetail;
 import com.easyexam.grade.dto.ExamRecordView;
+import com.easyexam.grade.dto.ExamStatistics;
 import com.easyexam.grade.service.GradeService;
 
 /**
@@ -44,5 +45,10 @@ public class GradeController {
     @GetMapping("/records/{recordId}")
     public ApiResponse<ExamRecordDetail> detail(@PathVariable Long examId, @PathVariable Long recordId) {
         return ApiResponse.ok(gradeService.detail(examId, recordId));
+    }
+
+    @GetMapping("/statistics")
+    public ApiResponse<ExamStatistics> statistics(@PathVariable Long examId) {
+        return ApiResponse.ok(gradeService.statistics(examId));
     }
 }

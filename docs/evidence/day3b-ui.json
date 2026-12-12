@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-12-12T07:57:45.196Z",
+  "baseWeb": "http://127.0.0.1:5173",
+  "examA": 25,
+  "examB": 26,
+  "examC": 27,
+  "chartState": {
+    "count": 2,
+    "widths": [
+      1138,
+      1138
+    ],
+    "heights": [
+      320,
+      320
+    ],
+    "dataLengths": [
+      20102,
+      26882
+    ]
+  },
+  "resizeChecks": {
+    "keepsTwoCharts": true,
+    "canvasWidthChanged": true
+  },
+  "checks": {
+    "hasPageTitle": true,
+    "hasStatisticsTitle": true,
+    "hasReferenceCount": true,
+    "hasSubmitted": true,
+    "hasUnsubmitted": true,
+    "hasAverage": true,
+    "hasPassRate": true,
+    "hasExcellentRate": true,
+    "hasDistribution": true,
+    "hasQuestionAccuracy": true,
+    "hasAverage80": true,
+    "hasExcellent50": true,
+    "hasStudent1": true,
+    "hasStudent2": true,
+    "hasTwoCharts": true,
+    "chartsHavePixels": true
+  },
+  "examBChecks": {
+    "hasOneUnsubmitted": true,
+    "hasNoDistributionData": true,
+    "hasNoQuestionData": true
+  },
+  "examCChecks": {
+    "hasEmptyDistribution": true,
+    "hasEmptyQuestions": true,
+    "noNaN": true
+  },
+  "errorChecks": {
+    "errorShown": true,
+    "listStillWorks": true
+  },
+  "revisitChecks": {
+    "statisticsReloaded": true,
+    "noDuplicateCharts": true
+  },
+  "screenshots": [
+    "docs/evidence/day3b-statistics.png",
+    "docs/evidence/day3b-statistics-inprogress.png",
+    "docs/evidence/day3b-statistics-empty.png",
+    "docs/evidence/day3b-statistics-error.png"
+  ]
+}

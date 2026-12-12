@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-12-12 15:55:40",
+  "baseUrl": "http://127.0.0.1:8080",
+  "fixtures": {
+    "examA": 28,
+    "examTitleA": "DAY3-A 成绩验收考试A 155536",
+    "examB": 29,
+    "examTitleB": "DAY3-A 成绩验收考试B 155536",
+    "recordA1": 29,
+    "recordA2": 30,
+    "recordB": 31,
+    "timeoutExam": 19
+  },
+  "summary": {
+    "pass": 46,
+    "fail": 0,
+    "total": 46
+  },
+  "results": [
+    {
+      "name": "登录：教师/学生账号可用",
+      "pass": true,
+      "detail": "teacher01/student01/student02 均取得 JWT"
+    },
+    {
+      "name": "创建考试A",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "发布考试A",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "考试A：两名学生开局",
+      "pass": true,
+      "detail": "record1=29, record2=30"
+    },
+    {
+      "name": "考试A：student01 交卷得分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "考试A：student02 交卷得分 80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "创建考试B",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "发布考试B",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "考试B：student02 开局未交卷",
+      "pass": true,
+      "detail": "record=31"
+    },
+    {
+      "name": "成绩列表：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "成绩列表：考试A共2条",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "成绩列表：返回2行",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "成绩列表：包含学生姓名与用户名",
+      "pass": true,
+      "detail": "studentName=王同学, username=student02"
+    },
+    {
+      "name": "成绩列表：不返回题目/标准答案字段",
+      "pass": true,
+      "detail": "列表响应无 correctAnswer/analysis"
+    },
+    {
+      "name": "姓名筛选：李 -> 1条",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "姓名筛选：命中 student01",
+      "pass": true,
+      "detail": "expected=student01, actual=student01"
+    },
+    {
+      "name": "状态筛选：SUBMITTED -> 2条",
+      "pass": true,
+      "detail": "expected=2, actual=2"
+    },
+    {
+      "name": "分数筛选：90-100 -> 1条",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "分数筛选：命中100分",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "成绩升序：首行80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "成绩降序：首行100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "分页：size=1 第1页1行",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "分页：size=1 第2页1行",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "分页：两页记录不同",
+      "pass": true,
+      "detail": "p1=30, p2=29"
+    },
+    {
+      "name": "成绩详情：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "成绩详情：逐题数=5",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "成绩详情：总分100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "成绩详情：满分100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "成绩详情：包含正确答案与解析字段",
+      "pass": true,
+      "detail": "correctAnswer=B"
+    },
+    {
+      "name": "成绩详情：student02 总分80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "成绩详情：student02 答错1题",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "未交卷：列表状态 IN_PROGRESS",
+      "pass": true,
+      "detail": "expected=IN_PROGRESS, actual=IN_PROGRESS"
+    },
+    {
+      "name": "未交卷：详情 isCorrect 为 null",
+      "pass": true,
+      "detail": "isCorrect="
+    },
+    {
+      "name": "未交卷：详情 score 为 null",
+      "pass": true,
+      "detail": "score="
+    },
+    {
+      "name": "超时交卷：状态 TIMEOUT_SUBMITTED",
+      "pass": true,
+      "detail": "expected=TIMEOUT_SUBMITTED, actual=TIMEOUT_SUBMITTED"
+    },
+    {
+      "name": "超时交卷：成绩45",
+      "pass": true,
+      "detail": "expected=45, actual=45"
+    },
+    {
+      "name": "超时交卷：详情有交卷时间",
+      "pass": true,
+      "detail": "submitTime=2026-12-11 22:48:47"
+    },
+    {
+      "name": "权限：未登录 401",
+      "pass": true,
+      "detail": "expected=401, actual=401"
+    },
+    {
+      "name": "权限：学生访问 403",
+      "pass": true,
+      "detail": "expected=403, actual=403"
+    },
+    {
+      "name": "权限：其他教师访问 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：不存在考试 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：记录不属于该考试 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：他人考试详情 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "参数：非法状态 400",
+      "pass": true,
+      "detail": "expected=400, actual=400"
+    },
+    {
+      "name": "参数：分数区间倒置 400",
+      "pass": true,
+      "detail": "expected=400, actual=400"
+    },
+    {
+      "name": "参数：非法排序字段 400",
+      "pass": true,
+      "detail": "expected=400, actual=400"
+    }
+  ]
+}

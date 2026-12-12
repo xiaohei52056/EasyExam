@@ -7,3 +7,7 @@ export function listExamRecords(examId, params) {
 export function getExamRecord(examId, recordId) {
   return http.get(`/exams/${examId}/records/${recordId}`)
 }
+
+export function getExamStatistics(examId) {
+  return http.get(`/exams/${examId}/statistics`)
+}
