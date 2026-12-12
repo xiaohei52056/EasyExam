@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-12T07:41:27.655Z",
+  "baseWeb": "http://127.0.0.1:5173",
+  "examA": 22,
+  "checks": {
+    "hasTitle": true,
+    "hasStudent1": true,
+    "hasStudent2": true,
+    "hasScore100": true,
+    "hasScore80": true
+  },
+  "detailChecks": {
+    "dialogOpened": true,
+    "hasDetailTitle": true,
+    "hasQuestionDetail": true,
+    "hasCorrectAnswer": true
+  },
+  "examChecks": {
+    "hasGradesButton": true,
+    "hasExamList": true
+  },
+  "emptyChecks": {
+    "emptyShown": true
+  },
+  "errorChecks": {
+    "errorShown": true
+  },
+  "screenshots": [
+    "docs/evidence/day3a-grades.png",
+    "docs/evidence/day3a-grade-detail.png",
+    "docs/evidence/day3a-exams-entry.png",
+    "docs/evidence/day3a-grades-empty.png",
+    "docs/evidence/day3a-grades-error.png"
+  ]
+}

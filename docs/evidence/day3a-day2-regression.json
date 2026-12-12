@@ -1,0 +1,162 @@
+{
+  "runAt": "2026-12-12 15:38:30",
+  "finishedAt": "2026-12-12 15:38:32",
+  "base": "http://127.0.0.1:8080",
+  "examId": 24,
+  "recordId": 25,
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "健康检查",
+      "passed": true,
+      "evidence": "HTTP 200 version=0.3.0-day2"
+    },
+    {
+      "name": "未登录访问学生接口被拒绝",
+      "passed": true,
+      "evidence": "HTTP 401"
+    },
+    {
+      "name": "非法 Token 被拒绝",
+      "passed": true,
+      "evidence": "HTTP 401"
+    },
+    {
+      "name": "教师不能访问学生接口",
+      "passed": true,
+      "evidence": "HTTP 403"
+    },
+    {
+      "name": "学生不能访问教师接口",
+      "passed": true,
+      "evidence": "HTTP 403"
+    },
+    {
+      "name": "教师课程列表",
+      "passed": true,
+      "evidence": "HTTP 200 total=2"
+    },
+    {
+      "name": "教师题库列表",
+      "passed": true,
+      "evidence": "HTTP 200 total=9"
+    },
+    {
+      "name": "试卷 2 结构（4 题 45 分）",
+      "passed": true,
+      "evidence": "totalScore=45 questionCount=4"
+    },
+    {
+      "name": "教师创建考试",
+      "passed": true,
+      "evidence": "HTTP 200 examId=24 status=DRAFT"
+    },
+    {
+      "name": "教师发布考试",
+      "passed": true,
+      "evidence": "HTTP 200 status=PUBLISHED"
+    },
+    {
+      "name": "发布后冻结试卷快照",
+      "passed": true,
+      "evidence": "hasSnapshot=True questionCount=4"
+    },
+    {
+      "name": "学生大厅显示可参加考试",
+      "passed": true,
+      "evidence": "state=AVAILABLE"
+    },
+    {
+      "name": "学生考试详情不含标准答案",
+      "passed": true,
+      "evidence": "HTTP 200 forbidden="
+    },
+    {
+      "name": "开始考试生成答卷且不泄漏答案",
+      "passed": true,
+      "evidence": "recordId=25 remaining=1800s"
+    },
+    {
+      "name": "重复开始返回同一答卷",
+      "passed": true,
+      "evidence": "recordId=25"
+    },
+    {
+      "name": "保存四道题答案",
+      "passed": true,
+      "evidence": "answered=4"
+    },
+    {
+      "name": "重新进入恢复答案且不泄漏答案",
+      "passed": true,
+      "evidence": "restored=4 forbidden="
+    },
+    {
+      "name": "学生 2 不能读取学生 1 的答卷",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "学生 2 不能修改学生 1 的答案",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "交卷并自动阅卷（45 分）",
+      "passed": true,
+      "evidence": "status=SUBMITTED score=45 correct=4"
+    },
+    {
+      "name": "重复交卷幂等（成绩与交卷时间不变）",
+      "passed": true,
+      "evidence": "score=45 first=2026-12-12 15:38:32 second=2026-12-12 15:38:32"
+    },
+    {
+      "name": "交卷后禁止修改答案",
+      "passed": true,
+      "evidence": "HTTP 409"
+    },
+    {
+      "name": "交卷后禁止重新进入答题",
+      "passed": true,
+      "evidence": "HTTP 409"
+    },
+    {
+      "name": "交卷后不能重新开始考试",
+      "passed": true,
+      "evidence": "HTTP 409"
+    },
+    {
+      "name": "成绩查询与交卷结果一致",
+      "passed": true,
+      "evidence": "score=45"
+    },
+    {
+      "name": "历史考试包含本次记录",
+      "passed": true,
+      "evidence": "count=45"
+    },
+    {
+      "name": "学生 2 不能查看学生 1 成绩",
+      "passed": true,
+      "evidence": "HTTP 404"
+    },
+    {
+      "name": "数据库考试记录与接口一致",
+      "passed": true,
+      "evidence": "db=SUBMITTED|45.00|4"
+    },
+    {
+      "name": "数据库答题明细 4 题正确",
+      "passed": true,
+      "evidence": "correct_rows=4"
+    },
+    {
+      "name": "考试表保存 4 题快照",
+      "passed": true,
+      "evidence": "snapshot_len=4"
+    }
+  ]
+}

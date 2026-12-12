@@ -1,9 +1,12 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { useRouter } from 'vue-router'
 import * as examApi from '../api/exams'
 import * as paperApi from '../api/papers'
 import * as subjectApi from '../api/subjects'
+
+const router = useRouter()
 
 const statusLabels = { DRAFT: '草稿', PUBLISHED: '已发布', CLOSED: '已关闭' }
 const statusTagTypes = { DRAFT: 'info', PUBLISHED: 'success', CLOSED: 'danger' }
@@ -182,6 +185,10 @@ async function openDetail(row) {
   }
 }
 
+function openGrades(row) {
+  router.push({ path: '/grades', query: { examId: row.id } })
+}
+
 function validateTimeRange() {
   const start = new Date(form.startTime.replace(' ', 'T'))
   const end = new Date(form.endTime.replace(' ', 'T'))
@@ -321,12 +328,12 @@ onMounted(async () => {
       </div>
 
       <el-table v-loading="loading" :data="rows" row-key="id" stripe>
-        <el-table-column prop="title" label="考试标题" min-width="210" show-overflow-tooltip />
-        <el-table-column prop="paperTitle" label="使用试卷" min-width="190" show-overflow-tooltip />
-        <el-table-column prop="subjectName" label="课程" width="120" show-overflow-tooltip>
+        <el-table-column prop="title" label="考试标题" min-width="200" show-overflow-tooltip />
+        <el-table-column prop="paperTitle" label="使用试卷" min-width="170" show-overflow-tooltip />
+        <el-table-column prop="subjectName" label="课程" width="110" show-overflow-tooltip>
           <template #default="{ row }">{{ row.subjectName || '-' }}</template>
         </el-table-column>
-        <el-table-column label="考试时间窗口" width="250">
+        <el-table-column label="考试时间窗口" width="230">
           <template #default="{ row }">
             <div class="time-line">{{ row.startTime }}</div>
             <div class="time-line muted">至 {{ row.endTime }}</div>
@@ -340,9 +347,10 @@ onMounted(async () => {
             <el-tag :type="statusTagTypes[row.status]" effect="plain">{{ statusLabels[row.status] || row.status }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="190" fixed="right">
+        <el-table-column label="操作" width="260">
           <template #default="{ row }">
             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
+            <el-button link type="primary" @click="openGrades(row)">成绩</el-button>
             <el-button link type="primary" :disabled="row.status !== 'DRAFT'" @click="openEdit(row)">编辑</el-button>
             <el-button link type="success" :disabled="row.status !== 'DRAFT'" @click="publish(row)">发布</el-button>
             <el-button link type="danger" :disabled="row.status !== 'PUBLISHED'" @click="close(row)">关闭</el-button>

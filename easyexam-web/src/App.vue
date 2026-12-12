@@ -32,6 +32,7 @@ async function handleLogout() {
           <RouterLink to="/questions" class="top-nav-link">题库管理</RouterLink>
           <RouterLink to="/papers" class="top-nav-link">试卷管理</RouterLink>
           <RouterLink to="/exams" class="top-nav-link">考试管理</RouterLink>
+          <RouterLink to="/grades" class="top-nav-link">成绩管理</RouterLink>
         </nav>
       </div>
 

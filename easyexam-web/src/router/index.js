@@ -6,6 +6,7 @@ import SubjectView from '../views/SubjectView.vue'
 import QuestionView from '../views/QuestionView.vue'
 import PaperView from '../views/PaperView.vue'
 import ExamView from '../views/ExamView.vue'
+import GradesView from '../views/GradesView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -45,6 +46,12 @@ const router = createRouter({
       name: 'exams',
       component: ExamView,
       meta: { title: '考试管理' }
+    },
+    {
+      path: '/grades',
+      name: 'grades',
+      component: GradesView,
+      meta: { title: '成绩管理' }
     },
     {
       path: '/:pathMatch(.*)*',
