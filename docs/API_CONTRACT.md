@@ -199,7 +199,7 @@
 - 判断题：不需要选项，答案统一为 `T` 或 `F`。
 - 题目必须属于当前教师负责的课程；跨教师访问按不存在处理（HTTP 404）。
 - 题目被 `paper_question` 引用时删除返回 HTTP 409，应改为停用。
-- 教师接口返回标准答案；后续学生考试接口必须使用独立 DTO，不返回答案。
+- 教师接口返回标准答案；学生考试接口必须使用独立 DTO 且默认不返回答案，唯一例外是第 15 节成绩开放后的历史答题详情。
 
 ### 5.4 试卷管理（教师）
 
@@ -282,6 +282,7 @@
 | POST | `/api/student/exam-records/{recordId}/submit` | 提交答卷并自动阅卷 |
 | GET | `/api/student/history` | 我的历史考试（已交卷） |
 | GET | `/api/student/exam-records/{recordId}/result` | 我的成绩 |
+| GET | `/api/student/exam-records/{recordId}/review` | 成绩开放后的历史答题详情 |
 
 ### 5.7 公告
 
@@ -292,7 +293,7 @@
 
 ## 6. 安全与数据边界
 
-1. 学生端接口**绝不返回** `question.answer`、`question.analysis` 等标准答案字段。
+1. 学生端接口默认**不返回** `question.answer`、`question.analysis` 等标准答案字段；唯一例外是成绩开放后的历史答题详情接口 `GET /api/student/exam-records/{recordId}/review`，见第 15 节。
 2. 学生只能访问自己的 `exam_record`；后端必须用当前 JWT 用户 ID 校验归属。
 3. 成绩由后端计算，客户端不得提交最终成绩。
 4. 提交接口必须幂等：已提交的 `exam_record` 再次提交返回 `409`，不得重复评分。
@@ -530,6 +531,7 @@
 3. 教师不能调用学生接口（403）；学生不能调用教师接口（403）。
 4. 交卷后答案锁定；再次保存返回 409。
 5. 超时判定只使用服务端时间，客户端倒计时仅用于展示。
+6. 唯一例外：成绩开放后的历史答题详情 `GET /api/student/exam-records/{recordId}/review` 允许返回标准答案、解析、判题和逐题得分，见第 15 节。
 
 ## 11. 变更记录（Day 2）
 
@@ -744,3 +746,140 @@ DAY3-B 统计验收考试A 155315,李同学,100,100,5,0,0,已交卷,2026-12-12 1
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-12 | v0.6 | Day 3-C：新增教师成绩 CSV 导出接口 `GET /api/exams/{examId}/records/export`；数据库无变更；未引入 POI |
+
+## 15. 学生历史答题详情（Day 3-D）
+
+### 15.1 接口
+
+| 项 | 内容 |
+|---|---|
+| 方法/路径 | `GET /api/student/exam-records/{recordId}/review` |
+| 角色 | `STUDENT` |
+| 身份 | JWT 当前学生，不接受前端 `studentId` |
+| 事务 | 只读 |
+| 成功 | HTTP 200，`ApiResponse<StudentReviewDetail>` |
+| 记录不存在/他人记录 | HTTP 404，`考试记录不存在` |
+| 进行中/阅卷未完成 | HTTP 409，`成绩尚未开放` |
+| 教师 | HTTP 403 |
+| 未登录 | HTTP 401 |
+
+路径沿用现有学生接口的 `/api/student/exam-records/{recordId}/...` 命名，没有另建 `/api/student/records/...` 别名。
+
+### 15.2 汇总字段
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `recordId` | Long | 考试记录 ID |
+| `examId` | Long | 考试 ID |
+| `examTitle` | String | 考试名称 |
+| `studentName` | String | 当前学生姓名；只允许本人 |
+| `totalScore` | Number | 试卷总分，按快照题目分值合计 |
+| `earnedScore` | Number | 后端已落库成绩 |
+| `correctCount` | Integer | 答对题数 |
+| `wrongCount` | Integer | 答错题数 |
+| `unansweredCount` | Integer | 未作答题数 |
+| `questionCount` | Integer | 题目数量 |
+| `submitTime` | String | 交卷时间 |
+| `reviewStatus` | String | 当前固定 `COMPLETED` |
+| `questions` | Array | 逐题详情，按试卷快照顺序 |
+
+`reviewStatus=COMPLETED` 表示当前记录已满足自动阅卷完成和成绩开放条件。项目没有独立的人工阅卷状态字段。
+
+### 15.3 逐题字段
+
+| 字段 | 类型 | 说明 |
+|---|---|---|
+| `questionId` | Long | 题目 ID |
+| `questionNo` | Integer | 题号，从 1 开始 |
+| `questionType` | String | `SINGLE` / `MULTIPLE` / `JUDGE` |
+| `questionContent` | String | 题干 |
+| `options` | Array | `{key,text}`，顺序与快照一致 |
+| `studentAnswer` | String | 学生答案；未作答为空字符串 |
+| `correctAnswer` | String | 标准答案 |
+| `isCorrect` | Boolean/null | 答对 true，答错 false，未作答 null |
+| `earnedScore` | Number | 真实阅卷得分，不重新计算 |
+| `totalScore` | Number | 题目分值 |
+| `analysis` | String | 题目解析 |
+| `answerStatus` | String | `CORRECT` / `WRONG` / `UNANSWERED` |
+
+未作答约定：
+
+```json
+{
+  "studentAnswer": "",
+  "correctAnswer": "C",
+  "isCorrect": null,
+  "earnedScore": 0,
+  "totalScore": 20,
+  "answerStatus": "UNANSWERED"
+}
+```
+
+### 15.4 成绩开放条件
+
+满足以下全部条件才返回 200：
+
+1. 状态为 `SUBMITTED` 或 `TIMEOUT_SUBMITTED`。
+2. `submit_time` 非空。
+3. `objective_score`、`total_score`、`correct_count`、`wrong_count`、`unanswered_count`、`question_count` 均非空。
+
+进行中、已交卷但 `submit_time` 为空等记录返回 409，不返回任何题目答案或解析。
+
+### 15.5 响应示例
+
+```json
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "recordId": 92,
+    "examId": 54,
+    "examTitle": "DAY3-D 历史答题详情验收 184537",
+    "studentName": "李同学",
+    "totalScore": 100,
+    "earnedScore": 80,
+    "correctCount": 4,
+    "wrongCount": 1,
+    "unansweredCount": 0,
+    "questionCount": 5,
+    "submitTime": "2026-12-12 18:45:34",
+    "reviewStatus": "COMPLETED",
+    "questions": [
+      {
+        "questionId": 1,
+        "questionNo": 1,
+        "questionType": "SINGLE",
+        "questionContent": "Vue 3 中用于创建响应式对象的 API 是？",
+        "options": [
+          { "key": "A", "text": "ref" },
+          { "key": "B", "text": "reactive" },
+          { "key": "C", "text": "computed" },
+          { "key": "D", "text": "watch" }
+        ],
+        "studentAnswer": "A",
+        "correctAnswer": "B",
+        "isCorrect": false,
+        "earnedScore": 0,
+        "totalScore": 20,
+        "analysis": "reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。",
+        "answerStatus": "WRONG"
+      }
+    ]
+  }
+}
+```
+
+### 15.6 安全边界
+
+- 只允许本人记录；不存在和他人记录统一 404。
+- 教师调用学生 review 接口返回 403。
+- 进行中和未阅卷返回 409，响应不含答案、解析、判题或逐题得分。
+- 标准答案、解析、`isCorrect`、`earnedScore` 只允许出现在 review 成功响应中。
+- 考试大厅、考试详情、开始考试、恢复答题、保存答案、交卷、成绩、历史响应均不包含上述字段。
+- review 不重新阅卷，不修改 `exam_record` 或 `answer_record`。
+
+### 15.7 变更记录（Day 3-D）
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-12 | v0.7 | Day 3-D：新增学生历史答题详情 `GET /api/student/exam-records/{recordId}/review`；数据库无变更；未新增依赖 |

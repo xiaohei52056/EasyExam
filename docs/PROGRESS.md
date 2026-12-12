@@ -2,11 +2,11 @@
 
 ## 当前阶段
 
-**Day 3-C：教师成绩 CSV 导出**
+**Day 3-D：学生历史答题详情**
 
-状态：**PASS（D3-C 功能 43/43 + UI 21/21；Day 2 回归 29/30 为既有时间精度风险）**
+状态：**PASS（D3-D 功能 98/98 HTTP + 小程序 phase DONE；Day 2 回归 29/30 为既有时间精度风险）**
 
-Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计（`462c109`）。Day 3-A 完成教师成绩列表/详情与成绩页（`914cba5`、文档 `0735389`）。Day 3-B 新增统计接口、成绩页概览与两张 ECharts 图，代码与证据 `057def6`。Day 3-C 新增成绩 CSV 导出：后端流式写出、UTF-8 BOM、RFC 4180、公式注入防护、中文文件名、与列表一致的筛选/排序，前端真实下载与错误处理；43 项 HTTP/文件验收、21 项 UI/下载断言、36 项单测、46 项 Day 3-A 回归、57 项 Day 3-B 回归，代码/证据提交 `6b525e3`。Day 2 回归两次均为 29/30，失败项是既有重复交卷时间精度问题，详见 Day 3-C 章节。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
+Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭环、学生端小程序真实答题与自动阅卷，最终收口 `ac6fb88`。Day 3-0 完成只读审计（`462c109`）。Day 3-A 完成教师成绩列表/详情与成绩页（`914cba5`、文档 `0735389`）。Day 3-B 新增统计接口、成绩页概览与两张 ECharts 图，代码与证据 `057def6`。Day 3-C 完成成绩 CSV 导出（`6b525e3`、文档 `a7e6bab`）。Day 3-D 新增学生历史答题详情：后端只读 review 接口、专用 DTO、服务端答案开放判断、小程序 review 页与成绩页入口；98 项 HTTP/权限/泄漏/只读验收、42 项单测、D3-C 页面下载 21/21、D3-A 46/46、D3-B 57/57、D3-C 43/43 均通过。Day 2 回归为 29/30，失败项仍是既有重复交卷时间精度问题。Stage 0 与 Day 2 原生弹窗自动化的历史 PARTIAL 结论保持不变。
 
 ## 已完成
 
@@ -386,6 +386,40 @@ Day 1 已完成（D1-A ~ D1-E 全部 PASS）。Day 2 已完成教师端业务闭
 - [ ] 既有风险：Day 2 回归 29/30，根因是首次交卷 `LocalDateTime` 纳秒被 JSON 截断、MySQL `DATETIME(0)` 四舍五入到下一秒；按 D3-C 边界未改学生核心流程，需后续单独决策
 - [ ] D3-D 学生历史答题详情：未获授权，未开工
 
+### Day 3-D 学生历史答题详情（2026-12-12 17:20–18:55）
+
+状态：**PASS（D3-D 功能 98/98 HTTP + 小程序 phase DONE；Day 2 回归 29/30 为既有时间精度风险）**
+
+- [x] 前置审计：`docs/DAY_3_D_PRE_IMPLEMENTATION_AUDIT.md`，确认现有快照和答题记录已足够，无需 DDL
+- [x] 新增 `GET /api/student/exam-records/{recordId}/review`，仅 `STUDENT`，沿用现有路径命名
+- [x] 新增 `StudentReviewDetail`、`StudentReviewQuestion` 专用 DTO，不返回 Entity/快照原文
+- [x] 归属校验：JWT 当前学生 + `id/student_id` 联合过滤；不存在和他人记录统一 404
+- [x] 状态校验：`SUBMITTED`/`TIMEOUT_SUBMITTED` 且交卷时间、汇总字段完整才开放；否则 409
+- [x] 按快照顺序组装题目；学生答案、判题、得分读 `answer_record`，不重新阅卷、不重新计算
+- [x] 未作答：空答案、`isCorrect=null`、0 分、`UNANSWERED`，不伪造成答错
+- [x] 小程序新增 `pages/review/review`，成绩页增加“查看答题详情”，`app.json` 注册，`api.js` 增加 `getReview`
+- [x] 页面处理加载、失败、无权、未开放、正常、数据不完整；正确答案/我的答案双高亮 + 文字标签
+- [x] 小程序静态检查：`node --check` 4 个 JS、`app.json` 8 页、`check-miniprogram.js` PASS
+- [x] 后端单测：42/42 PASS；本阶段新增 6 个（5 个 review service + 1 个 DTO 安全测试）
+- [x] 真实 HTTP：98/98 PASS（`docs/evidence/day3d-http.json`）
+- [x] 泄漏扫描：大厅、详情、开始、恢复、保存、交卷前、交卷、历史、未开放成绩、未开放 review 共 10 个场景 0 命中
+- [x] 真实小程序：phase DONE，10 步，7 张截图（`docs/evidence/day3d-ui.json`）
+- [x] 小程序实测 record 27：60/100，Q1/Q2/Q4 正确，Q3 多选错误，Q5 未作答，解析非空
+- [x] 越权页面：record 26 显示“无权访问该考试记录，或记录不存在”（`day3d-review-denied.png`）
+- [x] D3-C 页面下载回归：21/21 true（`day3d-day3c-ui-regression.json`）
+- [x] D3-C HTTP/文件回归：43/43 PASS（`day3d-day3c-regression.json`）
+- [x] D3-B 回归：57/57 PASS（`day3d-day3b-regression.json`）
+- [x] D3-A 回归：46/46 PASS（`day3d-day3a-regression.json`）
+- [x] Day 2 回归：29/30，失败项为重复交卷时间 +1 秒；score=45 不变（`day3d-day2-regression.json`）
+- [x] 数据库：D3-D 测试 exam 54、记录 92–96、临时账号 prefix `d3d184537` 已清理；回归后总量 44 考试/48 记录/220 答题/3 用户
+- [x] 数据库结构零变更；未引入新依赖；未改自动阅卷、计时、超时、D3-A/B/C 语义
+- [x] 文档：`DAY_3_D_IMPLEMENTATION_REPORT.md`、`DAY_3_D_SECURITY_TEST_REPORT.md`、`DAY_3_D_RUNTIME_ACCEPTANCE_REPORT.md`
+- [x] API 契约：第 6/10.8 节加入 review 例外，新增第 15 节
+- [x] 代码、测试、脚本、证据提交：`c5dc4fd`
+- [x] 文档与进度提交：见本文件所在收尾提交（`git log` 最新一条）
+- [ ] 既有风险：Day 2 回归 29/30，根因是首次交卷 `LocalDateTime` 纳秒被 JSON 截断、MySQL `DATETIME(0)` 四舍五入到下一秒；未改学生核心流程
+- [ ] D3-D 页面未单独截图“成绩尚未开放”409 分支；该分支由真实 HTTP 覆盖，页面错误处理已实现
+
 ## 下一步
 
-Day 3-C 已完成并 PASS（Day 2 回归 29/30 已如实记录），停止等待负责人验收。未经确认不进入 D3-D，不修改学生核心流程，不引入 Excel/POI。
+Day 3-D 已完成并 PASS（Day 2 回归 29/30 已如实记录），停止等待负责人验收。未经确认不进入 Day 3-F，不修改学生核心流程，不引入新依赖。

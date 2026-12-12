@@ -6,7 +6,7 @@
 - `easyexam-web`：Vue 3 + Vite 教师管理端
 - `easyexam-miniprogram`：微信原生小程序学生端
 
-当前进度：**Day 2-F-R1（微信小程序真实运行与考试闭环补验完成，等待负责人验收）**。Day 1 教师端闭环为 **PASS**；Day 2 学生端后端与真实小程序闭环为 **PASS**；Stage 0 按负责人决定保持 **PARTIAL**。
+当前进度：**Day 3-D 学生历史答题详情完成（等待负责人验收）**。Day 1 教师端闭环为 **PASS**；Day 2 学生端后端与真实小程序闭环为 **PASS**；Day 3-A/B/C 已完成；Day 3-D 新增学生本人已开放成绩的逐题答题详情。Stage 0 按负责人决定保持 **PARTIAL**。
 
 ## 1. 技术栈与版本
 
@@ -108,7 +108,7 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 - 访问：<http://localhost:5173>
 - 登录页：<http://localhost:5173/login>
 - Vite 会把 `/api` 代理到 `http://127.0.0.1:8080`
-- 教师登录后可使用：工作台、课程管理、题库管理、试卷管理、考试管理
+- 教师登录后可使用：工作台、课程管理、题库管理、试卷管理、考试管理、成绩管理
 - 前端 Token 持久化在浏览器 localStorage，401 会自动清理并跳转登录页
 
 ### Day 1 教师端入口
@@ -121,6 +121,7 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 | 题库管理 | `/questions` | 单选/多选/判断 CRUD、答案与解析 |
 | 试卷管理 | `/papers` | 手动选题组卷、后端计算总分 |
 | 考试管理 | `/exams` | 创建草稿、发布、关闭、快照冻结 |
+| 成绩管理 | `/grades` | 成绩列表/详情、ECharts 统计、CSV 导出 |
 
 ### Day 2 学生端接口
 
@@ -133,9 +134,10 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 | PUT | `/api/student/exam-records/{recordId}/answers` | 保存答案 |
 | POST | `/api/student/exam-records/{recordId}/submit` | 交卷与自动阅卷 |
 | GET | `/api/student/exam-records/{recordId}/result` | 成绩 |
+| GET | `/api/student/exam-records/{recordId}/review` | 已开放成绩的历史答题详情 |
 | GET | `/api/student/history` | 历史考试 |
 
-学生端 DTO 不返回 `answer`、`analysis`、`paperSnapshot` 等内部字段；详细字段见 `docs/API_CONTRACT.md` 第 10 节。
+学生端 DTO 默认不返回 `answer`、`analysis`、`paperSnapshot` 等内部字段；唯一例外是成绩开放后的 review 接口，它按专用 DTO 返回标准答案、解析、判题和逐题得分。详细字段见 `docs/API_CONTRACT.md` 第 10、15 节。
 
 ## 6. 运行微信小程序
 
@@ -153,7 +155,8 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 | 考试大厅 | `pages/hall/hall` | 可参加考试、状态、历史考试、退出 |
 | 考试详情 | `pages/detail/detail` | 时间、状态、开始/继续/查看成绩 |
 | 在线答题 | `pages/answer/answer` | 单选/多选/判断、答题卡、倒计时、自动保存、交卷 |
-| 成绩 | `pages/result/result` | 总分、正确/错误/未答、交卷时间 |
+| 成绩 | `pages/result/result` | 总分、正确/错误/未答、交卷时间、查看答题详情 |
+| 历史答题详情 | `pages/review/review` | 成绩开放后逐题查看我的答案、标准答案、对错、得分和解析 |
 | 历史考试 | `pages/history/history` | 本人已交卷记录 |
 
 静态检查：
@@ -162,7 +165,7 @@ Java 编译目标为 17（`maven.compiler.release=17`），运行使用本机 JD
 node .\scripts\check-miniprogram.js
 ```
 
-当前微信开发者工具服务端口已开启，真实运行补验已完成：CLI `islogin` 成功，`cli auto` 自动化端口 `9420` 可用，已使用真实后端与 MySQL 走通登录、考试大厅、详情、开始考试、单选/多选/判断作答、自动保存、退出恢复、答题卡、交卷、自动阅卷、成绩与历史考试。真实截图与 HTTP 证据见 `docs/evidence/day2f-r1-*`；阶段报告见 `docs/DAY2_F_R1_REPORT.md`。
+当前微信开发者工具服务端口已开启，真实运行补验已完成：CLI `islogin` 成功，`cli auto` 自动化端口 `9420` 可用，已使用真实后端与 MySQL 走通登录、考试大厅、详情、开始考试、单选/多选/判断作答、自动保存、退出恢复、答题卡、交卷、自动阅卷、成绩与历史考试。Day 3-D 又完成历史成绩 → 查看答题详情 → 逐题答案/标准答案/解析/得分/未作答 → 他人记录无权访问的真实页面验收，证据见 `docs/evidence/day3d-ui.json` 与 `docs/evidence/day3d-*.png`。Day 2 真实截图与 HTTP 证据见 `docs/evidence/day2f-r1-*`；阶段报告见 `docs/DAY2_F_R1_REPORT.md`。
 
 ## 7. 测试账号
 
@@ -204,3 +207,8 @@ npm run build
 - Day 1 真实证据：`docs/evidence/` 下的截图，API/数据库证据见 `docs/evidence/day1-api-evidence.md`、`docs/evidence/day1-db-evidence.md`。
 - Day 2 真实证据：`docs/evidence/day2-security-evidence.md`、`docs/evidence/day2-edge-evidence.md`、`docs/evidence/day2-db-evidence.md`。
 - Day 2-F-R1 真实证据：`docs/evidence/day2f-r1-api.md`、`docs/evidence/day2f-r1-api.json`、`docs/evidence/day2f-r1-runtime.json` 及 `docs/evidence/day2f-r1-*.png`。
+- Day 3-A：**PASS**，教师成绩列表/详情与成绩页，46/46 HTTP；详见 `docs/DAY_3_A_IMPLEMENTATION_REPORT.md`。
+- Day 3-B：**PASS（含既有时间精度风险）**，统计接口与两张 ECharts 图，57/57 HTTP；详见 `docs/DAY_3_B_IMPLEMENTATION_REPORT.md`。
+- Day 3-C：**PASS（Day 2 回归 29/30）**，CSV 导出 43/43 HTTP、21/21 页面下载；详见 `docs/DAY_3_C_IMPLEMENTATION_REPORT.md`。
+- Day 3-D：**PASS（Day 2 回归 29/30）**，学生历史答题详情 98/98 HTTP、10 步真实小程序运行、7 张截图；详见 `docs/DAY_3_D_IMPLEMENTATION_REPORT.md`、`docs/DAY_3_D_SECURITY_TEST_REPORT.md`、`docs/DAY_3_D_RUNTIME_ACCEPTANCE_REPORT.md`。
+- Day 3-D 真实证据：`docs/evidence/day3d-http.json`、`docs/evidence/day3d-ui.json`、`docs/evidence/day3d-review-*.json`、`docs/evidence/day3d-*.png`。
