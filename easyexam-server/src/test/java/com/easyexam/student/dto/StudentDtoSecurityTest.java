@@ -1,5 +1,6 @@
 package com.easyexam.student.dto;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -66,5 +67,29 @@ class StudentDtoSecurityTest {
         assertFalse(node.has("questions"));
         assertTrue(node.has("totalScore"));
         assertTrue(node.has("correctCount"));
+    }
+
+    @Test
+    void reviewResponseContainsAnswersOnlyInFinishedReviewDto() {
+        StudentReviewQuestion question = new StudentReviewQuestion(
+                1L, 1, "SINGLE", "题干", List.of(new QuestionOption("A", "选项 A")),
+                "A", "B", false, BigDecimal.ZERO, new BigDecimal("20.00"),
+                "快照解析", "WRONG");
+        StudentReviewDetail detail = new StudentReviewDetail(
+                26L, 25L, "考试", "李同学", new BigDecimal("100.00"), new BigDecimal("80.00"),
+                4, 1, 0, 5, LocalDateTime.of(2026, 12, 12, 15, 53, 17),
+                "COMPLETED", List.of(question));
+
+        JsonNode node = objectMapper.valueToTree(detail);
+        JsonNode questionNode = node.get("questions").get(0);
+        assertEquals("COMPLETED", node.get("reviewStatus").asText());
+        assertEquals("B", questionNode.get("correctAnswer").asText());
+        assertEquals("A", questionNode.get("studentAnswer").asText());
+        assertEquals("WRONG", questionNode.get("answerStatus").asText());
+        assertTrue(questionNode.has("analysis"));
+        assertTrue(questionNode.has("isCorrect"));
+        assertTrue(questionNode.has("earnedScore"));
+        assertFalse(node.has("paperSnapshot"));
+        assertFalse(node.has("answerRecord"));
     }
 }

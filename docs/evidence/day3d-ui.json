@@ -1,0 +1,273 @@
+{
+  "startedAt": "2026-12-12T10:51:43.030Z",
+  "recordId": 27,
+  "username": "student02",
+  "phase": "DONE",
+  "steps": [
+    {
+      "at": "2026-12-12T10:51:43.070Z",
+      "name": "automator-connected",
+      "data": {
+        "ws": "ws://127.0.0.1:9420"
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:43.095Z",
+      "name": "system-info",
+      "data": {
+        "platform": "devtools",
+        "model": "iPhone 12/13 (Pro)",
+        "SDKVersion": "3.18.2",
+        "ws": "ws://127.0.0.1:9420"
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:46.984Z",
+      "name": "login-page-ready",
+      "data": {
+        "path": "pages/login/login"
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:49.264Z",
+      "name": "login-and-hall",
+      "data": {
+        "username": "student02",
+        "examCount": 20
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:52.578Z",
+      "name": "history",
+      "data": {
+        "count": 17,
+        "index": 10,
+        "target": {
+          "recordId": 27,
+          "examId": 25,
+          "totalScore": 60,
+          "status": "SUBMITTED",
+          "correctCount": 3,
+          "wrongCount": 1,
+          "unansweredCount": 1
+        }
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:56.362Z",
+      "name": "result",
+      "data": {
+        "recordId": 27,
+        "totalScore": 60,
+        "correctCount": 3,
+        "wrongCount": 1,
+        "unansweredCount": 1,
+        "status": "SUBMITTED"
+      }
+    },
+    {
+      "at": "2026-12-12T10:51:59.939Z",
+      "name": "review",
+      "data": {
+        "examTitle": "DAY3-B 统计验收考试A 155315",
+        "studentName": "王同学",
+        "earnedScoreText": "60",
+        "totalScoreText": "100",
+        "reviewStatusText": "成绩已开放",
+        "questionCount": 5,
+        "correctCount": 3,
+        "wrongCount": 1,
+        "unansweredCount": 1,
+        "questions": [
+          {
+            "questionNo": 1,
+            "type": "SINGLE",
+            "typeLabel": "单选题",
+            "statusText": "正确",
+            "studentAnswerText": "B. reactive",
+            "correctAnswerText": "B. reactive",
+            "earnedScoreText": "20",
+            "totalScoreText": "20",
+            "analysisText": "reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。"
+          },
+          {
+            "questionNo": 2,
+            "type": "SINGLE",
+            "typeLabel": "单选题",
+            "statusText": "正确",
+            "studentAnswerText": "A. wx.request",
+            "correctAnswerText": "A. wx.request",
+            "earnedScoreText": "20",
+            "totalScoreText": "20",
+            "analysisText": "wx.request 用于发起 HTTPS 网络请求。"
+          },
+          {
+            "questionNo": 3,
+            "type": "MULTIPLE",
+            "typeLabel": "多选题",
+            "statusText": "错误",
+            "studentAnswerText": "A. setup、B. ref",
+            "correctAnswerText": "A. setup、B. ref、D. computed",
+            "earnedScoreText": "0",
+            "totalScoreText": "20",
+            "analysisText": "setup、ref、computed 属于组合式 API；data 属于 Options API。"
+          },
+          {
+            "questionNo": 4,
+            "type": "JUDGE",
+            "typeLabel": "判断题",
+            "statusText": "正确",
+            "studentAnswerText": "错误",
+            "correctAnswerText": "错误",
+            "earnedScoreText": "20",
+            "totalScoreText": "20",
+            "analysisText": "本项目要求使用微信原生小程序，不使用 uni-app 替代。"
+          },
+          {
+            "questionNo": 5,
+            "type": "SINGLE",
+            "typeLabel": "单选题",
+            "statusText": "未作答",
+            "studentAnswerText": "未作答",
+            "correctAnswerText": "C. Java 17",
+            "earnedScoreText": "0",
+            "totalScoreText": "20",
+            "analysisText": "Spring Boot 3.x 最低要求 Java 17。"
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-12T10:52:03.247Z",
+      "name": "review-scroll-mid",
+      "data": {
+        "scrollTop": 900
+      }
+    },
+    {
+      "at": "2026-12-12T10:52:04.964Z",
+      "name": "review-scroll-bottom",
+      "data": {
+        "scrollTop": 1700
+      }
+    },
+    {
+      "at": "2026-12-12T10:52:09.788Z",
+      "name": "review-denied",
+      "data": {
+        "error": "无权访问该考试记录，或记录不存在",
+        "review": null
+      }
+    }
+  ],
+  "screenshots": [
+    "docs/evidence/day3d-login.png",
+    "docs/evidence/day3d-history.png",
+    "docs/evidence/day3d-result.png",
+    "docs/evidence/day3d-review-top.png",
+    "docs/evidence/day3d-review-mid.png",
+    "docs/evidence/day3d-review-bottom.png",
+    "docs/evidence/day3d-review-denied.png"
+  ],
+  "history": {
+    "count": 17,
+    "index": 10,
+    "target": {
+      "recordId": 27,
+      "examId": 25,
+      "totalScore": 60,
+      "status": "SUBMITTED",
+      "correctCount": 3,
+      "wrongCount": 1,
+      "unansweredCount": 1
+    }
+  },
+  "result": {
+    "recordId": 27,
+    "totalScore": 60,
+    "correctCount": 3,
+    "wrongCount": 1,
+    "unansweredCount": 1,
+    "status": "SUBMITTED"
+  },
+  "review": {
+    "examTitle": "DAY3-B 统计验收考试A 155315",
+    "studentName": "王同学",
+    "earnedScoreText": "60",
+    "totalScoreText": "100",
+    "reviewStatusText": "成绩已开放",
+    "questionCount": 5,
+    "correctCount": 3,
+    "wrongCount": 1,
+    "unansweredCount": 1,
+    "questions": [
+      {
+        "questionNo": 1,
+        "type": "SINGLE",
+        "typeLabel": "单选题",
+        "statusText": "正确",
+        "studentAnswerText": "B. reactive",
+        "correctAnswerText": "B. reactive",
+        "earnedScoreText": "20",
+        "totalScoreText": "20",
+        "analysisText": "reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。"
+      },
+      {
+        "questionNo": 2,
+        "type": "SINGLE",
+        "typeLabel": "单选题",
+        "statusText": "正确",
+        "studentAnswerText": "A. wx.request",
+        "correctAnswerText": "A. wx.request",
+        "earnedScoreText": "20",
+        "totalScoreText": "20",
+        "analysisText": "wx.request 用于发起 HTTPS 网络请求。"
+      },
+      {
+        "questionNo": 3,
+        "type": "MULTIPLE",
+        "typeLabel": "多选题",
+        "statusText": "错误",
+        "studentAnswerText": "A. setup、B. ref",
+        "correctAnswerText": "A. setup、B. ref、D. computed",
+        "earnedScoreText": "0",
+        "totalScoreText": "20",
+        "analysisText": "setup、ref、computed 属于组合式 API；data 属于 Options API。"
+      },
+      {
+        "questionNo": 4,
+        "type": "JUDGE",
+        "typeLabel": "判断题",
+        "statusText": "正确",
+        "studentAnswerText": "错误",
+        "correctAnswerText": "错误",
+        "earnedScoreText": "20",
+        "totalScoreText": "20",
+        "analysisText": "本项目要求使用微信原生小程序，不使用 uni-app 替代。"
+      },
+      {
+        "questionNo": 5,
+        "type": "SINGLE",
+        "typeLabel": "单选题",
+        "statusText": "未作答",
+        "studentAnswerText": "未作答",
+        "correctAnswerText": "C. Java 17",
+        "earnedScoreText": "0",
+        "totalScoreText": "20",
+        "analysisText": "Spring Boot 3.x 最低要求 Java 17。"
+      }
+    ]
+  },
+  "denied": {
+    "error": "无权访问该考试记录，或记录不存在",
+    "review": null
+  },
+  "error": null,
+  "runtime": {
+    "platform": "devtools",
+    "model": "iPhone 12/13 (Pro)",
+    "SDKVersion": "3.18.2",
+    "ws": "ws://127.0.0.1:9420"
+  },
+  "finishedAt": "2026-12-12T10:52:10.838Z"
+}

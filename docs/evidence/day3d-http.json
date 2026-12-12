@@ -1,0 +1,507 @@
+{
+  "generatedAt": "2026-12-12 18:45:41",
+  "fixtures": {
+    "examId": 54,
+    "examTitle": "DAY3-D 历史答题详情验收 184538",
+    "recordStudent1": 92,
+    "recordStudent2": 93,
+    "recordTimeout": 94,
+    "recordProgress": 95,
+    "recordUnreviewed": 96,
+    "testUserPrefix": "d3d184537"
+  },
+  "assertions": [
+    {
+      "name": "登录：教师/学生账号可用",
+      "pass": true,
+      "detail": "teacher01/student01/student02 均取得 JWT"
+    },
+    {
+      "name": "创建并发布详情验收考试",
+      "pass": true,
+      "detail": "exam=54, paper=1"
+    },
+    {
+      "name": "泄漏扫描：考试大厅无答案/解析/判题/逐题得分字段",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "泄漏扫描：考试详情无答案/解析/判题/逐题得分字段",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "临时学生账号：超时/进行中/未阅卷账号可登录",
+      "pass": true,
+      "detail": "prefix=d3d184537"
+    },
+    {
+      "name": "开始考试：5 名学生各自生成一条记录",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "开始考试：重复开始返回同一答卷",
+      "pass": true,
+      "detail": "expected=92, actual=92"
+    },
+    {
+      "name": "泄漏扫描：开始考试响应",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "泄漏扫描：进行中答题/恢复考试响应",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "泄漏扫描：自动保存答案响应",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "泄漏扫描：交卷前进行中答题响应",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "真实交卷：student01 单选错一题得 80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "泄漏扫描：交卷响应仅含成绩汇总",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "真实交卷：student02 多选错 + 未答得 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "超时交卷：服务端标记 TIMEOUT_SUBMITTED",
+      "pass": true,
+      "detail": "expected=TIMEOUT_SUBMITTED, actual=TIMEOUT_SUBMITTED"
+    },
+    {
+      "name": "数据库：记录 5 条，已交卷 3 条，超时 1 条，进行中 1 条",
+      "pass": true,
+      "detail": "expected=5|3|1|1, actual=5|3|1|1"
+    },
+    {
+      "name": "student01 详情：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "student01 详情：recordId",
+      "pass": true,
+      "detail": "expected=92, actual=92"
+    },
+    {
+      "name": "student01 详情：examTitle",
+      "pass": true,
+      "detail": "expected=DAY3-D 历史答题详情验收 184538, actual=DAY3-D 历史答题详情验收 184538"
+    },
+    {
+      "name": "student01 详情：学生姓名",
+      "pass": true,
+      "detail": "expected=李同学, actual=李同学"
+    },
+    {
+      "name": "student01 详情：试卷总分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "student01 详情：成绩 80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "student01 详情：答对 4",
+      "pass": true,
+      "detail": "expected=4, actual=4"
+    },
+    {
+      "name": "student01 详情：答错 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "student01 详情：未答 0",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "student01 详情：题目数量 5",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "student01 详情：reviewStatus",
+      "pass": true,
+      "detail": "expected=COMPLETED, actual=COMPLETED"
+    },
+    {
+      "name": "student01 详情：题目数量 5（数组）",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "student01 详情：交卷时间非空",
+      "pass": true,
+      "detail": "2026-12-12 18:45:40"
+    },
+    {
+      "name": "student01 Q1 单选错题：题型",
+      "pass": true,
+      "detail": "expected=SINGLE, actual=SINGLE"
+    },
+    {
+      "name": "student01 Q1 单选错题：学生答案",
+      "pass": true,
+      "detail": "expected=A, actual=A"
+    },
+    {
+      "name": "student01 Q1 单选错题：标准答案",
+      "pass": true,
+      "detail": "expected=B, actual=B"
+    },
+    {
+      "name": "student01 Q1 单选错题：isCorrect=False",
+      "pass": true,
+      "detail": "actual=False"
+    },
+    {
+      "name": "student01 Q1 单选错题：本题得分",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "student01 Q1 单选错题：answerStatus",
+      "pass": true,
+      "detail": "expected=WRONG, actual=WRONG"
+    },
+    {
+      "name": "student01 Q1 单选错题：题目总分 20",
+      "pass": true,
+      "detail": "expected=20, actual=20"
+    },
+    {
+      "name": "student01 Q1 单选错题：题干非空",
+      "pass": true,
+      "detail": "length=24"
+    },
+    {
+      "name": "student01 Q1 单选错题：解析非空",
+      "pass": true,
+      "detail": "length=36"
+    },
+    {
+      "name": "student01 Q3 多选正确：题型",
+      "pass": true,
+      "detail": "expected=MULTIPLE, actual=MULTIPLE"
+    },
+    {
+      "name": "student01 Q3 多选正确：学生答案",
+      "pass": true,
+      "detail": "expected=A,B,D, actual=A,B,D"
+    },
+    {
+      "name": "student01 Q3 多选正确：标准答案",
+      "pass": true,
+      "detail": "expected=A,B,D, actual=A,B,D"
+    },
+    {
+      "name": "student01 Q3 多选正确：isCorrect=True",
+      "pass": true,
+      "detail": "actual=True"
+    },
+    {
+      "name": "student01 Q3 多选正确：本题得分",
+      "pass": true,
+      "detail": "expected=20, actual=20"
+    },
+    {
+      "name": "student01 Q3 多选正确：answerStatus",
+      "pass": true,
+      "detail": "expected=CORRECT, actual=CORRECT"
+    },
+    {
+      "name": "student01 Q3 多选正确：题目总分 20",
+      "pass": true,
+      "detail": "expected=20, actual=20"
+    },
+    {
+      "name": "student01 Q3 多选正确：题干非空",
+      "pass": true,
+      "detail": "length=21"
+    },
+    {
+      "name": "student01 Q3 多选正确：解析非空",
+      "pass": true,
+      "detail": "length=49"
+    },
+    {
+      "name": "student01 详情：Q1 有 4 个选项",
+      "pass": true,
+      "detail": "expected=4, actual=4"
+    },
+    {
+      "name": "student01 详情：Q1 选项顺序 A/B/C/D",
+      "pass": true,
+      "detail": "expected=A|B|C|D, actual=A|B|C|D"
+    },
+    {
+      "name": "student01 详情：Q1 选项文本非空",
+      "pass": true,
+      "detail": "ref"
+    },
+    {
+      "name": "student01 详情：包含标准答案字段",
+      "pass": true,
+      "detail": "响应含 correctAnswer"
+    },
+    {
+      "name": "student01 详情：不泄漏 paperSnapshot / answerRecord / studentId / password",
+      "pass": true,
+      "detail": "泄漏字段扫描 0 命中"
+    },
+    {
+      "name": "student01 详情：不包含其他学生姓名",
+      "pass": true,
+      "detail": "跨学生姓名扫描 0 命中"
+    },
+    {
+      "name": "student01 详情：逐题得分之和等于成绩 80",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "泄漏扫描：学生历史考试列表",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "student02 详情：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "student02 详情：成绩 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "student02 详情：答对 3",
+      "pass": true,
+      "detail": "expected=3, actual=3"
+    },
+    {
+      "name": "student02 详情：答错 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "student02 详情：未答 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "student02 Q3 多选错题：题型",
+      "pass": true,
+      "detail": "expected=MULTIPLE, actual=MULTIPLE"
+    },
+    {
+      "name": "student02 Q3 多选错题：学生答案",
+      "pass": true,
+      "detail": "expected=A,B, actual=A,B"
+    },
+    {
+      "name": "student02 Q3 多选错题：标准答案",
+      "pass": true,
+      "detail": "expected=A,B,D, actual=A,B,D"
+    },
+    {
+      "name": "student02 Q3 多选错题：isCorrect=False",
+      "pass": true,
+      "detail": "actual=False"
+    },
+    {
+      "name": "student02 Q3 多选错题：本题得分",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "student02 Q3 多选错题：answerStatus",
+      "pass": true,
+      "detail": "expected=WRONG, actual=WRONG"
+    },
+    {
+      "name": "student02 Q3 多选错题：题目总分 20",
+      "pass": true,
+      "detail": "expected=20, actual=20"
+    },
+    {
+      "name": "student02 Q3 多选错题：题干非空",
+      "pass": true,
+      "detail": "length=21"
+    },
+    {
+      "name": "student02 Q3 多选错题：解析非空",
+      "pass": true,
+      "detail": "length=49"
+    },
+    {
+      "name": "student02 Q5 未作答：题型",
+      "pass": true,
+      "detail": "expected=SINGLE, actual=SINGLE"
+    },
+    {
+      "name": "student02 Q5 未作答：学生答案",
+      "pass": true,
+      "detail": "expected=, actual="
+    },
+    {
+      "name": "student02 Q5 未作答：标准答案",
+      "pass": true,
+      "detail": "expected=C, actual=C"
+    },
+    {
+      "name": "student02 Q5 未作答：isCorrect 为 null",
+      "pass": true,
+      "detail": "actual="
+    },
+    {
+      "name": "student02 Q5 未作答：本题得分",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "student02 Q5 未作答：answerStatus",
+      "pass": true,
+      "detail": "expected=UNANSWERED, actual=UNANSWERED"
+    },
+    {
+      "name": "student02 Q5 未作答：题目总分 20",
+      "pass": true,
+      "detail": "expected=20, actual=20"
+    },
+    {
+      "name": "student02 Q5 未作答：题干非空",
+      "pass": true,
+      "detail": "length=29"
+    },
+    {
+      "name": "student02 Q5 未作答：解析非空",
+      "pass": true,
+      "detail": "length=29"
+    },
+    {
+      "name": "student02 详情：未作答 isCorrect 为 null 而非伪造错误",
+      "pass": true,
+      "detail": "响应含 isCorrect:null"
+    },
+    {
+      "name": "student02 详情：不包含其他学生姓名",
+      "pass": true,
+      "detail": "跨学生姓名扫描 0 命中"
+    },
+    {
+      "name": "student02 详情：逐题得分之和等于成绩 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "超时记录详情：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "超时记录详情：reviewStatus",
+      "pass": true,
+      "detail": "expected=COMPLETED, actual=COMPLETED"
+    },
+    {
+      "name": "超时记录详情：100 分可查看",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "越权：student01 读取 student02 记录 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "越权：student02 读取 student01 记录 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "越权：不存在的记录 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：教师调用学生详情 403",
+      "pass": true,
+      "detail": "expected=403, actual=403"
+    },
+    {
+      "name": "权限：未登录 401",
+      "pass": true,
+      "detail": "expected=401, actual=401"
+    },
+    {
+      "name": "状态：进行中记录 409",
+      "pass": true,
+      "detail": "expected=409, actual=409"
+    },
+    {
+      "name": "泄漏扫描：已交卷未阅卷的成绩响应",
+      "pass": true,
+      "detail": "HTTP 200，泄漏字段 0 命中"
+    },
+    {
+      "name": "状态：SUBMITTED 但阅卷未完成 409",
+      "pass": true,
+      "detail": "expected=409, actual=409"
+    },
+    {
+      "name": "泄漏扫描：已交卷未阅卷 409 响应无答案/解析/判题字段",
+      "pass": true,
+      "detail": "命中=0"
+    },
+    {
+      "name": "越权：他人进行中记录仍返回 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "只读：重复查询前后答题记录与成绩不变",
+      "pass": true,
+      "detail": "expected=25\t240.00\n92\tSUBMITTED\t80.00\t2026-12-12 18:45:40\n93\tSUBMITTED\t60.00\t2026-12-12 18:45:40\n94\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 18:45:40\n95\tIN_PROGRESS\t0.00\tNULL\n96\tSUBMITTED\t0.00\tNULL, actual=25\t240.00\n92\tSUBMITTED\t80.00\t2026-12-12 18:45:40\n93\tSUBMITTED\t60.00\t2026-12-12 18:45:40\n94\tTIMEOUT_SUBMITTED\t100.00\t2026-12-12 18:45:40\n95\tIN_PROGRESS\t0.00\tNULL\n96\tSUBMITTED\t0.00\tNULL"
+    },
+    {
+      "name": "幂等：同一记录两次详情题目内容一致",
+      "pass": true,
+      "detail": "expected=[\r\n  {\r\n    \"questionId\": 1,\r\n    \"questionNo\": 1,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"Vue 3 中用于创建响应式对象的 API 是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"ref\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"reactive\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"computed\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"watch\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A\",\r\n    \"correctAnswer\": \"B\",\r\n    \"isCorrect\": false,\r\n    \"earnedScore\": 0.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。\",\r\n    \"answerStatus\": \"WRONG\"\r\n  },\r\n  {\r\n    \"questionId\": 2,\r\n    \"questionNo\": 2,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"微信小程序中用于发起网络请求的 API 是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"wx.request\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"wx.navigateTo\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"wx.showToast\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"wx.setStorage\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A\",\r\n    \"correctAnswer\": \"A\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"wx.request 用于发起 HTTPS 网络请求。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 3,\r\n    \"questionNo\": 3,\r\n    \"questionType\": \"MULTIPLE\",\r\n    \"questionContent\": \"以下哪些属于 Vue 3 组合式 API？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"setup\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"ref\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"data\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"computed\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A,B,D\",\r\n    \"correctAnswer\": \"A,B,D\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"setup、ref、computed 属于组合式 API；data 属于 Options API。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 4,\r\n    \"questionNo\": 4,\r\n    \"questionType\": \"JUDGE\",\r\n    \"questionContent\": \"微信小程序原生开发可以使用 uni-app 替代。\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"T\",\r\n        \"text\": \"正确\"\r\n      },\r\n      {\r\n        \"key\": \"F\",\r\n        \"text\": \"错误\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"F\",\r\n    \"correctAnswer\": \"F\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"本项目要求使用微信原生小程序，不使用 uni-app 替代。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 5,\r\n    \"questionNo\": 5,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"Spring Boot 3 要求的最低 Java 版本是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"Java 8\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"Java 11\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"Java 17\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"Java 21\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"C\",\r\n    \"correctAnswer\": \"C\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"Spring Boot 3.x 最低要求 Java 17。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  }\r\n], actual=[\r\n  {\r\n    \"questionId\": 1,\r\n    \"questionNo\": 1,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"Vue 3 中用于创建响应式对象的 API 是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"ref\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"reactive\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"computed\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"watch\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A\",\r\n    \"correctAnswer\": \"B\",\r\n    \"isCorrect\": false,\r\n    \"earnedScore\": 0.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。\",\r\n    \"answerStatus\": \"WRONG\"\r\n  },\r\n  {\r\n    \"questionId\": 2,\r\n    \"questionNo\": 2,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"微信小程序中用于发起网络请求的 API 是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"wx.request\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"wx.navigateTo\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"wx.showToast\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"wx.setStorage\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A\",\r\n    \"correctAnswer\": \"A\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"wx.request 用于发起 HTTPS 网络请求。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 3,\r\n    \"questionNo\": 3,\r\n    \"questionType\": \"MULTIPLE\",\r\n    \"questionContent\": \"以下哪些属于 Vue 3 组合式 API？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"setup\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"ref\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"data\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"computed\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"A,B,D\",\r\n    \"correctAnswer\": \"A,B,D\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"setup、ref、computed 属于组合式 API；data 属于 Options API。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 4,\r\n    \"questionNo\": 4,\r\n    \"questionType\": \"JUDGE\",\r\n    \"questionContent\": \"微信小程序原生开发可以使用 uni-app 替代。\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"T\",\r\n        \"text\": \"正确\"\r\n      },\r\n      {\r\n        \"key\": \"F\",\r\n        \"text\": \"错误\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"F\",\r\n    \"correctAnswer\": \"F\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"本项目要求使用微信原生小程序，不使用 uni-app 替代。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  },\r\n  {\r\n    \"questionId\": 5,\r\n    \"questionNo\": 5,\r\n    \"questionType\": \"SINGLE\",\r\n    \"questionContent\": \"Spring Boot 3 要求的最低 Java 版本是？\",\r\n    \"options\": [\r\n      {\r\n        \"key\": \"A\",\r\n        \"text\": \"Java 8\"\r\n      },\r\n      {\r\n        \"key\": \"B\",\r\n        \"text\": \"Java 11\"\r\n      },\r\n      {\r\n        \"key\": \"C\",\r\n        \"text\": \"Java 17\"\r\n      },\r\n      {\r\n        \"key\": \"D\",\r\n        \"text\": \"Java 21\"\r\n      }\r\n    ],\r\n    \"studentAnswer\": \"C\",\r\n    \"correctAnswer\": \"C\",\r\n    \"isCorrect\": true,\r\n    \"earnedScore\": 20.0,\r\n    \"totalScore\": 20.0,\r\n    \"analysis\": \"Spring Boot 3.x 最低要求 Java 17。\",\r\n    \"answerStatus\": \"CORRECT\"\r\n  }\r\n]"
+    },
+    {
+      "name": "幂等：同一记录两次详情成绩一致",
+      "pass": true,
+      "detail": "expected=80, actual=80"
+    },
+    {
+      "name": "数据清理：测试考试、记录与临时账号已删除",
+      "pass": true,
+      "detail": "exam=54, prefix=d3d184537"
+    }
+  ],
+  "passed": 98,
+  "total": 98
+}

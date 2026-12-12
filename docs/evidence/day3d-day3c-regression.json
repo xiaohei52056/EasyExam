@@ -1,0 +1,243 @@
+{
+  "generatedAt": "2026-12-12 18:35:02",
+  "fixtures": {
+    "examId": 46,
+    "emptyExamId": 47,
+    "uiExamId": 25,
+    "examTitle": "DAY3-C 导出验收,\"特殊\"考试 183500",
+    "testUserPrefix": "d3c183459"
+  },
+  "http": {
+    "status": 200,
+    "contentType": "text/csv; charset=UTF-8",
+    "contentDisposition": "attachment; filename=\"exam-scores-20261212.csv\"; filename*=UTF-8''%E8%80%83%E8%AF%95%E6%88%90%E7%BB%A9_DAY3-C%20%E5%AF%BC%E5%87%BA%E9%AA%8C%E6%94%B6%2C_%E7%89%B9%E6%AE%8A_%E8%80%83%E8%AF%95%20183500_20261212_183501.csv",
+    "downloadName": "考试成绩_DAY3-C 导出验收,_特殊_考试 183500_20261212_183501.csv",
+    "csvBytes": 1574,
+    "csvRows": 12,
+    "csvPath": "docs/evidence/day3c-export.csv"
+  },
+  "database": {
+    "records": 12,
+    "inProgress": 1,
+    "timeout": 1
+  },
+  "results": [
+    {
+      "name": "登录：教师/学生账号可用",
+      "pass": true,
+      "detail": "teacher01/student01/student02 均取得 JWT"
+    },
+    {
+      "name": "创建并发布导出验收考试与空考试",
+      "pass": true,
+      "detail": "exam=46, empty=47"
+    },
+    {
+      "name": "真实交卷：student01 得分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "真实交卷：student02 得分 60",
+      "pass": true,
+      "detail": "expected=60, actual=60"
+    },
+    {
+      "name": "数据库：考试记录 12 条，进行中 1 条，超时 1 条",
+      "pass": true,
+      "detail": "expected=12|1|1, actual=12|1|1"
+    },
+    {
+      "name": "导出：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "导出：Content-Type 为 text/csv",
+      "pass": true,
+      "detail": "text/csv; charset=UTF-8"
+    },
+    {
+      "name": "导出：UTF-8 BOM 存在",
+      "pass": true,
+      "detail": "bytes=239,187,191"
+    },
+    {
+      "name": "导出：数据行 12 条（超过默认单页 10 条）",
+      "pass": true,
+      "detail": "expected=12, actual=12"
+    },
+    {
+      "name": "导出：表头字段顺序",
+      "pass": true,
+      "detail": "expected=考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间, actual=考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间"
+    },
+    {
+      "name": "导出：中文文件名存在",
+      "pass": true,
+      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 183500_20261212_183501.csv"
+    },
+    {
+      "name": "导出：文件名无非法字符",
+      "pass": true,
+      "detail": "考试成绩_DAY3-C 导出验收,_特殊_考试 183500_20261212_183501.csv"
+    },
+    {
+      "name": "导出：CRLF 行尾",
+      "pass": true,
+      "detail": "crlfLines=14"
+    },
+    {
+      "name": "导出：不包含答案/解析/逐题作答字段",
+      "pass": true,
+      "detail": "字段扫描 0 命中"
+    },
+    {
+      "name": "CSV：student01 正常交卷 100 分",
+      "pass": true,
+      "detail": "expected=100|已交卷, actual=100|已交卷"
+    },
+    {
+      "name": "CSV：student02 正常交卷 60 分",
+      "pass": true,
+      "detail": "expected=60|已交卷, actual=60|已交卷"
+    },
+    {
+      "name": "CSV：超时交卷 70 分状态正确",
+      "pass": true,
+      "detail": "expected=70|超时交卷, actual=70|超时交卷"
+    },
+    {
+      "name": "CSV：进行中成绩为空，状态正确",
+      "pass": true,
+      "detail": "expected=|进行中, actual=|进行中"
+    },
+    {
+      "name": "CSV：公式注入姓名被前置单引号",
+      "pass": true,
+      "detail": "expected='=SUM(1,1)同学, actual='=SUM(1,1)同学"
+    },
+    {
+      "name": "CSV：逗号姓名正确回读",
+      "pass": true,
+      "detail": "expected=王,同学, actual=王,同学"
+    },
+    {
+      "name": "CSV：引号姓名正确回读",
+      "pass": true,
+      "detail": "expected=李\"同学, actual=李\"同学"
+    },
+    {
+      "name": "CSV：考试名称特殊字符正确回读",
+      "pass": true,
+      "detail": "expected=DAY3-C 导出验收,\"特殊\"考试 183500, actual=DAY3-C 导出验收,\"特殊\"考试 183500"
+    },
+    {
+      "name": "CSV：试卷总分 100",
+      "pass": true,
+      "detail": "expected=100, actual=100"
+    },
+    {
+      "name": "筛选/排序：CSV 顺序与成绩列表（score desc）一致",
+      "pass": true,
+      "detail": "expected=李同学|导出甲|李\"同学|导出乙|王,同学|导出丙|赵 同学|导出丁|孙同学|王同学|=SUM(1,1)同学|钱同学, actual=李同学|导出甲|李\"同学|导出乙|王,同学|导出丙|赵 同学|导出丁|孙同学|王同学|=SUM(1,1)同学|钱同学"
+    },
+    {
+      "name": "筛选：姓名：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "筛选：姓名：数据行数 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "筛选：姓名命中导出甲",
+      "pass": true,
+      "detail": "expected=导出甲, actual=导出甲"
+    },
+    {
+      "name": "筛选：状态：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "筛选：状态：数据行数 1",
+      "pass": true,
+      "detail": "expected=1, actual=1"
+    },
+    {
+      "name": "筛选：超时交卷命中赵同学",
+      "pass": true,
+      "detail": "expected=赵 同学, actual=赵 同学"
+    },
+    {
+      "name": "筛选：分数区间：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "筛选：分数区间：数据行数 5",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "筛选：80-100 分数段人数",
+      "pass": true,
+      "detail": "expected=5, actual=5"
+    },
+    {
+      "name": "空考试：HTTP 200",
+      "pass": true,
+      "detail": "expected=200, actual=200"
+    },
+    {
+      "name": "空考试：仅表头 0 数据行",
+      "pass": true,
+      "detail": "expected=0, actual=0"
+    },
+    {
+      "name": "空考试：仍有 BOM 与表头",
+      "pass": true,
+      "detail": "bytes=134"
+    },
+    {
+      "name": "权限：未登录 401",
+      "pass": true,
+      "detail": "expected=401, actual=401"
+    },
+    {
+      "name": "权限：学生角色 403",
+      "pass": true,
+      "detail": "expected=403, actual=403"
+    },
+    {
+      "name": "权限：其他教师访问 404（修改 examId 无法越权）",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "权限：不存在的考试 404",
+      "pass": true,
+      "detail": "expected=404, actual=404"
+    },
+    {
+      "name": "校验：负分区间 400",
+      "pass": true,
+      "detail": "expected=400, actual=400"
+    },
+    {
+      "name": "校验：非法排序 400",
+      "pass": true,
+      "detail": "expected=400, actual=400"
+    },
+    {
+      "name": "数据清理：测试考试、记录与临时账号已删除",
+      "pass": true,
+      "detail": "exam=46,47"
+    }
+  ],
+  "passed": 43,
+  "total": 43
+}

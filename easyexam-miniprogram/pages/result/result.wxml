@@ -27,6 +27,7 @@
       <view class="muted">多选题采用完全匹配计分，未答或答案不完整均不得分。</view>
     </view>
 
+    <button class="btn btn-secondary" bindtap="openReview">查看答题详情</button>
     <button class="btn" bindtap="goHall">返回考试大厅</button>
     <button class="btn btn-secondary" bindtap="goHistory">查看历史考试</button>
   </view>

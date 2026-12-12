@@ -42,6 +42,13 @@ Page({
     wx.reLaunch({ url: '/pages/hall/hall' })
   },
 
+  openReview() {
+    if (!this.recordId) {
+      return
+    }
+    wx.navigateTo({ url: '/pages/review/review?recordId=' + this.recordId })
+  },
+
   goHistory() {
     wx.redirectTo({ url: '/pages/history/history' })
   }

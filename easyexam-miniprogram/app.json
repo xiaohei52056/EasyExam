@@ -5,6 +5,7 @@
     "pages/detail/detail",
     "pages/answer/answer",
     "pages/result/result",
+    "pages/review/review",
     "pages/history/history",
     "pages/index/index"
   ],

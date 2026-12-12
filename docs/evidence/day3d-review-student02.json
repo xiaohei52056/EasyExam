@@ -1,0 +1,163 @@
+{
+  "recordId": 93,
+  "examId": 54,
+  "examTitle": "DAY3-D 历史答题详情验收 184538",
+  "studentName": "王同学",
+  "totalScore": 100.0,
+  "earnedScore": 60.0,
+  "correctCount": 3,
+  "wrongCount": 1,
+  "unansweredCount": 1,
+  "questionCount": 5,
+  "submitTime": "2026-12-12 18:45:40",
+  "reviewStatus": "COMPLETED",
+  "questions": [
+    {
+      "questionId": 1,
+      "questionNo": 1,
+      "questionType": "SINGLE",
+      "questionContent": "Vue 3 中用于创建响应式对象的 API 是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "ref"
+        },
+        {
+          "key": "B",
+          "text": "reactive"
+        },
+        {
+          "key": "C",
+          "text": "computed"
+        },
+        {
+          "key": "D",
+          "text": "watch"
+        }
+      ],
+      "studentAnswer": "B",
+      "correctAnswer": "B",
+      "isCorrect": true,
+      "earnedScore": 20.0,
+      "totalScore": 20.0,
+      "analysis": "reactive 用于创建对象类型的响应式数据；ref 更适合基础类型。",
+      "answerStatus": "CORRECT"
+    },
+    {
+      "questionId": 2,
+      "questionNo": 2,
+      "questionType": "SINGLE",
+      "questionContent": "微信小程序中用于发起网络请求的 API 是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "wx.request"
+        },
+        {
+          "key": "B",
+          "text": "wx.navigateTo"
+        },
+        {
+          "key": "C",
+          "text": "wx.showToast"
+        },
+        {
+          "key": "D",
+          "text": "wx.setStorage"
+        }
+      ],
+      "studentAnswer": "A",
+      "correctAnswer": "A",
+      "isCorrect": true,
+      "earnedScore": 20.0,
+      "totalScore": 20.0,
+      "analysis": "wx.request 用于发起 HTTPS 网络请求。",
+      "answerStatus": "CORRECT"
+    },
+    {
+      "questionId": 3,
+      "questionNo": 3,
+      "questionType": "MULTIPLE",
+      "questionContent": "以下哪些属于 Vue 3 组合式 API？",
+      "options": [
+        {
+          "key": "A",
+          "text": "setup"
+        },
+        {
+          "key": "B",
+          "text": "ref"
+        },
+        {
+          "key": "C",
+          "text": "data"
+        },
+        {
+          "key": "D",
+          "text": "computed"
+        }
+      ],
+      "studentAnswer": "A,B",
+      "correctAnswer": "A,B,D",
+      "isCorrect": false,
+      "earnedScore": 0.0,
+      "totalScore": 20.0,
+      "analysis": "setup、ref、computed 属于组合式 API；data 属于 Options API。",
+      "answerStatus": "WRONG"
+    },
+    {
+      "questionId": 4,
+      "questionNo": 4,
+      "questionType": "JUDGE",
+      "questionContent": "微信小程序原生开发可以使用 uni-app 替代。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "studentAnswer": "F",
+      "correctAnswer": "F",
+      "isCorrect": true,
+      "earnedScore": 20.0,
+      "totalScore": 20.0,
+      "analysis": "本项目要求使用微信原生小程序，不使用 uni-app 替代。",
+      "answerStatus": "CORRECT"
+    },
+    {
+      "questionId": 5,
+      "questionNo": 5,
+      "questionType": "SINGLE",
+      "questionContent": "Spring Boot 3 要求的最低 Java 版本是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "Java 8"
+        },
+        {
+          "key": "B",
+          "text": "Java 11"
+        },
+        {
+          "key": "C",
+          "text": "Java 17"
+        },
+        {
+          "key": "D",
+          "text": "Java 21"
+        }
+      ],
+      "studentAnswer": "",
+      "correctAnswer": "C",
+      "isCorrect": null,
+      "earnedScore": 0.0,
+      "totalScore": 20.0,
+      "analysis": "Spring Boot 3.x 最低要求 Java 17。",
+      "answerStatus": "UNANSWERED"
+    }
+  ]
+}

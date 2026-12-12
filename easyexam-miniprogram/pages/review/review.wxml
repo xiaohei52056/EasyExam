@@ -1,0 +1,75 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card">
+    <view class="muted">正在加载答题详情...</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card empty">
+    <view class="card-title">无法查看答题详情</view>
+    <view class="muted">{{error}}</view>
+    <button class="btn btn-secondary" bindtap="goHistory">返回历史考试</button>
+  </view>
+
+  <view wx:elif="{{review}}">
+    <view class="hero review-hero">
+      <view class="review-eyebrow">历史答题详情</view>
+      <view class="hero-title">{{review.examTitle}}</view>
+      <view class="hero-subtitle">{{review.studentName}} · 交卷 {{review.submitText}}</view>
+      <view class="review-score">{{review.earnedScoreText}}<text> / {{review.totalScoreText}} 分</text></view>
+      <view class="review-state">{{review.reviewStatusText}}</view>
+    </view>
+
+    <view class="card">
+      <view class="row"><text class="label">实际得分</text><text class="value">{{review.earnedScoreText}} 分</text></view>
+      <view class="row"><text class="label">试卷总分</text><text class="value">{{review.totalScoreText}} 分</text></view>
+      <view class="row"><text class="label">答对</text><text class="value">{{review.correctCount}} 题</text></view>
+      <view class="row"><text class="label">答错</text><text class="value">{{review.wrongCount}} 题</text></view>
+      <view class="row"><text class="label">未作答</text><text class="value">{{review.unansweredCount}} 题</text></view>
+      <view class="row"><text class="label">题目数量</text><text class="value">{{review.questionCount}} 题</text></view>
+      <view class="row"><text class="label">交卷时间</text><text class="value">{{review.submitText}}</text></view>
+    </view>
+
+    <view wx:if="{{review.dataIncomplete}}" class="alert">
+      题目数据不完整：概览显示 {{review.questionCount}} 题，当前可展示 {{review.questions.length}} 题。
+    </view>
+
+    <view wx:if="{{review.questions.length === 0}}" class="card empty">
+      <view class="card-title">暂无可展示的题目</view>
+      <view class="muted">本场考试的试卷快照没有题目数据。</view>
+    </view>
+
+    <view wx:else>
+      <view class="card question-card" wx:for="{{review.questions}}" wx:key="questionId">
+        <view class="question-head">
+          <view class="question-no">第 {{item.questionNo}} 题</view>
+          <view class="badge {{item.statusClass}}">{{item.statusText}}</view>
+        </view>
+        <view class="question-type">{{item.typeLabel}} · 得分 {{item.earnedScoreText}} / {{item.totalScoreText}}</view>
+        <view class="question-content">{{item.questionContent}}</view>
+
+        <view wx:if="{{item.options.length > 0}}" class="option-list">
+          <view wx:for="{{item.options}}" wx:for-item="option" wx:key="key" class="option-row {{option.selected ? 'selected' : ''}} {{option.correct ? 'correct' : ''}}">
+            <text class="option-key">{{option.key}}</text>
+            <text class="option-text">{{option.text}}</text>
+            <text wx:if="{{option.selected}}" class="option-tag">我的选择</text>
+            <text wx:if="{{option.correct}}" class="option-tag correct-tag">正确答案</text>
+          </view>
+        </view>
+
+        <view class="answer-row">
+          <text class="answer-label">我的答案</text>
+          <text class="answer-value">{{item.studentAnswerText}}</text>
+        </view>
+        <view class="answer-row">
+          <text class="answer-label">正确答案</text>
+          <text class="answer-value">{{item.correctAnswerText}}</text>
+        </view>
+        <view class="analysis">
+          <view class="analysis-label">题目解析</view>
+          <view class="analysis-text">{{item.analysisText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn btn-secondary" bindtap="goHistory">返回历史考试</button>
+  </view>
+</view>

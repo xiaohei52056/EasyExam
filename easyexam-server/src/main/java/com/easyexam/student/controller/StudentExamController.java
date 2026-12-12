@@ -17,6 +17,7 @@ import com.easyexam.student.dto.StudentExamDetail;
 import com.easyexam.student.dto.StudentExamPaper;
 import com.easyexam.student.dto.StudentExamSummary;
 import com.easyexam.student.dto.StudentResult;
+import com.easyexam.student.dto.StudentReviewDetail;
 import com.easyexam.student.service.StudentExamService;
 
 import jakarta.validation.Valid;
@@ -68,6 +69,11 @@ public class StudentExamController {
     @GetMapping("/exam-records/{recordId}/result")
     public ApiResponse<StudentResult> result(@PathVariable Long recordId) {
         return ApiResponse.ok(studentExamService.result(recordId));
+    }
+
+    @GetMapping("/exam-records/{recordId}/review")
+    public ApiResponse<StudentReviewDetail> review(@PathVariable Long recordId) {
+        return ApiResponse.ok(studentExamService.review(recordId));
     }
 
     @GetMapping("/history")

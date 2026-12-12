@@ -42,6 +42,10 @@ function getResult(recordId) {
   return request({ url: '/api/student/exam-records/' + recordId + '/result' })
 }
 
+function getReview(recordId) {
+  return request({ url: '/api/student/exam-records/' + recordId + '/review' })
+}
+
 function history(page, size) {
   return request({
     url: '/api/student/history?page=' + (page || 1) + '&size=' + (size || 20)
@@ -57,5 +61,6 @@ module.exports = {
   saveAnswers,
   submitExam,
   getResult,
+  getReview,
   history
 }

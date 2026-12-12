@@ -34,6 +34,8 @@ import com.easyexam.student.dto.StudentExamPaper;
 import com.easyexam.student.dto.StudentExamSummary;
 import com.easyexam.student.dto.StudentPaperQuestion;
 import com.easyexam.student.dto.StudentResult;
+import com.easyexam.student.dto.StudentReviewDetail;
+import com.easyexam.student.dto.StudentReviewQuestion;
 import com.easyexam.student.dto.StudentSavedAnswer;
 import com.easyexam.student.entity.AnswerRecord;
 import com.easyexam.student.entity.ExamRecord;
@@ -291,6 +293,73 @@ public class StudentExamService {
     }
 
     /**
+     * 学生历史答题详情。只读，不触发自动交卷，不重新阅卷。
+     * 只允许本人已交卷且阅卷完成、成绩开放的记录。
+     */
+    @Transactional(readOnly = true)
+    public StudentReviewDetail review(Long recordId) {
+        LoginUser student = requireStudent();
+        ExamRecord record = examRecordMapper.selectOne(Wrappers.<ExamRecord>lambdaQuery()
+                .eq(ExamRecord::getId, recordId)
+                .eq(ExamRecord::getStudentId, student.id())
+                .last("LIMIT 1"));
+        if (record == null) {
+            throw new BusinessException(404, "考试记录不存在");
+        }
+        if (!isReviewReady(record)) {
+            throw new BusinessException(409, "成绩尚未开放");
+        }
+
+        Exam exam = examMapper.selectById(record.getExamId());
+        List<PaperSnapshotItem> snapshot = parseSnapshot(record.getPaperSnapshot());
+        Map<Long, AnswerRecord> answerMap = listAnswers(record.getId()).stream()
+                .collect(java.util.stream.Collectors.toMap(AnswerRecord::getQuestionId, answer -> answer,
+                        (left, right) -> left, LinkedHashMap::new));
+        List<StudentReviewQuestion> questions = new ArrayList<>();
+        for (int index = 0; index < snapshot.size(); index++) {
+            PaperSnapshotItem item = snapshot.get(index);
+            AnswerRecord answer = answerMap.get(item.questionId());
+            boolean answered = answer != null && StringUtils.hasText(answer.getAnswer());
+            boolean correct = answered && answer != null && Integer.valueOf(1).equals(answer.getIsCorrect());
+            BigDecimal earnedScore = answer == null || answer.getScore() == null
+                    ? BigDecimal.ZERO : answer.getScore();
+            String answerStatus = !answered ? "UNANSWERED" : (correct ? "CORRECT" : "WRONG");
+            questions.add(new StudentReviewQuestion(
+                    item.questionId(),
+                    index + 1,
+                    item.type(),
+                    item.content(),
+                    item.options() == null ? List.of() : item.options(),
+                    answer == null || answer.getAnswer() == null ? "" : answer.getAnswer(),
+                    item.answer(),
+                    answered ? Boolean.valueOf(correct) : null,
+                    earnedScore,
+                    safeScore(item.score()),
+                    item.analysis() == null ? "" : item.analysis(),
+                    answerStatus));
+        }
+
+        BigDecimal paperTotal = snapshot.stream()
+                .map(item -> safeScore(item.score()))
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        String studentName = StringUtils.hasText(student.realName()) ? student.realName() : student.username();
+        return new StudentReviewDetail(
+                record.getId(),
+                record.getExamId(),
+                exam == null ? "考试 " + record.getExamId() : exam.getTitle(),
+                studentName,
+                paperTotal,
+                record.getTotalScore(),
+                record.getCorrectCount(),
+                record.getWrongCount(),
+                record.getUnansweredCount(),
+                record.getQuestionCount(),
+                record.getSubmitTime(),
+                "COMPLETED",
+                questions);
+    }
+
+    /**
      * 历史考试。只返回当前学生已提交的记录。
      */
     @Transactional
@@ -515,6 +584,21 @@ public class StudentExamService {
 
     private boolean isSubmitted(ExamRecord record) {
         return SUBMITTED.equals(record.getStatus()) || TIMEOUT_SUBMITTED.equals(record.getStatus());
+    }
+
+    /**
+     * 当前数据模型没有独立 review_status。正常交卷在同一个事务内完成阅卷，
+     * 因此用状态、交卷时间与汇总字段完整性判断是否开放详情。
+     */
+    private boolean isReviewReady(ExamRecord record) {
+        return isSubmitted(record)
+                && record.getSubmitTime() != null
+                && record.getObjectiveScore() != null
+                && record.getTotalScore() != null
+                && record.getCorrectCount() != null
+                && record.getWrongCount() != null
+                && record.getUnansweredCount() != null
+                && record.getQuestionCount() != null;
     }
 
     private ExamRecord findRecord(Long examId, Long studentId) {
