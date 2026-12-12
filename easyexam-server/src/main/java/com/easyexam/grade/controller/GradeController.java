@@ -1,5 +1,6 @@
 package com.easyexam.grade.controller;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +14,10 @@ import com.easyexam.common.PageResult;
 import com.easyexam.grade.dto.ExamRecordDetail;
 import com.easyexam.grade.dto.ExamRecordView;
 import com.easyexam.grade.dto.ExamStatistics;
+import com.easyexam.grade.service.GradeCsvExportService;
 import com.easyexam.grade.service.GradeService;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 /**
  * 教师端成绩接口。路径位于 /api/exams/** 下，沿用 SecurityConfig 的 TEACHER 权限。
@@ -23,9 +27,11 @@ import com.easyexam.grade.service.GradeService;
 public class GradeController {
 
     private final GradeService gradeService;
+    private final GradeCsvExportService gradeCsvExportService;
 
-    public GradeController(GradeService gradeService) {
+    public GradeController(GradeService gradeService, GradeCsvExportService gradeCsvExportService) {
         this.gradeService = gradeService;
+        this.gradeCsvExportService = gradeCsvExportService;
     }
 
     @GetMapping("/records")
@@ -40,6 +46,19 @@ public class GradeController {
             @RequestParam(required = false) String sortBy,
             @RequestParam(required = false) String order) {
         return ApiResponse.ok(gradeService.list(examId, page, size, keyword, status, minScore, maxScore, sortBy, order));
+    }
+
+    @GetMapping("/records/export")
+    public void export(
+            @PathVariable Long examId,
+            @RequestParam(required = false) String keyword,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) BigDecimal minScore,
+            @RequestParam(required = false) BigDecimal maxScore,
+            @RequestParam(required = false) String sortBy,
+            @RequestParam(required = false) String order,
+            HttpServletResponse response) throws IOException {
+        gradeCsvExportService.export(examId, keyword, status, minScore, maxScore, sortBy, order, response);
     }
 
     @GetMapping("/records/{recordId}")

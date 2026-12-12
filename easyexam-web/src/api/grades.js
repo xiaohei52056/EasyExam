@@ -11,3 +11,11 @@ export function getExamRecord(examId, recordId) {
 export function getExamStatistics(examId) {
   return http.get(`/exams/${examId}/statistics`)
 }
+
+export function exportExamRecords(examId, params) {
+  return http.get(`/exams/${examId}/records/export`, {
+    params,
+    responseType: 'blob',
+    timeout: 60000
+  })
+}

@@ -77,40 +77,11 @@ public class GradeService {
 
         int safePage = Math.max(page, 1);
         int safeSize = Math.min(Math.max(size, 1), 100);
-        String normalizedStatus = normalizeStatus(status);
-        String normalizedSort = normalizeSortBy(sortBy);
-        boolean asc = "asc".equalsIgnoreCase(order);
-
-        if ((minScore != null && minScore.signum() < 0) || (maxScore != null && maxScore.signum() < 0)) {
-            throw new BusinessException(400, "分数区间不能为负数");
+        LambdaQueryWrapper<ExamRecord> query = buildRecordQuery(
+                examId, keyword, status, minScore, maxScore, sortBy, order);
+        if (query == null) {
+            return new PageResult<>(safePage, safeSize, 0, List.of());
         }
-        if (minScore != null && maxScore != null && minScore.compareTo(maxScore) > 0) {
-            throw new BusinessException(400, "最低分不能大于最高分");
-        }
-
-        LambdaQueryWrapper<ExamRecord> query = Wrappers.<ExamRecord>lambdaQuery()
-                .eq(ExamRecord::getExamId, examId);
-        if (normalizedStatus != null) {
-            query.eq(ExamRecord::getStatus, normalizedStatus);
-        }
-        if (StringUtils.hasText(keyword)) {
-            String trimmed = keyword.trim();
-            if (trimmed.length() > 50) {
-                throw new BusinessException(400, "搜索关键字不能超过 50 个字符");
-            }
-            List<Long> studentIds = findStudentIds(trimmed);
-            if (studentIds.isEmpty()) {
-                return new PageResult<>(safePage, safeSize, 0, List.of());
-            }
-            query.in(ExamRecord::getStudentId, studentIds);
-        }
-        if (minScore != null) {
-            query.ge(ExamRecord::getTotalScore, minScore);
-        }
-        if (maxScore != null) {
-            query.le(ExamRecord::getTotalScore, maxScore);
-        }
-        applySort(query, normalizedSort, asc);
 
         Page<ExamRecord> result = examRecordMapper.selectPage(new Page<>(safePage, safeSize), query);
         Map<Long, SysUser> students = loadStudents(result.getRecords());
@@ -193,7 +164,50 @@ public class GradeService {
         return statisticsCalculator.calculate(exam.getId(), exam.getTitle(), snapshot, records, answers);
     }
 
-    private Exam requireOwnedExam(Long examId) {
+    /**
+     * 构造成绩列表与导出共用的查询条件，保证筛选、排序口径一致。
+     * 姓名无匹配时返回 null，调用方应按空结果处理。
+     */
+    LambdaQueryWrapper<ExamRecord> buildRecordQuery(Long examId, String keyword, String status,
+            BigDecimal minScore, BigDecimal maxScore, String sortBy, String order) {
+        String normalizedStatus = normalizeStatus(status);
+        String normalizedSort = normalizeSortBy(sortBy);
+        boolean asc = "asc".equalsIgnoreCase(order);
+
+        if ((minScore != null && minScore.signum() < 0) || (maxScore != null && maxScore.signum() < 0)) {
+            throw new BusinessException(400, "分数区间不能为负数");
+        }
+        if (minScore != null && maxScore != null && minScore.compareTo(maxScore) > 0) {
+            throw new BusinessException(400, "最低分不能大于最高分");
+        }
+
+        LambdaQueryWrapper<ExamRecord> query = Wrappers.<ExamRecord>lambdaQuery()
+                .eq(ExamRecord::getExamId, examId);
+        if (normalizedStatus != null) {
+            query.eq(ExamRecord::getStatus, normalizedStatus);
+        }
+        if (StringUtils.hasText(keyword)) {
+            String trimmed = keyword.trim();
+            if (trimmed.length() > 50) {
+                throw new BusinessException(400, "搜索关键字不能超过 50 个字符");
+            }
+            List<Long> studentIds = findStudentIds(trimmed);
+            if (studentIds.isEmpty()) {
+                return null;
+            }
+            query.in(ExamRecord::getStudentId, studentIds);
+        }
+        if (minScore != null) {
+            query.ge(ExamRecord::getTotalScore, minScore);
+        }
+        if (maxScore != null) {
+            query.le(ExamRecord::getTotalScore, maxScore);
+        }
+        applySort(query, normalizedSort, asc);
+        return query;
+    }
+
+    Exam requireOwnedExam(Long examId) {
         Exam exam = examMapper.selectById(examId);
         if (exam == null || !SecurityUtils.currentUserId().equals(exam.getPublisherId())) {
             throw new BusinessException(404, "考试不存在");
@@ -261,7 +275,7 @@ public class GradeService {
                 .toList();
     }
 
-    private Map<Long, SysUser> loadStudents(List<ExamRecord> records) {
+    Map<Long, SysUser> loadStudents(List<ExamRecord> records) {
         List<Long> ids = records.stream().map(ExamRecord::getStudentId).distinct().toList();
         if (ids.isEmpty()) {
             return Map.of();
@@ -277,7 +291,7 @@ public class GradeService {
                 .collect(Collectors.toMap(AnswerRecord::getQuestionId, Function.identity(), (left, right) -> left));
     }
 
-    private List<PaperSnapshotItem> parseSnapshot(String snapshot) {
+    List<PaperSnapshotItem> parseSnapshot(String snapshot) {
         if (!StringUtils.hasText(snapshot)) {
             return List.of();
         }
@@ -289,7 +303,7 @@ public class GradeService {
         }
     }
 
-    private ExamRecordView toView(Exam exam, ExamRecord record, SysUser student) {
+    ExamRecordView toView(Exam exam, ExamRecord record, SysUser student) {
         return new ExamRecordView(
                 record.getId(),
                 record.getExamId(),

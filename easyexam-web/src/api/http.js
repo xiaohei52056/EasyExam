@@ -19,13 +19,16 @@ http.interceptors.request.use((config) => {
 
 http.interceptors.response.use(
   (response) => {
+    if (response.config?.responseType === 'blob') {
+      return response
+    }
     const body = response.data
     if (body && typeof body.code === 'number' && body.code !== 0) {
       return Promise.reject(new Error(body.message || '请求失败'))
     }
     return body
   },
-  (error) => {
+  async (error) => {
     const status = error.response?.status
     const body = error.response?.data
     const isLogin = error.config?.url?.includes('/auth/login')
@@ -39,7 +42,16 @@ http.interceptors.response.use(
       }
     }
 
-    const message = body?.message || error.message || '网络请求失败'
+    let message = body?.message || error.message || '网络请求失败'
+    if (body instanceof Blob) {
+      try {
+        const text = await body.text()
+        const parsed = JSON.parse(text)
+        message = parsed?.message || message
+      } catch {
+        // 非 JSON 错误体沿用 axios 的原始错误信息
+      }
+    }
     return Promise.reject(new Error(message))
   }
 )

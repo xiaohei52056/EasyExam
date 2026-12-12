@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-12T09:04:14.708Z",
+  "baseWeb": "http://127.0.0.1:5173",
+  "examId": 25,
+  "initialChecks": {
+    "pageLoaded": true,
+    "exportButtonVisible": true,
+    "examSelected": true,
+    "listHasStudent1": true,
+    "listHasStudent2": true,
+    "noErrorAlert": true
+  },
+  "filterChecks": {
+    "oneRecord": true,
+    "onlyStudent1": true,
+    "exportButtonStillVisible": true
+  },
+  "downloadChecks": {
+    "fileDownloaded": true,
+    "utf8Bom": true,
+    "headerCorrect": true,
+    "oneDataRow": true,
+    "studentNameCorrect": true,
+    "scoreCorrect": true,
+    "chineseFileName": true,
+    "noStandardAnswer": true
+  },
+  "successToast": true,
+  "errorChecks": {
+    "errorShown": true,
+    "listStillVisible": true,
+    "buttonRecovered": true
+  },
+  "downloaded": {
+    "name": "考试成绩_DAY3-B 统计验收考试A 155315_20261212_170408.csv",
+    "size": 243,
+    "hasBom": true,
+    "header": "考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间",
+    "dataRows": 1,
+    "text": "考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间\r\nDAY3-B 统计验收考试A 155315,李同学,100,100,5,0,0,已交卷,2026-12-12 15:53:16,2026-12-12 15:53:17\r\n"
+  },
+  "downloadedSavedAs": "docs/evidence/day3c-ui-download.csv",
+  "screenshots": [
+    "docs/evidence/day3c-export-page.png",
+    "docs/evidence/day3c-export-filtered.png",
+    "docs/evidence/day3c-export-error.png"
+  ]
+}

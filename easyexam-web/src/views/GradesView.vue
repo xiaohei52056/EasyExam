@@ -13,6 +13,7 @@ const rows = ref([])
 const total = ref(0)
 const loading = ref(false)
 const error = ref('')
+const exporting = ref(false)
 
 const detailVisible = ref(false)
 const detailLoading = ref(false)
@@ -100,25 +101,7 @@ async function loadRecords() {
   loading.value = true
   error.value = ''
   try {
-    const params = {
-      page: query.page,
-      size: query.size,
-      sortBy: query.sortBy,
-      order: query.order
-    }
-    if (query.keyword && query.keyword.trim()) {
-      params.keyword = query.keyword.trim()
-    }
-    if (query.status) {
-      params.status = query.status
-    }
-    if (Number.isFinite(query.minScore)) {
-      params.minScore = query.minScore
-    }
-    if (Number.isFinite(query.maxScore)) {
-      params.maxScore = query.maxScore
-    }
-    const body = await gradeApi.listExamRecords(query.examId, params)
+    const body = await gradeApi.listExamRecords(query.examId, buildListParams(true))
     rows.value = body?.data?.records || []
     total.value = body?.data?.total || 0
   } catch (requestError) {
@@ -127,6 +110,83 @@ async function loadRecords() {
     total.value = 0
   } finally {
     loading.value = false
+  }
+}
+
+function buildListParams(includePage) {
+  const params = {
+    sortBy: query.sortBy,
+    order: query.order
+  }
+  if (includePage) {
+    params.page = query.page
+    params.size = query.size
+  }
+  if (query.keyword && query.keyword.trim()) {
+    params.keyword = query.keyword.trim()
+  }
+  if (query.status) {
+    params.status = query.status
+  }
+  if (Number.isFinite(query.minScore)) {
+    params.minScore = query.minScore
+  }
+  if (Number.isFinite(query.maxScore)) {
+    params.maxScore = query.maxScore
+  }
+  return params
+}
+
+function fileNameFromDisposition(header) {
+  if (!header) {
+    return ''
+  }
+  const utf8Match = /filename\*=UTF-8''([^;]+)/i.exec(header)
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim())
+    } catch {
+      return ''
+    }
+  }
+  const plainMatch = /filename="?([^";]+)"?/i.exec(header)
+  return plainMatch?.[1] || ''
+}
+
+function fallbackExportFileName() {
+  const exam = exams.value.find((item) => item.id === query.examId)
+  const title = (exam?.title || '考试成绩').replace(/[<>:"\/\\|?*\u0000-\u001f]/g, '_').slice(0, 60)
+  const now = new Date()
+  const pad = (value) => String(value).padStart(2, '0')
+  const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`
+  return `考试成绩_${title}_${stamp}.csv`
+}
+
+async function exportCsv() {
+  if (!query.examId || exporting.value) {
+    return
+  }
+  exporting.value = true
+  try {
+    const response = await gradeApi.exportExamRecords(query.examId, buildListParams(false))
+    const blob = response.data instanceof Blob
+      ? response.data
+      : new Blob([response.data], { type: 'text/csv;charset=utf-8' })
+    const fileName = fileNameFromDisposition(response.headers?.['content-disposition'])
+      || fallbackExportFileName()
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = fileName
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+    ElMessage.success('成绩 CSV 已开始下载')
+  } catch (requestError) {
+    ElMessage.error(readableError(requestError, '成绩导出失败，请稍后重试'))
+  } finally {
+    exporting.value = false
   }
 }
 
@@ -191,7 +251,7 @@ onMounted(async () => {
   <div class="page-heading">
     <div>
       <h1>成绩管理</h1>
-      <p>按考试查看学生成绩与统计，支持姓名、分数区间、交卷状态筛选与成绩排序。</p>
+      <p>按考试查看学生成绩与统计，支持姓名、分数区间、交卷状态筛选、成绩排序与 CSV 导出。</p>
     </div>
     <el-tag type="info" effect="plain">共 {{ total }} 条记录</el-tag>
   </div>
@@ -250,6 +310,15 @@ onMounted(async () => {
         />
         <el-button type="primary" @click="search">查询</el-button>
         <el-button @click="resetQuery">重置</el-button>
+        <el-button
+          type="success"
+          plain
+          :loading="exporting"
+          :disabled="!query.examId"
+          @click="exportCsv"
+        >
+          导出 CSV
+        </el-button>
       </div>
       <div class="toolbar-left grade-sort-row">
         <span class="sort-label">排序</span>
