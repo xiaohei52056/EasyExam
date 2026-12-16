@@ -53,6 +53,12 @@ Page({
     if (!browser) {
       return null
     }
+    const app = getApp()
+    const globalData = app && app.globalData ? app.globalData : null
+    if (globalData && globalData.examListDirty) {
+      // 与大厅共享同一真实考试列表；分类页先刷新，标记留给大厅 Tab 消费，避免大厅缓存陈旧。
+      return browser.refresh()
+    }
     return browser.ensureLoaded()
   },
 
