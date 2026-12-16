@@ -20,8 +20,16 @@
       <view class="record-title">{{item.examTitle}}</view>
       <view class="badge state-done">{{item.statusLabel}}</view>
     </view>
-    <view class="record-score">{{item.totalScore}} <text>分</text></view>
-    <view class="record-meta">答对 {{item.correctCount}} · 答错 {{item.wrongCount}} · 未答 {{item.unansweredCount}}</view>
+    <block wx:if="{{item.scorePublished}}">
+      <view class="record-score">{{item.totalScore}} <text>分</text></view>
+      <view class="record-meta">答对 {{item.correctCount}} · 答错 {{item.wrongCount}} · 未答 {{item.unansweredCount}}</view>
+    </block>
+    <block wx:else>
+      <view class="record-pending">
+        <view class="record-pending-title">{{item.scoreStateText}}</view>
+        <view class="record-pending-desc">{{item.scorePendingText}}</view>
+      </view>
+    </block>
     <view class="record-time">交卷：{{item.submitText}}</view>
   </view>
 

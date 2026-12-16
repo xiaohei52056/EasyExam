@@ -24,10 +24,20 @@ Page({
     this.setData({ loading: true, error: '' })
     return api.history(1, 30)
       .then((response) => {
-        const records = (response.data.records || []).map((item) => Object.assign({}, item, {
-          statusLabel: format.statusLabel(item.status),
-          submitText: format.formatTime(item.submitTime)
-        }))
+        const records = ((response.data && response.data.records) || []).map((item) => {
+          const scorePublished = item.releaseStatus === 'PUBLISHED' && item.totalScore !== null && item.totalScore !== undefined
+          const scoreState = format.scoreState(item)
+          return Object.assign({}, item, {
+            statusLabel: format.statusLabel(item.status),
+            submitText: format.formatTime(item.submitTime),
+            scorePublished,
+            scoreStateText: scoreState ? scoreState.text : '成绩未发布',
+            scoreStateClass: scoreState ? scoreState.className : 'state-progress',
+            scorePendingText: item.gradingStatus === 'PENDING_MANUAL'
+              ? '含人工阅卷题，待教师阅卷后发布成绩'
+              : '成绩尚未发布，请等待教师发布'
+          })
+        })
         this.setData({ loading: false, records })
       })
       .catch((error) => {

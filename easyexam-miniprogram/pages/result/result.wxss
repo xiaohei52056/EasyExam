@@ -16,6 +16,14 @@
   opacity: 0.82;
 }
 
+.result-pending {
+  margin-top: 22rpx;
+  font-size: 64rpx;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 2rpx;
+}
+
 .result-state {
   display: inline-block;
   margin-top: 20rpx;
@@ -24,6 +32,17 @@
   border-radius: 999rpx;
   font-size: 23rpx;
   background: rgba(255, 255, 255, 0.14);
+}
+
+.pending-tip {
+  margin-top: 22rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  background: #fffaeb;
+  color: #93370d;
+  font-size: 24rpx;
+  line-height: 1.65;
+  text-align: center;
 }
 
 .tip-card {

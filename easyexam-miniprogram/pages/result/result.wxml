@@ -8,26 +8,46 @@
   <view wx:elif="{{result}}">
     <view class="hero result-hero">
       <view class="hero-subtitle">{{result.examTitle}}</view>
-      <view class="result-score">{{result.totalScore}}</view>
-      <view class="result-total">共 {{result.questionCount}} 题</view>
+      <block wx:if="{{result.scorePublished}}">
+        <view class="result-score">{{result.totalScore}}</view>
+        <view class="result-total">共 {{result.questionCount}} 题</view>
+      </block>
+      <block wx:else>
+        <view class="result-pending">{{result.pendingTitle}}</view>
+        <view class="result-total">共 {{result.questionCount}} 题 · 成绩尚未发布</view>
+      </block>
       <view class="result-state">{{result.statusLabel}}</view>
     </view>
 
     <view class="card">
-      <view class="row"><text class="label">答对</text><text class="value">{{result.correctCount}} 题</text></view>
-      <view class="row"><text class="label">答错</text><text class="value">{{result.wrongCount}} 题</text></view>
-      <view class="row"><text class="label">未答</text><text class="value">{{result.unansweredCount}} 题</text></view>
+      <block wx:if="{{result.scorePublished}}">
+        <view class="row"><text class="label">答对</text><text class="value">{{result.correctCount}} 题</text></view>
+        <view class="row"><text class="label">答错</text><text class="value">{{result.wrongCount}} 题</text></view>
+        <view class="row"><text class="label">未答</text><text class="value">{{result.unansweredCount}} 题</text></view>
+      </block>
+      <block wx:else>
+        <view class="row"><text class="label">成绩状态</text><text class="value">{{result.pendingTitle}}</text></view>
+        <view class="row"><text class="label">阅卷状态</text><text class="value">{{result.gradingText}}</text></view>
+        <view class="row"><text class="label">发布状态</text><text class="value">{{result.releaseText}}</text></view>
+      </block>
       <view class="row"><text class="label">交卷时间</text><text class="value">{{result.submitText}}</text></view>
       <view class="row"><text class="label">开始时间</text><text class="value">{{result.startText}}</text></view>
     </view>
 
     <view class="card tip-card">
       <view class="card-title">成绩说明</view>
-      <view class="muted">成绩由后端根据考试发布时冻结的试卷快照自动计算。</view>
-      <view class="muted">多选题采用完全匹配计分，未答或答案不完整均不得分。</view>
+      <block wx:if="{{result.scorePublished}}">
+        <view class="muted">成绩由后端根据考试发布时冻结的试卷快照计算并发布。</view>
+        <view class="muted">多选题采用完全匹配计分，未答或答案不完整均不得分。</view>
+      </block>
+      <block wx:else>
+        <view class="muted">本场考试包含人工阅卷题，当前成绩尚未发布，因此暂不展示分数、对错统计和答题详情。</view>
+        <view class="muted">待教师完成阅卷并发布成绩后，可在此查看总分与逐题详情。</view>
+      </block>
     </view>
 
-    <button class="btn btn-secondary" bindtap="openReview">查看答题详情</button>
+    <button wx:if="{{result.scorePublished}}" class="btn btn-secondary" bindtap="openReview">查看答题详情</button>
+    <view wx:else class="pending-tip">成绩发布后可查看答题详情，当前不提供分数与答案解析。</view>
     <button class="btn" bindtap="goHall">返回考试大厅</button>
     <button class="btn btn-secondary" bindtap="goHistory">查看历史考试</button>
   </view>

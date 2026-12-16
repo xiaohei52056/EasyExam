@@ -13,7 +13,7 @@ Page({
     if (!auth.requireLogin()) {
       return
     }
-    this.recordId = options.recordId
+    this.recordId = options && options.recordId
     this.loadResult()
   },
 
@@ -21,11 +21,19 @@ Page({
     this.setData({ loading: true, error: '' })
     api.getResult(this.recordId)
       .then((response) => {
-        const result = Object.assign({}, response.data, {
-          statusLabel: format.statusLabel(response.data.status),
-          submitText: format.formatTime(response.data.submitTime),
-          startText: format.formatTime(response.data.startTime),
-          deadlineText: format.formatTime(response.data.deadline)
+        const raw = response.data || {}
+        const scorePublished = raw.releaseStatus === 'PUBLISHED' && raw.totalScore !== null && raw.totalScore !== undefined
+        const scoreState = format.scoreState(raw)
+        const result = Object.assign({}, raw, {
+          statusLabel: format.statusLabel(raw.status),
+          submitText: format.formatTime(raw.submitTime),
+          startText: format.formatTime(raw.startTime),
+          deadlineText: format.formatTime(raw.deadline),
+          scorePublished,
+          pendingTitle: scoreState ? scoreState.text : '成绩暂未发布',
+          pendingClass: scoreState ? scoreState.className : 'state-progress',
+          gradingText: format.gradingLabel(raw.gradingStatus) || (raw.hasManualQuestions ? '待阅卷' : '成绩未发布'),
+          releaseText: format.releaseLabel(raw.releaseStatus) || '待发布'
         })
         this.setData({ loading: false, result })
       })

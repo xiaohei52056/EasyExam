@@ -29,6 +29,27 @@
   font-weight: 500;
 }
 
+.record-pending {
+  margin-top: 16rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fff8ed;
+}
+
+.record-pending-title {
+  color: #b54708;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.record-pending-desc {
+  margin-top: 6rpx;
+  color: #93370d;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
 .record-meta,
 .record-time {
   margin-top: 8rpx;
