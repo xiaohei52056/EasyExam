@@ -1,0 +1,30 @@
+{
+  "capturedAt": "2026-12-16T16:04:47.474Z",
+  "note": "A2-5 真实 UI 夹具；密码/JWT 不落盘。",
+  "student": {
+    "username": "student01"
+  },
+  "timeoutStudent": {
+    "username": "student02"
+  },
+  "examId": 534,
+  "examTitle": "A2-5 真实UI恢复验收考试 084046",
+  "recordId": 763,
+  "timeoutRecordId": 764,
+  "qByType": {
+    "SINGLE": 408,
+    "MULTIPLE": 409,
+    "JUDGE": 410,
+    "FILL": 411,
+    "SHORT": 412,
+    "MEDIA": 413,
+    "CODE": 414
+  },
+  "mediaFileKey": "f_55dc7637f9444671b8ff6f60f6644e03",
+  "initialAnswers": {
+    "single": "A",
+    "fillBlank1": "Tomcat",
+    "mediaText": "UI 夹具：服务端已绑定附件与文字说明",
+    "short": "服务端已保存简答答案，供恢复与答题卡状态核验。"
+  }
+}

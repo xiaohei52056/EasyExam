@@ -1,0 +1,173 @@
+{
+  "startedAt": "2026-12-16T15:16:29.668Z",
+  "node": "v22.23.2",
+  "root": "D:\\vibe coding\\EasyExam",
+  "miniprogramRoot": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+  "note": "自动化测试使用 mock wx/Page 与 mock API；真实 HTTP、官方编译器与微信开发者工具 UI 证据另见同目录文件。",
+  "finishedAt": "2026-12-16T15:16:32.356Z",
+  "status": "FAIL",
+  "summary": {
+    "total": 36,
+    "passed": 23,
+    "failed": 13
+  },
+  "results": [
+    {
+      "name": "WXML 渲染七种题型分支且绑定对应交互",
+      "status": "PASS"
+    },
+    {
+      "name": "WXML/JS 不使用前端判分或执行代码能力",
+      "status": "PASS"
+    },
+    {
+      "name": "result/history 未发布成绩展示守卫",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: result 未以 scorePublished 守卫分数\n    at D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:590:3\n    at record (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:29:5)\n    at Object.<anonymous> (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:585:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49"
+    },
+    {
+      "name": "MEDIA 客户端预校验：类型、扩展名、类别、大小上限",
+      "status": "PASS"
+    },
+    {
+      "name": "MEDIA 选择器能力按类别拆分：图片/视频 chooseMedia，音频/文档 chooseMessageFile",
+      "status": "PASS"
+    },
+    {
+      "name": "MEDIA 附件状态派生：slot/active/pending/failed 与文案",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model 旧三题型（V1.0）恢复与保存协议兼容",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model FILL：空格恢复、原样空格、部分填写、空答案清除",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model SHORT：恢复、字数边界、空答案与配置异常",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model MEDIA：配置/附件恢复、文字与附件绑定约束",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model CODE：语言枚举、恢复、空代码与非法语言",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-model 答题卡五态映射与本地空题判断",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'blocked'\n- 'unanswered'\n\n    at D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:886:10\n    at record (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:29:5)\n    at Object.<anonymous> (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:878:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Object..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)\n    at Function._load (node:internal/modules/cjs/loader:1309:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n    at node:internal/main/run_main_module:36:49"
+    },
+    {
+      "name": "answer-saver：防抖合并、串行保存、版本保护旧响应不覆盖新草稿",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:934:10)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "answer-saver：网络/5xx 自动重试两次后转 error，400/409 不重试",
+      "status": "PASS"
+    },
+    {
+      "name": "answer-saver：blocked 不发送、手动重试、flushAll 消耗重试并返回最终状态",
+      "status": "PASS"
+    },
+    {
+      "name": "api.uploadFile：真实 wx.uploadFile 地址、kind 查询参数、鉴权头、响应解析与 401",
+      "status": "PASS"
+    },
+    {
+      "name": "api.deleteFile：统一 request 调用 DELETE /api/files/{fileKey}",
+      "status": "PASS"
+    },
+    {
+      "name": "答题页加载：七题型恢复（含 FILL 空格、MEDIA 绑定附件、CODE 语言与文本、时间）",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'1:30:00' !== '30:00'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1164:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 SINGLE/MULTIPLE/JUDGE：输入、防抖、保存、答题卡状态与切题",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unsaved'\n- 'saving'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1217:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 FILL：多空独立输入、切题保留、原样空格、部分/全部填写状态、保存与清除",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unsaved'\n- 'saving'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1264:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 SHORT：多行输入、字数提示、空答清除、人工题不显示判分",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unsaved'\n- 'saving'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1311:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 CODE：五语言选择、缩进/特殊字符保留、清空、模板替换、恢复与保存",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'blocked' !== 'dirty'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1382:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 MEDIA：chooseMedia 图片上传 -> 保存绑定 -> 已作答；chooseMessageFile 音频 -> 绑定；移除绑定附件不走 DELETE",
+      "status": "PASS"
+    },
+    {
+      "name": "答题页 MEDIA：上传失败不伪装已提交、重试成功、未绑定附件移除调用 DELETE",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'error'\n- 'unanswered'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1503:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页 MEDIA：重复文件拒绝、超出数量/大小拒绝、非法格式提示、配置不含音频/文档禁用选择器",
+      "status": "PASS"
+    },
+    {
+      "name": "答题页 MEDIA：文字说明输入与纯文字不可保存（需附件）、textRequired 条件、附件配额补充校验",
+      "status": "PASS"
+    },
+    {
+      "name": "答题卡：五态数据、题号跳转、前后题、当前题标记数据",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unsaved'\n- 'saving'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1622:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页加载异常：403/404/5xx 受控错误态、重试加载、缺失参数、401、409 已交卷跳转结果",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '无权访问该考试记录'\n- '无法加载答题页'\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:1669:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "答题页配置异常：answerConfig=null 禁止作答并提示，不发保存请求",
+      "status": "PASS"
+    },
+    {
+      "name": "答题页保存失败：400 -> error 态/答题卡 !/手动重试成功；409 已交卷跳转结果页",
+      "status": "PASS"
+    },
+    {
+      "name": "交卷：汇总已答/未答提醒、先保存后提交、重复点击只提交一次、成功后跳转结果页",
+      "status": "PASS"
+    },
+    {
+      "name": "交卷：MEDIA 未上传完成时汇总提醒，并等待在途上传完成后保存绑定再提交",
+      "status": "PASS"
+    },
+    {
+      "name": "交卷：网络异常先查询真实 result；已提交则跳结果页不重复提交；仍进行中则提示可安全重试",
+      "status": "PASS"
+    },
+    {
+      "name": "交卷：409 进入结果页；401 交给统一登录处理；超时自动交卷保存并提交",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2020:12)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "结果页：未发布人工题不展示 0 分/答案入口；已发布记录保持原展示",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at Object.fn (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2068:10)\n    at async runQueuedAsync (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:47:7)\n    at async main (D:\\vibe coding\\EasyExam\\scripts\\_a25_reg_a23.js:2150:3)"
+    },
+    {
+      "name": "历史考试页：混合记录分别展示已发布分数与待阅卷提示，不把 null 显示成 0",
+      "status": "PASS"
+    }
+  ]
+}

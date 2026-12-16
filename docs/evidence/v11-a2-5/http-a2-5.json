@@ -1,0 +1,782 @@
+{
+  "capturedAt": "2026-12-16T15:13:52.411Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "note": "真实 HTTP：真实 Spring Boot(127.0.0.1:8080) + 本机 MySQL easyexam；不包含任何账号密码或 Token。",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "真实数据库写入 A2-3 七题型测试数据",
+      "status": "PASS",
+      "detail": {
+        "suffix": "032673",
+        "questionIds": [
+          {
+            "key": "single",
+            "id": 366,
+            "type": "SINGLE"
+          },
+          {
+            "key": "multiple",
+            "id": 367,
+            "type": "MULTIPLE"
+          },
+          {
+            "key": "judge",
+            "id": 368,
+            "type": "JUDGE"
+          },
+          {
+            "key": "fill",
+            "id": 369,
+            "type": "FILL"
+          },
+          {
+            "key": "short",
+            "id": 370,
+            "type": "SHORT"
+          },
+          {
+            "key": "media",
+            "id": 371,
+            "type": "MEDIA"
+          },
+          {
+            "key": "code",
+            "id": 372,
+            "type": "CODE"
+          },
+          {
+            "key": "fillPerBlank",
+            "id": 373,
+            "type": "FILL"
+          }
+        ],
+        "paperIds": [
+          271,
+          272
+        ],
+        "examIds": {
+          "mixed": 391,
+          "pureFull": 392,
+          "purePartial": 393,
+          "future": 394,
+          "ended": 395
+        }
+      }
+    },
+    {
+      "name": "学生 student01 真实登录成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "role": "STUDENT"
+      }
+    },
+    {
+      "name": "第二学生 student02 真实登录成功（跨学生越权测试）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "教师账号真实登录成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "role": "TEACHER"
+      }
+    },
+    {
+      "name": "学生考试详情可见 A2-5 恢复验收考试且状态 AVAILABLE",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "state": "AVAILABLE",
+        "title": "A2-3 七题型混合验收考试 032673",
+        "questionCount": 7,
+        "totalScore": 90
+      }
+    },
+    {
+      "name": "开考前开始考试被后端拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "考试尚未开始"
+      }
+    },
+    {
+      "name": "已结束考试开始被后端拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "考试已结束"
+      }
+    },
+    {
+      "name": "不存在的考试 start 返回受控业务错误（后端实际 409 考试未发布或已关闭）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "考试未发布或已关闭"
+      }
+    },
+    {
+      "name": "开始七题型混合考试成功并返回真实 recordId",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 728,
+        "status": "IN_PROGRESS",
+        "questionCount": 7
+      }
+    },
+    {
+      "name": "进行中考试重复 start 返回同一考试记录（幂等恢复）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 728
+      }
+    },
+    {
+      "name": "恢复试卷返回七种题型且按 sortOrder 排序",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ],
+        "remainingSeconds": 2699,
+        "answeredCount": 0
+      }
+    },
+    {
+      "name": "学生试卷响应不泄漏标准答案/参考要点/判分字段",
+      "status": "PASS",
+      "detail": {
+        "checkedKeys": [
+          "earnedScore",
+          "isCorrect",
+          "correctAnswer",
+          "referenceAnswer",
+          "rubric",
+          "acceptAnswers",
+          "secret"
+        ]
+      }
+    },
+    {
+      "name": "学生端七题型 answerConfig 白名单字段正确",
+      "status": "PASS",
+      "detail": {
+        "fillConfig": {
+          "version": 1,
+          "blankCount": 2,
+          "blanks": [
+            {
+              "no": 1,
+              "ignoreCase": true
+            },
+            {
+              "no": 2,
+              "ignoreCase": false
+            }
+          ],
+          "scoring": "ALL_OR_NOTHING",
+          "whitespaceMode": "TRIM"
+        },
+        "shortConfig": {
+          "version": 1,
+          "minWords": 5,
+          "maxWords": 200,
+          "maxLength": 5000
+        },
+        "mediaConfig": {
+          "version": 1,
+          "instruction": "可上传 IMAGE/AUDIO/VIDEO/DOC，最多 3 个附件。",
+          "allowedKinds": [
+            "IMAGE",
+            "AUDIO",
+            "VIDEO",
+            "DOC"
+          ],
+          "maxCount": 3,
+          "maxFileSizeMb": 5,
+          "textRequired": false,
+          "maxTextLength": 500
+        },
+        "codeConfig": {
+          "version": 1,
+          "languages": [
+            "JAVA",
+            "PYTHON",
+            "C",
+            "CPP",
+            "JAVASCRIPT"
+          ],
+          "starterCode": "def solve():\n    pass",
+          "ioExamples": [
+            {
+              "input": "无",
+              "output": "hello",
+              "explanation": "输出固定字符串"
+            }
+          ],
+          "maxLength": 20000
+        }
+      }
+    },
+    {
+      "name": "其他学生不能读取本场考试记录（404）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404,
+        "message": "考试记录不存在"
+      }
+    },
+    {
+      "name": "其他学生不能向本场记录保存答案（404）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404,
+        "message": "考试记录不存在"
+      }
+    },
+    {
+      "name": "其他学生不能读取本场结果（404）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "教师访问学生答题接口受学生角色守卫限制（403）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "message": "无权限访问该资源"
+      }
+    },
+    {
+      "name": "真实 multipart 上传 PNG 图片附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "IMAGE",
+        "status": "TEMP",
+        "sizeBytes": 30
+      }
+    },
+    {
+      "name": "真实 multipart 上传 MP3 音频附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "AUDIO"
+      }
+    },
+    {
+      "name": "真实 multipart 上传 MP4 视频附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "VIDEO"
+      }
+    },
+    {
+      "name": "真实 multipart 上传 TXT 文档附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "DOC"
+      }
+    },
+    {
+      "name": "上传待删除临时图片成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "非法扩展名上传被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "不支持的文件类型"
+      }
+    },
+    {
+      "name": "魔数不匹配上传被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "文件内容与扩展名不匹配"
+      }
+    },
+    {
+      "name": "超过图片 5MB 上限上传被后端拒绝（413）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 413,
+        "message": "图片大小不能超过 5MB"
+      }
+    },
+    {
+      "name": "上传 kind 与内容类别不匹配被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "文件类别与内容不匹配"
+      }
+    },
+    {
+      "name": "FILL 非法空号保存被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "填空题空号不属于当前题目"
+      }
+    },
+    {
+      "name": "CODE 非允许语言保存被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "不支持的编程语言"
+      }
+    },
+    {
+      "name": "MEDIA 仅文字无附件保存被后端拒绝（400）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "多媒体作答题至少需要上传 1 个附件"
+      }
+    },
+    {
+      "name": "MEDIA 三类附件（图片/音频/视频）绑定保存成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answered": true,
+        "attachmentCount": 3
+      }
+    },
+    {
+      "name": "删除已被答案引用的附件被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "文件已被作答记录或题目引用，不能删除"
+      }
+    },
+    {
+      "name": "删除未绑定 TEMP 附件成功且随后不可访问（200/404）",
+      "status": "PASS",
+      "detail": {
+        "deleteStatus": 200,
+        "getAfterDeleteStatus": 404
+      }
+    },
+    {
+      "name": "MEDIA 附件替换保存成功（加入文档、解除图片绑定）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "attachmentKeysCount": 3
+      }
+    },
+    {
+      "name": "被替换解绑后的旧附件可删除（200）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "message": "OK"
+      }
+    },
+    {
+      "name": "仍被引用的音频附件删除仍被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "MEDIA 替换为单一文档附件成功且旧音频解绑后可删除",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "deleteReleasedAudioStatus": 200
+      }
+    },
+    {
+      "name": "重复保存相同 attachmentKeys 不产生重复绑定",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "bindingRows": 1
+      }
+    },
+    {
+      "name": "其他学生不能访问本学生附件（404/403）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "其他学生不能删除本学生附件（404/403）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "第二学生开始同一考试生成独立考试记录",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "otherRecordId": 729
+      }
+    },
+    {
+      "name": "第二学生上传自己的图片成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "学生不能绑定其他学生的附件，越权绑定被拒绝且不落库",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404,
+        "message": "附件不存在或无权使用",
+        "answeredAfter": false,
+        "attachmentCountAfter": 0
+      }
+    },
+    {
+      "name": "七题型答案批量保存成功且响应不含判分/对错/分数",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7,
+        "answersLength": 7,
+        "responseKeys": [
+          "questionId",
+          "selectedAnswer",
+          "answered",
+          "type",
+          "answerText",
+          "answerJson",
+          "attachmentKeys",
+          "blanks",
+          "no",
+          "value",
+          "language"
+        ]
+      }
+    },
+    {
+      "name": "相同答案重复保存幂等，answer_record 每题仅一行",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answerRowCount": 7
+      }
+    },
+    {
+      "name": "离开后重新获取试卷完整恢复七题型答案与 MEDIA 附件绑定",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7,
+        "fillRestored": {
+          "blanks": [
+            {
+              "no": 1,
+              "value": "  spring boot  "
+            },
+            {
+              "no": 2,
+              "value": "8080"
+            }
+          ]
+        },
+        "mediaAttachment": [
+          {
+            "fileKey": "f_fc837db8d6eb46e5b49e79b63bcac349",
+            "kind": "DOC",
+            "originalName": "a2-3-doc.txt",
+            "contentType": "text/plain",
+            "sizeBytes": 39
+          }
+        ],
+        "codeLanguage": "PYTHON",
+        "remainingSeconds": 2697
+      }
+    },
+    {
+      "name": "七题型混合考试交卷成功（自动题完成，人工题待阅卷）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "SUBMITTED",
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "重复交卷幂等，不重复评分/不改变状态",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "SUBMITTED"
+      }
+    },
+    {
+      "name": "未发布成绩返回 200 但分数/对错计数全为 null，显示待阅卷状态",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "releaseStatus": "NOT_READY",
+        "gradingStatus": "PENDING_MANUAL",
+        "totalScore": null,
+        "objectiveScore": null,
+        "hasManualQuestions": true
+      }
+    },
+    {
+      "name": "成绩尚未发布时查看答题详情被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩尚未开放"
+      }
+    },
+    {
+      "name": "交卷后保存答案被拒绝（409 已锁定）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "本场考试已交卷，答案已锁定"
+      }
+    },
+    {
+      "name": "交卷后重新获取答题试卷被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "本场考试已交卷"
+      }
+    },
+    {
+      "name": "历史考试包含已交卷记录且未发布分数为 null（不显示 0 分）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "releaseStatus": "NOT_READY",
+        "totalScore": null,
+        "gradingStatus": "PENDING_MANUAL"
+      }
+    },
+    {
+      "name": "数据库记录交卷状态与阅卷/发布状态一致",
+      "status": "PASS",
+      "detail": {
+        "row": "SUBMITTED\tPENDING_MANUAL\tNOT_READY\t40.00\t4"
+      }
+    },
+    {
+      "name": "FILL 全对场景考试开始成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 730
+      }
+    },
+    {
+      "name": "FILL 全对场景答案保存成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 2
+      }
+    },
+    {
+      "name": "FILL 自动判分：ALL_OR_NOTHING 全对 + PER_BLANK/NFKC/ignoreCase/TRIM 全对 = 20 分并发布",
+      "status": "PASS",
+      "detail": {
+        "submitStatus": 200,
+        "releaseStatus": "PUBLISHED",
+        "gradingStatus": "AUTO_COMPLETED",
+        "totalScore": 20,
+        "objectiveScore": 20,
+        "correctCount": 2
+      }
+    },
+    {
+      "name": "FILL 部分/大小写场景考试开始成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 731
+      }
+    },
+    {
+      "name": "FILL 部分空/大小写场景答案保存成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200
+      }
+    },
+    {
+      "name": "FILL 判分：ALL_OR_NOTHING 部分空=0，PER_BLANK 仅第一空得分=5，区分大小写生效（部分得分题按未全对计数）",
+      "status": "PASS",
+      "detail": {
+        "submitStatus": 200,
+        "releaseStatus": "PUBLISHED",
+        "totalScore": 5,
+        "correctCount": 0,
+        "wrongCount": 2
+      }
+    },
+    {
+      "name": "A2-5 进行中考试多次 start 返回同一记录且数据库仅一条",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 729,
+        "dupCount": 1
+      }
+    },
+    {
+      "name": "A2-5 二次覆盖保存后恢复只返回最新服务端答案且每题仅一条记录",
+      "status": "PASS",
+      "detail": {
+        "saveStatuses": [
+          200,
+          200
+        ],
+        "restoreStatus": 200,
+        "selectedAnswer": "B",
+        "answered": true,
+        "otherRowCount": 1
+      }
+    },
+    {
+      "name": "A2-5 非法答案保存返回 400 且不覆盖服务端已保存答案",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "selectedAnswer": "B"
+      }
+    },
+    {
+      "name": "A2-5 超时后获取记录返回 409 并自动交卷，保存被拒、不可重开、重复获取不重复交卷",
+      "status": "PASS",
+      "detail": {
+        "getStatuses": [
+          409,
+          409
+        ],
+        "saveStatus": 409,
+        "restartStatus": 409,
+        "dbRow": "TIMEOUT_SUBMITTED\t2026-12-16 23:13:59",
+        "resultStatus": "TIMEOUT_SUBMITTED",
+        "recordCount": 1
+      }
+    }
+  ],
+  "artifacts": {
+    "seed": {
+      "suffix": "032673",
+      "questionIds": [
+        {
+          "key": "single",
+          "id": 366,
+          "type": "SINGLE"
+        },
+        {
+          "key": "multiple",
+          "id": 367,
+          "type": "MULTIPLE"
+        },
+        {
+          "key": "judge",
+          "id": 368,
+          "type": "JUDGE"
+        },
+        {
+          "key": "fill",
+          "id": 369,
+          "type": "FILL"
+        },
+        {
+          "key": "short",
+          "id": 370,
+          "type": "SHORT"
+        },
+        {
+          "key": "media",
+          "id": 371,
+          "type": "MEDIA"
+        },
+        {
+          "key": "code",
+          "id": 372,
+          "type": "CODE"
+        },
+        {
+          "key": "fillPerBlank",
+          "id": 373,
+          "type": "FILL"
+        }
+      ],
+      "paperIds": [
+        271,
+        272
+      ],
+      "examIds": {
+        "mixed": 391,
+        "pureFull": 392,
+        "purePartial": 393,
+        "future": 394,
+        "ended": 395
+      }
+    },
+    "studentId": 2,
+    "otherStudentId": 3,
+    "recordId": 728,
+    "initialRemainingSeconds": 2699,
+    "pureFull": {
+      "recordId": 730,
+      "totalScore": 20,
+      "releaseStatus": "PUBLISHED"
+    },
+    "purePartial": {
+      "recordId": 731,
+      "totalScore": 5,
+      "releaseStatus": "PUBLISHED"
+    },
+    "otherRecordId": 729,
+    "timeoutRecordId": 729
+  },
+  "finishedAt": "2026-12-16T15:13:59.788Z",
+  "summary": {
+    "total": 63,
+    "passed": 63,
+    "failed": 0
+  }
+}

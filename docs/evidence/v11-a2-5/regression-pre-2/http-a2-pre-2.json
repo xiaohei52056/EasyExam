@@ -1,0 +1,476 @@
+{
+  "capturedAt": "2026-12-16T15:16:16.230Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "note": "真实 HTTP：真实 Spring Boot(127.0.0.1:8080) + 本机 MySQL easyexam；不包含任何账号密码或 JWT。",
+  "status": "PASS",
+  "summary": {
+    "total": 79,
+    "passed": 79,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "真实数据库写入 A2-PRE-2 独立测试考试/题目与克隆账号（不修改历史记录）",
+      "status": "PASS",
+      "detail": {
+        "suffix": "176599",
+        "questionIds": [
+          {
+            "key": "single",
+            "id": 393,
+            "type": "SINGLE"
+          },
+          {
+            "key": "multiple",
+            "id": 394,
+            "type": "MULTIPLE"
+          },
+          {
+            "key": "fill",
+            "id": 395,
+            "type": "FILL"
+          },
+          {
+            "key": "short",
+            "id": 396,
+            "type": "SHORT"
+          },
+          {
+            "key": "media",
+            "id": 397,
+            "type": "MEDIA"
+          },
+          {
+            "key": "code",
+            "id": 398,
+            "type": "CODE"
+          }
+        ],
+        "paperIds": [
+          292,
+          293
+        ],
+        "examIds": {
+          "mixed": 415,
+          "pure": 416
+        },
+        "clonedUsers": {
+          "teacher2Id": 1094,
+          "student3Id": 1095,
+          "student4Id": 1096
+        }
+      }
+    },
+    {
+      "name": "六类真实账号登录成功（教师1/教师2/学生1-4）",
+      "status": "PASS",
+      "detail": {
+        "roles": [
+          "TEACHER",
+          "TEACHER",
+          "STUDENT",
+          "STUDENT",
+          "STUDENT",
+          "STUDENT"
+        ]
+      }
+    },
+    {
+      "name": "未登录访问阅卷概览/评分/附件均返回 401",
+      "status": "PASS",
+      "detail": {
+        "overview": 401,
+        "grade": 401,
+        "attachment": 401
+      }
+    },
+    {
+      "name": "学生访问阅卷概览/评分/发布/批量发布均被角色守卫拒绝（403）",
+      "status": "PASS",
+      "detail": {
+        "overview": 403,
+        "grade": 403,
+        "release": 403,
+        "batch": 403
+      }
+    },
+    {
+      "name": "其他教师阅卷概览不包含本教师考试（列表为空或过滤）",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "name": "学生1开始混合考试成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 732,
+        "questionCount": 6
+      }
+    },
+    {
+      "name": "记录尚未交卷时教师评分被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "考试尚未交卷，不能阅卷"
+      }
+    },
+    {
+      "name": "学生1上传 MEDIA 图片附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "TEMP"
+      }
+    },
+    {
+      "name": "学生1保存六题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 6
+      }
+    },
+    {
+      "name": "学生1交卷成功：自动题评分，人工题 PENDING_MANUAL/NOT_READY",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "SUBMITTED",
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "交卷后自动题型已评分且人工题未判 0 分绕过阅卷",
+      "status": "PASS",
+      "detail": {
+        "autoScores": "393|AUTO_GRADED|10.00\n394|AUTO_GRADED|10.00\n395|AUTO_GRADED|10.00"
+      }
+    },
+    {
+      "name": "教师阅卷详情使用 PaperSnapshot 历史题目，不回读当前题库最新内容",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "shortContent": "A2-PRE-2简答：请简述教师人工阅卷后成绩发布的基本流程。",
+        "shortScore": null,
+        "mediaAttachments": [
+          {
+            "fileKey": "f_e922e8674e7f48df9cc937fdaef38ae4",
+            "kind": "IMAGE",
+            "originalName": "a2pre2-s1.png",
+            "contentType": "image/png",
+            "sizeBytes": 23
+          }
+        ]
+      }
+    },
+    {
+      "name": "教师阅卷详情汇总人工题/待阅卷数正确（30 客观 + 3 待阅卷）",
+      "status": "PASS",
+      "detail": {
+        "objectiveScore": 30,
+        "subjectiveScore": 0,
+        "totalScore": 30,
+        "pendingManualCount": 3,
+        "manualQuestionCount": 3,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "教师阅卷详情不返回学生密码/Token 字段",
+      "status": "PASS",
+      "detail": {
+        "responseLength": 4983
+      }
+    },
+    {
+      "name": "未阅卷未发布：result 返回 200 但所有分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null
+      }
+    },
+    {
+      "name": "未发布：review 返回 409",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "未发布：history 中该记录总分为 null 且不泄漏参考答案/评语",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": null,
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "未发布：result/history 原始响应不包含标准答案、评分规则或评语字段",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "其他学生访问该记录 result/review 均返回 404",
+      "status": "PASS",
+      "detail": {
+        "result": 404,
+        "review": 404
+      }
+    },
+    {
+      "name": "阅卷概览真实统计包含本场考试且不包含纯客观考试",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "summary": {
+          "examId": 415,
+          "examTitle": "A2-PRE-2 人工阅卷与发布验收考试 176599",
+          "subjectName": "Vue 与微信小程序开发",
+          "status": "PUBLISHED",
+          "endTime": "2026-12-17 23:16:16",
+          "manualQuestionCount": 3,
+          "manualTotalScore": 50,
+          "recordCount": 1,
+          "submittedCount": 1,
+          "pendingManualCount": 1,
+          "gradingCount": 0,
+          "completedCount": 0,
+          "readyToReleaseCount": 0,
+          "publishedCount": 0,
+          "unreleasedCount": 1
+        }
+      }
+    },
+    {
+      "name": "记录列表支持阅卷状态/发布状态筛选、学生账号关键字筛选与分页",
+      "status": "PASS",
+      "detail": {
+        "pendingTotal": 1,
+        "keywordTotal": 1
+      }
+    },
+    {
+      "name": "记录列表不返回密码/Token 字段",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "记录列表非法阅卷状态筛选返回 400",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 400,
+        "message": "阅卷状态只能是 AUTO_COMPLETED、PENDING_MANUAL、GRADING 或 COMPLETED"
+      }
+    },
+    {
+      "name": "其他教师访问列表/详情/评分/单份发布/批量发布均统一返回 404",
+      "status": "PASS",
+      "detail": {
+        "list": 404,
+        "detail": 404,
+        "grade": 404,
+        "release": 404,
+        "batch": 404
+      }
+    },
+    {
+      "name": "教师访问不存在的记录返回 404",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "评分参数校验全部生效（空分数/负分/越界/精度/自动题/HTML 评语/超长评语/未知字段）",
+      "status": "PASS",
+      "detail": {
+        "passed": 9,
+        "total": 9,
+        "cases": [
+          {
+            "label": "缺少 score",
+            "httpStatus": 400,
+            "message": "评分不能为空"
+          },
+          {
+            "label": "score 为 null",
+            "httpStatus": 400,
+            "message": "评分不能为空"
+          },
+          {
+            "label": "负分",
+            "httpStatus": 400,
+            "message": "得分不能小于 0"
+          },
+          {
+            "label": "超过题目满分",
+            "httpStatus": 400,
+            "message": "得分不能超过该题满分"
+          },
+          {
+            "label": "超过两位小数",
+            "httpStatus": 400,
+            "message": "评分最多保留两位小数"
+          },
+          {
+            "label": "自动题型调用人工评分",
+            "httpStatus": 400,
+            "message": "该题不支持人工阅卷"
+          },
+          {
+            "label": "评语包含 script 标签",
+            "httpStatus": 400,
+            "message": "评语不能包含 HTML 或脚本内容"
+          },
+          {
+            "label": "评语超长（1001 字符）",
+            "httpStatus": 400,
+            "message": "评语不能超过 1000 个字符"
+          },
+          {
+            "label": "未知字段拒绝",
+            "httpStatus": 400,
+            "message": "请求体格式错误"
+          }
+        ]
+      }
+    },
+    {
+      "name": "错误题目 ID / 错误记录 ID 评分返回 404",
+      "status": "PASS",
+      "detail": {
+        "wrongQuestion": 404,
+        "wrongRecord": 404
+      }
+    },
+    {
+      "name": "教师首次评分 SHORT 12.50 成功：记录转 GRADING/NOT_READY，分数与评语落库",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "GRADING",
+        "releaseStatus": "NOT_READY",
+        "subjectiveScore": 12.5,
+        "totalScore": 42.5,
+        "questionScore": 12.5,
+        "gradedStatus": "GRADED_MANUAL"
+      }
+    },
+    {
+      "name": "重复提交相同评分/评语幂等（200，不新增审计，不改变评分时间）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "auditCount": "1",
+        "gradedAtSame": true
+      }
+    },
+    {
+      "name": "未发布前修改评分成功：总分重算为 41.50，审计保留原 12.50→新 11.50 及操作者",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 41.5,
+        "audit": "NULL|12.50|1|1\n12.50|11.50|1|1"
+      }
+    }
+  ],
+  "artifacts": {
+    "baseline": {
+      "oldRecord1": "SUBMITTED|AUTO_COMPLETED|PUBLISHED|80.00|80.00|0.00|2026-12-11 16:18:03|NULL",
+      "v1Summary": "67|2488.00|52"
+    },
+    "seed": {
+      "suffix": "176599",
+      "questionIds": [
+        {
+          "key": "single",
+          "id": 393,
+          "type": "SINGLE"
+        },
+        {
+          "key": "multiple",
+          "id": 394,
+          "type": "MULTIPLE"
+        },
+        {
+          "key": "fill",
+          "id": 395,
+          "type": "FILL"
+        },
+        {
+          "key": "short",
+          "id": 396,
+          "type": "SHORT"
+        },
+        {
+          "key": "media",
+          "id": 397,
+          "type": "MEDIA"
+        },
+        {
+          "key": "code",
+          "id": 398,
+          "type": "CODE"
+        }
+      ],
+      "paperIds": [
+        292,
+        293
+      ],
+      "examIds": {
+        "mixed": 415,
+        "pure": 416
+      },
+      "clonedUsers": {
+        "teacher2Id": 1094,
+        "student3Id": 1095,
+        "student4Id": 1096
+      }
+    },
+    "identities": {
+      "teacher1Id": 1,
+      "teacher2Id": 1094,
+      "s1Id": 2,
+      "s2Id": 3,
+      "student3Id": 1095,
+      "student4Id": 1096
+    },
+    "records": {
+      "s1": 732,
+      "s2": 733,
+      "s3": 734,
+      "s4": 735,
+      "pure": 736
+    },
+    "autoScoresBefore": "393|AUTO_GRADED|10.00\n394|AUTO_GRADED|10.00\n395|AUTO_GRADED|10.00",
+    "audit": {
+      "auditCounts": "732\t4\n733\t3\n734\t3\n735\t3",
+      "auditDetail": "732|396|1|NULL|12.50|1|10\n732|396|1|12.50|11.50|1|10\n732|397|1|NULL|13.25|1|10\n732|398|1|NULL|18.75|1|14\n733|396|1|NULL|0.00|0|0\n733|397|1|NULL|2.50|1|12\n733|398|1|NULL|0.00|1|3\n734|396|1|NULL|9.50|1|6\n734|398|1|NULL|15.25|1|7\n734|396|1|9.50|10.00|1|8\n735|396|1|NULL|15.00|1|5\n735|397|1|NULL|15.00|1|5\n735|398|1|NULL|20.00|1|5",
+      "s1ShortAudits": "NULL|12.50|1|要点完整，示例清晰。\n12.50|11.50|1|调整：论述部分略弱。",
+      "manualStates": "732|COMPLETED|PUBLISHED|3|0\n733|COMPLETED|PUBLISHED|3|0\n734|GRADING|NOT_READY|2|1\n735|COMPLETED|PUBLISHED|3|0\n736|AUTO_COMPLETED|PUBLISHED|0|0"
+    },
+    "dbRows": "732\tSUBMITTED\tCOMPLETED\tPUBLISHED\t30.00\t43.50\t73.50\t73.50\t1\n733\tSUBMITTED\tCOMPLETED\tPUBLISHED\t10.00\t2.50\t12.50\t12.50\t1\n734\tSUBMITTED\tGRADING\tNOT_READY\t30.00\t25.25\t55.25\t55.25\tNULL\n735\tSUBMITTED\tCOMPLETED\tPUBLISHED\t30.00\t50.00\t80.00\t80.00\t1\n736\tSUBMITTED\tAUTO_COMPLETED\tPUBLISHED\t20.00\t0.00\t20.00\t20.00\tNULL",
+    "keyMedia": {
+      "keyMedia1": "f_e922e8674e7f48df9cc937fdaef38ae4",
+      "keyMedia2": "f_426bb1ea6cdd433eb45733540a378517",
+      "keyMedia3": "f_eb937d53363942e3bc72801845b5b250",
+      "keyMedia4": "f_105aff647cef43d7840c5f53e8073964",
+      "tempKey": "f_c0a85b4556f64275ad1e0db4b3aa6874",
+      "delKey": "f_b7f09930cf9d4eb2a399e31f6a4e69b6"
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "task": "V1.1 A2-PRE-1 学生端七题型后端基础能力",
+  "executedAt": "2026-12-16T15:16:04.832Z",
+  "database": "easyexam_a2pre1_a25",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "id": "T01",
+      "name": "学生/教师真实登录与角色边界",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "teacher": "teacher01",
+        "student1": "student01",
+        "student2": "student02",
+        "teacherStudentApiStatus": 403
+      }
+    },
+    {
+      "id": "T02",
+      "name": "旧 V1.0 考试历史、成绩与详情可访问（兼容）",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "legacyHistoryTotal": 80,
+        "legacyReleaseStatus": "PUBLISHED",
+        "legacyReviewQuestions": 5
+      }
+    },
+    {
+      "id": "T03",
+      "name": "七题型考试读取/开始：DTO 白名单投影与初始发布状态安全",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "recordId": 2,
+        "questionCount": 7,
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ],
+        "dbInitialState": [
+          "PENDING_MANUAL",
+          "NOT_READY",
+          "NULL",
+          "0.00"
+        ],
+        "answerRows": [
+          "SINGLE\tAUTO_GRADED",
+          "MULTIPLE\tAUTO_GRADED",
+          "JUDGE\tAUTO_GRADED",
+          "FILL\tAUTO_GRADED",
+          "SHORT\tPENDING_MANUAL",
+          "MEDIA\tPENDING_MANUAL",
+          "CODE\tPENDING_MANUAL"
+        ]
+      }
+    },
+    {
+      "id": "T04",
+      "name": "学生不能读取/修改其他学生的考试记录",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "paperStatus": 404,
+        "resultStatus": 404,
+        "reviewStatus": 404,
+        "saveStatus": 404
+      }
+    },
+    {
+      "id": "T05",
+      "name": "七题型答案保存：七类字段分别落库，MEDIA 附件绑定 TEMP→BOUND",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "key1": "f_f4589be07d6d442c8bbb1626325b4a94",
+        "answeredCount": 7,
+        "attachment": [
+          "106",
+          "11",
+          "BOUND",
+          "2",
+          "106",
+          "2"
+        ],
+        "mediaAttachmentView": {
+          "fileKey": "f_f4589be07d6d442c8bbb1626325b4a94",
+          "kind": "IMAGE",
+          "originalName": "a2pre1-shot.png",
+          "contentType": "image/png",
+          "sizeBytes": 68
+        }
+      }
+    },
+    {
+      "id": "T06",
+      "name": "非法答案受控 400，且不破坏已保存答案",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "statuses": [
+          {
+            "label": "FILL 混用 answer 与 answerJson",
+            "status": 400,
+            "message": "填空题请使用 answerJson.blanks 提交，不能同时提交 answer"
+          },
+          {
+            "label": "FILL 未知字段",
+            "status": 400,
+            "message": "填空题作答包含不支持的字段：score"
+          },
+          {
+            "label": "FILL 重复空号",
+            "status": 400,
+            "message": "填空题空号不能重复提交"
+          },
+          {
+            "label": "FILL 越界空号",
+            "status": 400,
+            "message": "填空题空号不属于当前题目"
+          },
+          {
+            "label": "SINGLE 夹带 score 控制字段",
+            "status": 400,
+            "message": "请求体格式错误"
+          },
+          {
+            "label": "顶层夹带 totalScore",
+            "status": 400,
+            "message": "请求体格式错误"
+          },
+          {
+            "label": "SHORT 混用 answer",
+            "status": 400,
+            "message": "简答题请使用 answerText 提交，不能同时提交 answer"
+          },
+          {
+            "label": "SHORT 夹带附件",
+            "status": 400,
+            "message": "简答题不支持附件"
+          },
+          {
+            "label": "CODE 不允许的语言",
+            "status": 400,
+            "message": "所选编程语言不在本题允许范围内"
+          },
+          {
+            "label": "MEDIA 仅文字无附件",
+            "status": 400,
+            "message": "多媒体作答题至少需要上传 1 个附件"
+          },
+          {
+            "label": "MEDIA 重复附件 key",
+            "status": 400,
+            "message": "附件标识不能重复"
+          },
+          {
+            "label": "MEDIA 夹带 answerJson",
+            "status": 400,
+            "message": "多媒体题请使用 attachmentKeys 提交附件，不支持 answerJson"
+          }
+        ],
+        "attachmentCount": 1
+      }
+    },
+    {
+      "id": "T07",
+      "name": "学生不能绑他人文件；附件读取/删除权限与替换策略",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "record2": 3,
+        "crossBindStatus": 404,
+        "ownerReadStatus": 200,
+        "otherReadStatus": 404,
+        "teacherReadStatus": 404,
+        "deleteBoundStatus": 409,
+        "key2": "f_09828b230e24417fa1578e537ea66c8d",
+        "oldFileRow": [
+          "TEMP",
+          "NULL",
+          "NULL"
+        ],
+        "attachRows": [
+          "f_09828b230e24417fa1578e537ea66c8d\tBOUND\t2\t106"
+        ]
+      }
+    },
+    {
+      "id": "T08",
+      "name": "含人工题交卷：客观分内部计算、人工题待阅卷、result/history 脱敏、review 409",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "submitStatus": "SUBMITTED",
+        "resultMasked": {
+          "totalScore": null,
+          "objectiveScore": null,
+          "correctCount": null
+        },
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "dbRow": [
+          "SUBMITTED",
+          "PENDING_MANUAL",
+          "NOT_READY",
+          "NULL",
+          "20.00",
+          "0.00",
+          "20.00",
+          "4",
+          "3",
+          "0"
+        ],
+        "manualRows": [
+          "105\tPENDING_MANUAL\t0.00\t0",
+          "106\tPENDING_MANUAL\t0.00\t0",
+          "107\tPENDING_MANUAL\t0.00\t0"
+        ],
+        "fillRow": [
+          "5.00",
+          "1",
+          "AUTO_GRADED"
+        ],
+        "reviewStatus": 409,
+        "reviewMessage": "成绩尚未开放"
+      }
+    },
+    {
+      "id": "T09",
+      "name": "纯客观 FILL + 选择题交卷：自动发布、FILL 部分分与已发布详情",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "recordId": 4,
+        "startRow": [
+          "AUTO_COMPLETED",
+          "PUBLISHED",
+          "NULL"
+        ],
+        "totalScore": 30,
+        "correctCount": 1,
+        "wrongCount": 1,
+        "dbRow": [
+          "AUTO_COMPLETED",
+          "PUBLISHED",
+          "30.00",
+          "0.00",
+          "30.00",
+          "2026-12-16 23:16:02",
+          "2026-12-16 23:16:02"
+        ],
+        "fillRow": [
+          "10.00",
+          "0",
+          "AUTO_GRADED"
+        ],
+        "reviewStatus": 200
+      }
+    },
+    {
+      "id": "T10",
+      "name": "重复交卷幂等：不重复阅卷、不重复写库、结果一致",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "recordId": 5,
+        "totalScore": 40,
+        "submitTime": "2026-12-16 23:16:03",
+        "dbRowBefore": "SUBMITTED\tAUTO_COMPLETED\tPUBLISHED\t40.00\t40.00\t2026-12-16 23:16:03\t2026-12-16 23:16:03\t2\t0\t0",
+        "dbRowAfter": "SUBMITTED\tAUTO_COMPLETED\tPUBLISHED\t40.00\t40.00\t2026-12-16 23:16:03\t2026-12-16 23:16:03\t2\t0\t0",
+        "answerCount": 2,
+        "answerScores": "101\t20.00\t1\n104\t20.00\t1"
+      }
+    },
+    {
+      "id": "T11",
+      "name": "考试结束后的边界：已交卷后保存被锁定",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "status": 409,
+        "message": "本场考试已交卷，答案已锁定"
+      }
+    },
+    {
+      "id": "T12",
+      "name": "最终数据库审计：开发库隔离与状态汇总",
+      "passed": true,
+      "checks": [],
+      "details": {
+        "database": "easyexam_a2pre1_a25",
+        "examRecordSummary": "4\t2\t2",
+        "fileObjects": "2\t1"
+      }
+    }
+  ]
+}

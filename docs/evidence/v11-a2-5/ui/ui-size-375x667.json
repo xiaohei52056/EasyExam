@@ -1,0 +1,115 @@
+{
+  "phase": "A2_5_REAL_UI_SIZE_375x667",
+  "startedAt": "2026-12-16T15:48:11.764Z",
+  "runtime": {
+    "model": "Mac 13-inch and below",
+    "screenWidth": 375,
+    "screenHeight": 667,
+    "pixelRatio": 2,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 375,
+      "windowHeight": 599,
+      "screenWidth": 375,
+      "screenHeight": 667,
+      "statusBarHeight": 20,
+      "pixelRatio": 2
+    }
+  },
+  "checks": [
+    {
+      "name": "真实模拟器运行时尺寸匹配目标 375x667",
+      "status": "PASS",
+      "detail": {
+        "model": "Mac 13-inch and below",
+        "screenWidth": 375,
+        "screenHeight": 667,
+        "pixelRatio": 2,
+        "SDKVersion": "3.18.2",
+        "windowInfo": {
+          "windowWidth": 375,
+          "windowHeight": 599,
+          "screenWidth": 375,
+          "screenHeight": 667,
+          "statusBarHeight": 20,
+          "pixelRatio": 2
+        }
+      }
+    },
+    {
+      "name": "真实登录并进入首页",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "答题页恢复：七题型、服务端已保存状态与剩余时间",
+      "status": "PASS",
+      "detail": {
+        "restoreNotice": "已恢复考试进度与剩余时间（服务端已保存 4 题）",
+        "remainingSeconds": 925,
+        "states": [
+          "answered/已作答",
+          "unanswered/未作答",
+          "unanswered/未作答",
+          "partial/部分作答",
+          "answered/已作答",
+          "answered/已作答",
+          "unanswered/未作答"
+        ]
+      }
+    },
+    {
+      "name": "答题页恢复首屏无横向溢出（375x667）",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-restored",
+        "checked": 7,
+        "issues": []
+      }
+    },
+    {
+      "name": "答题卡弹层：八项图例、七道题、状态文字与汇总（375x667）",
+      "status": "PASS",
+      "detail": {
+        "legendCount": 8,
+        "cardItems": 7,
+        "cardSubText": "已保存 3 · 部分作答 1 · 待同步 0 · 未作答 3 · 标记 0"
+      }
+    },
+    {
+      "name": "答题卡弹层无横向溢出（375x667）",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-card",
+        "checked": 12,
+        "issues": []
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-5/ui/375x667/01-answer-restored.png",
+      "width": 184,
+      "height": 327,
+      "bytes": 28876,
+      "page": "answer",
+      "state": "restored",
+      "result": "PASS",
+      "note": "375x667 答题页恢复首屏"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/375x667/02-answer-card.png",
+      "width": 184,
+      "height": 327,
+      "bytes": 30242,
+      "page": "answer",
+      "state": "answer-card",
+      "result": "PASS",
+      "note": "375x667 答题卡弹层"
+    }
+  ],
+  "layoutIssues": [],
+  "error": null,
+  "finishedAt": "2026-12-16T15:48:39.842Z",
+  "status": "PASS"
+}

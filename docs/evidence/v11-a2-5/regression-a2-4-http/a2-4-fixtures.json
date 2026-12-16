@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-16T15:19:54.395Z",
+  "suffix": "391811",
+  "accounts": {
+    "student": "a2_4_student",
+    "otherStudent": "a2_4_other"
+  },
+  "exams": {
+    "A": 525,
+    "B": 526,
+    "G": 527,
+    "C": 528,
+    "D": 529,
+    "U": 530
+  },
+  "records": {
+    "A": 753,
+    "B": 754,
+    "G": 755,
+    "C": 756,
+    "D": 757,
+    "U": 758
+  },
+  "mediaKeyD": "f_23772628bfd14bb684a238a211db6feb",
+  "expected": {
+    "A": {
+      "gradingStatus": "AUTO_COMPLETED",
+      "releaseStatus": "PUBLISHED",
+      "totalScore": 30,
+      "fullScore": 30,
+      "titlePrefix": "A2-4 状态A"
+    },
+    "B": {
+      "gradingStatus": "PENDING_MANUAL",
+      "releaseStatus": "NOT_READY",
+      "totalScore": null,
+      "titlePrefix": "A2-4 状态B"
+    },
+    "G": {
+      "gradingStatus": "GRADING",
+      "releaseStatus": "NOT_READY",
+      "totalScore": null,
+      "titlePrefix": "A2-4 部分评分"
+    },
+    "C": {
+      "gradingStatus": "COMPLETED",
+      "releaseStatus": "READY",
+      "totalScore": null,
+      "titlePrefix": "A2-4 状态C"
+    },
+    "D": {
+      "gradingStatus": "COMPLETED",
+      "releaseStatus": "PUBLISHED",
+      "totalScore": 75.5,
+      "fullScore": 90,
+      "titlePrefix": "A2-4 状态D"
+    }
+  }
+}

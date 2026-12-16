@@ -1,0 +1,426 @@
+{
+  "phase": "A2_5_REAL_UI_MAIN",
+  "startedAt": "2026-12-16T15:35:42.063Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 390,
+      "windowHeight": 753,
+      "screenWidth": 390,
+      "screenHeight": 844,
+      "statusBarHeight": 47,
+      "pixelRatio": 3
+    }
+  },
+  "fixtures": {
+    "examId": 532,
+    "recordId": 761,
+    "timeoutRecordId": 762,
+    "examTitle": "A2-5 真实UI恢复验收考试 227285"
+  },
+  "checks": [
+    {
+      "name": "真实模拟器运行时尺寸匹配目标 390x844",
+      "status": "PASS",
+      "detail": {
+        "model": "iPhone 12/13 (Pro)",
+        "screenWidth": 390,
+        "screenHeight": 844,
+        "pixelRatio": 3,
+        "SDKVersion": "3.18.2",
+        "windowInfo": {
+          "windowWidth": 390,
+          "windowHeight": 753,
+          "screenWidth": 390,
+          "screenHeight": 844,
+          "statusBarHeight": 47,
+          "pixelRatio": 3
+        }
+      }
+    },
+    {
+      "name": "真实登录 student01 进入首页",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "进入答题页后从服务端恢复七题型与提示",
+      "status": "PASS",
+      "detail": {
+        "restoreNotice": "已恢复考试进度与剩余时间（服务端已保存 4 题）",
+        "answeredCount": 4,
+        "remainingSeconds": 1675,
+        "countdownText": "27:55"
+      }
+    },
+    {
+      "name": "服务端已保存 SINGLE 恢复为已作答",
+      "status": "PASS",
+      "detail": {
+        "selectedAnswer": "A",
+        "cardState": "answered",
+        "cardLabel": "已作答"
+      }
+    },
+    {
+      "name": "FILL 单空作答恢复为部分作答（服务端已保存）",
+      "status": "PASS",
+      "detail": {
+        "answered": true,
+        "savedAnswered": true,
+        "cardState": "partial",
+        "cardLabel": "部分作答",
+        "blanks": []
+      }
+    },
+    {
+      "name": "MEDIA 恢复仅接受服务端已绑定附件且不被本地路径污染",
+      "status": "PASS",
+      "detail": {
+        "attachments": [
+          {
+            "status": "bound",
+            "fileKey": "f_04c3b61da32f48a88a8b5076f7f251a1",
+            "localPath": "",
+            "serverUrl": ""
+          }
+        ],
+        "cardState": "answered"
+      }
+    },
+    {
+      "name": "答题页恢复首屏无横向溢出",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-restored",
+        "checked": 7,
+        "issues": []
+      }
+    },
+    {
+      "name": "题头标记生效且不改变答案与答案计数",
+      "status": "PASS",
+      "detail": {
+        "marked": true,
+        "markedCount": 1,
+        "selectedAnswer": "A",
+        "answeredCount": 4,
+        "currentMarked": true
+      }
+    },
+    {
+      "name": "修改 SINGLE 为 B 后服务端确认保存为已作答",
+      "status": "PASS",
+      "detail": {
+        "selectedAnswer": "B",
+        "savedAnswered": true,
+        "cardState": "answered",
+        "saveBanner": "已保存 23:36:10"
+      }
+    },
+    {
+      "name": "答题卡展示八项图例、七道题与汇总（已保存/部分作答/未作答/标记）",
+      "status": "PASS",
+      "detail": {
+        "showCard": true,
+        "legendCount": 8,
+        "cardItems": 7,
+        "cardSubText": "已保存 3 · 部分作答 1 · 待同步 0 · 未作答 3 · 标记 1",
+        "states": [
+          {
+            "no": 1,
+            "type": "SINGLE",
+            "state": "answered",
+            "label": "已作答",
+            "mark": "✓",
+            "marked": true
+          },
+          {
+            "no": 2,
+            "type": "MULTIPLE",
+            "state": "unanswered",
+            "label": "未作答",
+            "mark": "○",
+            "marked": false
+          },
+          {
+            "no": 3,
+            "type": "JUDGE",
+            "state": "unanswered",
+            "label": "未作答",
+            "mark": "○",
+            "marked": false
+          },
+          {
+            "no": 4,
+            "type": "FILL",
+            "state": "partial",
+            "label": "部分作答",
+            "mark": "◐",
+            "marked": false
+          },
+          {
+            "no": 5,
+            "type": "SHORT",
+            "state": "answered",
+            "label": "已作答",
+            "mark": "✓",
+            "marked": false
+          },
+          {
+            "no": 6,
+            "type": "MEDIA",
+            "state": "answered",
+            "label": "已作答",
+            "mark": "✓",
+            "marked": false
+          },
+          {
+            "no": 7,
+            "type": "CODE",
+            "state": "unanswered",
+            "label": "未作答",
+            "mark": "○",
+            "marked": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "答题卡弹层无横向溢出",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-card",
+        "checked": 10,
+        "issues": []
+      }
+    },
+    {
+      "name": "答题卡点击题号跳转 FILL，当前题显示部分作答且标记保留",
+      "status": "PASS",
+      "detail": {
+        "currentIndex": 3,
+        "type": "FILL",
+        "cardState": "partial",
+        "cardLabel": "部分作答",
+        "markedCount": 1
+      }
+    },
+    {
+      "name": "FILL 题页面无横向溢出",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-fill",
+        "checked": 7,
+        "issues": []
+      }
+    },
+    {
+      "name": "MEDIA 题目在真实 UI 中恢复服务端已绑定附件（不显示本地路径，不丢附件）",
+      "status": "PASS",
+      "detail": {
+        "cardState": "answered",
+        "attachments": [
+          {
+            "status": "bound",
+            "fileKey": "f_04c3b61da32f48a88a8b5076f7f251a1",
+            "localPath": "",
+            "serverUrl": "",
+            "originalName": "a2-5-ui-media.png"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MEDIA 题页面无横向溢出",
+      "status": "PASS",
+      "detail": {
+        "tag": "answer-media",
+        "checked": 5,
+        "issues": []
+      }
+    },
+    {
+      "name": "倒计时持续按服务端时间偏移递减",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "remainingSeconds": 1633,
+          "countdownText": "27:13"
+        },
+        "after": {
+          "remainingSeconds": 1630,
+          "countdownText": "27:10"
+        }
+      }
+    },
+    {
+      "name": "重新进入小程序后首页显示「继续未结束的考试」卡片（含剩余时间/已保存题数）",
+      "status": "PASS",
+      "detail": {
+        "title": "A2-5 真实UI恢复验收考试 227285",
+        "remainingText": "26:57",
+        "answeredCount": 4,
+        "questionCount": 7,
+        "offline": false
+      }
+    },
+    {
+      "name": "首页恢复卡片无横向溢出",
+      "status": "PASS",
+      "detail": {
+        "tag": "home-resume",
+        "checked": 4,
+        "issues": []
+      }
+    },
+    {
+      "name": "首页点击继续考试回到答题页，服务端答案优先且本地标记/当前位置恢复",
+      "status": "PASS",
+      "detail": {
+        "currentIndex": 5,
+        "currentType": "MEDIA",
+        "single": {
+          "answer": "B",
+          "savedAnswered": true,
+          "marked": true
+        },
+        "fill": {
+          "cardState": "partial",
+          "cardLabel": "部分作答"
+        },
+        "media": {
+          "attachments": [
+            {
+              "status": "bound",
+              "fileKey": "f_04c3b61da32f48a88a8b5076f7f251a1"
+            }
+          ]
+        },
+        "restoreNotice": "已恢复考试进度与剩余时间（服务端已保存 4 题）"
+      }
+    },
+    {
+      "name": "倒计时归零触发真实超时交卷：跳转结果页、状态 TIMEOUT_SUBMITTED、数据库持久化且无重复记录",
+      "status": "PASS",
+      "detail": {
+        "recordId": 762,
+        "initialRemainingSeconds": 11,
+        "resultStatus": "TIMEOUT_SUBMITTED",
+        "resultStatusLabel": "超时交卷",
+        "dbStatus": "TIMEOUT_SUBMITTED",
+        "submitTime": "2026-12-16 23:37:27",
+        "elapsedMs": 13034
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-5/ui/01-answer-restored.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 38039,
+      "page": "answer",
+      "state": "restored",
+      "result": "PASS",
+      "note": "首次进入：服务端恢复 SINGLE/FILL/MEDIA 与剩余时间"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/02-question-marked.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 38665,
+      "page": "answer",
+      "state": "marked",
+      "result": "PASS",
+      "note": "题头本地标记 ⚑ 已标记，不改变答案"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/03-answer-card.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39592,
+      "page": "answer",
+      "state": "answer-card",
+      "result": "PASS",
+      "note": "答题卡：八项图例、汇总、状态文字与标记角标"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/04-jump-fill-partial.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 42542,
+      "page": "answer",
+      "state": "fill-partial",
+      "result": "PASS",
+      "note": "答题卡跳转到第4题 FILL：部分作答"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/05-media-recovered.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 47933,
+      "page": "answer",
+      "state": "media-recovered",
+      "result": "PASS",
+      "note": "MEDIA 题恢复服务端已绑定附件"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/06-home-resume-card.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41970,
+      "page": "home",
+      "state": "resume-card",
+      "result": "PASS",
+      "note": "重新进入小程序：首页继续未结束的考试卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/07-resumed-answer.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 47639,
+      "page": "answer",
+      "state": "resumed",
+      "result": "PASS",
+      "note": "从首页恢复卡片返回答题页：MEDIA 已绑定附件、标记与位置恢复"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/08-timeout-countdown.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39006,
+      "page": "answer",
+      "state": "timeout-countdown",
+      "result": "PASS",
+      "note": "超时夹具进入答题页，服务端剩余秒数小于 12 秒"
+    },
+    {
+      "file": "docs/evidence/v11-a2-5/ui/09-timeout-result.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41441,
+      "page": "result",
+      "state": "timeout-submitted",
+      "result": "PASS",
+      "note": "倒计时归零自动交卷后结果页显示超时交卷状态"
+    }
+  ],
+  "layoutIssues": [],
+  "timeoutRecord": {
+    "recordId": 762,
+    "initialRemainingSeconds": 11,
+    "resultStatus": "TIMEOUT_SUBMITTED",
+    "resultStatusLabel": "超时交卷",
+    "dbStatus": "TIMEOUT_SUBMITTED",
+    "submitTime": "2026-12-16 23:37:27",
+    "elapsedMs": 13034
+  },
+  "error": null,
+  "finishedAt": "2026-12-16T15:37:49.269Z",
+  "status": "PASS"
+}
