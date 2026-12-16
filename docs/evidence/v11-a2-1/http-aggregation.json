@@ -1,0 +1,92 @@
+{
+  "capturedAt": "2026-12-16T15:08:21.0744322+08:00",
+  "apiBase": "http://127.0.0.1:8080",
+  "me": {
+    "id": 2,
+    "username": "student01",
+    "realName": "李同学",
+    "role": "STUDENT",
+    "returnedFields": [
+      "id",
+      "username",
+      "realName",
+      "role"
+    ]
+  },
+  "exams": {
+    "endpoint": "GET /api/student/exams?page=1&size=20",
+    "total": 43,
+    "loadedRecords": 20,
+    "partiallyLoaded": true,
+    "stateCounts": {
+      "ENDED": 4,
+      "SUBMITTED": 16
+    },
+    "startDateMin": "2026-12-10",
+    "startDateMax": "2026-12-11",
+    "endDateMin": "2026-12-11",
+    "endDateMax": "2027-01-10",
+    "sample": [
+      {
+        "examId": 1,
+        "title": "2026 秋季期末考试（演示）",
+        "state": "SUBMITTED",
+        "startTime": "2026-12-10 17:08:03",
+        "endTime": "2027-01-10 17:08:03",
+        "gradingStatus": "AUTO_COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "hasRecordId": true
+      },
+      {
+        "examId": 7,
+        "title": "DAY2 已结束验收 182152",
+        "state": "ENDED",
+        "startTime": "2026-12-11 16:21:52",
+        "endTime": "2026-12-11 17:21:52",
+        "gradingStatus": null,
+        "releaseStatus": null,
+        "hasRecordId": false
+      },
+      {
+        "examId": 11,
+        "title": "DAY2 已结束验收 182658",
+        "state": "ENDED",
+        "startTime": "2026-12-11 16:26:58",
+        "endTime": "2026-12-11 17:26:58",
+        "gradingStatus": null,
+        "releaseStatus": null,
+        "hasRecordId": false
+      },
+      {
+        "examId": 2,
+        "title": "DAY1-E 核心闭环考试",
+        "state": "SUBMITTED",
+        "startTime": "2026-12-11 18:10:55",
+        "endTime": "2026-12-13 18:00:55",
+        "gradingStatus": "AUTO_COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "hasRecordId": true
+      }
+    ]
+  },
+  "history": {
+    "endpoint": "GET /api/student/history?page=1&size=30",
+    "total": 29,
+    "loadedRecords": 29,
+    "releaseStatusCounts": {
+      "PUBLISHED": 29
+    }
+  },
+  "logout": {
+    "endpoint": "POST /api/auth/logout",
+    "code": 0,
+    "message": "OK",
+    "note": "stateless JWT confirmation only; client must clear local session; token remains valid until expiry"
+  },
+  "unauthorizedProbe": {
+    "endpoint": "GET /api/auth/me",
+    "httpStatus": 401,
+    "body": null
+  },
+  "authProbe": "login succeeded; token/password intentionally omitted from evidence"
+}

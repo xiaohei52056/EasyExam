@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-16T15:06:00+08:00",
+  "status": "BLOCKED",
+  "tool": "微信开发者工具",
+  "cliPath": "D:\\微信web开发者工具\\cli.bat",
+  "projectPath": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+  "results": [
+    {
+      "command": "cli islogin",
+      "observed": "{\"login\":false}",
+      "means": "微信开发者工具当前会话未登录"
+    },
+    {
+      "command": "cli open --project \"D:\\vibe coding\\EasyExam\\easyexam-miniprogram\"",
+      "observed": "error code 10: 需要重新登录 (code 10)",
+      "means": "无法打开小程序项目"
+    },
+    {
+      "command": "cli auto --project \"D:\\vibe coding\\EasyExam\\easyexam-miniprogram\" --auto-port 9420",
+      "observed": "APPID_ERROR: 需要重新登录; 端口 9420 未监听",
+      "means": "无法开启自动化调试，miniprogram-automator 无法连接"
+    }
+  ],
+  "impact": [
+    "无法在微信开发者工具中真实编译、运行当前 easyexam-miniprogram",
+    "无法生成 375x667、390x844、430x932、768x1024 真实运行截图",
+    "无法完成依赖模拟器的页面功能/视觉验收（首页、考试大厅、学习、消息、我的、考试日历、空状态、网络错误状态）"
+  ],
+  "notFaked": "本阶段未伪造截图、未用其他渲染结果替代微信开发者工具运行结果、未声称真机通过。",
+  "recoverySteps": [
+    "在桌面打开微信开发者工具，使用微信扫码重新登录",
+    "确认命令行 `\"D:\\微信web开发者工具\\cli.bat\" islogin` 返回 {\"login\":true}",
+    "打开项目 D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+    "执行 `\"D:\\微信web开发者工具\\cli.bat\" auto --project \"D:\\vibe coding\\EasyExam\\easyexam-miniprogram\" --auto-port 9420`",
+    "启动后端 127.0.0.1:8080 后重新执行真实 UI 验收与截图"
+  ],
+  "logs": [
+    "logs/a2-1-cli-open.log",
+    "logs/a2-1-cli-auto.log"
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "startedAt": "2026-12-16T07:05:52.728Z",
+  "node": "v22.23.2",
+  "root": "D:\\vibe coding\\EasyExam",
+  "miniprogramRoot": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+  "status": "PASS",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "finishedAt": "2026-12-16T07:05:57.493Z",
+  "staticChecks": {
+    "checkMiniprogram": {
+      "status": "PASS",
+      "root": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+      "checked": {
+        "js": 20,
+        "json": 18,
+        "wxml": 14,
+        "wxss": 15
+      },
+      "pages": [
+        "pages/login/login",
+        "pages/home/home",
+        "pages/hall/hall",
+        "pages/learning-center/learning-center",
+        "pages/messages/messages",
+        "pages/profile/profile",
+        "pages/exam-calendar/exam-calendar",
+        "pages/detail/detail",
+        "pages/answer/answer",
+        "pages/result/result",
+        "pages/review/review",
+        "pages/history/history",
+        "pages/index/index"
+      ]
+    },
+    "tabBarPages": [
+      "pages/home/home",
+      "pages/hall/hall",
+      "pages/learning-center/learning-center",
+      "pages/messages/messages",
+      "pages/profile/profile"
+    ],
+    "icons": [
+      {
+        "name": "home.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 953,
+        "center": [
+          40.5,
+          40.5
+        ]
+      },
+      {
+        "name": "home-active.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 953,
+        "center": [
+          40.5,
+          40.5
+        ]
+      },
+      {
+        "name": "exam.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 979,
+        "center": [
+          41.5,
+          40.5
+        ]
+      },
+      {
+        "name": "exam-active.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 979,
+        "center": [
+          41.5,
+          40.5
+        ]
+      },
+      {
+        "name": "learning.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 980,
+        "center": [
+          40.5,
+          41.5
+        ]
+      },
+      {
+        "name": "learning-active.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 980,
+        "center": [
+          40.5,
+          41.5
+        ]
+      },
+      {
+        "name": "messages.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 798,
+        "center": [
+          40.5,
+          41.5
+        ]
+      },
+      {
+        "name": "messages-active.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 798,
+        "center": [
+          40.5,
+          41.5
+        ]
+      },
+      {
+        "name": "profile.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 716,
+        "center": [
+          40.5,
+          41
+        ]
+      },
+      {
+        "name": "profile-active.png",
+        "width": 81,
+        "height": 81,
+        "transparent": true,
+        "opaquePixels": 716,
+        "center": [
+          40.5,
+          41
+        ]
+      }
+    ]
+  },
+  "results": [
+    {
+      "name": "静态检查 scripts/check-miniprogram.js 通过",
+      "status": "PASS"
+    },
+    {
+      "name": "app.json 注册五 Tab 原生 tabBar 与全部页面",
+      "status": "PASS"
+    },
+    {
+      "name": "10 张 TabBar 图标存在、81x81、透明底、普通灰/选中蓝且视觉居中",
+      "status": "PASS"
+    },
+    {
+      "name": "旧页面路由与参数协议保持、无新增伪造 API 或重复请求层",
+      "status": "PASS"
+    },
+    {
+      "name": "auth.requireLogin：无 Token 清理会话并跳登录，有 Token 放行",
+      "status": "PASS"
+    },
+    {
+      "name": "auth 并发 401 单次跳登录、登录页不重复重定向",
+      "status": "PASS"
+    },
+    {
+      "name": "auth.setSession / clearSession 保留原存储键并兼容旧流程",
+      "status": "PASS"
+    },
+    {
+      "name": "request 注入 Token 并解析 code=0 响应",
+      "status": "PASS"
+    },
+    {
+      "name": "request 统一错误语义：400/403/404/409/5xx/超时/断网",
+      "status": "PASS"
+    },
+    {
+      "name": "request 401 统一清理本地登录态并跳转登录页",
+      "status": "PASS"
+    },
+    {
+      "name": "并发 401 不产生重复登录页跳转",
+      "status": "PASS"
+    },
+    {
+      "name": "登录页自身 401 不重复重定向并保留业务文案",
+      "status": "PASS"
+    },
+    {
+      "name": "utils/api.js 复用 request 层且原接口路径/方法保持兼容",
+      "status": "PASS"
+    },
+    {
+      "name": "format 状态映射符合 A2-PRE-1 发布状态约定（不泄露未发布分数）",
+      "status": "PASS"
+    },
+    {
+      "name": "calendar 纯逻辑：日期范围标记、月切换、默认月份、日期文案",
+      "status": "PASS"
+    },
+    {
+      "name": "首页：并行调用 me/exams(1,20)/history(1,30)，真实聚合且交互跳转正确",
+      "status": "PASS"
+    },
+    {
+      "name": "首页：接口失败展示真实错误与重试入口，不静默显示 0",
+      "status": "PASS"
+    },
+    {
+      "name": "五个 Tab 页面 onShow 均校验登录态，未登录跳转登录页",
+      "status": "PASS"
+    },
+    {
+      "name": "登录页：成功后进入 home、已登录不循环、非学生账号拦截、防重复提交",
+      "status": "PASS"
+    },
+    {
+      "name": "index 旧入口兼容：按登录态跳 home 或 login",
+      "status": "PASS"
+    },
+    {
+      "name": "考试 Tab：保留大厅列表/状态/详情/继续/成绩入口与下拉刷新",
+      "status": "PASS"
+    },
+    {
+      "name": "考试 Tab：加载失败展示错误重试并可恢复",
+      "status": "PASS"
+    },
+    {
+      "name": "学习 Tab：接入真实 history(1,3) 入口，错题本/学习记录仅建设占位",
+      "status": "PASS"
+    },
+    {
+      "name": "消息 Tab：不调接口、不伪造消息，展示真实空状态并预留列表结构",
+      "status": "PASS"
+    },
+    {
+      "name": "我的 Tab：调用 me 展示真实字段、错误重试、退出调用 logout 并可靠清理本地会话",
+      "status": "PASS"
+    },
+    {
+      "name": "考试日历：真实考试日期标记、月份切换、点击日期/考试、部分加载说明",
+      "status": "PASS"
+    },
+    {
+      "name": "考试日历：全部考试已加载时显示完整范围说明",
+      "status": "PASS"
+    },
+    {
+      "name": "考试日历：接口失败可重试；无考试数据时展示正常空状态",
+      "status": "PASS"
+    },
+    {
+      "name": "WXML 页面状态结构检查（首页/大厅/学习/消息/我的/日历）",
+      "status": "PASS"
+    }
+  ]
+}
