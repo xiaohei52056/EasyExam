@@ -9,6 +9,7 @@
     "pages/exam-calendar/exam-calendar",
     "pages/exam-category/exam-category",
     "pages/detail/detail",
+    "pages/exam-confirm/exam-confirm",
     "pages/answer/answer",
     "pages/result/result",
     "pages/review/review",

@@ -1,0 +1,108 @@
+<view class="page confirm-page">
+  <state-view wx:if="{{loading}}" state="loading" title="正在加载考试确认信息" description="正在获取真实考试状态" />
+  <block wx:elif="{{error}}">
+    <state-view
+      state="error"
+      title="{{errorTitle}}"
+      description="{{errorMessage}}"
+      show-retry="{{retryable}}"
+      bind:retry="onRetry"
+    />
+    <button class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
+  </block>
+
+  <block wx:elif="{{exam}}">
+    <view class="hero confirm-hero">
+      <view class="hero-kicker">考试确认</view>
+      <view class="hero-title">{{exam.title}}</view>
+      <view class="hero-subtitle">{{exam.subjectPaperText}} · 当前状态：{{exam.stateLabel}}</view>
+    </view>
+
+    <view wx:if="{{refreshError}}" class="inline-refresh-error">
+      <text class="inline-refresh-text">状态刷新失败：{{refreshError}}</text>
+      <text class="inline-refresh-link" bindtap="onRetry">重试</text>
+    </view>
+
+    <view class="card status-card tone-{{exam.statusTone}}">
+      <view class="status-label">当前考试状态</view>
+      <view class="status-title">{{exam.statusTitle}}</view>
+      <view wx:if="{{exam.scoreStateText}}" class="status-score-row"><text class="badge {{exam.scoreStateClass}}">{{exam.scoreStateText}}</text></view>
+      <view class="status-text">{{exam.statusText}}</view>
+      <view wx:if="{{refreshing}}" class="status-refreshing">正在刷新考试状态…</view>
+    </view>
+
+    <view class="card">
+      <view class="card-title">核对考试信息</view>
+      <view class="row"><text class="label">所属课程</text><text class="value">{{exam.subjectText}}</text></view>
+      <view class="row"><text class="label">试卷名称</text><text class="value">{{exam.paperText}}</text></view>
+      <view class="row"><text class="label">开始时间</text><text class="value">{{exam.startText}}</text></view>
+      <view class="row"><text class="label">截止时间</text><text class="value">{{exam.endText}}</text></view>
+      <view class="row"><text class="label">考试时长</text><text class="value">{{exam.durationText}}</text></view>
+      <view class="row"><text class="label">题目数量</text><text class="value">{{exam.questionCountText}}</text></view>
+      <view class="row"><text class="label">试卷总分</text><text class="value">{{exam.totalScoreText}}</text></view>
+      <view wx:if="{{exam.hasDeadline}}" class="row"><text class="label">答题截止</text><text class="value">{{exam.deadlineText}}</text></view>
+      <view class="row"><text class="label">服务端时间</text><text class="value">{{exam.serverText}}</text></view>
+    </view>
+
+    <view class="card rules-card">
+      <view class="card-title">考试须知</view>
+      <view class="rule-item">
+        <text class="rule-dot">•</text>
+        <text class="rule-text">是否允许开始、是否超时均由后端按服务端时间校验，前端提示不替代后端校验。</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">•</text>
+        <text class="rule-text">每位学生同一场考试只有一份有效答卷；若已有进行中的记录，继续答题会恢复原记录。</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">•</text>
+        <text class="rule-text">开始后答题截止时间为“开始时间 + 考试时长”与考试结束时间中较早者。</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">•</text>
+        <text class="rule-text">作答答案保存在服务端；交卷或超时后答卷锁定，不能再次修改。</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">•</text>
+        <text class="rule-text">成绩由后端计算，尚未开放时不会展示分数；含人工阅卷题时需待阅卷与发布。</text>
+      </view>
+    </view>
+
+    <view class="card notice-card">
+      <view class="card-title">重要操作提示</view>
+      <view class="muted notice-text">点击下方按钮才会调用后端开始接口，并使用后端返回的考试记录编号进入答题页，不会在前端自行生成记录。</view>
+      <view class="muted notice-text">连续点击只会触发一次有效开始；若网络异常导致结果不确定，不要视为已开始，可点击“重试开始考试”，后端会按同一场考试恢复已有记录，不会重复创建。</view>
+    </view>
+
+    <view wx:if="{{submitError}}" class="card submit-error-card">
+      <view class="submit-error-head">
+        <view class="submit-error-symbol">!</view>
+        <view class="submit-error-title">{{submitError.title}}</view>
+      </view>
+      <view class="submit-error-message">{{submitError.message}}</view>
+      <view wx:if="{{submitError.note}}" class="submit-error-note">{{submitError.note}}</view>
+      <button wx:if="{{submitError.canRetry}}" class="btn" loading="{{submitting}}" disabled="{{submitting}}" bindtap="confirmStart">重试开始考试</button>
+      <button wx:if="{{submitError.showResult && exam.recordId}}" class="btn btn-secondary" bindtap="goResult">查看成绩</button>
+      <button wx:if="{{submitError.canRefresh}}" class="btn btn-secondary" bindtap="reloadAfterError">重新核对考试状态</button>
+      <button wx:if="{{submitError.canBack}}" class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
+    </view>
+
+    <view class="confirm-actions">
+      <button
+        wx:if="{{!submitError}}"
+        class="btn"
+        loading="{{submitting}}"
+        disabled="{{exam.primaryDisabled || submitting}}"
+        bindtap="onPrimaryTap"
+      >{{exam.primaryLabel}}</button>
+      <button
+        wx:if="{{exam.secondaryLabel}}"
+        class="btn btn-secondary"
+        disabled="{{submitting}}"
+        bindtap="onSecondaryTap"
+      >{{exam.secondaryLabel}}</button>
+    </view>
+
+    <view class="hint">开始考试后请留意服务端返回的答题截止时间；最终状态以服务端为准。</view>
+  </block>
+</view>
