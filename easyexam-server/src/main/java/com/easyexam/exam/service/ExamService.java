@@ -1,6 +1,7 @@
 package com.easyexam.exam.service;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDateTime;
@@ -27,6 +28,10 @@ import com.easyexam.paper.entity.Paper;
 import com.easyexam.paper.entity.PaperQuestion;
 import com.easyexam.paper.mapper.PaperMapper;
 import com.easyexam.paper.mapper.PaperQuestionMapper;
+import com.easyexam.question.domain.AnswerConfigValidator;
+import com.easyexam.question.domain.GradingMode;
+import com.easyexam.question.domain.QuestionType;
+import com.easyexam.question.domain.ValidatedAnswerConfig;
 import com.easyexam.question.dto.QuestionOption;
 import com.easyexam.question.entity.Question;
 import com.easyexam.question.mapper.QuestionMapper;
@@ -36,6 +41,7 @@ import com.easyexam.subject.mapper.SubjectMapper;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
@@ -49,16 +55,19 @@ public class ExamService {
     private final QuestionMapper questionMapper;
     private final SubjectMapper subjectMapper;
     private final ObjectMapper objectMapper;
+    private final AnswerConfigValidator answerConfigValidator;
     private final Clock clock;
 
     public ExamService(ExamMapper examMapper, PaperMapper paperMapper, PaperQuestionMapper paperQuestionMapper,
-            QuestionMapper questionMapper, SubjectMapper subjectMapper, ObjectMapper objectMapper, Clock clock) {
+            QuestionMapper questionMapper, SubjectMapper subjectMapper, ObjectMapper objectMapper,
+            AnswerConfigValidator answerConfigValidator, Clock clock) {
         this.examMapper = examMapper;
         this.paperMapper = paperMapper;
         this.paperQuestionMapper = paperQuestionMapper;
         this.questionMapper = questionMapper;
         this.subjectMapper = subjectMapper;
         this.objectMapper = objectMapper;
+        this.answerConfigValidator = answerConfigValidator;
         this.clock = clock;
     }
 
@@ -112,6 +121,8 @@ public class ExamService {
         validateTimes(request.startTime(), request.endTime(), request.durationMinutes(), false);
         Exam exam = new Exam();
         apply(exam, request, paper);
+        exam.setManualQuestionCount(0);
+        exam.setManualTotalScore(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
         exam.setStatus("DRAFT");
         exam.setPublisherId(SecurityUtils.currentUserId());
         examMapper.insert(exam);
@@ -152,6 +163,16 @@ public class ExamService {
         } catch (JsonProcessingException exception) {
             throw new BusinessException(500, "试卷快照生成失败");
         }
+        int manualQuestionCount = (int) snapshot.stream()
+                .filter(PaperSnapshotItem::isManualGrading)
+                .count();
+        BigDecimal manualTotalScore = snapshot.stream()
+                .filter(PaperSnapshotItem::isManualGrading)
+                .map(item -> item.score() == null ? BigDecimal.ZERO : item.score())
+                .reduce(BigDecimal.ZERO, BigDecimal::add)
+                .setScale(2, RoundingMode.HALF_UP);
+        exam.setManualQuestionCount(manualQuestionCount);
+        exam.setManualTotalScore(manualTotalScore);
         exam.setStatus("PUBLISHED");
         exam.setPublishedAt(LocalDateTime.now(clock));
         examMapper.updateById(exam);
@@ -235,18 +256,41 @@ public class ExamService {
             if (question == null) {
                 throw new BusinessException(409, "试卷包含已删除题目，不能发布考试");
             }
-            return new PaperSnapshotItem(
-                    question.getId(),
-                    question.getType(),
-                    question.getContent(),
-                    parseOptions(question.getOptions()),
-                    question.getAnswer(),
-                    question.getAnalysis(),
-                    question.getDifficulty(),
-                    relation.getScore(),
-                    relation.getSortOrder()
-            );
+            return buildSnapshotItem(question, relation);
         }).toList();
+    }
+
+    private PaperSnapshotItem buildSnapshotItem(Question question, PaperQuestion relation) {
+        QuestionType questionType = QuestionType.fromCodeOrNull(question.getType());
+        if (questionType == null) {
+            throw new BusinessException(409, "试卷包含不支持的题型，不能发布考试");
+        }
+        GradingMode gradingMode;
+        try {
+            gradingMode = questionType.resolveGradingMode(question.getGradingMode());
+        } catch (BusinessException exception) {
+            throw new BusinessException(409, "题目阅卷模式与题型不匹配，不能发布考试");
+        }
+        ValidatedAnswerConfig validated;
+        try {
+            validated = answerConfigValidator.validate(questionType, parseAnswerConfig(question.getAnswerConfig()));
+        } catch (BusinessException exception) {
+            throw new BusinessException(409, "题目题型配置无效，不能发布考试：" + exception.getMessage());
+        }
+        JsonNode snapshotConfig = validated == null ? null : validated.config();
+        return new PaperSnapshotItem(
+                question.getId(),
+                questionType.name(),
+                question.getContent(),
+                parseOptions(question.getOptions()),
+                question.getAnswer(),
+                question.getAnalysis(),
+                question.getDifficulty(),
+                relation.getScore(),
+                relation.getSortOrder(),
+                gradingMode.name(),
+                snapshotConfig
+        );
     }
 
     private Exam getOwned(Long id) {
@@ -313,9 +357,22 @@ public class ExamService {
                 paper == null ? BigDecimal.ZERO : paper.getTotalScore(),
                 paper == null ? 0 : paper.getQuestionCount(),
                 StringUtils.hasText(exam.getPaperSnapshot()),
+                exam.getManualQuestionCount() == null ? 0 : exam.getManualQuestionCount(),
+                exam.getManualTotalScore() == null ? BigDecimal.ZERO : exam.getManualTotalScore(),
                 exam.getCreatedAt(),
                 exam.getUpdatedAt()
         );
+    }
+
+    private JsonNode parseAnswerConfig(String answerConfig) {
+        if (!StringUtils.hasText(answerConfig)) {
+            return null;
+        }
+        try {
+            return objectMapper.readTree(answerConfig);
+        } catch (JsonProcessingException exception) {
+            throw new BusinessException(409, "题目题型配置数据异常，不能发布考试");
+        }
     }
 
     private List<QuestionOption> parseOptions(String options) {

@@ -1,5 +1,6 @@
 package com.easyexam.exam.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import com.baomidou.mybatisplus.annotation.IdType;
@@ -20,6 +21,8 @@ public class Exam {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private Integer durationMinutes;
+    private Integer manualQuestionCount;
+    private BigDecimal manualTotalScore;
     private String status;
     private Long publisherId;
     private LocalDateTime publishedAt;
@@ -98,6 +101,22 @@ public class Exam {
 
     public void setDurationMinutes(Integer durationMinutes) {
         this.durationMinutes = durationMinutes;
+    }
+
+    public Integer getManualQuestionCount() {
+        return manualQuestionCount;
+    }
+
+    public void setManualQuestionCount(Integer manualQuestionCount) {
+        this.manualQuestionCount = manualQuestionCount;
+    }
+
+    public BigDecimal getManualTotalScore() {
+        return manualTotalScore;
+    }
+
+    public void setManualTotalScore(BigDecimal manualTotalScore) {
+        this.manualTotalScore = manualTotalScore;
     }
 
     public String getStatus() {

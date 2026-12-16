@@ -20,6 +20,8 @@ public record ExamView(
         BigDecimal paperTotalScore,
         Integer paperQuestionCount,
         boolean hasSnapshot,
+        Integer manualQuestionCount,
+        BigDecimal manualTotalScore,
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {
