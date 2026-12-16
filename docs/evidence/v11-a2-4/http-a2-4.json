@@ -1,0 +1,1031 @@
+{
+  "stage": "V1.1 / A2-4",
+  "executedAt": "2026-12-16T13:01:09.593Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "database": "easyexam",
+  "seedExecuted": true,
+  "status": "PASS",
+  "summary": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "真实后端健康检查 200 UP",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "version": "0.3.0-day2"
+      }
+    },
+    {
+      "name": "真实登录：教师与 V1.0 演示学生成功",
+      "status": "PASS",
+      "detail": {
+        "teacherRole": "TEACHER",
+        "demoStudentRole": "STUDENT"
+      }
+    },
+    {
+      "name": "真实登录：A2-4 专用学生与其他学生克隆账号成功",
+      "status": "PASS",
+      "detail": {
+        "studentRole": "STUDENT",
+        "otherRole": "STUDENT"
+      }
+    },
+    {
+      "name": "A2-4 独立种子已写入真实数据库（不改既有记录）",
+      "status": "PASS",
+      "detail": {
+        "questionIds": [
+          282,
+          283,
+          284,
+          285,
+          286,
+          287,
+          288
+        ],
+        "examIds": [
+          320,
+          321,
+          322,
+          323,
+          324,
+          325
+        ]
+      }
+    },
+    {
+      "name": "状态A：开始纯客观考试成功（3题总分30）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 705,
+        "totalScore": 30
+      }
+    },
+    {
+      "name": "状态A：保存纯客观三题型答案成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 3
+      }
+    },
+    {
+      "name": "状态A：交卷后自动 AUTO_COMPLETED/PUBLISHED，总分 30 且含满分来源 examDetail=30",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "AUTO_COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "totalScore": 30,
+        "correctCount": 3
+      }
+    },
+    {
+      "name": "状态A：result 返回真实成绩，examDetail 提供满分 30 与考试时间窗",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 30,
+        "examTotalScore": 30
+      }
+    },
+    {
+      "name": "状态A：review 返回三题型标准答案/解析且得分 30/30",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "earnedScore": 30,
+        "questionCount": 3
+      }
+    },
+    {
+      "name": "状态B：开始考试成功且试卷为七题型",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 706,
+        "types": "SINGLE,MULTIPLE,JUDGE,FILL,SHORT,MEDIA,CODE"
+      }
+    },
+    {
+      "name": "状态B：MEDIA 附件上传成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "IMAGE"
+      }
+    },
+    {
+      "name": "状态B：保存七题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "状态B：交卷后为 PENDING_MANUAL/NOT_READY 且分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "部分评分：开始考试成功且试卷为七题型",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 707,
+        "types": "SINGLE,MULTIPLE,JUDGE,FILL,SHORT,MEDIA,CODE"
+      }
+    },
+    {
+      "name": "部分评分：MEDIA 附件上传成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "IMAGE"
+      }
+    },
+    {
+      "name": "部分评分：保存七题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "部分评分：交卷后为 PENDING_MANUAL/NOT_READY 且分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "状态C：开始考试成功且试卷为七题型",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 708,
+        "types": "SINGLE,MULTIPLE,JUDGE,FILL,SHORT,MEDIA,CODE"
+      }
+    },
+    {
+      "name": "状态C：MEDIA 附件上传成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "IMAGE"
+      }
+    },
+    {
+      "name": "状态C：保存七题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "状态C：交卷后为 PENDING_MANUAL/NOT_READY 且分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "状态D：开始考试成功且试卷为七题型",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 709,
+        "types": "SINGLE,MULTIPLE,JUDGE,FILL,SHORT,MEDIA,CODE"
+      }
+    },
+    {
+      "name": "状态D：MEDIA 附件上传成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "kind": "IMAGE"
+      }
+    },
+    {
+      "name": "状态D：保存七题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "状态D：交卷后为 PENDING_MANUAL/NOT_READY 且分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "未交卷记录：开始考试成功并保持 IN_PROGRESS",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 710,
+        "status": "IN_PROGRESS"
+      }
+    },
+    {
+      "name": "状态B（PENDING_MANUAL/NOT_READY）：result 全部分数与统计为 null 且无答案/评语泄漏",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null,
+        "correctCount": null,
+        "responseLength": 450
+      }
+    },
+    {
+      "name": "状态B（待阅卷）：review 返回 409 且响应无题目/答案/评语/评分规则",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩尚未开放",
+        "responseLength": 43
+      }
+    },
+    {
+      "name": "部分评分：教师评分 SHORT 后记录转 GRADING/NOT_READY",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "GRADING",
+        "pendingManualCount": 2
+      }
+    },
+    {
+      "name": "部分评分（GRADING/NOT_READY）：result 全部分数与统计为 null 且无答案/评语泄漏",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "GRADING",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null,
+        "correctCount": null,
+        "responseLength": 440
+      }
+    },
+    {
+      "name": "部分评分（GRADING）：review 返回 409 且响应无题目/答案/评语/评分规则",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩尚未开放",
+        "responseLength": 43
+      }
+    },
+    {
+      "name": "状态C：全部人工题评分后记录转 COMPLETED/READY，内部总分 75.50",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY",
+        "objectiveScore": 30,
+        "subjectiveScore": 45.5,
+        "totalScore": 75.5
+      }
+    },
+    {
+      "name": "状态C（COMPLETED/READY）：result 全部分数与统计为 null 且无答案/评语泄漏",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null,
+        "correctCount": null,
+        "responseLength": 441
+      }
+    },
+    {
+      "name": "状态C（READY 待发布）：review 返回 409 且响应无题目/答案/评语/评分规则",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩尚未开放",
+        "responseLength": 43
+      }
+    },
+    {
+      "name": "状态D：发布前全部人工题评分完成（COMPLETED/READY，总分 75.50）",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY",
+        "totalScore": 75.5
+      }
+    },
+    {
+      "name": "状态D 发布前（READY）：result 全部分数与统计为 null 且无答案/评语泄漏",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null,
+        "correctCount": null,
+        "responseLength": 444
+      }
+    },
+    {
+      "name": "状态D 发布前：review 返回 409 且响应无题目/答案/评语/评分规则",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩尚未开放",
+        "responseLength": 43
+      }
+    },
+    {
+      "name": "状态D：教师发布单份成绩成功（COMPLETED/PUBLISHED）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "PUBLISHED"
+      }
+    },
+    {
+      "name": "状态D 发布后：result 返回真实总分 75.5/客观 30/主观 45.5 与题目数 7",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "totalScore": 75.5,
+        "objectiveScore": 30,
+        "subjectiveScore": 45.5,
+        "questionCount": 7,
+        "correctCount": 4,
+        "wrongCount": 3,
+        "unansweredCount": 0
+      }
+    },
+    {
+      "name": "状态D 发布后：examDetail 提供试卷满分 90 与考试时间窗",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 90
+      }
+    },
+    {
+      "name": "状态D 发布后：review 返回七题型、总分 75.5/满分 90、发布时间字段可用",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "earnedScore": 75.5,
+        "totalScore": 90,
+        "questionCount": 7,
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ]
+      }
+    },
+    {
+      "name": "状态D 发布后：review 原始响应不含教师内部字段（storedPath/gradedBy/rubric/referenceAnswer/password/token）",
+      "status": "PASS",
+      "detail": {
+        "responseLength": 4579
+      }
+    },
+    {
+      "name": "七题型-客观：SINGLE/MULTIPLE/JUDGE 学生答案、标准答案、得分、选项、解析真实返回",
+      "status": "PASS",
+      "detail": {
+        "single": {
+          "studentAnswer": "A",
+          "correctAnswer": "A",
+          "earnedScore": 10,
+          "status": "CORRECT"
+        },
+        "multiple": {
+          "studentAnswer": "A,C",
+          "correctAnswer": "A,C",
+          "earnedScore": 10
+        },
+        "judge": {
+          "studentAnswer": "T",
+          "correctAnswer": "T",
+          "earnedScore": 10
+        }
+      }
+    },
+    {
+      "name": "七题型-FILL：blankResults 两空逐空对应（第1空对/第2空错），标准答案与解析返回",
+      "status": "PASS",
+      "detail": {
+        "blanks": [
+          {
+            "no": 1,
+            "studentValue": "Tomcat",
+            "correct": true,
+            "acceptedAnswers": [
+              "Tomcat",
+              "Spring Boot"
+            ]
+          },
+          {
+            "no": 2,
+            "studentValue": "8081",
+            "correct": false,
+            "acceptedAnswers": [
+              "8080"
+            ]
+          }
+        ],
+        "earnedScore": 0,
+        "totalScore": 10
+      }
+    },
+    {
+      "name": "七题型-SHORT：多行文本保留换行缩进、人工得分 12.5/15、教师评语、参考与解析返回",
+      "status": "PASS",
+      "detail": {
+        "answerText": "第一行：教师逐题评分。\n  第二行：全部完成后发布成绩（状态D）。",
+        "earnedScore": 12.5,
+        "totalScore": 15,
+        "graderComment": "要点完整，表述清晰（A2-4 验收）",
+        "gradedAt": "2026-12-16 20:59:45"
+      }
+    },
+    {
+      "name": "七题型-MEDIA：文字说明、绑定附件白名单元数据、人工得分 15/15 与评语返回",
+      "status": "PASS",
+      "detail": {
+        "answerText": "A2-4 媒体说明（状态D）",
+        "attachments": [
+          {
+            "fileKey": "f_6c95f74660f04b868ad7e112cd0c6ee4",
+            "kind": "IMAGE",
+            "originalName": "a2-4-media-状态D.png",
+            "contentType": "image/png",
+            "sizeBytes": 31
+          }
+        ],
+        "earnedScore": 15,
+        "graderComment": "附件已核验，说明完整（A2-4 验收）"
+      }
+    },
+    {
+      "name": "七题型-CODE：语言与代码文本完整保留换行缩进、人工得分 18/20 与评语返回（未执行）",
+      "status": "PASS",
+      "detail": {
+        "language": "PYTHON",
+        "answerText": "def add(a, b):\n    return a + b",
+        "earnedScore": 18,
+        "graderComment": "实现正确，缩进规范（A2-4 验收）"
+      }
+    },
+    {
+      "name": "发布后重复交卷幂等：仍返回 PUBLISHED 总分 75.5，不改变成绩",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 75.5
+      }
+    },
+    {
+      "name": "学生不能通过 result 端点提交最终成绩（非 GET 被拒绝，数据库成绩保持 75.5）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 500,
+        "note": "后端未映射 PUT，global 异常处理返回 500；未改变任何成绩，已记录为既有响应语义限制，未修改后端安全逻辑",
+        "beforeTotal": 75.5,
+        "afterTotal": 75.5
+      }
+    },
+    {
+      "name": "提交后答卷锁定：已发布记录再次保存答案返回 409 且成绩不变",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "本场考试已交卷，答案已锁定",
+        "totalScoreAfter": 75.5
+      }
+    },
+    {
+      "name": "history：返回本人 5 条已交卷记录（A/B/G/C/D），未交卷 U 不出现，未发布记录保留且分数 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "total": 5,
+        "recordIds": [
+          709,
+          708,
+          707,
+          706,
+          705
+        ]
+      }
+    },
+    {
+      "name": "history：真实分页 page/size 生效且页间不重复",
+      "status": "PASS",
+      "detail": {
+        "page1": [
+          709,
+          708
+        ],
+        "page2": [
+          707,
+          706
+        ],
+        "total": 5
+      }
+    },
+    {
+      "name": "未交卷记录：result/review 均返回 409（尚未交卷/成绩尚未开放），无成绩与答案泄漏",
+      "status": "PASS",
+      "detail": {
+        "resultStatus": 409,
+        "resultMessage": "尚未交卷",
+        "reviewStatus": 409,
+        "reviewMessage": "成绩尚未开放"
+      }
+    },
+    {
+      "name": "其他学生访问本人记录 result/review 均 404，history 不含他人记录",
+      "status": "PASS",
+      "detail": {
+        "resultD": 404,
+        "reviewD": 404,
+        "resultA": 404,
+        "otherHistoryCount": 0
+      }
+    },
+    {
+      "name": "未登录访问 result/review/history/附件均 401",
+      "status": "PASS",
+      "detail": {
+        "result": 401,
+        "review": 401,
+        "history": 401,
+        "file": 401
+      }
+    },
+    {
+      "name": "教师访问学生端 result/review/history 均 403",
+      "status": "PASS",
+      "detail": {
+        "result": 403,
+        "review": 403,
+        "history": 403
+      }
+    },
+    {
+      "name": "MEDIA 附件：当前学生在授权范围内带 JWT 下载成功且字节一致",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "bytes": 31,
+        "expectedBytes": 31,
+        "contentType": "image/png",
+        "contentDisposition": "attachment; filename=\"a2-4-media-__D.png\"; filename*=UTF-8''a2-4-media-%E7%8A%B6%E6%80%81D.png"
+      }
+    },
+    {
+      "name": "MEDIA 附件边界：其他学生/教师通用接口 404，学生越权教师阅卷接口 403，本教师阅卷接口 200",
+      "status": "PASS",
+      "detail": {
+        "otherStudent": 404,
+        "teacherOwnerPolicy": 404,
+        "studentGradingApi": 403,
+        "teacherGradingApi": 200
+      }
+    },
+    {
+      "name": "MEDIA 附件元数据不含物理存储路径/上传者/公共 URL 字段",
+      "status": "PASS",
+      "detail": {
+        "metadata": [
+          {
+            "fileKey": "f_6c95f74660f04b868ad7e112cd0c6ee4",
+            "kind": "IMAGE",
+            "originalName": "a2-4-media-状态D.png",
+            "contentType": "image/png",
+            "sizeBytes": 31
+          }
+        ]
+      }
+    },
+    {
+      "name": "V1.0 旧记录兼容：record 1 result/review/history 仍可用且保持已发布成绩",
+      "status": "PASS",
+      "detail": {
+        "resultStatus": 200,
+        "totalScore": 80,
+        "reviewStatus": 200,
+        "earnedScore": 80,
+        "questionTypes": [
+          "SINGLE",
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "SINGLE"
+        ],
+        "historyStatus": 200,
+        "historyScanned": 54,
+        "historyContains1": true
+      }
+    },
+    {
+      "name": "旧 V1.0 纯客观已发布记录在 A2-4 之后保持可用（record 704）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 20
+      }
+    },
+    {
+      "name": "数据库一致性：A/B/G/C/D/U 内部评分与发布状态落库正确，既有 703/704 记录未改写",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          "703|COMPLETED|PUBLISHED|80.00|30.00|50.00",
+          "704|AUTO_COMPLETED|PUBLISHED|20.00|20.00|0.00",
+          "705|AUTO_COMPLETED|PUBLISHED|30.00|30.00|0.00",
+          "706|PENDING_MANUAL|NOT_READY|30.00|30.00|0.00",
+          "707|GRADING|NOT_READY|42.50|30.00|12.50",
+          "708|COMPLETED|READY|75.50|30.00|45.50",
+          "709|COMPLETED|PUBLISHED|75.50|30.00|45.50",
+          "710|PENDING_MANUAL|NOT_READY|0.00|0.00|0.00"
+        ]
+      }
+    }
+  ],
+  "artifacts": {
+    "seed": {
+      "suffix": "911268",
+      "questions": {
+        "single": {
+          "key": "single",
+          "id": 282,
+          "type": "SINGLE",
+          "grading": "AUTO",
+          "score": 10,
+          "content": "A2-4单选：Vue 3 中用于创建对象响应式代理的 API 是？",
+          "options": [
+            {
+              "key": "A",
+              "text": "reactive"
+            },
+            {
+              "key": "B",
+              "text": "ref"
+            },
+            {
+              "key": "C",
+              "text": "computed"
+            },
+            {
+              "key": "D",
+              "text": "watch"
+            }
+          ],
+          "answer": "A",
+          "config": null,
+          "analysis": "reactive 用于创建对象响应式代理。"
+        },
+        "multiple": {
+          "key": "multiple",
+          "id": 283,
+          "type": "MULTIPLE",
+          "grading": "AUTO",
+          "score": 10,
+          "content": "A2-4多选：以下属于 HTTP 安全相关响应头的有？",
+          "options": [
+            {
+              "key": "A",
+              "text": "X-Content-Type-Options"
+            },
+            {
+              "key": "B",
+              "text": "Content-Disposition"
+            },
+            {
+              "key": "C",
+              "text": "X-Frame-Options"
+            },
+            {
+              "key": "D",
+              "text": "Set-Cookie"
+            }
+          ],
+          "answer": "A,C",
+          "config": null,
+          "analysis": "A 与 C 属于常见安全响应头。"
+        },
+        "judge": {
+          "key": "judge",
+          "id": 284,
+          "type": "JUDGE",
+          "grading": "AUTO",
+          "score": 10,
+          "content": "A2-4判断：HTTP 409 表示请求与服务器当前资源状态发生冲突。",
+          "options": [
+            {
+              "key": "T",
+              "text": "正确"
+            },
+            {
+              "key": "F",
+              "text": "错误"
+            }
+          ],
+          "answer": "T",
+          "config": null,
+          "analysis": "409 是 Conflict。"
+        },
+        "fill": {
+          "key": "fill",
+          "id": 285,
+          "type": "FILL",
+          "grading": "AUTO",
+          "score": 10,
+          "content": "A2-4填空：Spring Boot 默认内嵌容器是 ______，默认端口是 ______。",
+          "options": [],
+          "answer": "",
+          "analysis": "Tomcat / 8080。",
+          "config": {
+            "version": 1,
+            "blanks": [
+              {
+                "no": 1,
+                "acceptAnswers": [
+                  "Tomcat",
+                  "Spring Boot"
+                ],
+                "ignoreCase": true
+              },
+              {
+                "no": 2,
+                "acceptAnswers": [
+                  "8080"
+                ],
+                "ignoreCase": false
+              }
+            ],
+            "scoring": "ALL_OR_NOTHING",
+            "whitespaceMode": "TRIM"
+          }
+        },
+        "short": {
+          "key": "short",
+          "id": 286,
+          "type": "SHORT",
+          "grading": "MANUAL",
+          "score": 15,
+          "content": "A2-4简答：请简述教师人工阅卷后成绩发布的基本流程。",
+          "options": [],
+          "answer": "",
+          "analysis": "人工阅卷参考。",
+          "config": {
+            "version": 1,
+            "referenceAnswer": "SECRET_SHORT_REF_A24 教师逐题评分，全部人工题完成后发布成绩，学生发布后可见。",
+            "rubric": "SECRET_SHORT_RUBRIC_A24 按流程完整性与安全性要点评分。",
+            "minWords": 5,
+            "maxWords": 300
+          }
+        },
+        "media": {
+          "key": "media",
+          "id": 287,
+          "type": "MEDIA",
+          "grading": "MANUAL",
+          "score": 15,
+          "content": "A2-4多媒体：请上传一张图片附件并填写文字说明。",
+          "options": [],
+          "answer": "",
+          "analysis": "人工阅卷附件。",
+          "config": {
+            "version": 1,
+            "instruction": "上传 1 张 IMAGE 附件并填写说明。",
+            "allowedKinds": [
+              "IMAGE",
+              "AUDIO",
+              "VIDEO",
+              "DOC"
+            ],
+            "maxCount": 3,
+            "maxFileSizeMb": 5,
+            "textRequired": false,
+            "maxTextLength": 500,
+            "referenceAnswer": "SECRET_MEDIA_REF_A24 附件清晰且说明完整。",
+            "rubric": "SECRET_MEDIA_RUBRIC_A24 按附件与说明人工评分。"
+          }
+        },
+        "code": {
+          "key": "code",
+          "id": 288,
+          "type": "CODE",
+          "grading": "MANUAL",
+          "score": 20,
+          "content": "A2-4编程：编写一个 Python 函数返回两个数之和（仅文本提交，不执行）。",
+          "options": [],
+          "answer": "",
+          "analysis": "人工阅卷参考。",
+          "config": {
+            "version": 1,
+            "languages": [
+              "JAVA",
+              "PYTHON",
+              "C",
+              "CPP",
+              "JAVASCRIPT"
+            ],
+            "starterCode": "def add(a, b):\n    pass",
+            "ioExamples": [
+              {
+                "input": "1 2",
+                "output": "3",
+                "explanation": "返回两数之和"
+              }
+            ],
+            "referenceAnswer": "SECRET_CODE_REF_A24 def add(a, b):\n    return a + b",
+            "rubric": "SECRET_CODE_RUBRIC_A24 人工评分，不执行学生代码。"
+          }
+        }
+      },
+      "paperMix": 216,
+      "paperPure": 217,
+      "examA": 320,
+      "examB": 321,
+      "examG": 322,
+      "examC": 323,
+      "examD": 324,
+      "examU": 325
+    },
+    "records": {
+      "A": 705,
+      "B": 706,
+      "G": 707,
+      "C": 708,
+      "D": 709,
+      "U": 710
+    },
+    "mediaKeys": {
+      "B": "f_3a1da329a4f047ac934540e7e29f0ecb",
+      "G": "f_8074c920e2dc44d8bf40d4540fae4703",
+      "C": "f_f2f866cebdcd4a4cabd226e9c10d7601",
+      "D": "f_6c95f74660f04b868ad7e112cd0c6ee4"
+    },
+    "resultDKeys": [
+      "recordId",
+      "examId",
+      "examTitle",
+      "status",
+      "startTime",
+      "deadline",
+      "submitTime",
+      "objectiveScore",
+      "totalScore",
+      "correctCount",
+      "wrongCount",
+      "unansweredCount",
+      "questionCount",
+      "gradingStatus",
+      "releaseStatus",
+      "subjectiveScore",
+      "hasManualQuestions"
+    ],
+    "reviewDSummary": {
+      "earnedScore": 75.5,
+      "totalScore": 90,
+      "questions": [
+        {
+          "no": 1,
+          "type": "SINGLE",
+          "earnedScore": 10,
+          "totalScore": 10,
+          "answerStatus": "CORRECT",
+          "gradingMode": "AUTO",
+          "gradingStatus": "AUTO_GRADED",
+          "hasGraderComment": false,
+          "attachments": 0
+        },
+        {
+          "no": 2,
+          "type": "MULTIPLE",
+          "earnedScore": 10,
+          "totalScore": 10,
+          "answerStatus": "CORRECT",
+          "gradingMode": "AUTO",
+          "gradingStatus": "AUTO_GRADED",
+          "hasGraderComment": false,
+          "attachments": 0
+        },
+        {
+          "no": 3,
+          "type": "JUDGE",
+          "earnedScore": 10,
+          "totalScore": 10,
+          "answerStatus": "CORRECT",
+          "gradingMode": "AUTO",
+          "gradingStatus": "AUTO_GRADED",
+          "hasGraderComment": false,
+          "attachments": 0
+        },
+        {
+          "no": 4,
+          "type": "FILL",
+          "earnedScore": 0,
+          "totalScore": 10,
+          "answerStatus": "WRONG",
+          "gradingMode": "AUTO",
+          "gradingStatus": "AUTO_GRADED",
+          "hasGraderComment": false,
+          "attachments": 0
+        },
+        {
+          "no": 5,
+          "type": "SHORT",
+          "earnedScore": 12.5,
+          "totalScore": 15,
+          "answerStatus": "WRONG",
+          "gradingMode": "MANUAL",
+          "gradingStatus": "GRADED_MANUAL",
+          "hasGraderComment": true,
+          "attachments": 0
+        },
+        {
+          "no": 6,
+          "type": "MEDIA",
+          "earnedScore": 15,
+          "totalScore": 15,
+          "answerStatus": "CORRECT",
+          "gradingMode": "MANUAL",
+          "gradingStatus": "GRADED_MANUAL",
+          "hasGraderComment": true,
+          "attachments": 1
+        },
+        {
+          "no": 7,
+          "type": "CODE",
+          "earnedScore": 18,
+          "totalScore": 20,
+          "answerStatus": "WRONG",
+          "gradingMode": "MANUAL",
+          "gradingStatus": "GRADED_MANUAL",
+          "hasGraderComment": true,
+          "attachments": 0
+        }
+      ]
+    },
+    "dbRecords": [
+      "703|COMPLETED|PUBLISHED|80.00|30.00|50.00",
+      "704|AUTO_COMPLETED|PUBLISHED|20.00|20.00|0.00",
+      "705|AUTO_COMPLETED|PUBLISHED|30.00|30.00|0.00",
+      "706|PENDING_MANUAL|NOT_READY|30.00|30.00|0.00",
+      "707|GRADING|NOT_READY|42.50|30.00|12.50",
+      "708|COMPLETED|READY|75.50|30.00|45.50",
+      "709|COMPLETED|PUBLISHED|75.50|30.00|45.50",
+      "710|PENDING_MANUAL|NOT_READY|0.00|0.00|0.00"
+    ],
+    "fixturesFile": "D:\\vibe coding\\EasyExam\\docs\\evidence\\v11-a2-4\\a2-4-fixtures.json"
+  }
+}

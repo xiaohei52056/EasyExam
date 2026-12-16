@@ -1,0 +1,300 @@
+{
+  "phase": "A2_4_REAL_UI_SIZE_430x932",
+  "startedAt": "2026-12-16T13:39:49.043Z",
+  "runtime": {
+    "model": "iPhone 14/15 Pro Max",
+    "screenWidth": 430,
+    "screenHeight": 932,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 430,
+      "windowHeight": 834,
+      "screenWidth": 430,
+      "screenHeight": 932,
+      "statusBarHeight": 54,
+      "pixelRatio": 3
+    }
+  },
+  "checks": [
+    {
+      "name": "真实模拟器运行时尺寸匹配目标 430x932",
+      "status": "PASS",
+      "detail": {
+        "model": "iPhone 14/15 Pro Max",
+        "screenWidth": 430,
+        "screenHeight": 932,
+        "pixelRatio": 3,
+        "SDKVersion": "3.18.2",
+        "windowInfo": {
+          "windowWidth": 430,
+          "windowHeight": 834,
+          "screenWidth": 430,
+          "screenHeight": 932,
+          "statusBarHeight": 54,
+          "pixelRatio": 3
+        }
+      }
+    },
+    {
+      "name": "430x932 成绩中心加载 5 条真实记录",
+      "status": "PASS",
+      "detail": {
+        "total": 5,
+        "ids": [
+          709,
+          708,
+          707,
+          706,
+          705
+        ]
+      }
+    },
+    {
+      "name": "430x932 待阅卷结果页不展示分数",
+      "status": "PASS",
+      "detail": {
+        "stage": {
+          "code": "WAITING_MANUAL",
+          "published": false,
+          "label": "待阅卷",
+          "badgeClass": "state-wait",
+          "title": "等待教师阅卷",
+          "description": "主观题需要教师评分，完成后才能查看成绩。"
+        },
+        "totalScoreText": ""
+      }
+    },
+    {
+      "name": "430x932 待发布结果页不展示分数",
+      "status": "PASS",
+      "detail": {
+        "stage": {
+          "code": "WAITING_RELEASE",
+          "published": false,
+          "label": "待发布",
+          "badgeClass": "state-progress",
+          "title": "阅卷已完成，等待成绩发布",
+          "description": "教师尚未开放成绩，请稍后查看。"
+        },
+        "totalScoreText": ""
+      }
+    },
+    {
+      "name": "430x932 已发布结果页展示 75.5 / 90",
+      "status": "PASS",
+      "detail": {
+        "total": "75.5",
+        "full": "90"
+      }
+    },
+    {
+      "name": "430x932 成绩详情展示后端真实总分/分项",
+      "status": "PASS",
+      "detail": {
+        "total": "75.5",
+        "full": "90",
+        "obj": "30",
+        "sub": "45.5",
+        "count": "7"
+      }
+    },
+    {
+      "name": "430x932 历史答题详情七题型数据就绪",
+      "status": "PASS",
+      "detail": {
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ]
+      }
+    },
+    {
+      "name": "430x932 全页面布局边界检查无横向溢出/裁切（检查元素 157 个）",
+      "status": "PASS",
+      "detail": {
+        "layoutIssues": []
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/01-learning-center-scores.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41327,
+      "size": "430x932",
+      "page": "learning-center",
+      "state": "scores",
+      "note": "成绩中心列表：已发布分数与待阅卷/待发布状态（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/02-result-waiting.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41226,
+      "size": "430x932",
+      "page": "result",
+      "state": "B waiting manual",
+      "note": "待阅卷结果页：等待教师阅卷，无分数（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/03-result-waiting-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41282,
+      "size": "430x932",
+      "page": "result",
+      "state": "B bottom",
+      "note": "待阅卷结果页底部：返回考试大厅/成绩中心/刷新状态按钮（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/04-result-ready.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 42077,
+      "size": "430x932",
+      "page": "result",
+      "state": "C ready unpublished",
+      "note": "阅卷完成待发布结果页：待发布、无总分（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/05-result-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39233,
+      "size": "430x932",
+      "page": "result",
+      "state": "D published",
+      "note": "已发布结果页：75.5 / 90 与成绩信息（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/06-result-published-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 34158,
+      "size": "430x932",
+      "page": "result",
+      "state": "D bottom",
+      "note": "已发布结果页底部：信息卡、成绩说明与查看详情按钮（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/07-score-detail-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 36606,
+      "size": "430x932",
+      "page": "score-detail",
+      "state": "D published top",
+      "note": "单次成绩详情：成绩头部与考试信息（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/08-score-detail-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 28565,
+      "size": "430x932",
+      "page": "score-detail",
+      "state": "D bottom",
+      "note": "单次成绩详情底部：成绩概览分项与返回入口（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/09-review-top.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 37811,
+      "size": "430x932",
+      "page": "review",
+      "state": "top",
+      "note": "历史答题详情顶部：75.5 / 90、概览卡与第 1 题（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/10-review-media.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39493,
+      "size": "430x932",
+      "page": "review",
+      "state": "question 6 MEDIA",
+      "note": "多媒体题：文字说明、附件卡片、人工评分与教师评语（430x932）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/430x932/11-review-code.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 33668,
+      "size": "430x932",
+      "page": "review",
+      "state": "question 7 CODE",
+      "note": "编程题：代码文本、不执行声明、人工评分与评语（430x932）"
+    }
+  ],
+  "layoutIssues": [],
+  "pages": {
+    "audits": [
+      {
+        "tag": "learning-scores",
+        "checked": 22,
+        "issues": []
+      },
+      {
+        "tag": "result-waiting-top",
+        "checked": 9,
+        "issues": []
+      },
+      {
+        "tag": "result-waiting-bottom",
+        "checked": 4,
+        "issues": []
+      },
+      {
+        "tag": "result-ready-top",
+        "checked": 9,
+        "issues": []
+      },
+      {
+        "tag": "result-published-top",
+        "checked": 10,
+        "issues": []
+      },
+      {
+        "tag": "result-published-bottom",
+        "checked": 7,
+        "issues": []
+      },
+      {
+        "tag": "score-detail-top",
+        "checked": 9,
+        "issues": []
+      },
+      {
+        "tag": "score-detail-bottom",
+        "checked": 7,
+        "issues": []
+      },
+      {
+        "tag": "review-top",
+        "checked": 33,
+        "issues": []
+      },
+      {
+        "tag": "review-media",
+        "checked": 24,
+        "issues": []
+      },
+      {
+        "tag": "review-code",
+        "checked": 23,
+        "issues": []
+      }
+    ]
+  },
+  "error": null,
+  "status": "PASS",
+  "finishedAt": "2026-12-16T13:40:24.191Z"
+}

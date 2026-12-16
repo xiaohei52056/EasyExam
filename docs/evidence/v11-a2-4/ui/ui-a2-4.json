@@ -1,0 +1,1614 @@
+{
+  "phase": "A2_4_REAL_UI_MAIN",
+  "startedAt": "2026-12-16T13:24:40.55Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 390,
+      "windowHeight": 753,
+      "screenWidth": 390,
+      "screenHeight": 844,
+      "statusBarHeight": 47,
+      "pixelRatio": 3
+    }
+  },
+  "fixtures": {
+    "accounts": {
+      "student": "a2_4_student",
+      "otherStudent": "a2_4_other"
+    },
+    "exams": {
+      "A": 320,
+      "B": 321,
+      "G": 322,
+      "C": 323,
+      "D": 324,
+      "U": 325
+    },
+    "records": {
+      "A": 705,
+      "B": 706,
+      "G": 707,
+      "C": 708,
+      "D": 709,
+      "U": 710
+    },
+    "mediaKeyD": "f_6c95f74660f04b868ad7e112cd0c6ee4"
+  },
+  "checks": [
+    {
+      "name": "模拟器真实运行时为 390×844（iPhone 12/13 Pro）",
+      "status": "PASS",
+      "detail": {
+        "model": "iPhone 12/13 (Pro)",
+        "screenWidth": 390,
+        "screenHeight": 844,
+        "pixelRatio": 3,
+        "SDKVersion": "3.18.2",
+        "windowInfo": {
+          "windowWidth": 390,
+          "windowHeight": 753,
+          "screenWidth": 390,
+          "screenHeight": 844,
+          "statusBarHeight": 47,
+          "pixelRatio": 3
+        }
+      }
+    },
+    {
+      "name": "真实 UI 登录 a2_4_student 成功并进入首页",
+      "status": "PASS",
+      "detail": {
+        "tokenStored": true
+      }
+    },
+    {
+      "name": "首页存在学习中心快捷入口",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "成绩中心展示真实 history 接口 5 条记录（A/B/G/C/D），未交卷 U 不出现",
+      "status": "PASS",
+      "detail": {
+        "total": 5,
+        "ids": [
+          709,
+          708,
+          707,
+          706,
+          705
+        ]
+      }
+    },
+    {
+      "name": "成绩中心：已发布记录 A/D 展示真实分数，未发布记录 B/G/C 不展示分数（空字符串而非 0）",
+      "status": "PASS",
+      "detail": {
+        "A": {
+          "published": true,
+          "scoreText": "30"
+        },
+        "D": {
+          "published": true,
+          "scoreText": "75.5"
+        },
+        "B": {
+          "published": false,
+          "scoreText": "",
+          "stage": {
+            "code": "WAITING_MANUAL",
+            "published": false,
+            "label": "待阅卷",
+            "badgeClass": "state-wait",
+            "title": "等待教师阅卷",
+            "description": "主观题需要教师评分，完成后才能查看成绩。"
+          }
+        },
+        "G": {
+          "published": false,
+          "scoreText": "",
+          "stage": {
+            "code": "GRADING",
+            "published": false,
+            "label": "阅卷中",
+            "badgeClass": "state-progress",
+            "title": "教师正在阅卷",
+            "description": "部分主观题已评分，教师完成全部阅卷并发布成绩后才能查看。"
+          }
+        },
+        "C": {
+          "published": false,
+          "scoreText": "",
+          "stage": {
+            "code": "WAITING_RELEASE",
+            "published": false,
+            "label": "待发布",
+            "badgeClass": "state-progress",
+            "title": "阅卷已完成，等待成绩发布",
+            "description": "教师尚未开放成绩，请稍后查看。"
+          }
+        }
+      }
+    },
+    {
+      "name": "成绩中心：未发布记录区分待阅卷/阅卷中/待发布，且操作入口文案为查看处理进度",
+      "status": "PASS",
+      "detail": {
+        "labels": [
+          "待阅卷",
+          "阅卷中",
+          "待发布"
+        ],
+        "actions": [
+          "查看处理进度",
+          "查看成绩详情"
+        ]
+      }
+    },
+    {
+      "name": "状态B 待阅卷 result：显示等待教师阅卷，不展示总分/满分/正确题数，无答题与成绩详情入口",
+      "status": "PASS",
+      "detail": {
+        "examTitle": "A2-4 状态B 待阅卷考试 911268",
+        "published": false,
+        "isWaitingManual": true,
+        "totalScoreText": "",
+        "showFullScore": false,
+        "showCorrectCount": false,
+        "canViewReview": false,
+        "canViewScoreDetail": false,
+        "stage": {
+          "code": "WAITING_MANUAL",
+          "published": false,
+          "label": "待阅卷",
+          "badgeClass": "state-wait",
+          "title": "等待教师阅卷",
+          "description": "主观题需要教师评分，完成后才能查看成绩。"
+        },
+        "scoreStateLabel": "待阅卷",
+        "submitTimeText": "2026-12-16 20:58",
+        "audits": [
+          {
+            "tag": "result-B-top",
+            "checked": 9,
+            "issues": []
+          },
+          {
+            "tag": "result-B-bottom",
+            "checked": 4,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "状态B result 页面 DOM 不渲染 .result-score / .result-full 分数元素",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "状态B 结果页点击返回成绩中心回到学习中心",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "部分评分 G result：阅卷中/成绩尚未开放，不展示分数与答案入口",
+      "status": "PASS",
+      "detail": {
+        "published": false,
+        "isGrading": true,
+        "totalScoreText": "",
+        "stage": {
+          "code": "GRADING",
+          "published": false,
+          "label": "阅卷中",
+          "badgeClass": "state-progress",
+          "title": "教师正在阅卷",
+          "description": "部分主观题已评分，教师完成全部阅卷并发布成绩后才能查看。"
+        },
+        "scoreStateLabel": "阅卷中",
+        "canViewReview": false
+      }
+    },
+    {
+      "name": "状态C 待发布 result：阅卷已完成，等待成绩发布；不展示总分与人工题得分",
+      "status": "PASS",
+      "detail": {
+        "published": false,
+        "isWaitingRelease": true,
+        "totalScoreText": "",
+        "stage": {
+          "code": "WAITING_RELEASE",
+          "published": false,
+          "label": "待发布",
+          "badgeClass": "state-progress",
+          "title": "阅卷已完成，等待成绩发布",
+          "description": "教师尚未开放成绩，请稍后查看。"
+        },
+        "scoreStateLabel": "待发布",
+        "canViewReview": false,
+        "canViewScoreDetail": false,
+        "audits": [
+          {
+            "tag": "result-C-top",
+            "checked": 9,
+            "issues": []
+          },
+          {
+            "tag": "result-C-bottom",
+            "checked": 4,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "状态C result 页面 DOM 不渲染分数元素",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "成绩中心已发布记录 A 进入成绩详情：总分 30 / 满分 30，客观题 30，无人工分项，3 题，含真实考试时间窗",
+      "status": "PASS",
+      "detail": {
+        "recordId": 705,
+        "published": true,
+        "totalScoreText": "30",
+        "fullScoreText": "30",
+        "showFullScore": true,
+        "showObjectiveScore": true,
+        "objectiveScoreText": "30",
+        "showSubjectiveScore": false,
+        "questionCountText": "3",
+        "examTimeText": "2026-12-16 19:58 至 2026-12-17 20:58",
+        "showCorrectCount": true,
+        "correctCountText": "3",
+        "scoreStateLabel": "已发布",
+        "isPurePublished": true,
+        "isMixedPublished": false,
+        "audits": [
+          {
+            "tag": "score-detail-A-top",
+            "checked": 9,
+            "issues": []
+          },
+          {
+            "tag": "score-detail-A-bottom",
+            "checked": 4,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "成绩详情 A 点击返回成绩中心回到学习中心",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "状态D 已发布结果页：75.5 / 90，正确题数由后端提供并展示，含人工题说明，提供答题详情与成绩详情入口",
+      "status": "PASS",
+      "detail": {
+        "recordId": 709,
+        "published": true,
+        "isMixedPublished": true,
+        "totalScoreText": "75.5",
+        "fullScoreText": "90",
+        "showFullScore": true,
+        "showCorrectCount": true,
+        "correctCountText": "4",
+        "scoreStateLabel": "已发布",
+        "stage": {
+          "code": "PUBLISHED_MIXED",
+          "published": true,
+          "label": "已发布",
+          "badgeClass": "state-ready",
+          "title": "成绩已发布",
+          "description": "成绩已发布，可查看成绩详情与答题详情。",
+          "hasManual": true
+        },
+        "submitTimeText": "2026-12-16 20:58",
+        "audits": [
+          {
+            "tag": "result-D-top",
+            "checked": 9,
+            "issues": []
+          },
+          {
+            "tag": "result-D-bottom",
+            "checked": 7,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "状态D 成绩详情：总分 75.5 / 满分 90、客观 30、人工 45.5、7 题、正确 4/错误 3/未作答 0，都是后端字段",
+      "status": "PASS",
+      "detail": {
+        "recordId": 709,
+        "published": true,
+        "totalScoreText": "75.5",
+        "fullScoreText": "90",
+        "showFullScore": true,
+        "showObjectiveScore": true,
+        "objectiveScoreText": "30",
+        "showSubjectiveScore": true,
+        "subjectiveScoreText": "45.5",
+        "showQuestionCount": true,
+        "questionCountText": "7",
+        "showCorrectCount": true,
+        "correctCountText": "4",
+        "showWrongCount": true,
+        "wrongCountText": "3",
+        "showUnansweredCount": true,
+        "unansweredCountText": "0",
+        "examTimeText": "2026-12-16 19:58 至 2026-12-17 20:58",
+        "submitTimeText": "2026-12-16 20:58",
+        "isMixedPublished": true,
+        "scoreStateLabel": "已发布",
+        "audits": [
+          {
+            "tag": "score-detail-D-top",
+            "checked": 9,
+            "issues": []
+          },
+          {
+            "tag": "score-detail-D-bottom",
+            "checked": 7,
+            "issues": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "从成绩详情原生返回结果页 D，结果页重新加载且仍展示 75.5 / 90",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "review 概览：75.5 / 90 分、人工题得分 45.5、答对 4 / 答错 3 / 未作答 0、7 题、已发布",
+      "status": "PASS",
+      "detail": {
+        "earned": "75.5",
+        "total": "90",
+        "subjective": "45.5",
+        "counts": [
+          "4",
+          "3",
+          "0",
+          "7"
+        ]
+      }
+    },
+    {
+      "name": "review 返回七题型且顺序为 SINGLE, MULTIPLE, JUDGE, FILL, SHORT, MEDIA, CODE",
+      "status": "PASS",
+      "detail": {
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ],
+        "labels": [
+          "单选题",
+          "多选题",
+          "判断题",
+          "填空题",
+          "简答题",
+          "多媒体题",
+          "编程题"
+        ]
+      }
+    },
+    {
+      "name": "SINGLE 单选题：4 选项、我的选择 A / 标准答案 A、10/10、正确、解析可见",
+      "status": "PASS",
+      "detail": {
+        "selected": [
+          "A"
+        ],
+        "correct": [
+          "A"
+        ],
+        "earned": "10/10"
+      }
+    },
+    {
+      "name": "MULTIPLE 多选题：4 选项、我的选择 A,C / 标准答案 A,C、10/10、正确",
+      "status": "PASS",
+      "detail": {
+        "selected": [
+          "A",
+          "C"
+        ],
+        "correct": [
+          "A",
+          "C"
+        ]
+      }
+    },
+    {
+      "name": "JUDGE 判断题：正确/错误 2 选项、我的答案 正确 / 标准答案 正确、10/10、正确",
+      "status": "PASS",
+      "detail": {
+        "student": "正确",
+        "correct": "正确",
+        "options": [
+          "T",
+          "F"
+        ]
+      }
+    },
+    {
+      "name": "FILL 填空题：2 空逐空对应，Tomcat 正确 / 8081 错误，标准答案 Spring Boot 与 8080，得分 0/10",
+      "status": "PASS",
+      "detail": {
+        "fillRows": [
+          {
+            "no": 1,
+            "label": "第 1 空",
+            "studentDisplay": "Tomcat",
+            "correct": true,
+            "correctLabel": "正确",
+            "statusClass": "status-correct",
+            "acceptedText": "Tomcat / Spring Boot"
+          },
+          {
+            "no": 2,
+            "label": "第 2 空",
+            "studentDisplay": "8081",
+            "correct": false,
+            "correctLabel": "错误",
+            "statusClass": "status-wrong",
+            "acceptedText": "8080"
+          }
+        ],
+        "earned": "0/10"
+      }
+    },
+    {
+      "name": "SHORT 简答题：展示主观答案（保留换行缩进）、人工得分 12.5/15、教师评语、参考答案与解析",
+      "status": "PASS",
+      "detail": {
+        "earned": "12.5/15",
+        "comment": "要点完整，表述清晰（A2-4 验收）",
+        "status": "错误"
+      }
+    },
+    {
+      "name": "MEDIA 多媒体题：文字说明、已绑定 1 个图片附件元数据（无物理路径）、人工 15/15 与评语",
+      "status": "PASS",
+      "detail": {
+        "attachment": {
+          "fileKey": "f_6c95f74660f04b868ad7e112cd0c6ee4",
+          "name": "a2-4-media-状态D.png",
+          "kind": "图片",
+          "size": "31 B"
+        },
+        "earned": "15/15"
+      }
+    },
+    {
+      "name": "CODE 编程题：展示提交代码文本、保留换行与 4 空格缩进、语言 Python、不执行声明、人工 18/20 与评语",
+      "status": "PASS",
+      "detail": {
+        "codeText": "def add(a, b):\n    return a + b",
+        "language": "Python",
+        "earned": "18/20"
+      }
+    },
+    {
+      "name": "MEDIA 附件按钮真实存在且初始为「下载查看」",
+      "status": "PASS",
+      "detail": {
+        "text": "下载查看"
+      }
+    },
+    {
+      "name": "MEDIA 附件真实下载成功：状态已下载、无错误提示、生成小程序本地临时路径",
+      "status": "PASS",
+      "detail": {
+        "localPathPrefix": "http://tmp/x...",
+        "localPathIsTemp": true,
+        "downloaded": true,
+        "downloading": false,
+        "downloadText": "已下载",
+        "statusText": "附件已下载，可点击图片放大查看",
+        "errorText": ""
+      }
+    },
+    {
+      "name": "MEDIA 附件下载内容与后端真实文件字节完全一致（base64 校验）",
+      "status": "PASS",
+      "detail": {
+        "expectedBytes": 31,
+        "expectedShaLikePrefix": "iVBORw0KGgpBMi00IHBuZyDn",
+        "actualPrefix": "iVBORw0KGgpBMi00IHBuZyDn",
+        "actualLength": 44
+      }
+    },
+    {
+      "name": "历史答题详情点击返回成绩中心回到学习中心",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "未发布记录 review 返回 409：整页阻断「成绩尚未开放」，review 数据为 null，不渲染任何题目/答案/评语",
+      "status": "PASS",
+      "detail": {
+        "blocked": true,
+        "blockedMessage": "成绩尚未开放",
+        "reviewIsNull": true,
+        "error": ""
+      }
+    },
+    {
+      "name": "review 409 阻断页点击返回成绩中心回到学习中心",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "动态刷新初始：其他学生待阅卷 result 展示「等待教师阅卷」且无分数",
+      "status": "PASS",
+      "detail": {
+        "published": false,
+        "stageTitle": "等待教师阅卷",
+        "scoreStateLabel": "待阅卷",
+        "totalScoreText": "",
+        "showScoreInDom": false
+      }
+    },
+    {
+      "name": "动态刷新：教师全部人工题评分后后端记录为 COMPLETED/READY（未发布）",
+      "status": "PASS",
+      "detail": {
+        "questionId": 288,
+        "status": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY"
+      }
+    },
+    {
+      "name": "动态刷新：READY 未发布时真实 HTTP review=409、result 分数为 null 且无泄漏",
+      "status": "PASS",
+      "detail": {
+        "reviewStatus": 409,
+        "resultStatus": 200,
+        "releaseStatus": "READY"
+      }
+    },
+    {
+      "name": "动态刷新：页面重新进入后刷新为「阅卷已完成，等待成绩发布」，不展示总分/评语",
+      "status": "PASS",
+      "detail": {
+        "published": false,
+        "isWaitingRelease": true,
+        "stageTitle": "阅卷已完成，等待成绩发布",
+        "scoreStateLabel": "待发布",
+        "totalScoreText": "",
+        "showScoreInDom": false
+      }
+    },
+    {
+      "name": "动态刷新：教师发布成绩后后端记录为 COMPLETED/PUBLISHED、总分 75.5",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "totalScore": 75.5
+      }
+    },
+    {
+      "name": "动态刷新：页面重新进入后刷新为已发布真实成绩 75.5 / 90，不再显示旧的待发布状态",
+      "status": "PASS",
+      "detail": {
+        "published": true,
+        "stageTitle": "成绩已发布",
+        "scoreStateLabel": "已发布",
+        "totalScoreText": "75.5",
+        "fullScoreText": "90",
+        "showFullScore": true
+      }
+    },
+    {
+      "name": "动态刷新：发布后成绩详情展示后端真实总分/满分/客观/人工/题目数 75.5、90、30、45.5、7",
+      "status": "PASS",
+      "detail": {
+        "total": "75.5",
+        "full": "90",
+        "obj": "30",
+        "sub": "45.5",
+        "count": "7"
+      }
+    },
+    {
+      "name": "动态刷新：其他学生成绩中心重新加载后该记录显示已发布 75.5",
+      "status": "PASS",
+      "detail": {
+        "recordId": 711,
+        "published": true,
+        "scoreText": "75.5",
+        "stage": "已发布"
+      }
+    },
+    {
+      "name": "主流程 390×844 无明显横向溢出/按钮裁切（布局边界检查）",
+      "status": "PASS",
+      "detail": {
+        "layoutIssues": []
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-4/ui/01-learning-center-top.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 37941,
+      "page": "learning-center",
+      "state": "top",
+      "result": "PASS",
+      "note": "学习中心顶部：历史考试入口与成绩中心标题"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/02-learning-center-scores.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 43177,
+      "page": "learning-center",
+      "state": "scores",
+      "result": "PASS",
+      "note": "成绩中心列表：已发布显示真实分数，未发布显示待阅卷/阅卷中/待发布且无分数"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/03-result-B-waiting-manual.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 40599,
+      "page": "result",
+      "state": "B PENDING_MANUAL/NOT_READY",
+      "result": "PASS",
+      "note": "状态B 待阅卷结果页：等待教师阅卷、当前状态待阅卷、无分数卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/04-result-B-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 36901,
+      "page": "result",
+      "state": "B bottom",
+      "result": "PASS",
+      "note": "状态B 底部：成绩尚未发布说明、返回考试大厅/成绩中心/刷新状态"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/05-result-G-grading.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41647,
+      "page": "result",
+      "state": "G GRADING/NOT_READY",
+      "result": "PASS",
+      "note": "部分评分结果页：教师正在阅卷、无分数、无标准答案/评语"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/06-result-C-waiting-release.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41593,
+      "page": "result",
+      "state": "C COMPLETED/READY",
+      "result": "PASS",
+      "note": "状态C 待发布结果页：阅卷已完成等待成绩发布、不展示总分"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/07-result-C-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 38190,
+      "page": "result",
+      "state": "C bottom",
+      "result": "PASS",
+      "note": "状态C 底部：成绩尚未发布说明与返回入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/08-score-detail-A-pure.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 36250,
+      "page": "score-detail",
+      "state": "A pure published",
+      "result": "PASS",
+      "note": "纯客观已发布成绩详情：30 / 30、客观题得分 30、题目数量 3、成绩已发布"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/09-score-detail-A-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 26115,
+      "page": "score-detail",
+      "state": "A bottom",
+      "result": "PASS",
+      "note": "纯客观成绩详情底部：成绩概览与返回成绩中心/考试大厅入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/10-result-D-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 40192,
+      "page": "result",
+      "state": "D COMPLETED/PUBLISHED",
+      "result": "PASS",
+      "note": "状态D 已发布结果页：75.5 / 90 分、已发布、含人工题说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/11-result-D-published-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 35970,
+      "page": "result",
+      "state": "D bottom",
+      "result": "PASS",
+      "note": "已发布结果页底部：考试名称/交卷时间/成绩状态/试卷满分/正确题数及查看详情按钮"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/12-score-detail-D-mixed.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 36523,
+      "page": "score-detail",
+      "state": "D mixed published",
+      "result": "PASS",
+      "note": "含人工题已发布成绩详情：75.5 / 90、客观题 30、人工题 45.5、7 题、已发布"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/13-score-detail-D-bottom.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 28343,
+      "page": "score-detail",
+      "state": "D bottom",
+      "result": "PASS",
+      "note": "混合成绩详情底部：成绩概览（总分/满分/客观/人工/正确/错误/未作答）与查看历史答题详情入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/14-review-D-top.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 37556,
+      "page": "review",
+      "state": "D published top",
+      "result": "PASS",
+      "note": "历史答题详情顶部：考试标题、学生、75.5 / 90、成绩已发布、概览卡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/15-review-01-single.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 32332,
+      "page": "review",
+      "state": "question-1-SINGLE",
+      "result": "PASS",
+      "note": "单选题：4 选项选中 A 与标准答案 A、10/10 正确、解析"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/16-review-02-multiple.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 34546,
+      "page": "review",
+      "state": "question-2-MULTIPLE",
+      "result": "PASS",
+      "note": "多选题：4 选项选中 A/C 与标准答案 A/C、10/10 正确"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/17-review-03-judge.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 33149,
+      "page": "review",
+      "state": "question-3-JUDGE",
+      "result": "PASS",
+      "note": "判断题：正确/错误 2 选项、我的答案正确、10/10"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/18-review-04-fill.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39837,
+      "page": "review",
+      "state": "question-4-FILL",
+      "result": "PASS",
+      "note": "填空题：第 1 空 Tomcat 正确 / Spring Boot，第 2 空 8081 错误 / 8080，0/10"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/19-review-05-short.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 40379,
+      "page": "review",
+      "state": "question-5-SHORT",
+      "result": "PASS",
+      "note": "简答题：多行主观答案、人工评分 12.5/15、教师评语、参考答案"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/20-review-06-media.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 38600,
+      "page": "review",
+      "state": "question-6-MEDIA",
+      "result": "PASS",
+      "note": "多媒体题：文字说明、提交附件卡片、人工 15/15、教师评语、参考要点"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/21-review-07-code.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 33554,
+      "page": "review",
+      "state": "question-7-CODE",
+      "result": "PASS",
+      "note": "编程题：提交代码保留换行缩进、语言 Python、不执行不编译声明、人工 18/20、评语"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/22-review-media-attachments-before.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 37806,
+      "page": "review",
+      "state": "MEDIA attachment before download",
+      "result": "PASS",
+      "note": "MEDIA 附件卡片：图片 kind、原文件名、大小与类型，下载查看入口，尚无本地路径"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/23-review-media-downloaded.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 27080,
+      "page": "review",
+      "state": "MEDIA attachment downloaded",
+      "result": "PASS",
+      "note": "MEDIA 附件下载完成：已下载状态、可点击图片内联展示（真实鉴权下载的临时文件）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/24-review-blocked-409.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 14857,
+      "page": "review",
+      "state": "C READY -> 409 blocked",
+      "result": "PASS",
+      "note": "未发布成绩 review 409 阻断页：成绩尚未开放、无题目/答案/评语，返回成绩中心/查看当前进度"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/25-dynamic-result-pending.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 40560,
+      "page": "result",
+      "state": "dynamic other student PENDING",
+      "result": "PASS",
+      "note": "动态刷新验证：其他学生记录初始待阅卷，无分数"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/26-dynamic-reenter-ready.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 41920,
+      "page": "result",
+      "state": "dynamic reenter READY",
+      "result": "PASS",
+      "note": "动态刷新验证：重新进入页面后状态刷新为待发布，仍不展示分数/评语/标准答案"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/27-dynamic-reenter-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 39375,
+      "page": "result",
+      "state": "dynamic reenter PUBLISHED",
+      "result": "PASS",
+      "note": "动态刷新验证：重新进入页面后刷新为已发布 75.5 / 90"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/28-dynamic-score-detail-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 35958,
+      "page": "score-detail",
+      "state": "dynamic published detail",
+      "result": "PASS",
+      "note": "动态刷新验证：发布后由结果页进入成绩详情，展示真实总分与分项"
+    },
+    {
+      "file": "docs/evidence/v11-a2-4/ui/29-dynamic-learning-center-published.png",
+      "width": 207,
+      "height": 448,
+      "bytes": 38263,
+      "page": "learning-center",
+      "state": "dynamic other student published",
+      "result": "PASS",
+      "note": "动态刷新验证：其他学生成绩中心刷新后仅 1 条记录，显示已发布 75.5"
+    }
+  ],
+  "layoutIssues": [],
+  "pages": {
+    "learningCenter": {
+      "total": 5,
+      "recordIds": [
+        709,
+        708,
+        707,
+        706,
+        705
+      ],
+      "records": [
+        {
+          "recordId": 709,
+          "examTitle": "A2-4 状态D 七题型已发布考试 911268",
+          "published": true,
+          "scoreText": "75.5",
+          "stageCode": "PUBLISHED_MIXED",
+          "stageLabel": "已发布",
+          "stageTitle": "成绩已发布",
+          "actionLabel": "查看成绩详情",
+          "submitTimeText": "2026-12-16 20:58",
+          "questionCountText": "7 题"
+        },
+        {
+          "recordId": 708,
+          "examTitle": "A2-4 状态C 待发布考试 911268",
+          "published": false,
+          "scoreText": "",
+          "stageCode": "WAITING_RELEASE",
+          "stageLabel": "待发布",
+          "stageTitle": "阅卷已完成，等待成绩发布",
+          "actionLabel": "查看处理进度",
+          "submitTimeText": "2026-12-16 20:58",
+          "questionCountText": "7 题"
+        },
+        {
+          "recordId": 707,
+          "examTitle": "A2-4 部分评分考试 911268",
+          "published": false,
+          "scoreText": "",
+          "stageCode": "GRADING",
+          "stageLabel": "阅卷中",
+          "stageTitle": "教师正在阅卷",
+          "actionLabel": "查看处理进度",
+          "submitTimeText": "2026-12-16 20:58",
+          "questionCountText": "7 题"
+        },
+        {
+          "recordId": 706,
+          "examTitle": "A2-4 状态B 待阅卷考试 911268",
+          "published": false,
+          "scoreText": "",
+          "stageCode": "WAITING_MANUAL",
+          "stageLabel": "待阅卷",
+          "stageTitle": "等待教师阅卷",
+          "actionLabel": "查看处理进度",
+          "submitTimeText": "2026-12-16 20:58",
+          "questionCountText": "7 题"
+        },
+        {
+          "recordId": 705,
+          "examTitle": "A2-4 状态A 纯客观已发布考试 911268",
+          "published": true,
+          "scoreText": "30",
+          "stageCode": "PUBLISHED_PURE",
+          "stageLabel": "已发布",
+          "stageTitle": "成绩已发布",
+          "actionLabel": "查看成绩详情",
+          "submitTimeText": "2026-12-16 20:58",
+          "questionCountText": "3 题"
+        }
+      ],
+      "audits": [
+        {
+          "tag": "learning-scores",
+          "checked": 22,
+          "issues": []
+        }
+      ]
+    },
+    "resultB": {
+      "examTitle": "A2-4 状态B 待阅卷考试 911268",
+      "published": false,
+      "isWaitingManual": true,
+      "totalScoreText": "",
+      "showFullScore": false,
+      "showCorrectCount": false,
+      "canViewReview": false,
+      "canViewScoreDetail": false,
+      "stage": {
+        "code": "WAITING_MANUAL",
+        "published": false,
+        "label": "待阅卷",
+        "badgeClass": "state-wait",
+        "title": "等待教师阅卷",
+        "description": "主观题需要教师评分，完成后才能查看成绩。"
+      },
+      "scoreStateLabel": "待阅卷",
+      "submitTimeText": "2026-12-16 20:58",
+      "audits": [
+        {
+          "tag": "result-B-top",
+          "checked": 9,
+          "issues": []
+        },
+        {
+          "tag": "result-B-bottom",
+          "checked": 4,
+          "issues": []
+        }
+      ]
+    },
+    "resultG": {
+      "published": false,
+      "isGrading": true,
+      "totalScoreText": "",
+      "stage": {
+        "code": "GRADING",
+        "published": false,
+        "label": "阅卷中",
+        "badgeClass": "state-progress",
+        "title": "教师正在阅卷",
+        "description": "部分主观题已评分，教师完成全部阅卷并发布成绩后才能查看。"
+      },
+      "scoreStateLabel": "阅卷中",
+      "canViewReview": false
+    },
+    "resultC": {
+      "published": false,
+      "isWaitingRelease": true,
+      "totalScoreText": "",
+      "stage": {
+        "code": "WAITING_RELEASE",
+        "published": false,
+        "label": "待发布",
+        "badgeClass": "state-progress",
+        "title": "阅卷已完成，等待成绩发布",
+        "description": "教师尚未开放成绩，请稍后查看。"
+      },
+      "scoreStateLabel": "待发布",
+      "canViewReview": false,
+      "canViewScoreDetail": false,
+      "audits": [
+        {
+          "tag": "result-C-top",
+          "checked": 9,
+          "issues": []
+        },
+        {
+          "tag": "result-C-bottom",
+          "checked": 4,
+          "issues": []
+        }
+      ]
+    },
+    "scoreDetailA": {
+      "recordId": 705,
+      "published": true,
+      "totalScoreText": "30",
+      "fullScoreText": "30",
+      "showFullScore": true,
+      "showObjectiveScore": true,
+      "objectiveScoreText": "30",
+      "showSubjectiveScore": false,
+      "questionCountText": "3",
+      "examTimeText": "2026-12-16 19:58 至 2026-12-17 20:58",
+      "showCorrectCount": true,
+      "correctCountText": "3",
+      "scoreStateLabel": "已发布",
+      "isPurePublished": true,
+      "isMixedPublished": false,
+      "audits": [
+        {
+          "tag": "score-detail-A-top",
+          "checked": 9,
+          "issues": []
+        },
+        {
+          "tag": "score-detail-A-bottom",
+          "checked": 4,
+          "issues": []
+        }
+      ]
+    },
+    "resultD": {
+      "recordId": 709,
+      "published": true,
+      "isMixedPublished": true,
+      "totalScoreText": "75.5",
+      "fullScoreText": "90",
+      "showFullScore": true,
+      "showCorrectCount": true,
+      "correctCountText": "4",
+      "scoreStateLabel": "已发布",
+      "stage": {
+        "code": "PUBLISHED_MIXED",
+        "published": true,
+        "label": "已发布",
+        "badgeClass": "state-ready",
+        "title": "成绩已发布",
+        "description": "成绩已发布，可查看成绩详情与答题详情。",
+        "hasManual": true
+      },
+      "submitTimeText": "2026-12-16 20:58",
+      "audits": [
+        {
+          "tag": "result-D-top",
+          "checked": 9,
+          "issues": []
+        },
+        {
+          "tag": "result-D-bottom",
+          "checked": 7,
+          "issues": []
+        }
+      ]
+    },
+    "scoreDetailD": {
+      "recordId": 709,
+      "published": true,
+      "totalScoreText": "75.5",
+      "fullScoreText": "90",
+      "showFullScore": true,
+      "showObjectiveScore": true,
+      "objectiveScoreText": "30",
+      "showSubjectiveScore": true,
+      "subjectiveScoreText": "45.5",
+      "showQuestionCount": true,
+      "questionCountText": "7",
+      "showCorrectCount": true,
+      "correctCountText": "4",
+      "showWrongCount": true,
+      "wrongCountText": "3",
+      "showUnansweredCount": true,
+      "unansweredCountText": "0",
+      "examTimeText": "2026-12-16 19:58 至 2026-12-17 20:58",
+      "submitTimeText": "2026-12-16 20:58",
+      "isMixedPublished": true,
+      "scoreStateLabel": "已发布",
+      "audits": [
+        {
+          "tag": "score-detail-D-top",
+          "checked": 9,
+          "issues": []
+        },
+        {
+          "tag": "score-detail-D-bottom",
+          "checked": 7,
+          "issues": []
+        }
+      ]
+    },
+    "reviewD": {
+      "examTitle": "A2-4 状态D 七题型已发布考试 911268",
+      "showScore": true,
+      "earnedScoreText": "75.5",
+      "totalScoreText": "90",
+      "subjectiveScoreText": "45.5",
+      "correctCountText": "4",
+      "wrongCountText": "3",
+      "unansweredCountText": "0",
+      "questionCountText": "7",
+      "statusLabel": "成绩已发布",
+      "questions": [
+        {
+          "questionId": 282,
+          "questionNo": 1,
+          "questionType": "SINGLE",
+          "typeLabel": "单选题",
+          "earnedScoreText": "10",
+          "totalScoreText": "10",
+          "statusText": "正确",
+          "statusClass": "review-correct",
+          "isManual": false,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 4,
+          "optionSelected": [
+            "A"
+          ],
+          "optionCorrect": [
+            "A"
+          ],
+          "fillRows": [],
+          "studentAnswerText": "A. reactive",
+          "shortAnswerDisplay": "A",
+          "mediaTextDisplay": "A",
+          "codeText": "A",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [],
+          "manual": {
+            "show": false,
+            "hasScore": true,
+            "scoreText": "10 / 10 分",
+            "statusLabel": "",
+            "hasComment": false,
+            "comment": "",
+            "gradedAtText": ""
+          },
+          "analysisText": "reactive 用于创建对象响应式代理。"
+        },
+        {
+          "questionId": 283,
+          "questionNo": 2,
+          "questionType": "MULTIPLE",
+          "typeLabel": "多选题",
+          "earnedScoreText": "10",
+          "totalScoreText": "10",
+          "statusText": "正确",
+          "statusClass": "review-correct",
+          "isManual": false,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 4,
+          "optionSelected": [
+            "A",
+            "C"
+          ],
+          "optionCorrect": [
+            "A",
+            "C"
+          ],
+          "fillRows": [],
+          "studentAnswerText": "A. X-Content-Type-Options、C. X-Frame-Options",
+          "shortAnswerDisplay": "A,C",
+          "mediaTextDisplay": "A,C",
+          "codeText": "A,C",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [],
+          "manual": {
+            "show": false,
+            "hasScore": true,
+            "scoreText": "10 / 10 分",
+            "statusLabel": "",
+            "hasComment": false,
+            "comment": "",
+            "gradedAtText": ""
+          },
+          "analysisText": "A 与 C 属于常见安全响应头。"
+        },
+        {
+          "questionId": 284,
+          "questionNo": 3,
+          "questionType": "JUDGE",
+          "typeLabel": "判断题",
+          "earnedScoreText": "10",
+          "totalScoreText": "10",
+          "statusText": "正确",
+          "statusClass": "review-correct",
+          "isManual": false,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 2,
+          "optionSelected": [
+            "T"
+          ],
+          "optionCorrect": [
+            "T"
+          ],
+          "fillRows": [],
+          "studentAnswerText": "正确",
+          "shortAnswerDisplay": "T",
+          "mediaTextDisplay": "T",
+          "codeText": "T",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [],
+          "manual": {
+            "show": false,
+            "hasScore": true,
+            "scoreText": "10 / 10 分",
+            "statusLabel": "",
+            "hasComment": false,
+            "comment": "",
+            "gradedAtText": ""
+          },
+          "analysisText": "409 是 Conflict。"
+        },
+        {
+          "questionId": 285,
+          "questionNo": 4,
+          "questionType": "FILL",
+          "typeLabel": "填空题",
+          "earnedScoreText": "0",
+          "totalScoreText": "10",
+          "statusText": "错误",
+          "statusClass": "review-wrong",
+          "isManual": false,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 0,
+          "optionSelected": [],
+          "optionCorrect": [],
+          "fillRows": [
+            {
+              "no": 1,
+              "label": "第 1 空",
+              "studentDisplay": "Tomcat",
+              "correct": true,
+              "correctLabel": "正确",
+              "statusClass": "status-correct",
+              "acceptedText": "Tomcat / Spring Boot"
+            },
+            {
+              "no": 2,
+              "label": "第 2 空",
+              "studentDisplay": "8081",
+              "correct": false,
+              "correctLabel": "错误",
+              "statusClass": "status-wrong",
+              "acceptedText": "8080"
+            }
+          ],
+          "studentAnswerText": "空1：Tomcat；空2：8081",
+          "shortAnswerDisplay": "空1：Tomcat；空2：8081",
+          "mediaTextDisplay": "空1：Tomcat；空2：8081",
+          "codeText": "空1：Tomcat；空2：8081",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [],
+          "manual": {
+            "show": false,
+            "hasScore": true,
+            "scoreText": "0 / 10 分",
+            "statusLabel": "",
+            "hasComment": false,
+            "comment": "",
+            "gradedAtText": ""
+          },
+          "analysisText": "Tomcat / 8080。"
+        },
+        {
+          "questionId": 286,
+          "questionNo": 5,
+          "questionType": "SHORT",
+          "typeLabel": "简答题",
+          "earnedScoreText": "12.5",
+          "totalScoreText": "15",
+          "statusText": "错误",
+          "statusClass": "review-wrong",
+          "isManual": true,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 0,
+          "optionSelected": [],
+          "optionCorrect": [],
+          "fillRows": [],
+          "studentAnswerText": "第一行：教师逐题评分。\n  第二行：全部完成后发布成绩（状态D）。",
+          "shortAnswerDisplay": "第一行：教师逐题评分。\n  第二行：全部完成后发布成绩（状态D）。",
+          "mediaTextDisplay": "第一行：教师逐题评分。\n  第二行：全部完成后发布成绩（状态D）。",
+          "codeText": "第一行：教师逐题评分。\n  第二行：全部完成后发布成绩（状态D）。",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [],
+          "manual": {
+            "show": true,
+            "hasScore": true,
+            "scoreText": "12.5 / 15 分",
+            "statusLabel": "教师已评分",
+            "hasComment": true,
+            "comment": "要点完整，表述清晰（A2-4 验收）",
+            "gradedAtText": "2026-12-16 20:59"
+          },
+          "analysisText": "人工阅卷参考。"
+        },
+        {
+          "questionId": 287,
+          "questionNo": 6,
+          "questionType": "MEDIA",
+          "typeLabel": "多媒体题",
+          "earnedScoreText": "15",
+          "totalScoreText": "15",
+          "statusText": "正确",
+          "statusClass": "review-correct",
+          "isManual": true,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 0,
+          "optionSelected": [],
+          "optionCorrect": [],
+          "fillRows": [],
+          "studentAnswerText": "A2-4 媒体说明（状态D）",
+          "shortAnswerDisplay": "A2-4 媒体说明（状态D）",
+          "mediaTextDisplay": "A2-4 媒体说明（状态D）",
+          "codeText": "A2-4 媒体说明（状态D）",
+          "codeLanguageLabel": "未指定语言",
+          "attachments": [
+            {
+              "fileKey": "f_6c95f74660f04b868ad7e112cd0c6ee4",
+              "kindLabel": "图片",
+              "originalName": "a2-4-media-状态D.png",
+              "contentType": "image/png",
+              "sizeText": "31 B"
+            }
+          ],
+          "manual": {
+            "show": true,
+            "hasScore": true,
+            "scoreText": "15 / 15 分",
+            "statusLabel": "教师已评分",
+            "hasComment": true,
+            "comment": "附件已核验，说明完整（A2-4 验收）",
+            "gradedAtText": "2026-12-16 20:59"
+          },
+          "analysisText": "人工阅卷附件。"
+        },
+        {
+          "questionId": 288,
+          "questionNo": 7,
+          "questionType": "CODE",
+          "typeLabel": "编程题",
+          "earnedScoreText": "18",
+          "totalScoreText": "20",
+          "statusText": "错误",
+          "statusClass": "review-wrong",
+          "isManual": true,
+          "hasCorrectAnswer": true,
+          "hasAnalysis": true,
+          "optionCount": 0,
+          "optionSelected": [],
+          "optionCorrect": [],
+          "fillRows": [],
+          "studentAnswerText": "def add(a, b):\n    return a + b",
+          "shortAnswerDisplay": "def add(a, b):\n    return a + b",
+          "mediaTextDisplay": "def add(a, b):\n    return a + b",
+          "codeText": "def add(a, b):\n    return a + b",
+          "codeLanguageLabel": "Python",
+          "attachments": [],
+          "manual": {
+            "show": true,
+            "hasScore": true,
+            "scoreText": "18 / 20 分",
+            "statusLabel": "教师已评分",
+            "hasComment": true,
+            "comment": "实现正确，缩进规范（A2-4 验收）",
+            "gradedAtText": "2026-12-16 20:59"
+          },
+          "analysisText": "人工阅卷参考。"
+        }
+      ],
+      "attachmentDownload": {
+        "localPathPrefix": "http://tmp/x...",
+        "localPathIsTemp": true,
+        "downloaded": true,
+        "downloading": false,
+        "downloadText": "已下载",
+        "statusText": "附件已下载，可点击图片放大查看",
+        "errorText": ""
+      },
+      "audits": [
+        {
+          "tag": "review-q1",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q2",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q3",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q4",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q5",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q6",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-q7",
+          "checked": 69,
+          "issues": []
+        },
+        {
+          "tag": "review-media-attachment-before",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "review-media-attachment-after",
+          "checked": 5,
+          "issues": []
+        }
+      ],
+      "attachmentBytesVerified": true
+    },
+    "reviewBlockedC": {
+      "blocked": true,
+      "blockedMessage": "成绩尚未开放",
+      "reviewIsNull": true,
+      "error": ""
+    }
+  },
+  "dynamicReentry": {
+    "recordId": 711,
+    "examId": 323,
+    "resumed": true,
+    "questionIds": {
+      "SHORT": 286,
+      "MEDIA": 287,
+      "CODE": 288
+    },
+    "afterSubmit": {
+      "gradingStatus": "PENDING_MANUAL",
+      "releaseStatus": "NOT_READY",
+      "totalScore": null
+    },
+    "stages": {
+      "pending": {
+        "published": false,
+        "stageTitle": "等待教师阅卷",
+        "scoreStateLabel": "待阅卷",
+        "totalScoreText": "",
+        "showScoreInDom": false
+      },
+      "gradeResults": [
+        {
+          "questionId": 286,
+          "status": 200,
+          "gradingStatus": "GRADING",
+          "releaseStatus": "NOT_READY"
+        },
+        {
+          "questionId": 287,
+          "status": 200,
+          "gradingStatus": "GRADING",
+          "releaseStatus": "NOT_READY"
+        },
+        {
+          "questionId": 288,
+          "status": 200,
+          "gradingStatus": "COMPLETED",
+          "releaseStatus": "READY"
+        }
+      ],
+      "ready": {
+        "published": false,
+        "isWaitingRelease": true,
+        "stageTitle": "阅卷已完成，等待成绩发布",
+        "scoreStateLabel": "待发布",
+        "totalScoreText": "",
+        "showScoreInDom": false
+      },
+      "published": {
+        "published": true,
+        "stageTitle": "成绩已发布",
+        "scoreStateLabel": "已发布",
+        "totalScoreText": "75.5",
+        "fullScoreText": "90",
+        "showFullScore": true
+      }
+    }
+  },
+  "error": null,
+  "layoutIssuesSummary": {
+    "count": 0
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-16T13:26:36.382Z"
+}
