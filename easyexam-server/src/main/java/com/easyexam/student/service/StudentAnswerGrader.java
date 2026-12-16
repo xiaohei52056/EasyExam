@@ -100,7 +100,9 @@ public final class StudentAnswerGrader {
                 if (!optionKeys.isEmpty() && !optionKeys.contains(key)) {
                     throw new BusinessException(400, "多选题答案必须是选项之一");
                 }
-                selected.add(key);
+                if (!selected.add(key)) {
+                    throw new BusinessException(400, "多选题答案不能包含重复选项");
+                }
             }
         }
         if (selected.isEmpty()) {
