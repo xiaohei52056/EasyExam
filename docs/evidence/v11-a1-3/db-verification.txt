@@ -1,0 +1,54 @@
+# A1-3 DB Verification
+Generated: 2026-12-16 12:54:49 +08:00
+Isolated DB: easyexam_a1_3_test
+
+## Development DB counts (must remain baseline)
+sys_user	3
+subject	4
+question	10
+paper	4
+paper_question	9
+exam	44
+exam_record	48
+answer_record	220
+announcement	1
+file_object	0
+answer_attachment	0
+
+## Development DB A1-3 test pollution check
+A1-3 subjects in dev=0
+A1-3 questions in dev=0
+
+## Isolated DB test course
+5 | [A1-3 验收] 七题型隔离测试课程 | teacher_id=1 | code=A13_TEST_COURSE
+6 | [A1-3 验收] 非本人课程 | teacher_id=1094 | code=A13_OTHER_TEACHER_COURSE
+
+## Isolated DB teacher01 persisted questions (7 expected)
+18 | CODE | MANUAL | score=5.00 | [A1-3 验收] 编程题：实现两数之和，配置 Java/Python 模板及输入输出示例。（已编辑）
+15 | FILL | AUTO | score=5.00 | [A1-3 验收] 填空题：Vue 3 使用 ______ 与 ______ 实现响应式。（已编辑）
+14 | JUDGE | AUTO | score=5.00 | [A1-3 验收] 判断题：v-if 与 v-show 的渲染行为完全相同。（已编辑）
+17 | MEDIA | MANUAL | score=5.00 | [A1-3 验收] 多媒体题：提交一段展示 Vue 页面布局与联调过程的录屏或截图。（已编辑）
+13 | MULTIPLE | AUTO | score=5.00 | [A1-3 验收] 多选题：以下属于 Vue 3 组合式 API 的有？（已编辑）
+16 | SHORT | MANUAL | score=10.00 | [A1-3 验收] 简答题：简述 Vue 3 Proxy 响应式原理及与 defineProperty 的区别。（已编辑）
+12 | SINGLE | AUTO | score=5.00 | [A1-3 验收] 单选题：Vue 3 中用于创建响应式对象的 API 是？（已编辑）
+
+## Isolated DB answer_config JSON whitelist and normalization
+18 | CODE | 1 | keys=ioExamples,languages,referenceAnswer,rubric,starterCode,version
+15 | FILL | 1 | keys=blanks,scoring,version,whitespaceMode
+14 | JUDGE | - | keys=-
+17 | MEDIA | 1 | keys=allowedKinds,instruction,maxCount,maxFileSizeMb,maxTextLength,referenceAnswer,rubric,textRequired,version
+13 | MULTIPLE | - | keys=-
+16 | SHORT | 1 | keys=maxWords,minWords,referenceAnswer,rubric,version
+12 | SINGLE | - | keys=-
+
+## Isolated DB FILL / SHORT / MEDIA / CODE config snapshots
+CODE | {"rubric": "能正确读取输入并输出结果得满分；边界处理错误酌情扣分；不执行学生代码。", "version": 1, "languages": ["JAVA", "PYTHON", "C"], "ioExamples": [{"input": "1 2", "output": "3", "explanation": "返回两数之和"}, {"input": "", "output": "0", "explanation": "无输入边界"}, {"input": "5 7", "output": "12", "explanation": "普通样例"}], "starterCode": "public class Main {\\n  public static void main(String[] args) {\\n    // 读取两个整数并输出它们的和\\n  }\\n}", "referenceAnswer": ""}
+FILL | {"blanks": [{"no": 1, "ignoreCase": true, "acceptAnswers": ["Proxy", "Proxy 对象", "ES6 Proxy"]}, {"no": 2, "ignoreCase": true, "acceptAnswers": ["Reflect", "Reflect API"]}], "scoring": "PER_BLANK", "version": 1, "whitespaceMode": "TRIM"}
+MEDIA | {"rubric": "", "version": 1, "maxCount": 3, "instruction": "请上传演示视频或截图，并简要说明页面布局与前后端联调步骤。", "allowedKinds": ["IMAGE", "VIDEO", "AUDIO"], "textRequired": true, "maxFileSizeMb": 5, "maxTextLength": 400, "referenceAnswer": ""}
+SHORT | {"rubric": "1. 答出 Proxy 拦截 get/set 并说明依赖收集（已修订）（4分）\\n2. 答出 defineProperty 的局限性（无法监听新增/删除属性）（6分）", "version": 1, "maxWords": 300, "minWords": 50, "referenceAnswer": "Vue 3 使用 Proxy 拦截对象的 get/set 等操作，结合 Reflect 完成读写。\\n依赖收集由 track 完成，触发更新由 trigger 完成。\\n（已修订说明：track 收集，trigger 触发更新。）"}
+
+## Forbidden fields inside answer_config (must be 0 each)
+executeCode=0 scoreOverride=0 gradingModeInside=0
+
+## Isolated DB second-teacher permission boundary fixture
+teacher02_a13 | TEACHER | subject=[A1-3 验收] 非本人课程 | question=[A1-3 验收] 第二教师私有题目（用于越权验收）

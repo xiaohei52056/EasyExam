@@ -1,0 +1,42 @@
+# A1-3 Real HTTP + Browser Acceptance Summary
+Generated: 2026-12-16T04:54:21.751Z
+BaseApi: http://127.0.0.1:8080
+BaseWeb: http://127.0.0.1:5173
+IsolatedDatabase: easyexam_a1_3_test
+Browser: Chrome headless 1366x768 (layout checks 1024x768 / 768x600)
+
+PASS | health | HTTP 200
+PASS | login-three-accounts | teacher01/student01/teacher02_a13 tokens issued (redacted)
+PASS | create-isolated-test-course | HTTP 200 id=5 name=[A1-3 验收] 七题型隔离测试课程
+PASS | create-second-teacher-course | HTTP 200 id=6
+PASS | create-second-teacher-question | HTTP 200 id=11
+PASS | cross-teacher-subject-create-404 | HTTP 404 message=课程不存在
+PASS | cross-teacher-question-detail-404 | HTTP 404 message=题目不存在
+PASS | cross-teacher-question-update-404 | HTTP 404 message=题目不存在
+PASS | cross-teacher-question-delete-404 | HTTP 404 message=题目不存在
+PASS | list-own-course-excludes-other-teacher | HTTP 200 total=0
+PASS | student-list-questions-403 | HTTP 403
+PASS | student-create-question-403 | HTTP 403
+PASS | no-token-list-questions-401 | HTTP 401
+PASS | invalid-token-list-questions-401 | HTTP 401
+PASS | reject-gradingMode-mismatch-short-auto | HTTP 400 message=gradingMode 与题型不匹配
+PASS | reject-legacy-single-with-answerConfig | HTTP 400 message=该题型不支持 answerConfig
+PASS | reject-fill-non-contiguous-blank-no | HTTP 400 message=第 1 空的编号必须为 1（空位编号从 1 开始连续递增）
+PASS | reject-fill-duplicate-answers | HTTP 400 message=第 1 空的可接受答案不能重复
+PASS | reject-fill-unknown-field-executeCode | HTTP 400 message=answerConfig 包含不允许的字段：executeCode
+PASS | reject-short-empty-reference-and-rubric | HTTP 400 message=简答题参考答案与评分细则不能同时为空
+PASS | reject-short-maxWords-less-than-minWords | HTTP 400 message=maxWords 不能小于 minWords
+PASS | reject-media-enum-DOCUMENT | HTTP 400 message=不支持的附件类型：DOCUMENT
+PASS | reject-media-maxCount-out-of-range | HTTP 400 message=多媒体题附件数量只能为 1-3
+PASS | reject-media-file-size-over-global-limit | HTTP 400 message=单文件大小限制不能超过允许附件类型的全局上限 5 MB
+PASS | reject-code-empty-languages | HTTP 400 message=编程题至少允许一种编程语言
+PASS | reject-code-example-empty-output | HTTP 400 message=answerConfig.ioExamples[0].output 不能为空
+PASS | reject-code-unknown-field-executeCode | HTTP 400 message=answerConfig 包含不允许的字段：executeCode
+PASS | ui-persisted-SINGLE | id=12 mode=AUTO options=[{"key":"A","text":"reactive"},{"key":"B","text":"defineComponent（已改）"}] answer=A
+PASS | ui-persisted-MULTIPLE | id=13 options=3 answer=A,B,C
+PASS | ui-persisted-JUDGE | id=14 answer=T
+PASS | ui-persisted-FILL | id=15 blanks=[{"no":1,"ignoreCase":true,"acceptAnswers":["Proxy","Proxy 对象","ES6 Proxy"]},{"no":2,"ignoreCase":true,"acceptAnswers":["Reflect","Reflect API"]}] scoring=PER_BLANK whitespace=TRIM
+PASS | ui-persisted-SHORT | id=16 minWords=50 maxWords=300 rubric="1. 答出 Proxy 拦截 get/set 并说明依赖收集（已修订）（4分）\n2. 答出 defineProperty 的局限性（无法监听新增/删除属性）（6分）"
+PASS | ui-persisted-MEDIA | id=17 kinds=["IMAGE","VIDEO","AUDIO"] maxCount=3 maxSize=5 textRequired=true maxTextLength=400
+PASS | ui-persisted-CODE | id=18 languages=["JAVA","PYTHON","C"] examples=3 starterMatch=true rubricMatch=true
+PASS | invalid-ui-submit-not-persisted | total=7

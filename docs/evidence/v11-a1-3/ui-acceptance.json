@@ -1,0 +1,248 @@
+{
+  "generatedAt": "2026-12-16T04:54:21.747Z",
+  "baseWeb": "http://127.0.0.1:5173",
+  "browser": "Chrome headless",
+  "viewport": "1366x768",
+  "uiChecks": {
+    "realTeacherLoginAndOpenQuestionPage": true,
+    "isolatedTestCourseFilter": true,
+    "listHasSevenRows": true,
+    "listHasSevenTypeLabels": true,
+    "listShowsAutoAndManual": true,
+    "listHasNoAnswerOrRubricLeak": true,
+    "listShowsSubjectAndTime": true,
+    "allSevenTypeFiltersWork": true,
+    "persistedAfterReload": true,
+    "modesAfterReload": true,
+    "sevenTypeEditUiFlow": true,
+    "sevenTypeDetailUiVerified": true,
+    "realBackend400RejectedInterceptedPayload": true,
+    "realBackend400FieldLocalized": true,
+    "smallerViewportsKeepActionButtonsVisible": true
+  },
+  "filterResults": [
+    {
+      "type": "SINGLE",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "MULTIPLE",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "JUDGE",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "FILL",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "SHORT",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "MEDIA",
+      "pass": true,
+      "rows": 1
+    },
+    {
+      "type": "CODE",
+      "pass": true,
+      "rows": 1
+    }
+  ],
+  "layoutChecks": {
+    "layout1024x768": {
+      "innerWidth": 1024,
+      "innerHeight": 768,
+      "save": {
+        "visible": true,
+        "left": 916,
+        "top": 677.71875,
+        "right": 976,
+        "bottom": 709.71875,
+        "width": 60,
+        "height": 32
+      },
+      "cancel": {
+        "visible": true,
+        "left": 834,
+        "top": 677.71875,
+        "right": 894,
+        "bottom": 709.71875,
+        "width": 60,
+        "height": 32
+      },
+      "dialog": {
+        "left": 32,
+        "top": 30.71875,
+        "right": 992,
+        "bottom": 725.71875,
+        "width": 960
+      },
+      "pass": true,
+      "viewport": "1024x768"
+    },
+    "layout768x600": {
+      "innerWidth": 768,
+      "innerHeight": 600,
+      "save": {
+        "visible": true,
+        "left": 680,
+        "top": 503,
+        "right": 740,
+        "bottom": 535,
+        "width": 60,
+        "height": 32
+      },
+      "cancel": {
+        "visible": true,
+        "left": 598,
+        "top": 503,
+        "right": 658,
+        "bottom": 535,
+        "width": 60,
+        "height": 32
+      },
+      "dialog": {
+        "left": 12,
+        "top": 24,
+        "right": 756,
+        "bottom": 551,
+        "width": 744
+      },
+      "pass": true,
+      "viewport": "768x600"
+    }
+  },
+  "realBackend400": {
+    "banner": "后端校验未通过，请检查标红字段后重试",
+    "field": "包含不允许的字段：executeCode",
+    "open": true,
+    "content": "[A1-3 验收] 应被后端拒绝的非法 answerConfig（不落库）"
+  },
+  "persistedSummary": [
+    {
+      "id": 18,
+      "type": "CODE",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "languages",
+        "ioExamples",
+        "starterCode",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "MEDIA",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "maxCount",
+        "instruction",
+        "allowedKinds",
+        "textRequired",
+        "maxFileSizeMb",
+        "maxTextLength",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "SHORT",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 10,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "maxWords",
+        "minWords",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "FILL",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "blanks",
+        "scoring",
+        "version",
+        "whitespaceMode"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "JUDGE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    },
+    {
+      "id": 13,
+      "type": "MULTIPLE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    },
+    {
+      "id": 12,
+      "type": "SINGLE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    }
+  ],
+  "screenshots": [
+    "create-single.png",
+    "create-multiple.png",
+    "create-judge.png",
+    "create-fill.png",
+    "fill-multiblank.png",
+    "create-short.png",
+    "short-rubric.png",
+    "create-media.png",
+    "media-config.png",
+    "create-code.png",
+    "code-config.png",
+    "question-list.png",
+    "question-list-filter-code.png",
+    "edit-single.png",
+    "edit-multiple.png",
+    "edit-judge.png",
+    "edit-fill.png",
+    "edit-short.png",
+    "edit-media.png",
+    "edit-code.png",
+    "detail-single.png",
+    "detail-multiple.png",
+    "detail-judge.png",
+    "detail-fill.png",
+    "detail-short.png",
+    "detail-media.png",
+    "detail-code.png",
+    "backend-400-error.png",
+    "layout-1024x768.png",
+    "layout-768x600.png"
+  ]
+}

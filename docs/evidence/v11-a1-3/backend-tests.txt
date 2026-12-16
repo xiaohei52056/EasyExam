@@ -1,0 +1,30 @@
+# A1-3 Backend Full Regression (mvn -q -DskipTests=false test)
+Generated: 2026-12-16 12:57:03 +08:00
+Command: mvn -q -DskipTests=false test (in easyexam-server)
+ExitCode: 0
+
+com.easyexam.common.ApiResponseTest: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.320 s -- in com.easyexam.common.ApiResponseTest
+com.easyexam.exam.dto.PaperSnapshotCompatibilityTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.743 s -- in com.easyexam.exam.dto.PaperSnapshotCompatibilityTest
+com.easyexam.exam.service.ExamServiceSnapshotTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in com.easyexam.exam.service.ExamServiceSnapshotTest
+com.easyexam.file.controller.FileControllerTest: Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.646 s -- in com.easyexam.file.controller.FileControllerTest
+com.easyexam.file.service.FileStorageServiceTest: Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.300 s -- in com.easyexam.file.service.FileStorageServiceTest
+com.easyexam.file.service.OwnerFileAccessPolicyTest: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.easyexam.file.service.OwnerFileAccessPolicyTest
+com.easyexam.file.storage.CloudBaseFileStorageProviderTest: Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.239 s -- in com.easyexam.file.storage.CloudBaseFileStorageProviderTest
+com.easyexam.file.storage.LocalFileStorageProviderTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.424 s -- in com.easyexam.file.storage.LocalFileStorageProviderTest
+com.easyexam.file.validation.FileValidationServiceTest: Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.122 s -- in com.easyexam.file.validation.FileValidationServiceTest
+com.easyexam.grade.service.GradeCsvWriterTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.easyexam.grade.service.GradeCsvWriterTest
+com.easyexam.grade.service.GradeStatisticsCalculatorTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.easyexam.grade.service.GradeStatisticsCalculatorTest
+com.easyexam.paper.service.PaperServiceV11CompatibilityTest: Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.637 s -- in com.easyexam.paper.service.PaperServiceV11CompatibilityTest
+com.easyexam.question.domain.AnswerConfigValidatorTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.138 s -- in com.easyexam.question.domain.AnswerConfigValidatorTest
+com.easyexam.question.domain.QuestionTypeTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.easyexam.question.domain.QuestionTypeTest
+com.easyexam.question.service.QuestionAnswerNormalizerTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in com.easyexam.question.service.QuestionAnswerNormalizerTest
+com.easyexam.question.service.QuestionServiceTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.243 s -- in com.easyexam.question.service.QuestionServiceTest
+com.easyexam.security.JwtServiceTest: Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.540 s -- in com.easyexam.security.JwtServiceTest
+com.easyexam.student.dto.StudentDtoSecurityTest: Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in com.easyexam.student.dto.StudentDtoSecurityTest
+com.easyexam.student.service.StudentAnswerGraderTest: Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.easyexam.student.service.StudentAnswerGraderTest
+com.easyexam.student.service.StudentExamTimeoutTest: Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.536 s -- in com.easyexam.student.service.StudentExamTimeoutTest
+com.easyexam.student.service.StudentReviewServiceTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.203 s -- in com.easyexam.student.service.StudentReviewServiceTest
+com.easyexam.user.service.AuthServiceTest: Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.086 s -- in com.easyexam.user.service.AuthServiceTest
+
+TOTAL: Tests run: 130, Failures: 0, Errors: 0, Skipped: 0, Test classes: 22
+Breakdown: V1.0 44 + A1-1 29 + A1-2 57 = 130 (all passed; no tests removed or skipped)

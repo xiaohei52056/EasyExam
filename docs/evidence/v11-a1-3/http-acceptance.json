@@ -1,0 +1,273 @@
+{
+  "generatedAt": "2026-12-16T04:52:16.914Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "isolatedDatabase": "easyexam_a1_3_test",
+  "results": [
+    {
+      "name": "health",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "login-three-accounts",
+      "pass": true,
+      "detail": "teacher01/student01/teacher02_a13 tokens issued (redacted)"
+    },
+    {
+      "name": "create-isolated-test-course",
+      "pass": true,
+      "detail": "HTTP 200 id=5 name=[A1-3 验收] 七题型隔离测试课程"
+    },
+    {
+      "name": "create-second-teacher-course",
+      "pass": true,
+      "detail": "HTTP 200 id=6"
+    },
+    {
+      "name": "create-second-teacher-question",
+      "pass": true,
+      "detail": "HTTP 200 id=11"
+    },
+    {
+      "name": "cross-teacher-subject-create-404",
+      "pass": true,
+      "detail": "HTTP 404 message=课程不存在"
+    },
+    {
+      "name": "cross-teacher-question-detail-404",
+      "pass": true,
+      "detail": "HTTP 404 message=题目不存在"
+    },
+    {
+      "name": "cross-teacher-question-update-404",
+      "pass": true,
+      "detail": "HTTP 404 message=题目不存在"
+    },
+    {
+      "name": "cross-teacher-question-delete-404",
+      "pass": true,
+      "detail": "HTTP 404 message=题目不存在"
+    },
+    {
+      "name": "list-own-course-excludes-other-teacher",
+      "pass": true,
+      "detail": "HTTP 200 total=0"
+    },
+    {
+      "name": "student-list-questions-403",
+      "pass": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "student-create-question-403",
+      "pass": true,
+      "detail": "HTTP 403"
+    },
+    {
+      "name": "no-token-list-questions-401",
+      "pass": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "invalid-token-list-questions-401",
+      "pass": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "reject-gradingMode-mismatch-short-auto",
+      "pass": true,
+      "detail": "HTTP 400 message=gradingMode 与题型不匹配"
+    },
+    {
+      "name": "reject-legacy-single-with-answerConfig",
+      "pass": true,
+      "detail": "HTTP 400 message=该题型不支持 answerConfig"
+    },
+    {
+      "name": "reject-fill-non-contiguous-blank-no",
+      "pass": true,
+      "detail": "HTTP 400 message=第 1 空的编号必须为 1（空位编号从 1 开始连续递增）"
+    },
+    {
+      "name": "reject-fill-duplicate-answers",
+      "pass": true,
+      "detail": "HTTP 400 message=第 1 空的可接受答案不能重复"
+    },
+    {
+      "name": "reject-fill-unknown-field-executeCode",
+      "pass": true,
+      "detail": "HTTP 400 message=answerConfig 包含不允许的字段：executeCode"
+    },
+    {
+      "name": "reject-short-empty-reference-and-rubric",
+      "pass": true,
+      "detail": "HTTP 400 message=简答题参考答案与评分细则不能同时为空"
+    },
+    {
+      "name": "reject-short-maxWords-less-than-minWords",
+      "pass": true,
+      "detail": "HTTP 400 message=maxWords 不能小于 minWords"
+    },
+    {
+      "name": "reject-media-enum-DOCUMENT",
+      "pass": true,
+      "detail": "HTTP 400 message=不支持的附件类型：DOCUMENT"
+    },
+    {
+      "name": "reject-media-maxCount-out-of-range",
+      "pass": true,
+      "detail": "HTTP 400 message=多媒体题附件数量只能为 1-3"
+    },
+    {
+      "name": "reject-media-file-size-over-global-limit",
+      "pass": true,
+      "detail": "HTTP 400 message=单文件大小限制不能超过允许附件类型的全局上限 5 MB"
+    },
+    {
+      "name": "reject-code-empty-languages",
+      "pass": true,
+      "detail": "HTTP 400 message=编程题至少允许一种编程语言"
+    },
+    {
+      "name": "reject-code-example-empty-output",
+      "pass": true,
+      "detail": "HTTP 400 message=answerConfig.ioExamples[0].output 不能为空"
+    },
+    {
+      "name": "reject-code-unknown-field-executeCode",
+      "pass": true,
+      "detail": "HTTP 400 message=answerConfig 包含不允许的字段：executeCode"
+    },
+    {
+      "name": "ui-persisted-SINGLE",
+      "pass": true,
+      "detail": "id=12 mode=AUTO options=[{\"key\":\"A\",\"text\":\"reactive\"},{\"key\":\"B\",\"text\":\"defineComponent（已改）\"}] answer=A"
+    },
+    {
+      "name": "ui-persisted-MULTIPLE",
+      "pass": true,
+      "detail": "id=13 options=3 answer=A,B,C"
+    },
+    {
+      "name": "ui-persisted-JUDGE",
+      "pass": true,
+      "detail": "id=14 answer=T"
+    },
+    {
+      "name": "ui-persisted-FILL",
+      "pass": true,
+      "detail": "id=15 blanks=[{\"no\":1,\"ignoreCase\":true,\"acceptAnswers\":[\"Proxy\",\"Proxy 对象\",\"ES6 Proxy\"]},{\"no\":2,\"ignoreCase\":true,\"acceptAnswers\":[\"Reflect\",\"Reflect API\"]}] scoring=PER_BLANK whitespace=TRIM"
+    },
+    {
+      "name": "ui-persisted-SHORT",
+      "pass": true,
+      "detail": "id=16 minWords=50 maxWords=300 rubric=\"1. 答出 Proxy 拦截 get/set 并说明依赖收集（已修订）（4分）\\n2. 答出 defineProperty 的局限性（无法监听新增/删除属性）（6分）\""
+    },
+    {
+      "name": "ui-persisted-MEDIA",
+      "pass": true,
+      "detail": "id=17 kinds=[\"IMAGE\",\"VIDEO\",\"AUDIO\"] maxCount=3 maxSize=5 textRequired=true maxTextLength=400"
+    },
+    {
+      "name": "ui-persisted-CODE",
+      "pass": true,
+      "detail": "id=18 languages=[\"JAVA\",\"PYTHON\",\"C\"] examples=3 starterMatch=true rubricMatch=true"
+    },
+    {
+      "name": "invalid-ui-submit-not-persisted",
+      "pass": true,
+      "detail": "total=7"
+    }
+  ],
+  "fixtures": {
+    "testCourseId": 5,
+    "otherCourseId": 6,
+    "teacher2QuestionId": 11
+  },
+  "uiPersistedRecords": [
+    {
+      "id": 18,
+      "type": "CODE",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "languages",
+        "ioExamples",
+        "starterCode",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 17,
+      "type": "MEDIA",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "maxCount",
+        "instruction",
+        "allowedKinds",
+        "textRequired",
+        "maxFileSizeMb",
+        "maxTextLength",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 16,
+      "type": "SHORT",
+      "gradingMode": "MANUAL",
+      "subjectId": 5,
+      "defaultScore": 10,
+      "answerConfigKeys": [
+        "rubric",
+        "version",
+        "maxWords",
+        "minWords",
+        "referenceAnswer"
+      ]
+    },
+    {
+      "id": 15,
+      "type": "FILL",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": [
+        "blanks",
+        "scoring",
+        "version",
+        "whitespaceMode"
+      ]
+    },
+    {
+      "id": 14,
+      "type": "JUDGE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    },
+    {
+      "id": 13,
+      "type": "MULTIPLE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    },
+    {
+      "id": 12,
+      "type": "SINGLE",
+      "gradingMode": "AUTO",
+      "subjectId": 5,
+      "defaultScore": 5,
+      "answerConfigKeys": null
+    }
+  ]
+}
