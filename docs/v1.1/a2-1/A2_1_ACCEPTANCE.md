@@ -1,209 +1,136 @@
-# 考易通 EasyExam V1.1 A2-1 验收报告
+# 考易通 EasyExam V1.1 A2-1 阶段验收报告
 
-> 阶段：V1.1 A2-1 学生端五 Tab 主框架与首页开发
-> 日期：2026-12-16
+> 阶段：V1.1 / A2-1 学生端五 Tab 主框架与首页
+> 报告日期：2026-12-16（补充真实验收完成版）
 > 分支：`feature/v1.1-a2-student-exam`
-> 上游验收基线：`b0c1c167dc27d4e850f42e6e00e639bd0985e456`（`b0c1c16`，A2-PRE-1）
-> 上游阶段：A2-0 PASS、A2-PRE-1 PASS
+> 基线提交：`34e836510f804cc1d1a9722572041a4b2c3aae17`（`34e8365`，原 A2-1 文档提交）
+> 补充验收提交：`docs: complete v1.1 a2-1 real ui acceptance`（仅文档与真实 UI 证据，无源码改动）
 >
-> **阶段结论：BLOCKED（阶段未验收通过）**
-> - 代码实现与自动化/编译/真实后端验证：**PASS**
-> - 微信开发者工具真实运行、真实页面功能测试、四档尺寸视觉验收与截图：**BLOCKED（未完成）**
-> - 阻塞原因：微信开发者工具当前未登录（`islogin=false`，open 返回 code 10，auto 返回 `APPID_ERROR / 需要重新登录`），必须人工扫码登录后才能真实运行模拟器。
-> - 按任务书要求：无法真实运行微信开发者工具时必须标记未完成，不得伪造截图或声称真机通过；因此本阶段不标记 PASS，不进入 A2-2。
+> **最终验收结论：A2-1 PASS（补充验收获结论支持；原 BLOCKED 已解除）**
+> 本阶段完成后停止，未进入 A2-2。
 
 ---
 
-## 1. 阶段目标完成情况
+## 1. 验收范围与完成情况
 
-| 任务书要求 | 状态 | 证据/说明 |
+| 任务书要求 | 实际完成情况 | 结论 |
 |---|---|---|
-| Git 分支/HEAD/clean 核验 | PASS | 分支 `feature/v1.1-a2-student-exam`；基线 `b0c1c16`；开工前 clean |
-| 阅读指定 A2-0/A2-PRE-1 规划文档 | PASS | 已按仓库实际路径阅读，未把规划 API 当成已实现 |
-| 仅改小程序与 A2-1 文档/测试证据 | PASS | 后端/数据库/依赖/Vue/旧验收文档均未改 |
-| 五 Tab 原生 `tabBar` 注册 | PASS（配置+编译） | `app.json` 5 项 tabBar，无自定义 TabBar；`verify-v11-a2-1.js` 测试 2 |
-| 普通页面 `exam-calendar` 新增 | PASS（代码+自动化） | `pages/exam-calendar/`；测试 26–28 |
-| 旧页面保留与参数协议兼容 | PASS（静态+自动化） | 旧 6 页面全部保留；测试 4；真实模拟器回归未跑（BLOCKED） |
-| 登录后默认进入 `pages/home/home` | PASS（自动化逻辑） | `login.js` `switchTab` 首页；测试 19 |
-| 五个 Tab 登录态检查 | PASS（自动化逻辑） | 5 页面 `onShow` `requireLogin()`；测试 18 |
-| 原生 TabBar 10 张图标 | PASS（资产+程序校验） | 81×81 RGBA 透明底，灰/蓝成对；测试 3；模拟器显示未验证 |
-| 首页真实聚合与交互 | PASS（自动化+真实 API） | `me + exams(1,20) + history(1,30)`；测试 16–17；`http-aggregation.json` |
-| 首页加载/空/错误重试/下拉刷新 | PASS（自动化/静态） | 首页错误不静默显示 0；测试 17、29 |
-| 考试 Tab 适配改造 | PASS（自动化/静态） | 保留列表/状态/详情/继续/成绩入口/下拉刷新；测试 21–22 |
-| 学习 Tab | PASS（自动化/静态） | 真实 `history(1,3)` 入口；错题本/学习记录建设中占位；测试 23 |
-| 消息 Tab | PASS（自动化/静态） | 不调接口、不伪造数据、诚实空态、预留列表；测试 24 |
-| 我的 Tab | PASS（自动化+真实 API） | `getMe` 真实字段、刷新、退出 `logout` 防重、本地清理；测试 25 |
-| 考试日历 | PASS（自动化/静态） | 真实起止日期标记、月切换、按日查看、跳详情、部分加载提示；测试 15、26–28 |
-| 统一请求与 401 处理 | PASS（自动化+真实 401） | `auth/request` 单次跳转、登录页防循环、错误语义统一；测试 5–13；真实无效 token 401 |
-| 全局视觉规范与状态组件 | PASS（静态/官方编译） | `app.wxss`、`components/state-view`；wcc 14/14、wcsc 15/15 |
-| 静态检查 `check-miniprogram.js` | PASS | js=20/json=18/wxml=14/wxss=15；13 页面 |
-| 本阶段自动化 `verify-v11-a2-1.js` | PASS | 29/29 |
-| 15.2 页面功能测试（真实运行） | **未完成（BLOCKED）** | 静态/Mock 覆盖通过；真实 DevTools 交互 0 项执行 |
-| 15.3 视觉验收（四档尺寸+截图） | **未完成（BLOCKED）** | 0 张真实截图；8 类截图清单全为未生成 |
-| 15.4 回归（后端） | PASS | `mvn test` 200 tests / 27 classes 全部通过 |
-| 15.4 回归（旧小程序页面真实运行） | **未完成（BLOCKED）** | 路由/参数静态兼容通过；模拟器真实回归未跑 |
-| 交付 6 份文档 | PASS | `docs/v1.1/a2-1/` 本目录 |
-| Git 提交拆分且仅含允许范围 | PASS | 见第 7 节；文档提交后工作区 clean |
-| 停在本阶段、不进入 A2-2 | PASS | 未开始任何 A2-2 代码或文档 |
+| 保留五 Tab 框架，不重构、不扩功能 | 未改任何产品源码；保留首页/考试/学习/消息/我的及考试日历现有实现 | PASS |
+| 真实登录状态与运行环境核验 | `cli islogin={"login":true}`；项目通过微信开发者工具真实打开并自动化连接；后端 8080 提供真实接口；产物均记录登录与运行环境 | PASS |
+| 五 Tab 真实交互 | 顺序切换、图标/选中态、状态保留（scrollTop 634 保留/webviewId 不变）、重复点击栈长 1、占位 toast 停留当前页 | PASS |
+| 首页真实数据与口径 | 真实用户李同学/student01/学生；概览 0/0/16；「共 43 场考试 · 基于已加载的最近 20 场考试」；「共 29 条历史记录」；4 张最近考试卡片；无伪造统计；与 HTTP 一致 | PASS |
+| 登录/退出/路由守卫 | 真实登录进首页；退出清 token/user 回 login；退出后受保护页跳 login；已登录进 login 自动回 home 无循环；可重新登录 | PASS |
+| 旧页面兼容 | detail?examId=1 / result?recordId=1（80 分）/ review?recordId=1（5 题）/ history（29 条）/ answer?recordId=1（真实 409 弹窗并回 hall）；参数、返回链、身份校验正常 | PASS |
+| 异常状态真实验证 | 无效 Token 401；首页三并发真实 401 单次跳登录；真实停后端 ECONNREFUSED 下六页错误态/重试；真实 TCP 黑洞 10s（10934 ms）超时；409 冲突；后端真实重启与重试恢复 | PASS |
+| 考试日历 | 当前月 22 个标记；下一月 10 个标记；空月份空态；点击 12-11 显示 20 场并进 detail 返回保留；最近 20 场口径提示正确；离线错误态与恢复重试正常 | PASS |
+| 四档尺寸视觉验收 | 375×667、390×844、430×932、768×1024 均完成真实截图与逐张人工核对；无横向滚动/TabBar 遮挡/卡片溢出/文字截断重叠；空状态居中、按钮可点击、滚动与安全区正常 | PASS |
+| 真实截图八类要求 | 73 张真实 DevTools PNG，覆盖首页完整页、五 Tab、大厅、学习、消息、我的、日历、旧页面；四档均有记录 | PASS |
+| 发现问题修复规则 | 未发现 A2-1 明确产品缺陷；无源码修复提交；未改接口/数据库/依赖/A2-PRE-1；原证据未覆盖 | PASS |
+| 文档与 Git 交付 | 更新 3 份、新增 2 份验收文档；补充验收文档与证据独立提交；最终工作区 clean | PASS |
 
 ---
 
-## 2. 交付清单
+## 2. 交付物清单
 
-### 2.1 小程序实现
+### 2.1 验收文档（`docs/v1.1/a2-1/`，共 8 份）
 
-- 新增页面：`pages/home/`、`pages/learning-center/`、`pages/messages/`、`pages/profile/`、`pages/exam-calendar/`（各 4 文件）
-- 新增组件：`components/state-view/`（4 文件）
-- 新增工具：`utils/calendar.js`
-- 改造页面：`pages/hall/`（wxml/wxss/js，json 未改）、`pages/login/login.js`、`pages/index/index.js`、`pages/detail/detail.js`、`pages/answer/answer.js`、`pages/result/result.js`、`pages/review/review.js`、`pages/history/history.js`
-- 认证/请求/接口/格式化：`utils/auth.js`、`utils/request.js`、`utils/api.js`、`utils/format.js`
-- 配置与全局样式：`app.json`、`app.wxss`
-- TabBar 图标：`assets/tabbar/` 共 10 张 PNG
-
-### 2.2 测试与证据
-
-- 自动化脚本：`scripts/verify-v11-a2-1.js`（29 项）
-- 证据目录：`docs/evidence/v11-a2-1/`
-  - `automated-results.json`：静态检查 + 29 项自动化结果
-  - `official-compiler-check.json`：官方 wcc/wcsc 逐文件编译结果
-  - `http-aggregation.json`：真实后端接口联调摘要（无密码/Token）
-  - `devtools-blocker.json`：DevTools 未登录阻塞记录
-
-### 2.3 文档（本目录 `docs/v1.1/a2-1/`）
-
-1. `A2_1_IMPLEMENTATION_REPORT.md`
-2. `A2_1_PAGE_AND_NAVIGATION_SPEC.md`
-3. `A2_1_API_INTEGRATION_REPORT.md`
-4. `A2_1_UI_ACCEPTANCE_REPORT.md`
-5. `A2_1_TEST_REPORT.md`
-6. `A2_1_ACCEPTANCE.md`（本报告）
-
----
-
-## 3. 关键实现核对
-
-### 3.1 新增页面与改造页面
-
-- 新增：home（Tab）、learning-center（Tab）、messages（Tab）、profile（Tab）、exam-calendar（普通页）
-- 改造：hall（Tab 视觉与状态适配）、login（成功入口改 home）、index（登录态分流）、detail/answer/result/review/history（仅 401 与返回大厅适配，保留原路由/参数）
-- 未删除旧页面，未改旧参数名
-
-### 3.2 TabBar 页面路径与标题
-
-| Tab | 页面路径 | 标题 |
+| 文档 | 状态 | 说明 |
 |---|---|---|
-| 首页 | `pages/home/home` | 首页 |
-| 考试 | `pages/hall/hall` | 考试 |
-| 学习 | `pages/learning-center/learning-center` | 学习 |
-| 消息 | `pages/messages/messages` | 消息 |
-| 我的 | `pages/profile/profile` | 我的 |
+| `A2_1_ACCEPTANCE.md` | 已更新 | 本阶段验收总结与最终判定 |
+| `A2_1_UI_ACCEPTANCE_REPORT.md` | 已更新 | 视觉规范、真实渲染、四档尺寸、截图与阻塞解除 |
+| `A2_1_TEST_REPORT.md` | 已更新 | 静态/自动化/编译/后端回归 + 真实 UI 测试与 18 项覆盖矩阵 |
+| `A2_1_MANUAL_UI_SUPPLEMENT.md` | **新增** | 真实登录状态、运行环境、390 交互/异常、四档尺寸、问题与修复记录 |
+| `A2_1_SCREENSHOT_INDEX.md` | **新增** | 73 张真实截图逐条索引、9 份 JSON 索引、8 类截图映射 |
+| `A2_1_IMPLEMENTATION_REPORT.md` | 保留 | 实现说明（原提交 `34e8365`） |
+| `A2_1_PAGE_AND_NAVIGATION_SPEC.md` | 保留 | 页面与导航规范 |
+| `A2_1_API_INTEGRATION_REPORT.md` | 保留 | API 集成报告 |
 
-原生 `tabBar`，未自定义；选中色 `#1f6feb`、未选中 `#667085`、白底。
+### 2.2 真实 UI 证据（`docs/evidence/v11-a2-1/ui/`）
 
-### 3.3 图标清单
+- **73 张 PNG**：`390x844/` 28 张、`375x667/` 15 张、`430x932/` 15 张、`768x1024/` 15 张；均来自微信开发者工具 `mp.screenshot()`，逐张查看记录 PASS。
+- **9 份 JSON**：`online-phase-390x844.json`、`guard-and-401-390x844.json`、`login-for-offline-390x844.json`、`offline-390x844.json`、`recovery-390x844.json`、`timeout-390x844.json`、`size-375x667.json`、`size-430x932.json`、`size-768x1024.json`。
+- 原有前阶段证据保留未覆盖：`docs/evidence/v11-a2-1/automated-results.json`、`official-compiler-check.json`、`http-aggregation.json`、`devtools-blocker.json`。
 
-`easyexam-miniprogram/assets/tabbar/`：
+### 2.3 代码与范围
 
-`home.png` / `home-active.png`、`exam.png` / `exam-active.png`、`learning.png` / `learning-active.png`、`messages.png` / `messages-active.png`、`profile.png` / `profile-active.png`——共 10 张，均为 81×81 8-bit RGBA 透明底 PNG，普通态 `#667085`、选中态 `#1F6FEB`，统一圆头线性风格，无文字/数字/watermark/emoji。
+- 三个端源码、后端接口、数据库脚本、依赖与项目配置均无改动。
+- 未进入 A2-2，未开发后续页面，未新增后端业务接口，未改数据库结构，未引入新依赖。
 
-### 3.4 API 接入
+---
 
-- 允许复用的接口：`GET /api/auth/me`、`POST /api/auth/logout`、`GET /api/student/exams?page=1&size=20`、`GET /api/student/history?page=1&size=30`（首页合计）、`GET /api/student/history?page=1&size=3`（学习中心）。
-- 旧接口路径/方法全部保留；未新增后端 API；未调用 `/api/student/overview` 或任何公告/消息接口。
-- 未虚构平均分、正确率、学习时长、连续学习天数、待考数量、排名、错题数、掌握程度等。
-- 真实后端实测（2026-12-16）：`me` 返回 `id=2/student01/李同学/STUDENT`；`exams` total=43、第一页 20 条（ENDED=4、SUBMITTED=16）；`history` total=29；`logout` code=0；无效 token 返回 401。详见 `http-aggregation.json`。
+## 3. 自动化回归结果（摘要）
 
-### 3.5 登录态/401 处理变化
-
-- `utils/auth.js`：保留原存储键；新增 `requireLogin`、`handleUnauthorized`、`redirectToLogin`、`isLoginPage`、`setUser` 等；模块级 `redirectingToLogin` 防止并发 401 重复 `reLaunch`；登录页不自跳。
-- `utils/request.js`：统一注入 token、10s 超时、400/401/403/404/409/5xx/断网/超时错误语义；401 统一清会话并跳登录。
-- 五个 Tab `onShow` 均调用 `requireLogin()`；旧页面移除各自 401 `reLaunch`；answer 保存重试保留且 401 不再重试。
-- 退出登录：`loggingOut` 锁 + disabled，调用 `logout`，无论成功/失败清本地会话并回登录页；已说明 JWT 无状态 logout 不等于服务端即时失效。
-
-### 3.6 自动化与真实运行结果
-
-| 项目 | 结果 |
+| 检查 | 结果 |
 |---|---|
-| `node scripts/check-miniprogram.js` | PASS |
-| `node scripts/verify-v11-a2-1.js` | 29/29 PASS |
-| 官方 `wcc.exe` | 14/14 PASS |
-| 官方 `wcsc.exe` | 15/15 PASS |
-| `mvn -q -DskipTests=false test` | 200/200 PASS（27 classes，0 failures/errors/skipped） |
-| 真实后端 HTTP 聚合 | PASS（me/exams/history/logout/401） |
-| 微信开发者工具真实运行 | **BLOCKED**：`islogin=false`；open code 10；auto `APPID_ERROR`；9420 未监听 |
-
-### 3.7 截图清单
-
-要求 8 类真实截图：首页、考试大厅、学习中心、消息中心、我的、考试日历、空状态、网络错误状态。
-
-**当前状态：全部未生成（BLOCKED）**；四档尺寸（375×667、390×844、430×932、768×1024）截图均未生成、视觉均未检查。不存在伪造截图，`logs/` 下内部图标预览与 CLI 日志未冒充页面截图。
+| `node scripts/check-miniprogram.js`（补充验收再次执行） | PASS：js=20 / json=18 / wxml=14 / wxss=15，13 页面完整 |
+| `node scripts/verify-v11-a2-1.js`（前阶段，29 项，原证据保留） | PASS：29/29 |
+| 官方 `wcc.exe` WXML 编译 / `wcsc.exe -lc` WXSS 编译 | PASS：14/14、15/15 |
+| 后端 `mvn test`（前阶段） | PASS：200/200，0 failures / 0 errors / 0 skipped |
+| 真实后端 HTTP 聚合 | PASS：`me`/`exams`/`history`/`logout`/401 符合预期，并与真实页面数据一致 |
 
 ---
 
-## 4. 已知问题
+## 4. 微信开发者工具真实运行结果（摘要）
 
-1. **微信开发者工具未登录导致阶段阻塞**：`cli islogin` 返回 `{"login":false}`；open 返回 `code: 10`「需要重新登录」；auto 返回 `APPID_ERROR`「需要重新登录」；端口 9420 未监听。
-2. **真实模拟器行为与视觉未验证**：仅完成静态检查、Mock 自动化、官方编译器编译与真实后端 HTTP 联调；真实点击、页面栈、渲染、安全区、小屏布局、长文本均待模拟器验证。
-3. **演示账号真实数据分布**：student01 当前已加载 20 条均为 ENDED(4)/SUBMITTED(16)，无 AVAILABLE/IN_PROGRESS，首页概览真实显示 `0/0/16`，并明确范围「共 43 场考试 · 基于已加载的最近 20 场考试」。若需验证可参加/进行中视觉状态，应由教师在真实后端发布考试。
-4. **日历覆盖范围**：`listExams(1,20)` 只加载 20/43，已按任务书在日历顶部提示未加载考试不会显示，不暗示已加载全部。
-5. **退出登录语义**：JWT 无状态，服务端 logout 仅作确认；客户端可靠清理本地会话，不宣称服务端 token 即时失效。
-6. **消息/错题本/学习记录/资料编辑无真实接口**：按任务书展示空态或「功能建设中」占位，未伪造功能。
-7. **图标模拟器显示未检查**：规格/颜色/居中/风格已程序校验与开发期预览确认，真实模拟器缩放下尚未查看。
-
----
-
-## 5. 未实现功能（范围外/后续阶段）
-
-- A2-2：考试列表筛选、分类、复杂分页及后续考试功能增强
-- A2-3：完整考试业务后续能力
-- 消息/公告真实后端接口与消息列表
-- 错题本、学习记录、学习统计
-- 个人资料编辑、账号安全修改
-- 考试日历日程订阅、系统日历同步、完整学期全量加载
-- 任何后端/数据库/依赖改动
-
----
-
-## 6. 未完成事项（需人工解除阻塞后补做）
-
-1. 人工扫码登录微信开发者工具，确认 `cli islogin` 返回 `{"login":true}`。
-2. 启动真实后端（`127.0.0.1:8080`，演示账号见本地 `scripts/.env.local`）。
-3. 用 DevTools 打开 `D:\vibe coding\EasyExam\easyexam-miniprogram` 并确认模拟器编译成功。
-4. 执行任务书 15.2 的真实页面功能测试（18 项，逐项记录实际结果）。
-5. 按 375×667、390×844、430×932、768×1024 四档尺寸检查布局、安全区、长文本、不溢出并截图。
-6. 截取 8 类真实截图（首页、考试大厅、学习中心、消息中心、我的、考试日历、空状态、网络错误状态），保存到 `docs/evidence/v11-a2-1/screenshots/`。
-7. 复测旧 `detail/answer/result/review/history` 页面真实路由/参数与返回 Tab 行为、Token 失效/并发 401、网络失败重试。
-8. 如发现问题在 A2-1 范围内修复并重新跑自动化/编译/回归，更新 UI 验收报告、测试报告与本验收报告，再请负责人验收。
-9. 负责人验收通过前，不进入 A2-2。
-
----
-
-## 7. Git 记录与工作区状态
-
-基线：`b0c1c167dc27d4e850f42e6e00e639bd0985e456`（`b0c1c16`）
-
-本阶段提交：
-
-| 提交 | 提交信息 | 说明 |
+| 真实测试阶段 | 检查数 | 结果 |
 |---|---|---|
-| `86a2110` | `fix: unify student authentication and request handling` | 统一认证、请求错误、401 与旧页面适配 |
-| `3c5efa4` | `feat: add student five tab navigation` | 五 Tab、首页、学习/消息/我的、考试日历、图标、视觉规范（因 `app.json` 需原子注册页面，集中为一个功能提交） |
-| `808e175` | `test: add student navigation and home coverage` | `verify-v11-a2-1.js` 与 4 份证据 JSON |
-| 当前文档提交 | `docs: complete v1.1 a2-1 acceptance` | `docs/v1.1/a2-1/` 六份文档 |
-
-范围核查：提交仅涉及 `easyexam-miniprogram/`、`scripts/verify-v11-a2-1.js`、`docs/evidence/v11-a2-1/`、`docs/v1.1/a2-1/`；未改后端、数据库迁移、Vue、依赖和此前已验收提交。文档提交后执行 `git status --short --branch` 确认工作区 clean（最终输出见交付回复）。
+| 390×844 在线交互（登录、首页、五 Tab、旧页面、日历、409、已登录访问 login、退出） | 7 | PASS |
+| Token 失效、首页三并发 401 单次跳转、退出后无 token 守卫 | 2 | PASS |
+| 真实停后端（ECONNREFUSED）六页错误态与重试 | 6 | PASS |
+| 真实重启后端后日历重试与各 Tab 重新请求 | 2 | PASS |
+| 真实 TCP 黑洞 10 秒超时（10934 ms）与还原后重试恢复 | 2 | PASS |
+| 四档尺寸真实截图 + 人工视觉核对 + 元素边界检查 | 4 档 / 73 张 / 820+ 元素，0 越界 | PASS |
 
 ---
 
-## 8. 最终验收判定
+## 5. 四档尺寸视觉验收结果（摘要）
 
-| 维度 | 判定 |
+| 尺寸 | 截图数 | 越界/溢出 | 视觉结论 |
+|---|---|---|---|
+| 375×667（小屏） | 15 | 0 | PASS：布局不挤压、长文本换行、滚动到底可见退出按钮与底部提示 |
+| 390×844（常规） | 28 | 0 | PASS：核心流程、旧页面与离线/超时/恢复状态全部正常，安全区正常 |
+| 430×932（大屏） | 15 | 0 | PASS：留白均匀、卡片与按钮完整、安全区避让正常 |
+| 768×1024（平板预览） | 15 | 0 | PASS：横向空间利用充分、边距一致、TabBar 五等分不遮挡、滚动正常 |
+
+---
+
+## 6. 真实截图清单（摘要）
+
+- 390×844：`00-login`、首页顶/底、大厅、学习/学习 toast、消息、我的、日历默认/下一月/选中/空月、detail/result/review/history/answer-409、离线 6 态、超时 1 张、恢复 4 张（共 28 张）。
+- 375×667 / 430×932 / 768×1024：各 15 张，统一命名 `01-home-top`、`01-home-bottom`、`02-tab-hall`、`02-tab-hall-bottom`、`03-learning`、`03-learning-bottom`、`04-messages`、`05-profile`、`05-profile-bottom`、`06-calendar`、`06-calendar-bottom`、`07-detail`、`07-result`、`07-review`、`07-history`。
+- 逐张路径、页面、状态、结果见 `A2_1_SCREENSHOT_INDEX.md`。
+
+---
+
+## 7. 观测事项与限制（如实记录）
+
+1. **物理断网未单独执行**：本机经 127.0.0.1 访问后端，未以禁用外部网卡冒充断网；以真实停后端（ECONNREFUSED）与真实 TCP 黑洞 10 秒超时验证网络错误/超时分支与恢复重试。
+2. **下拉刷新手势**未在模拟器单独做手势操作；视觉提示已核对，自动化逻辑与前阶段测试 PASS，错误态重试与恢复后重新请求已真实验证。
+3. **`answer` 页面**本轮以已交卷 `recordId=1` 验证真实 409、原生弹窗确认与返回大厅，未新开始一场进行中的考试。
+4. **768×1024** 通过 DevTools 自定义设备预览（DPR=2，标题栏/状态栏开启）。
+5. **仓库外临时脚本**：本轮使用的 `logs/a2-1-ui-*.js` 等临时驱动脚本未纳入版本库；纳入版本库的是可追溯的 JSON 证据与真实 PNG 截图。
+6. 补充验收未发现 A2-1 产品源码缺陷，无需修复；未修改已验收的 A2-PRE-1 内容。
+
+---
+
+## 8. Git 记录
+
+- 分支：`feature/v1.1-a2-student-exam`
+- 补充验收入口 HEAD：`34e836510f804cc1d1a9722572041a4b2c3aae17`
+- A2-1 历史提交：`86a2110`、`3c5efa4`、`808e175`、`34e8365`
+- 本次补充验收独立提交：`docs: complete v1.1 a2-1 real ui acceptance`（仅包含 `docs/evidence/v11-a2-1/ui/` 与更新/新增的 5 份文档；无源码变更）
+- 提交后核验：`git status --short --branch` 仅显示分支行，工作区 clean；不带未跟踪证据，不执行 reset/rebase/force。
+
+---
+
+## 9. 最终判定
+
+| 判定项 | 结果 |
 |---|---|
-| 代码实现完整性（本阶段范围） | PASS |
-| 静态检查/官方编译/自动化脚本 | PASS（29/29，wcc 14/14，wcsc 15/15） |
-| 真实后端接口联调 | PASS（me/exams/history/logout/401） |
-| 后端回归 | PASS（200/200） |
-| 微信开发者工具真实运行 | **BLOCKED** |
-| 15.2 真实页面功能测试 | **未完成（BLOCKED）** |
-| 15.3 四尺寸视觉验收与 8 类截图 | **未完成（BLOCKED）** |
-| **A2-1 阶段整体** | **BLOCKED——待人工登录微信开发者工具补测后重新验收，禁止标记 PASS，禁止进入 A2-2** |
+| 阶段实现（五 Tab、首页、日历、旧页兼容、异常状态） | PASS |
+| 真实 UI 补充验收（登录后模拟器交互/异常/四档视觉/截图） | PASS |
+| 自动化回归与编译/后端测试 | PASS |
+| 范围与安全约束（未新增接口/未改库/未引依赖/未改 A2-PRE-1） | PASS |
+| **A2-1 阶段最终结论** | **PASS（申请验收通过）** |
+
+本任务完成，立即停止；不进入 A2-2，不擅自开发后续页面。

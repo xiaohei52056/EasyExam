@@ -1,0 +1,37 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:46:46.083Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "SDKVersion": "3.18.2"
+  },
+  "error": null,
+  "result": {
+    "path": "pages/home/home",
+    "stack": [
+      null
+    ],
+    "hasLoaded": true,
+    "hasLoadedKeyPresent": true,
+    "user": {
+      "username": "student01",
+      "realName": "李同学",
+      "role": "STUDENT",
+      "id": 2
+    },
+    "summary": {
+      "availableCount": 0,
+      "inProgressCount": 0,
+      "submittedCount": 16
+    },
+    "examsTotal": 43,
+    "historyTotal": 29,
+    "historySummaryText": "共 29 条历史记录",
+    "scopeNote": "基于已加载的最近 20 场考试",
+    "recentExamCount": 4,
+    "tokenPresent": true
+  },
+  "finishedAt": "2026-12-16T08:46:52.582Z"
+}

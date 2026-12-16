@@ -1,246 +1,140 @@
 # 考易通 EasyExam V1.1 A2-1 UI 与视觉验收报告
 
-> 阶段：V1.1 A2-1
-> 日期：2026-12-16
+> 阶段：V1.1 A2-1 学生端五 Tab 主框架与首页
+> 日期：2026-12-16（含补充验收更新）
 > 分支：`feature/v1.1-a2-student-exam`
-> 证据：`docs/evidence/v11-a2-1/official-compiler-check.json`、`automated-results.json`、`devtools-blocker.json`
+> 验收基线：`34e836510f804cc1d1a9722572041a4b2c3aae17`（`34e8365`，A2-1 原验收提交；其前序实现提交为 `86a2110`、`3c5efa4`、`808e175`）
+> 补充验收证据：`docs/evidence/v11-a2-1/ui/`（9 份 JSON + 73 张真实 DevTools 截图）；原有 `official-compiler-check.json`、`automated-results.json`、`http-aggregation.json`、`devtools-blocker.json` 保留
 >
-> **视觉验收结论：BLOCKED（未完成，不可标记 PASS）**
-> - 视觉规范、图标资产、统一状态组件、官方 WXML/WXSS 编译检查：已完成并通过。
-> - 微信开发者工具模拟器真实渲染、四档尺寸检查、8 类页面截图：**未完成**。原因：微信开发者工具会话未登录，无法打开项目或启动自动化调试。本报告未伪造任何截图或真机结论。
+> **最终视觉验收结论：PASS**
+> - 视觉规范、图标资产、统一状态组件、官方 WXML/WXSS 编译：PASS。
+> - 微信开发者工具真实登录后模拟器运行、五 Tab/首页/旧页面/日历/异常状态交互：PASS。
+> - 四档尺寸（375×667、390×844、430×932、768×1024）真实截图与人工视觉检查：PASS。
+> - 原 2026-12-16 早先「BLOCKED（未登录 DevTools）」为历史阻塞状态，已由负责人扫码登录后的补充验收解除；历史阻塞记录 `devtools-blocker.json` 保留可追溯。
 
 ---
 
-## 1. 视觉方向
+## 1. 视觉方向与设计 Token
 
-按任务书采用「精致、现代、简洁的教育产品风格」：
+按任务书采用「精致、现代、简洁的教育产品风格」：品牌蓝 + 浅蓝背景、白色圆角卡片、轻量渐变 Hero、无大面积纯色堆叠。四档尺寸真实截图确认该视觉体系在模拟器中一致呈现。
 
-- 统一品牌蓝 + 浅蓝页面背景；白色圆角卡片 + 轻量阴影。
-- 顶部 Hero 卡片使用轻量品牌渐变（`#0b3d91 → #1f6feb → #38bdf8`），不做复杂装饰。
-- 避免大面积纯色块堆叠、密集后台表格；信息以卡片/标签/留白分区。
-- 五个 Tab 共用 `app.wxss` 中统一的 `.page`、`.hero`、`.card`、`.section-head`、`.badge`、`.btn` 等基础样式。
-- 加载、空、错误状态统一使用全局组件 `components/state-view`。
-
----
-
-## 2. 设计 Token 与统一规范
-
-| 项目 | 规范值 | 定义位置 |
+| 项目 | 规范值 | 定义位置 / 实测 |
 |---|---|---|
-| 品牌主色 / 交互蓝 | `#1f6feb` | `app.wxss`、`app.json` tabBar selectedColor |
+| 品牌主色 / 交互蓝 | `#1f6feb` | `app.wxss`、`app.json` tabBar selectedColor；选中态实拍为蓝色 |
 | 导航深蓝 | `#0b3d91` | `app.json` window、Hero 渐变起点 |
-| 页面背景色 | `#eef3fb` | `app.wxss page`、`app.json` window.backgroundColor |
-| 卡片背景 | `#ffffff` | `app.wxss .card` |
-| 主文字色 | `#101828`（标题）/ `#1f2937`（正文） | `app.wxss` |
-| 次级文字色 | `#667085` | `app.wxss`、tabBar color |
-| 辅助/弱文字色 | `#98a2b3` | 页面辅助说明 |
-| 状态色 | 绿 `state-ready`、蓝 `state-progress`、橙 `state-wait`、灰 `state-done`、红 `state-ended` | `app.wxss` |
-| 危险操作 | 文字 `#b42318`、底 `#fee4e2` | `.btn-danger` |
-| 卡片圆角 | `22rpx`（Hero `28rpx`） | `app.wxss` |
-| 卡片阴影 | `0 10rpx 30rpx rgba(15,23,42,0.06)` | `app.wxss .card` |
-| 卡片间距 | `margin-top: 24rpx` | `app.wxss .card` |
-| 页面左右边距 | `28rpx` | `app.wxss .page` |
-| 标题字号 | Hero `44rpx`；分区 `31rpx`；卡片 `30rpx` | `app.wxss` |
-| 内容字号 | 正文 `28rpx`；次要内容 `25rpx` | `app.wxss` |
-| 辅助字号 | `22–24rpx` | `app.wxss` 及各页 |
-| 按钮尺寸 | 主按钮高 `88rpx`、圆角 `999rpx`；紧凑按钮 `76rpx` | `app.wxss .btn/.btn-compact` |
-| 页面底部留白 | 普通页 `60rpx`；Tab 页 `.page-tab` `44rpx` | `app.wxss` |
+| 页面背景色 | `#eef3fb` | `app.wxss page`、`app.json` window |
+| 卡片背景 / 圆角 / 阴影 | `#ffffff` / `22rpx` / `0 10rpx 30rpx rgba(15,23,42,0.06)` | `app.wxss .card` |
+| 主/次级/辅助文字 | `#101828` / `#1f2937`；`#667085`；`#98a2b3` | `app.wxss`；截图无截断/重叠 |
+| 状态色 | 绿 `state-ready`、蓝 `state-progress`、橙 `state-wait`、灰 `state-done`、红 `state-ended` | `app.wxss`；首页/大厅/日历/成绩页实拍呈现 |
+| 危险操作 | 文字 `#b42318`、底 `#fee4e2` | `.btn-danger`；我的页退出登录实拍 |
+| 页面边距 | 左右 `28rpx`；底部普通页 `60rpx` / Tab 页 `44rpx` | `app.wxss`；四档截图边距一致 |
+| 按钮 | 主按钮高 `88rpx` 圆角 `999rpx`；紧凑按钮 `76rpx` | 四档截图按钮可点击，无裁切 |
 
 ---
 
-## 3. 统一状态组件 `state-view`
+## 2. 统一状态组件与图标
 
-全局注册（`app.json.usingComponents`）：`"state-view": "/components/state-view/state-view"`。
+### 2.1 `state-view`
 
-| 属性 | 类型 | 说明 |
+全局注册于 `app.json`，提供 `loading / empty / error` 三态与统一「重新加载」按钮。真实运行时核对：
+
+- 首页、大厅、学习、日历经真实后端不可用后均渲染错误态：红色 `!` 符号、标题、真实错误文案与蓝色胶囊「重新加载」按钮；不渲染旧统计/旧卡片。
+- 消息中心空态「暂无消息」在四档尺寸中均居中显示。
+- 日历空月份「本月暂无考试安排」在 390 真实运行与四档截图布局中均正常。
+- 我的页采用卡片内 `.alert` 错误 + 「重新加载」按钮，保留缓存用户信息。
+
+### 2.2 TabBar 图标
+
+- `easyexam-miniprogram/assets/tabbar/` 共 10 张 PNG（home/exam/learning/messages/profile 各普通态+选中态），81×81、8-bit RGBA 透明底；普通态 `#667085`、选中态 `#1F6FEB`，统一圆头线性风格。
+- 程序校验已由前阶段 `automated-results.json` 测试 3 完成；本轮在 375×667（2x）、390×844（3x）、430×932（3x）、768×1024（2x）四档真实模拟器截图中逐张核对：五组图标清晰、语义正确、选中项变蓝且下方文字同步变色，无 emoji/文字替代、无错位或模糊。
+
+---
+
+## 3. 页面视觉结构与真实呈现
+
+| 页面 | 视觉要点 | 真实运行/四档视觉结果 |
 |---|---|---|
-| `state` | String | `loading` / `empty` / `error` |
-| `title` | String | 状态标题 |
-| `description` | String | 状态说明/真实错误文案 |
-| `show-retry` | Boolean | 是否显示重试按钮 |
-| `retry-text` | String | 默认「重新加载」 |
-| `bind:retry` | Event | 点击重试回调 |
-
-视觉：
-
-- loading：品牌蓝旋转圈（`.state-spinner`）
-- empty：轻量横线空状态符号
-- error：红色圆形 `!` 符号 + 错误文案 + 重试按钮
-- 使用页面：首页、考试大厅、学习中心、消息中心、考试日历；我的 Tab 使用卡片内加载/错误样式以保留缓存信息。
+| 首页 `pages/home/home` | Hero 问候/姓名/角色/账号/个人中心；三列概览卡 + 范围提示；最近考试 4 卡；2×2 常用入口；底部刷新提示 | PASS：390 显示 0/0/16 与「共 43 场考试 · 基于已加载的最近 20 场考试」；四档尺寸滚动到底常用入口与提示完整可见，无横向溢出 |
+| 考试大厅 `pages/hall/hall` | Hero + 历史考试/刷新 pill；共 N 场；真实考试卡片（标题/状态/学科试卷/成绩状态/题量总分时长/起止时间/操作） | PASS：共 43 场、加载 20 条；四档尺寸卡片文字换行正常、长标题不挤压 badge、无溢出 |
+| 学习中心 `pages/learning-center/learning-center` | Hero；4 项学习入口（含「功能建设中」占位）；最近考试记录最多 3 条；底部刷新提示 | PASS：真实 history 3 条；点占位显示 toast 停留当前页；四档尺寸底部提示滚动后完整可见 |
+| 消息中心 `pages/messages/messages` | Hero；全部消息；空状态组件；后续接口说明 | PASS：不请求接口、不伪造消息；四档尺寸空状态居中，离线时仍正常展示 |
+| 我的 `pages/profile/profile` | 首字头像/姓名/角色/账号；账号信息 4 行；个人与设置 2 项；退出登录按钮与说明 | PASS：真实李同学/student01/学生/用户编号 2；四档尺寸滚动到底后退出按钮与说明完整可见，390 真实点击退出成功 |
+| 考试日历 `pages/exam-calendar/exam-calendar` | Hero；部分加载范围提示；月导航 + 7 列日历 + 圆点标记 + 今日框/选中态 + 图例/本月统计；当日考试区；底部说明 | PASS：2026-12 22 个标记、2026-12-11 选中列表、2027-01 10 个标记、2027-02 空态；四档尺寸滚动到底底部说明完整可见 |
+| 旧页面 detail/result/review/history | 沿用原有视觉结构，仅做必要适配 | PASS：四档尺寸截图正常；390 真实交互与返回链/数据一致 |
 
 ---
 
-## 4. TabBar 图标规范与验收
+## 4. 响应式、安全区与滚动实测
 
-### 4.1 规格
+| 检查项 | 375×667 | 390×844 | 430×932 | 768×1024 |
+|---|---|---|---|---|
+| 横向滚动 / 元素越界 | 0 问题（230 元素边界检查） | 0 问题（在线 130 元素检查 + 状态截图） | 0 问题（230 元素） | 0 问题（230 元素） |
+| TabBar 遮挡 | 无；滚动到底提示/按钮完整可见 | 无；底部提示在 Home Indicator 上方 | 无；滚动到底说明在安全区上方 | 无；五等分 TabBar 铺满且不遮挡内容 |
+| 卡片溢出 | 无 | 无 | 无；横向留白均匀 | 无；宽屏全宽卡片边距一致 |
+| 文字截断/重叠 | 无；长标题与学科名自动换行 | 无 | 无 | 无 |
+| 按钮可点击 | 截图布局完整；真实点击链路在 390 验证 | 登录/Tab/退出/日历/409 弹窗等真实点击成功 | 截图布局完整 | 截图布局完整 |
+| 空状态 | 消息/日历空态居中合理 | 消息空态、日历空月份居中合理 | 居中合理 | 居中合理 |
+| 安全区 | 状态栏 20，无 Home Indicator 遮挡 | 状态栏 47、底部安全区避让正常 | 状态栏 54、底部 34 安全区避让正常 | 状态栏 20，底部无遮挡 |
 
-| 项目 | 规范 |
-|---|---|
-| 数量 | 五组，共 10 张 PNG |
-| 尺寸 | 81×81 px |
-| 格式 | PNG，8-bit RGBA（colorType=6），透明背景 |
-| 普通态颜色 | 中性灰 `#667085` |
-| 选中态颜色 | 品牌蓝 `#1F6FEB` |
-| 风格 | 统一轻量线性图标，圆头线条，线宽约 4.6px |
-| 禁止项 | 无文字、无数字、无 emoji 替代、无水印 |
-| 对齐 | 视觉中心对齐，成对图标尺寸/线宽一致，普通态与选中态同轮廓 |
-| 目录 | `easyexam-miniprogram/assets/tabbar/` |
-
-### 4.2 图标清单
-
-| Tab | 普通态文件 / 字节 | 选中态文件 / 字节 | 图案语义 |
-|---|---|---|---|
-| 首页 | `home.png` / 1821 B | `home-active.png` / 1891 B | 房屋轮廓 |
-| 考试 | `exam.png` / 1312 B | `exam-active.png` / 1319 B | 试卷/答题卡轮廓 |
-| 学习 | `learning.png` / 1806 B | `learning-active.png` / 1876 B | 展开书本 |
-| 消息 | `messages.png` / 2015 B | `messages-active.png` / 2098 B | 对话气泡 |
-| 我的 | `profile.png` / 2555 B | `profile-active.png` / 2615 B | 人物头像与肩部 |
-
-### 4.3 图标验收状态
-
-| 检查项 | 状态 | 证据/说明 |
-|---|---|---|
-| 10 张文件存在且 tabBar 引用一致 | PASS | `verify-v11-a2-1.js` 测试 3 |
-| 81×81、RGBA 透明四角、普通灰/选中蓝、视觉中心 | PASS（程序校验） | `automated-results.json` 测试 3；证据含像素/边界校验结果 |
-| 统一线性风格、线宽一致、无文字/emoji | PASS（开发期人工查看预览） | 开发期内部预览 `logs/a2-1-icon-preview.png`（未提交） |
-| 3× / 2× / 普通屏幕模拟器实际清晰度 | **未检查（BLOCKED）** | 需 DevTools 模拟器实际渲染 |
-
-生成方式：PowerShell `System.Drawing` 程序化绘制，未引入第三方依赖。
+详细实测数据、每档尺寸窗口信息与底部元素位置见 `A2_1_MANUAL_UI_SUPPLEMENT.md` 第 4 节及 `size-*.json`。
 
 ---
 
-## 5. 各页面视觉结构
-
-### 5.1 首页 `pages/home/home`
-
-从上到下：
-
-1. **顶部问候 Hero**：问候语（按当前时段上午好/下午好/晚上好等）、姓名、角色 chip、账号、右上角「个人中心 ›」。
-2. **考试概览卡片**：三列等分（可参加/进行中/已交卷）+ 底部分隔线与范围提示「共 N 场考试 · 基于已加载的最近 M 场考试」；卡片内文字允许换行，三列无溢出。
-3. **最近考试**：分区标题 + 「考试大厅 ›」；最多 4 张真实考试卡片，含标题、状态 badge、学科·试卷、阅卷/发布状态 badge（仅已交卷）、题量/总分/时长 chip、起止时间与「查看详情 ›」。空列表显示「暂无考试安排」。
-4. **常用入口**：2 列 `quick-grid` 卡片（学习中心、成绩记录、考试日历、个人中心），每卡带品牌色小色条、标题、描述、箭头；窄屏宽度 `calc(50% - 16rpx)` 自动两列。
-5. **底部提示**：「下拉刷新首页数据」。
-
-状态：首屏加载 `state-view loading`；失败 `state-view error` + 重试；成功后再刷新时保留旧数据仅更新，不闪空屏。
-
-### 5.2 考试大厅 `pages/hall/hall`
-
-- Hero：标题「考试大厅」、问候说明、「历史考试」「刷新」两个 pill。
-- 列表：共 N 场考试 + 真实考试卡片（标题/状态/学科试卷/成绩状态/题量总分时长/开始结束时间/操作文案）。
-- 操作文案：已交卷 →「查看成绩」；进行中 →「继续答题」；其他 →「查看详情」。
-- 状态：loading / error + 重试 / empty「暂无可参加考试」。
-
-### 5.3 学习中心 `pages/learning-center/learning-center`
-
-- Hero：学习中心 + 副标题说明。
-- 学习入口卡片：历史考试成绩、历史答题详情（可跳 history）；错题本、学习记录带「功能建设中」badge 并 toast。
-- 最近考试记录：`state-view` loading/error/empty；最多 3 张卡片（标题、成绩状态 badge、交卷状态、时间）。
-- 底部提示：下拉刷新最近考试记录。
-
-### 5.4 消息中心 `pages/messages/messages`
-
-- Hero：消息中心 + 副标题。
-- 「全部消息」分区；`messages.length === 0` 时展示 `state-view empty`：「暂无消息 / 当前版本暂未开放通知与公告功能，后续消息会显示在这里。」
-- 预留 `wx:for` 真实消息列表结构；底部注明后续接入真实消息接口后启用。
-
-### 5.5 我的 `pages/profile/profile`
-
-- Hero：首字头像圆块、姓名、角色 chip、账号。
-- 账号信息卡片：姓名、用户名、角色、用户编号，使用 `row` 两端对齐 + `word-break` 防溢出；右上角「刷新 / 同步中...」。
-- 个人与设置卡片：个人资料、设置与帮助，均带「功能建设中」badge 并 toast。
-- 退出登录按钮：`btn-danger`，loading 时显示「正在退出...」且禁用防重复点击；下方说明回到登录页。
-- 错误态：保留缓存资料时卡片内 `.alert` 错误 + 「重新加载」按钮。
-
-### 5.6 考试日历 `pages/exam-calendar/exam-calendar`
-
-- Hero：考试日历 + 副标题。
-- 范围提示条：部分加载（浅橙提示样式）或全部加载；文字明确数据范围。
-- 日历卡片：上一月 / 年月标题 / 下一月；7 列星期头；月格子支持空白格、今日框、选中态、有考试日期圆点标记；图例 + 「本月 N 天有考试」或「本月暂无考试」。
-- 当日考试区：未选日期（「本月暂无考试安排」/「请选择日期」）、当天无考试（「当天暂无考试」）、考试卡片列表（点击进详情）。
-- 底部说明：仅按真实起止日期标记，不包含未加载数据，不支持订阅/系统日历同步。
-
----
-
-## 6. 响应式、安全区与长文本处理
-
-代码层已采取的措施：
-
-- 布局单位统一使用 `rpx`；卡片、网格使用 flex 与 `flex-wrap`，不写死屏幕高度。
-- 首页快捷入口 `width: calc(50% - 16rpx)` 双列布局，小屏自然换行；概览三列 `flex: 1; min-width: 0` 防挤压溢出。
-- 卡片头部 flex + 标题 `min-width: 0` + `word-break: break-word`；badge `flex: none` 不压缩。
-- 账号、长标题、时间等使用 `word-break: break-all/break-word`；`app.wxss` 提供 `.ellipsis` 与 `.line-clamp-2` 备用。
-- 不使用固定底部悬浮栏；页面内容底部保留 `44rpx`（Tab 页）/`60rpx` 留白，配合原生 TabBar 自带安全区避让，避免全面屏底部遮挡。
-- 按钮和链接高度满足触控；页面滚动使用原生页面滚动，无阻塞滚动动画。
-- 状态组件宽度自适应父容器，文案 `word-break` 换行，重试按钮自适应。
-
-**未验证部分**：上述均为静态代码与官方编译检查结论；真实模拟器下 375×667 / 390×844 / 430×932 / 768×1024 的排版、安全区、滚动、长文本表现尚未实际查看（BLOCKED）。
-
----
-
-## 7. 已执行的视觉相关检查
+## 5. 已执行视觉相关检查
 
 | 检查 | 结果 | 证据 |
 |---|---|---|
-| `node scripts/check-miniprogram.js`（JSON/WXML/WXSS/JS 结构） | PASS | `automated-results.json` |
-| 官方 `wcc.exe` 逐文件编译 14 个 WXML | 14/14 PASS（exit 0） | `official-compiler-check.json` |
-| 官方 `wcsc.exe -lc` 逐文件编译 15 个 WXSS | 15/15 PASS（exit 0） | `official-compiler-check.json` |
-| 图标文件规格/透明底/颜色/视觉中心程序校验 | PASS | `automated-results.json` |
-| 首页/大厅/学习/消息/我的/日历的 WXML 状态结构检查 | PASS | `automated-results.json` 第 29 项 |
-| 视觉规范 token 与组件样式存在性（人工核对源码） | PASS | `app.wxss` 及各页 wxss |
-| 微信开发者工具模拟器实际渲染 | **BLOCKED** | `devtools-blocker.json` |
-
-说明：`wcc/wcsc` 是微信开发者工具自带独立编译器，不需要 IDE 登录即可验证 WXML/WXSS 可编译；但**不能替代模拟器渲染、布局检查或截图**。
+| `node scripts/check-miniprogram.js`（补充验收再次执行） | PASS：js=20/json=18/wxml=14/wxss=15，13 页面完整 | 命令输出；`automated-results.json` |
+| `node scripts/verify-v11-a2-1.js`（前阶段执行，本轮无源码改动沿用） | PASS：29/29 | `docs/evidence/v11-a2-1/automated-results.json` |
+| 官方 `wcc.exe` 逐文件编译 14 个 WXML | PASS：14/14 exit 0 | `official-compiler-check.json` |
+| 官方 `wcsc.exe -lc` 编译 15 个 WXSS | PASS：15/15 exit 0 | `official-compiler-check.json` |
+| 图标文件规格/透明底/颜色/视觉中心程序校验 | PASS | `automated-results.json` 测试 3 |
+| WXML 状态结构检查（首页/大厅/学习/消息/我的/日历） | PASS | `automated-results.json` 第 29 项 |
+| 微信开发者工具真实运行与四档尺寸渲染 | **PASS**（本轮补充） | `online-phase-390x844.json`、`size-*.json`、73 张 PNG |
+| 真实布局边界检查（汇总） | 820+ 元素检查，0 越界 | `online-phase-390x844.json`、`size-*.json` |
 
 ---
 
-## 8. 四档尺寸视觉验收状态
+## 6. 四档尺寸视觉验收结果
 
-| 尺寸 | 检查内容 | 状态 |
+| 尺寸 | 检查范围 | 结果 |
 |---|---|---|
-| 375×667 | 五 Tab + 首页/大厅/学习/消息/我的/日历、空态、错误态；不溢出、不遮挡 | **未检查（BLOCKED）** |
-| 390×844 | 同上 | **未检查（BLOCKED）** |
-| 430×932 | 同上 | **未检查（BLOCKED）** |
-| 768×1024（开发工具预览参考） | 同上 | **未检查（BLOCKED）** |
+| 375×667 | 首页顶/底、大厅顶/底、学习顶/底、消息、我的顶/底、日历顶/底、detail/result/review/history（15 张） | **PASS**：小屏无溢出、无 TabBar 遮挡，按钮滚动后完整可见 |
+| 390×844 | 五 Tab、首页完整、学习 toast、日历默认/下一月/选中/空月、detail/result/review/history/answer409、离线 6 态、超时、恢复 4 张（28 张） | **PASS**：全部核心流程与异常态视觉正常，安全区正常 |
+| 430×932 | 同 375 页面集（15 张） | **PASS**：大屏留白合理，卡片与按钮布局舒展，无溢出 |
+| 768×1024 | 同 375 页面集（15 张） | **PASS**：平板横向空间利用充分，边距/滚动/TabBar 正常 |
 
 ---
 
-## 9. 截图清单（真实运行）
+## 7. 真实截图清单
 
-截图目录规划：`docs/evidence/v11-a2-1/screenshots/`（当前目录不存在、无截图文件）。
-
-| 序号 | 目标页面/状态 | 文件规划 | 状态 |
-|---|---|---|---|
-| 1 | 首页（真实登录 + 真实接口数据） | `01-home.png` | **未生成（BLOCKED）** |
-| 2 | 考试大厅 | `02-hall.png` | **未生成（BLOCKED）** |
-| 3 | 学习中心 | `03-learning-center.png` | **未生成（BLOCKED）** |
-| 4 | 消息中心（空状态） | `04-messages.png` | **未生成（BLOCKED）** |
-| 5 | 我的（真实用户信息） | `05-profile.png` | **未生成（BLOCKED）** |
-| 6 | 考试日历（真实日期标记） | `06-exam-calendar.png` | **未生成（BLOCKED）** |
-| 7 | 空状态（列表/日历空状态） | `07-empty-state.png` | **未生成（BLOCKED）** |
-| 8 | 网络错误状态（断后端/错误重试） | `08-error-state.png` | **未生成（BLOCKED）** |
-
-四档尺寸截图同样未生成。`logs/` 下的 CLI 日志与 `a2-1-icon-preview.png` 均不是页面运行截图，未作为验收截图提交。
+完整 73 张截图索引见 `docs/v1.1/a2-1/A2_1_SCREENSHOT_INDEX.md`，原始文件位于 `docs/evidence/v11-a2-1/ui/{390x844,375x667,430x932,768x1024}/`。八类必需截图（首页完整页、五 Tab 状态、考试大厅、学习中心、消息中心、我的、考试日历、旧页面兼容）在四档尺寸均已覆盖，全部来自微信开发者工具 `mp.screenshot()` 真实捕获。
 
 ---
 
-## 10. 阻塞原因与恢复验收步骤
+## 8. 发现问题与修复记录
 
-阻塞记录：`docs/evidence/v11-a2-1/devtools-blocker.json`。
+- 本轮真实 UI 验收**未发现 A2-1 范围内需要修复的产品缺陷**，因此没有源码修复提交；未改动后端业务接口、数据库结构、依赖、A2-PRE-1 已验收内容。
+- 以下为工具层现象与处理方式，不属于产品代码缺陷：
+  1. 嵌套 `reLaunch`（无 token 守卫/401 重定向）后，DevTools 3.18.x 的 Page 数据/元素桥接可能持续超时；通过 `cli close --project` → `cli open --project` → `cli auto --port 9420` 重开项目并恢复 100% 显示比例后桥接恢复，真实运行结果未受影响。
+  2. DevTools `native.confirmModal()` 返回空对象且不能关闭弹窗；409 原生弹窗改用真实桌面鼠标点击「确定」（坐标经桌面截图核对），成功返回大厅。
+  3. `Page.callMethod` 在本项目调用页面处理函数至页面实例时不稳；重试触发改为在 appservice 上下文调用当前页面实例上与 `state-view` retry 事件绑定的同一处理函数，网络请求仍为真实 `wx.request`。
+- 物理断网（禁用系统网络）未单独执行，未冒充为真实物理断网；已用真实停止后端（ECONNREFUSED）与真实 TCP 黑洞 10 秒超时覆盖网络失败分支。
 
-实际尝试结果：
+---
 
-- `D:\微信web开发者工具\cli.bat islogin` → `{"login":false}`
-- `cli open --project "D:\vibe coding\EasyExam\easyexam-miniprogram"` → `code: 10`「需要重新登录」
-- `cli auto --project "D:\vibe coding\EasyExam\easyexam-miniprogram" --auto-port 9420` → `APPID_ERROR`「需要重新登录」；9420 未监听
+## 9. 阻塞解除与追溯
 
-恢复步骤：
+原阻塞：微信开发者工具未登录（`islogin=false`、open code 10、auto `APPID_ERROR`）。
 
-1. 打开桌面版微信开发者工具，扫码登录微信账号。
-2. 确认 `"D:\微信web开发者工具\cli.bat" islogin` 返回 `{"login":true}`。
-3. 启动后端（`127.0.0.1:8080`），获取演示学生账号（见本地 `scripts/.env.local`，不写入公开仓库）。
-4. 打开项目 `D:\vibe coding\EasyExam\easyexam-miniprogram`，确认模拟器正常编译渲染。
-5. 按 375×667、390×844、430×932、768×1024（或 DevTools 最接近的预览尺寸）检查全部关键页面、空态、错误态、长文本与安全区。
-6. 截取第 9 节 8 类截图，保存到 `docs/evidence/v11-a2-1/screenshots/`。
-7. 更新本报告、测试报告与验收报告，将视觉验收改为 PASS 后再提交负责人复验。
+解除记录（2026-12-16 补充验收）：
 
-**当前结论：视觉验收未完成，A2-1 阶段不得标记 PASS。**
+- `cli islogin` 返回 `{"login":true}`；
+- 项目 `D:\vibe coding\EasyExam\easyexam-miniprogram` 通过 `cli open` 打开，`cli auto --auto-port 9420` 成功，9420 监听；
+- 真实后端 `127.0.0.1:8080` 正常提供接口；离线阶段真实停后端后恢复启动成功（新 PID 13664）。
+
+---
+
+## 10. 最终视觉验收结论
+
+**PASS**。A2-1 视觉规范、真实运行渲染、四档尺寸布局、滚动/安全区/触控与八类真实截图全部通过；原 BLOCKED 状态解除，可随阶段验收报告一并申请 A2-1 PASS。本任务完成后停止，不进入 A2-2。

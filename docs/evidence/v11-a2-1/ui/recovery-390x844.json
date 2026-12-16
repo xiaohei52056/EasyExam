@@ -1,0 +1,216 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:55:49.906Z",
+  "method": "真实重启本地后端（新 PID 13664，8080 监听正常）后，在仍停留的考试日历错误页触发页面重试，并依次切换 Tab 触发各页 onShow 重新请求",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "SDKVersion": "3.18.2",
+    "pixelRatio": 3
+  },
+  "checks": [
+    {
+      "name": "考试日历：后端恢复后原错误页重试成功",
+      "status": "PASS",
+      "at": "2026-12-16T08:56:05.592Z",
+      "data": {
+        "trigger": "原错误页调用 onRetry()（与 state-view retry 绑定同一处理函数）",
+        "elapsedMs": 668,
+        "error": "",
+        "loaded": true,
+        "examsLength": 20,
+        "total": 43,
+        "markedDayCount": 22,
+        "scopeNote": "当前仅加载最近 20 场考试（共 43 场），未加载的考试不会显示在日历中。",
+        "selectedDate": "2026-12-10",
+        "monthLabel": "2026年12月",
+        "renderedCalendarCardCount": 1,
+        "screenshot": {
+          "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-calendar.png",
+          "width": 307,
+          "height": 663,
+          "bytes": 53855,
+          "page": "exam-calendar (考试日历)",
+          "size": "390x844",
+          "state": "recovered-after-backend-restart",
+          "result": "PASS",
+          "note": "后端恢复后在原日历错误页执行重试：真实重新请求成功，恢复日历、22 个考试日标记与最近 20 场提示"
+        }
+      }
+    },
+    {
+      "name": "网络恢复后各页重新请求成功（日历重试 / 大厅 / 学习 / 我的 / 首页）",
+      "status": "PASS",
+      "at": "2026-12-16T08:56:22.321Z",
+      "data": {
+        "calendar": {
+          "elapsedMs": 668,
+          "markedDayCount": 22,
+          "total": 43,
+          "restored": true
+        },
+        "hall": {
+          "exams": 20,
+          "total": 43,
+          "screenshot": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-hall.png"
+        },
+        "learning": {
+          "error": "",
+          "recordsLength": 3,
+          "firstExamTitle": "DAY2-F-R2 回归考试 183549"
+        },
+        "profile": {
+          "error": "",
+          "hasUser": true,
+          "username": "student01",
+          "errorCardCount": 0,
+          "infoCardCount": 1
+        },
+        "home": {
+          "error": "",
+          "hasLoaded": true,
+          "summary": {
+            "availableCount": 0,
+            "inProgressCount": 0,
+            "submittedCount": 16
+          },
+          "examsTotal": 43,
+          "historyTotal": 29,
+          "historySummaryText": "共 29 条历史记录",
+          "scopeNote": "基于已加载的最近 20 场考试",
+          "recentExamCount": 4,
+          "overviewCardCount": 1,
+          "recentExamCardCount": 4,
+          "tokenStillPresent": true,
+          "screenshot": {
+            "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-home.png",
+            "width": 307,
+            "height": 663,
+            "bytes": 63310,
+            "page": "home (首页)",
+            "size": "390x844",
+            "state": "recovered-after-backend-restart",
+            "result": "PASS",
+            "note": "后端恢复后切回首页：onShow 重新请求成功，恢复考试概览、43 场口径提示与最近 4 张考试卡片"
+          }
+        },
+        "stack": [
+          null
+        ]
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-calendar.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 53855,
+      "page": "exam-calendar (考试日历)",
+      "size": "390x844",
+      "state": "recovered-after-backend-restart",
+      "result": "PASS",
+      "note": "后端恢复后在原日历错误页执行重试：真实重新请求成功，恢复日历、22 个考试日标记与最近 20 场提示"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-hall.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 57887,
+      "page": "hall (考试大厅)",
+      "size": "390x844",
+      "state": "recovered-after-backend-restart",
+      "result": "PASS",
+      "note": "后端恢复后切回考试大厅：onShow 重新请求成功，展示 20 张考试卡片与共 43 场考试"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-home.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 63310,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "recovered-after-backend-restart",
+      "result": "PASS",
+      "note": "后端恢复后切回首页：onShow 重新请求成功，恢复考试概览、43 场口径提示与最近 4 张考试卡片"
+    }
+  ],
+  "error": null,
+  "backendRecovered": {
+    "newPid": 13664,
+    "sessionProbeStatus": 401,
+    "loginStatus": 200
+  },
+  "beforeRetry": {
+    "path": "pages/exam-calendar/exam-calendar",
+    "loading": false,
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loaded": false
+  },
+  "calendarRecovered": {
+    "trigger": "原错误页调用 onRetry()（与 state-view retry 绑定同一处理函数）",
+    "elapsedMs": 668,
+    "error": "",
+    "loaded": true,
+    "examsLength": 20,
+    "total": 43,
+    "markedDayCount": 22,
+    "scopeNote": "当前仅加载最近 20 场考试（共 43 场），未加载的考试不会显示在日历中。",
+    "selectedDate": "2026-12-10",
+    "monthLabel": "2026年12月",
+    "renderedCalendarCardCount": 1,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-calendar.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 53855,
+      "page": "exam-calendar (考试日历)",
+      "size": "390x844",
+      "state": "recovered-after-backend-restart",
+      "result": "PASS",
+      "note": "后端恢复后在原日历错误页执行重试：真实重新请求成功，恢复日历、22 个考试日标记与最近 20 场提示"
+    }
+  },
+  "learningRecovered": {
+    "error": "",
+    "recordsLength": 3,
+    "firstExamTitle": "DAY2-F-R2 回归考试 183549"
+  },
+  "profileRecovered": {
+    "error": "",
+    "hasUser": true,
+    "username": "student01",
+    "errorCardCount": 0,
+    "infoCardCount": 1
+  },
+  "homeRecovered": {
+    "error": "",
+    "hasLoaded": true,
+    "summary": {
+      "availableCount": 0,
+      "inProgressCount": 0,
+      "submittedCount": 16
+    },
+    "examsTotal": 43,
+    "historyTotal": 29,
+    "historySummaryText": "共 29 条历史记录",
+    "scopeNote": "基于已加载的最近 20 场考试",
+    "recentExamCount": 4,
+    "overviewCardCount": 1,
+    "recentExamCardCount": 4,
+    "tokenStillPresent": true,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-home.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 63310,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "recovered-after-backend-restart",
+      "result": "PASS",
+      "note": "后端恢复后切回首页：onShow 重新请求成功，恢复考试概览、43 场口径提示与最近 4 张考试卡片"
+    }
+  },
+  "finishedAt": "2026-12-16T08:56:22.322Z"
+}

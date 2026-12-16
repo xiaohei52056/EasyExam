@@ -1,0 +1,308 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:53:06.514Z",
+  "method": "真实停止本地后端进程（PID 6552，端口 8080 无监听），通过微信开发者工具运行时触发真实 wx.request 失败；未 mock wx.request",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "SDKVersion": "3.18.2",
+    "pixelRatio": 3
+  },
+  "checks": [
+    {
+      "name": "首页：后端不可用时真实错误态、无伪造统计、重试仍失败",
+      "status": "PASS",
+      "at": "2026-12-16T08:53:32.257Z",
+      "data": {
+        "error": "网络连接失败，请检查网络或服务是否可用",
+        "overviewCardCount": 0,
+        "recentCardCount": 0,
+        "hasLoaded": false,
+        "retryElapsedMs": 2852,
+        "retryError": "网络连接失败，请检查网络或服务是否可用",
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-home-error.png"
+      }
+    },
+    {
+      "name": "考试大厅：真实错误态，不渲染旧卡片/计数",
+      "status": "PASS",
+      "at": "2026-12-16T08:53:41.909Z",
+      "data": {
+        "error": "网络连接失败，请检查网络或服务是否可用",
+        "examCardCount": 0,
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-hall-error.png"
+      }
+    },
+    {
+      "name": "学习中心：真实错误态，不渲染旧记录卡片",
+      "status": "PASS",
+      "at": "2026-12-16T08:53:51.317Z",
+      "data": {
+        "error": "网络连接失败，请检查网络或服务是否可用",
+        "recordCardCount": 0,
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-learning-error.png"
+      }
+    },
+    {
+      "name": "消息中心：后端不可用不影响本地空态",
+      "status": "PASS",
+      "at": "2026-12-16T08:53:59.705Z",
+      "data": {
+        "dataKeys": [
+          "messages",
+          "__webviewId__"
+        ],
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-messages-empty.png"
+      }
+    },
+    {
+      "name": "我的页面：缓存用户 + 真实错误卡片，点击重新加载仍失败",
+      "status": "PASS",
+      "at": "2026-12-16T08:54:26.155Z",
+      "data": {
+        "error": "网络连接失败，请检查网络或服务是否可用",
+        "hasUser": true,
+        "userView": {
+          "displayName": "李同学",
+          "username": "student01",
+          "roleLabel": "学生",
+          "userId": "2"
+        },
+        "errorCardCount": 1,
+        "infoCardCount": 1,
+        "retryButtonText": "重新加载",
+        "retryError": "网络连接失败，请检查网络或服务是否可用",
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-profile-error.png"
+      }
+    },
+    {
+      "name": "考试日历：真实错误态，不渲染日历/空态",
+      "status": "PASS",
+      "at": "2026-12-16T08:54:40.024Z",
+      "data": {
+        "error": "网络连接失败，请检查网络或服务是否可用",
+        "calendarCardCount": 0,
+        "emptyStateCount": 0,
+        "screenshot": "docs/evidence/v11-a2-1/ui/390x844/08-offline-calendar-error.png"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-home-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40463,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实断网/后端不可用：错误提示 + 重新加载，无考试概览卡片/统计数字"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-hall-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40859,
+      "page": "hall (考试大厅)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：考试列表错误态与重新加载，无 exam-card 渲染"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-learning-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 52604,
+      "page": "learning-center (学习中心)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：学习入口仍可用，最近考试记录区显示错误态与重新加载"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-messages-empty.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 38075,
+      "page": "messages (消息中心)",
+      "size": "390x844",
+      "state": "offline-empty",
+      "result": "PASS",
+      "note": "后端不可用时消息中心仍正常显示本地空态"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-profile-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 47081,
+      "page": "profile (我的)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：展示本地缓存用户（李同学/student01/学生），同时显示错误卡片与重新加载按钮"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-calendar-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 31016,
+      "page": "exam-calendar (考试日历)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：日历与空态均不渲染，仅显示错误状态与重新加载"
+    }
+  ],
+  "error": null,
+  "backendDownProof": {
+    "errorName": "TypeError",
+    "causeCode": "ECONNREFUSED",
+    "message": "connect ECONNREFUSED 127.0.0.1:8080"
+  },
+  "tokenKeptBeforeOffline": true,
+  "homeOffline": {
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loading": false,
+    "hasLoaded": false,
+    "rawDefaultSummaryInData": {
+      "availableCount": 0,
+      "inProgressCount": 0,
+      "submittedCount": 0
+    },
+    "rawRecentExamsLength": 0,
+    "renderedOverviewCardCount": 0,
+    "renderedRecentExamCardCount": 0,
+    "rootTextSample": "下午好李同学个人中心 ›学生账号 student01查看考试安排、成绩记录与学习入口!首页加载失败网络连接失败，请检查网络或服务是否可用重新加载",
+    "tokenKept": true,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-home-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40463,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实断网/后端不可用：错误提示 + 重新加载，无考试概览卡片/统计数字"
+    }
+  },
+  "homeRetryOffline": {
+    "method": "appservice 上下文调用当前 home 页 onRetry()（与 state-view retry 事件绑定同一处理函数）",
+    "elapsedMs": 2852,
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "stillError": true,
+    "overviewCardCount": 0
+  },
+  "hallOffline": {
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loading": false,
+    "renderedExamCardCount": 0,
+    "renderedHallCount": 0,
+    "rawExamsLengthInData": 0,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-hall-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40859,
+      "page": "hall (考试大厅)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：考试列表错误态与重新加载，无 exam-card 渲染"
+    }
+  },
+  "learningOffline": {
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loading": false,
+    "renderedRecordCardCount": 0,
+    "rawRecordsLengthInData": 0,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-learning-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 52604,
+      "page": "learning-center (学习中心)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：学习入口仍可用，最近考试记录区显示错误态与重新加载"
+    }
+  },
+  "messagesOffline": {
+    "dataKeys": [
+      "messages",
+      "__webviewId__"
+    ],
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-messages-empty.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 38075,
+      "page": "messages (消息中心)",
+      "size": "390x844",
+      "state": "offline-empty",
+      "result": "PASS",
+      "note": "后端不可用时消息中心仍正常显示本地空态"
+    }
+  },
+  "profileOffline": {
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loadingMe": false,
+    "hasUser": true,
+    "userView": {
+      "displayName": "李同学",
+      "username": "student01",
+      "roleLabel": "学生",
+      "userId": "2"
+    },
+    "errorCardCount": 1,
+    "infoCardCount": 1,
+    "logoutButtonCount": 1,
+    "note": "用户资料来自登录时缓存的 easyexam_user；接口失败明确显示错误卡片，不伪称同步成功",
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-profile-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 47081,
+      "page": "profile (我的)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：展示本地缓存用户（李同学/student01/学生），同时显示错误卡片与重新加载按钮"
+    }
+  },
+  "profileRetryOffline": {
+    "buttonText": "重新加载",
+    "elapsedMs": 2587,
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "hasUser": true,
+    "errorCardCount": 1
+  },
+  "calendarOffline": {
+    "error": "网络连接失败，请检查网络或服务是否可用",
+    "loading": false,
+    "loaded": false,
+    "renderedCalendarCardCount": 0,
+    "renderedEmptyStateCount": 0,
+    "stack": [
+      null,
+      null
+    ],
+    "endingPageLeftOpen": "pages/exam-calendar/exam-calendar (offline error, waiting for backend restart and retry)",
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-offline-calendar-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 31016,
+      "page": "exam-calendar (考试日历)",
+      "size": "390x844",
+      "state": "offline-error",
+      "result": "PASS",
+      "note": "真实后端不可用：日历与空态均不渲染，仅显示错误状态与重新加载"
+    }
+  },
+  "finishedAt": "2026-12-16T08:54:40.026Z"
+}

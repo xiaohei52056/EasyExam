@@ -1,0 +1,164 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:56:44.663Z",
+  "method": "在测试进程内启动真实本地 TCP 黑洞服务（127.0.0.1:18080 accept 后不回包），运行时将小程序 app.globalData.apiBaseUrl 临时指向该地址，通过真实 wx.request 触发 10 秒客户端超时；未 mock wx.request",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "SDKVersion": "3.18.2",
+    "pixelRatio": 3
+  },
+  "checks": [
+    {
+      "name": "首页：真实 wx.request 10 秒超时（TCP 黑洞），错误文案与错误态正确",
+      "status": "PASS",
+      "at": "2026-12-16T08:57:05.208Z",
+      "data": {
+        "requestBaseUrl": "http://127.0.0.1:18080",
+        "clickedTrigger": "wx.reLaunch 首页 -> onShow Promise.all(getMe,listExams,history) 三个并发真实 wx.request",
+        "elapsedMs": 10934,
+        "error": "网络连接超时，请检查网络后重试",
+        "loading": false,
+        "hasLoaded": false,
+        "overviewCardCount": 0,
+        "recentExamCardCount": 0,
+        "tokenKept": true,
+        "tcpConnectionsAccepted": 3,
+        "screenshot": {
+          "file": "docs/evidence/v11-a2-1/ui/390x844/08-timeout-home-error.png",
+          "width": 307,
+          "height": 663,
+          "bytes": 40037,
+          "page": "home (首页)",
+          "size": "390x844",
+          "state": "wx.request 10s timeout",
+          "result": "PASS",
+          "note": "真实 TCP 黑洞（127.0.0.1:18080 accept 不回包）触发 wx.request 10 秒超时：错误文案为网络连接超时，未渲染概览/考试卡片，token 保留"
+        }
+      }
+    },
+    {
+      "name": "超时后恢复：地址还原 + 原错误页重试成功，真实数据恢复",
+      "status": "PASS",
+      "at": "2026-12-16T08:57:22.943Z",
+      "data": {
+        "apiBaseUrlRestored": "http://127.0.0.1:8080",
+        "elapsedMs": 342,
+        "error": "",
+        "hasLoaded": true,
+        "username": "student01",
+        "summary": {
+          "availableCount": 0,
+          "inProgressCount": 0,
+          "submittedCount": 16
+        },
+        "examsTotal": 43,
+        "historyTotal": 29,
+        "scopeNote": "基于已加载的最近 20 场考试",
+        "recentExamCount": 4,
+        "overviewCardCount": 1,
+        "stack": [
+          null
+        ],
+        "screenshot": {
+          "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-after-timeout.png",
+          "width": 307,
+          "height": 663,
+          "bytes": 63743,
+          "page": "home (首页)",
+          "size": "390x844",
+          "state": "recovered-after-timeout-retry",
+          "result": "PASS",
+          "note": "apiBaseUrl 恢复为 http://127.0.0.1:8080 并关闭黑洞后，在原超时错误页重试成功：恢复概览、最近考试与真实用户数据"
+        }
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-timeout-home-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40037,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "wx.request 10s timeout",
+      "result": "PASS",
+      "note": "真实 TCP 黑洞（127.0.0.1:18080 accept 不回包）触发 wx.request 10 秒超时：错误文案为网络连接超时，未渲染概览/考试卡片，token 保留"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-after-timeout.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 63743,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "recovered-after-timeout-retry",
+      "result": "PASS",
+      "note": "apiBaseUrl 恢复为 http://127.0.0.1:8080 并关闭黑洞后，在原超时错误页重试成功：恢复概览、最近考试与真实用户数据"
+    }
+  ],
+  "error": null,
+  "blackholeServer": {
+    "host": "127.0.0.1",
+    "port": 18080,
+    "behavior": "accept TCP connection, never send response"
+  },
+  "originalApiBaseUrl": "http://127.0.0.1:8080",
+  "timeout": {
+    "requestBaseUrl": "http://127.0.0.1:18080",
+    "clickedTrigger": "wx.reLaunch 首页 -> onShow Promise.all(getMe,listExams,history) 三个并发真实 wx.request",
+    "elapsedMs": 10934,
+    "error": "网络连接超时，请检查网络后重试",
+    "loading": false,
+    "hasLoaded": false,
+    "overviewCardCount": 0,
+    "recentExamCardCount": 0,
+    "tokenKept": true,
+    "tcpConnectionsAccepted": 3,
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/08-timeout-home-error.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 40037,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "wx.request 10s timeout",
+      "result": "PASS",
+      "note": "真实 TCP 黑洞（127.0.0.1:18080 accept 不回包）触发 wx.request 10 秒超时：错误文案为网络连接超时，未渲染概览/考试卡片，token 保留"
+    }
+  },
+  "recoveryAfterTimeout": {
+    "apiBaseUrlRestored": "http://127.0.0.1:8080",
+    "elapsedMs": 342,
+    "error": "",
+    "hasLoaded": true,
+    "username": "student01",
+    "summary": {
+      "availableCount": 0,
+      "inProgressCount": 0,
+      "submittedCount": 16
+    },
+    "examsTotal": 43,
+    "historyTotal": 29,
+    "scopeNote": "基于已加载的最近 20 场考试",
+    "recentExamCount": 4,
+    "overviewCardCount": 1,
+    "stack": [
+      null
+    ],
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/09-recovered-after-timeout.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 63743,
+      "page": "home (首页)",
+      "size": "390x844",
+      "state": "recovered-after-timeout-retry",
+      "result": "PASS",
+      "note": "apiBaseUrl 恢复为 http://127.0.0.1:8080 并关闭黑洞后，在原超时错误页重试成功：恢复概览、最近考试与真实用户数据"
+    }
+  },
+  "finishedAt": "2026-12-16T08:57:22.945Z"
+}

@@ -1,0 +1,818 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:40:47.674Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "platform": "devtools",
+    "statusBarHeight": 47
+  },
+  "login": {
+    "defaultForm": {
+      "username": "student01",
+      "passwordEmpty": true,
+      "loading": false,
+      "error": ""
+    },
+    "loggedInLoginRedirect": {
+      "finalPath": "pages/home/home",
+      "stack": [
+        "pages/home/home"
+      ],
+      "loop": false
+    }
+  },
+  "home": {
+    "realUser": {
+      "id": 2,
+      "username": "student01",
+      "realName": "李同学",
+      "role": "STUDENT"
+    },
+    "rendered": {
+      "displayName": "李同学",
+      "roleLabel": "学生",
+      "username": "账号 student01",
+      "overviewValues": [
+        "0",
+        "0",
+        "16"
+      ],
+      "overviewScopeText": "共 43 场考试 · 基于已加载的最近 20 场考试",
+      "historySummaryText": "共 29 条历史记录",
+      "recentExamCards": 4,
+      "firstRecentExam": {
+        "examId": 1,
+        "title": "2026 秋季期末考试（演示）",
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "stateClass": "state-done",
+        "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+        "questionCount": 5,
+        "totalScore": 100,
+        "durationMinutes": 60,
+        "startText": "2026-12-10 17:08",
+        "endText": "2027-01-10 17:08",
+        "timeText": "2026-12-10 17:08 至 2027-01-10 17:08",
+        "scoreStateText": "已出分",
+        "scoreStateClass": "state-ready"
+      }
+    },
+    "expectedFromHttp": {
+      "examsTotal": 43,
+      "loadedExams": 20,
+      "historyTotal": 29,
+      "summary": {
+        "availableCount": 0,
+        "inProgressCount": 0,
+        "submittedCount": 16
+      }
+    },
+    "dataMatchesHttp": true,
+    "fakeStatsKeys": [],
+    "storedUserHasPassword": false,
+    "storedUserHasToken": false,
+    "tokenStored": true,
+    "scrollBottom": 634,
+    "bottomSectionsVisible": {
+      "quickCards": 4,
+      "quickTitles": [
+        "学习中心",
+        "成绩记录",
+        "考试日历",
+        "个人中心"
+      ],
+      "hint": "下拉刷新首页数据"
+    }
+  },
+  "tabs": {
+    "order": [
+      "首页",
+      "考试",
+      "学习",
+      "消息",
+      "我的"
+    ],
+    "hallSwitch": "switchTab:ok",
+    "learningSwitch": "switchTab:ok",
+    "learning": {
+      "recordCount": 3,
+      "recordIds": [
+        91,
+        88,
+        85
+      ],
+      "placeholderStaysOnPage": true
+    },
+    "messagesSwitch": "switchTab:ok",
+    "messages": {
+      "messages": 0,
+      "emptyState": true,
+      "expectedTitle": "暂无消息",
+      "expectedDesc": "当前版本暂未开放通知与公告功能，后续消息会显示在这里。",
+      "verifiedBy": "真实运行截图人工核对"
+    },
+    "profileSwitch": "switchTab:ok",
+    "profile": {
+      "userView": {
+        "displayName": "李同学",
+        "avatarText": "李",
+        "realName": "李同学",
+        "username": "student01",
+        "roleLabel": "学生",
+        "userId": "2"
+      },
+      "exposesTokenOrPassword": false
+    },
+    "homeStateRetention": {
+      "webviewIdBefore": 49,
+      "webviewIdAfter": 49,
+      "samePageInstance": true,
+      "scrollTopBefore": 634,
+      "scrollTopAfter": 634,
+      "scrollPreserved": true,
+      "dataStillLoaded": true
+    },
+    "repeatTabClick": {
+      "path": "pages/hall/hall",
+      "stackLength": 1,
+      "samePageInstance": true,
+      "stable": true
+    }
+  },
+  "oldPages": {
+    "detail": {
+      "queryExamId": "1",
+      "examId": 1,
+      "title": "2026 秋季期末考试（演示）",
+      "state": "SUBMITTED",
+      "buttonLabel": "查看成绩"
+    },
+    "result": {
+      "queryRecordId": "1",
+      "recordId": 1,
+      "examTitle": "2026 秋季期末考试（演示）",
+      "totalScore": 80,
+      "httpScoreMatches": true
+    },
+    "review": {
+      "queryRecordId": "1",
+      "recordId": 1,
+      "questionCount": 5,
+      "earnedScore": 80
+    },
+    "backChain": {
+      "steps": [
+        "pages/review/review",
+        "pages/result/result",
+        "pages/detail/detail",
+        "pages/home/home"
+      ],
+      "finalPath": "pages/home/home",
+      "stack": [
+        "pages/home/home"
+      ]
+    },
+    "history": {
+      "count": 29,
+      "firstRecordId": 91,
+      "firstTitle": "DAY2-F-R2 回归考试 183549"
+    }
+  },
+  "calendar": {
+    "startMonth": {
+      "year": 2026,
+      "month": 12,
+      "monthLabel": "2026年12月",
+      "markedDayCount": 22,
+      "markedDayElements": 22,
+      "selectedDate": "2026-12-10",
+      "selectedExams": 1,
+      "scopeNote": "当前仅加载最近 20 场考试（共 43 场），未加载的考试不会显示在日历中。"
+    },
+    "nextMonth": {
+      "year": 2027,
+      "month": 1,
+      "monthLabel": "2027年1月",
+      "markedDayCount": 10,
+      "monthHasExam": true,
+      "selectedDate": "2027-01-01",
+      "selectedExams": 1
+    },
+    "emptyMonth": {
+      "year": 2027,
+      "month": 2,
+      "monthLabel": "2027年2月",
+      "markedDayCount": 0,
+      "monthSummaryText": "本月暂无考试",
+      "emptyTitle": "本月暂无考试安排"
+    },
+    "markedDateClick": {
+      "targetDate": "2026-12-11",
+      "selectedDate": "2026-12-11",
+      "selectedExams": [
+        {
+          "examId": 1,
+          "title": "2026 秋季期末考试（演示）"
+        },
+        {
+          "examId": 7,
+          "title": "DAY2 已结束验收 182152"
+        },
+        {
+          "examId": 11,
+          "title": "DAY2 已结束验收 182658"
+        },
+        {
+          "examId": 2,
+          "title": "DAY1-E 核心闭环考试"
+        },
+        {
+          "examId": 4,
+          "title": "DAY2 安全隔离验收考试 182111"
+        },
+        {
+          "examId": 6,
+          "title": "DAY2 超时验收 182152"
+        },
+        {
+          "examId": 8,
+          "title": "DAY2 安全隔离验收考试 182649"
+        },
+        {
+          "examId": 10,
+          "title": "DAY2 超时验收 182658"
+        },
+        {
+          "examId": 5,
+          "title": "DAY2 未开始验收 182152"
+        },
+        {
+          "examId": 9,
+          "title": "DAY2 未开始验收 182658"
+        },
+        {
+          "examId": 12,
+          "title": "DAY2-F-R2 真实交互验收考试 200100"
+        },
+        {
+          "examId": 13,
+          "title": "DAY2-F-R2 超时边界验证考试 200100"
+        },
+        {
+          "examId": 14,
+          "title": "DAY2-F-R2 原生交卷验收考试 220453"
+        },
+        {
+          "examId": 15,
+          "title": "DAY2-F-R2 原生交卷最终验收考试 222727"
+        },
+        {
+          "examId": 16,
+          "title": "DAY2-F-R2 原生交卷验收考试 223541"
+        },
+        {
+          "examId": 17,
+          "title": "DAY2-F-R2 原生交卷弹窗验收考试 224136"
+        },
+        {
+          "examId": 18,
+          "title": "DAY2-F-R2 真实超时等待考试 224619"
+        },
+        {
+          "examId": 19,
+          "title": "DAY2-F-R2 真实超时等待考试 224741"
+        },
+        {
+          "examId": 20,
+          "title": "DAY2-F-R2 回归考试 225005"
+        },
+        {
+          "examId": 21,
+          "title": "DAY2-F-R2 回归考试 225041"
+        }
+      ]
+    },
+    "calendarToDetail": {
+      "examId": "1",
+      "returnedSelectedDate": "2026-12-11",
+      "statePreserved": true,
+      "stackBackHome": [
+        "pages/home/home"
+      ]
+    }
+  },
+  "conflict409": {
+    "http": {
+      "recordId": "1",
+      "status": 409,
+      "code": 409,
+      "message": "本场考试已交卷"
+    },
+    "page": {
+      "queryRecordId": "1",
+      "error": "本场考试已交卷",
+      "paperLoaded": false
+    },
+    "modalConfirmed": true,
+    "returnedTo": "pages/hall/hall"
+  },
+  "unauthorized401": {},
+  "logout": {
+    "ui": {
+      "path": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ],
+      "tokenCleared": true,
+      "userCleared": true
+    }
+  },
+  "layout": {
+    "login": {
+      "checked": 3,
+      "issues": []
+    },
+    "home-top": {
+      "checked": 15,
+      "issues": []
+    },
+    "hall": {
+      "checked": 41,
+      "issues": []
+    },
+    "learning": {
+      "checked": 8,
+      "issues": []
+    },
+    "messages": {
+      "checked": 1,
+      "issues": []
+    },
+    "profile": {
+      "checked": 6,
+      "issues": []
+    },
+    "detail": {
+      "checked": 5,
+      "issues": []
+    },
+    "result": {
+      "checked": 6,
+      "issues": []
+    },
+    "review": {
+      "checked": 8,
+      "issues": []
+    },
+    "history": {
+      "checked": 31,
+      "issues": []
+    },
+    "calendar": {
+      "checked": 6,
+      "issues": []
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/00-login.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 35172,
+      "page": "登录页",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/01-home-top.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 63789,
+      "page": "首页（顶部）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/01-home-bottom.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 61235,
+      "page": "首页（底部完整页面）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/02-tab-hall.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 58595,
+      "page": "考试大厅（Tab 2 选中）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/03-learning.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 55773,
+      "page": "学习中心（Tab 3 选中）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/03-learning-toast.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 56856,
+      "page": "学习中心占位 toast",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/04-messages.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 38187,
+      "page": "消息中心（Tab 4 选中，空状态）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/05-profile.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 45913,
+      "page": "我的页面（Tab 5 选中）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/07-detail.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 53024,
+      "page": "旧页面 detail（从首页卡片进入）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/07-result.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 49754,
+      "page": "旧页面 result（detail 按钮进入）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/07-review.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 57316,
+      "page": "旧页面 review（result 按钮进入）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/07-history.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 54284,
+      "page": "旧页面 history（首页成绩记录进入）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/06-calendar.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 54178,
+      "page": "考试日历（当前月，有考试标记）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/06-calendar-next-month.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 49056,
+      "page": "考试日历（下一月）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/06-calendar-empty-month.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 45899,
+      "page": "考试日历（空月份）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/06-calendar-selected.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 52850,
+      "page": "考试日历（点击有考试日期）",
+      "viewport": "390x844"
+    },
+    {
+      "file": "docs/evidence/v11-a2-1/ui/390x844/07-answer-409.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 13396,
+      "page": "旧页面 answer 打开已交卷记录（真实 409 弹窗）",
+      "viewport": "390x844"
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实登录与首页数据/口径/渲染核对",
+      "status": "PASS",
+      "at": "2026-12-16T08:40:59.803Z",
+      "data": {
+        "user": {
+          "id": 2,
+          "username": "student01",
+          "realName": "李同学",
+          "role": "STUDENT"
+        },
+        "overview": [
+          "0",
+          "0",
+          "16"
+        ],
+        "scope": "共 43 场考试 · 基于已加载的最近 20 场考试",
+        "historySummary": "共 29 条历史记录"
+      }
+    },
+    {
+      "name": "五 Tab 切换、选中态、状态保留与重复点击",
+      "status": "PASS",
+      "at": "2026-12-16T08:41:17.540Z",
+      "data": {
+        "pills": [
+          "历史考试",
+          "刷新"
+        ],
+        "learning": {
+          "recordCount": 3,
+          "recordIds": [
+            91,
+            88,
+            85
+          ],
+          "placeholderStaysOnPage": true
+        },
+        "messages": {
+          "messages": 0,
+          "emptyState": true,
+          "expectedTitle": "暂无消息",
+          "expectedDesc": "当前版本暂未开放通知与公告功能，后续消息会显示在这里。",
+          "verifiedBy": "真实运行截图人工核对"
+        },
+        "profile": {
+          "displayName": "李同学",
+          "avatarText": "李",
+          "realName": "李同学",
+          "username": "student01",
+          "roleLabel": "学生",
+          "userId": "2"
+        },
+        "stateRetention": {
+          "webviewIdBefore": 49,
+          "webviewIdAfter": 49,
+          "samePageInstance": true,
+          "scrollTopBefore": 634,
+          "scrollTopAfter": 634,
+          "scrollPreserved": true,
+          "dataStillLoaded": true
+        },
+        "repeatTabClick": {
+          "path": "pages/hall/hall",
+          "stackLength": 1,
+          "samePageInstance": true,
+          "stable": true
+        }
+      }
+    },
+    {
+      "name": "旧页面 detail/result/review/history 参数、数据与返回链",
+      "status": "PASS",
+      "at": "2026-12-16T08:41:37.188Z",
+      "data": {
+        "detail": {
+          "queryExamId": "1",
+          "examId": 1,
+          "title": "2026 秋季期末考试（演示）",
+          "state": "SUBMITTED",
+          "buttonLabel": "查看成绩"
+        },
+        "result": {
+          "queryRecordId": "1",
+          "recordId": 1,
+          "examTitle": "2026 秋季期末考试（演示）",
+          "totalScore": 80,
+          "httpScoreMatches": true
+        },
+        "review": {
+          "queryRecordId": "1",
+          "recordId": 1,
+          "questionCount": 5,
+          "earnedScore": 80
+        },
+        "backChain": {
+          "steps": [
+            "pages/review/review",
+            "pages/result/result",
+            "pages/detail/detail",
+            "pages/home/home"
+          ],
+          "finalPath": "pages/home/home",
+          "stack": [
+            "pages/home/home"
+          ]
+        },
+        "history": {
+          "count": 29,
+          "firstRecordId": 91,
+          "firstTitle": "DAY2-F-R2 回归考试 183549"
+        }
+      }
+    },
+    {
+      "name": "考试日历月切换、标记、日期点击、口径与空月份",
+      "status": "PASS",
+      "at": "2026-12-16T08:41:50.129Z",
+      "data": {
+        "startMonth": {
+          "year": 2026,
+          "month": 12,
+          "monthLabel": "2026年12月",
+          "markedDayCount": 22,
+          "markedDayElements": 22,
+          "selectedDate": "2026-12-10",
+          "selectedExams": 1,
+          "scopeNote": "当前仅加载最近 20 场考试（共 43 场），未加载的考试不会显示在日历中。"
+        },
+        "nextMonth": {
+          "year": 2027,
+          "month": 1,
+          "monthLabel": "2027年1月",
+          "markedDayCount": 10,
+          "monthHasExam": true,
+          "selectedDate": "2027-01-01",
+          "selectedExams": 1
+        },
+        "emptyMonth": {
+          "year": 2027,
+          "month": 2,
+          "monthLabel": "2027年2月",
+          "markedDayCount": 0,
+          "monthSummaryText": "本月暂无考试",
+          "emptyTitle": "本月暂无考试安排"
+        },
+        "markedDateClick": {
+          "targetDate": "2026-12-11",
+          "selectedDate": "2026-12-11",
+          "selectedExams": [
+            {
+              "examId": 1,
+              "title": "2026 秋季期末考试（演示）"
+            },
+            {
+              "examId": 7,
+              "title": "DAY2 已结束验收 182152"
+            },
+            {
+              "examId": 11,
+              "title": "DAY2 已结束验收 182658"
+            },
+            {
+              "examId": 2,
+              "title": "DAY1-E 核心闭环考试"
+            },
+            {
+              "examId": 4,
+              "title": "DAY2 安全隔离验收考试 182111"
+            },
+            {
+              "examId": 6,
+              "title": "DAY2 超时验收 182152"
+            },
+            {
+              "examId": 8,
+              "title": "DAY2 安全隔离验收考试 182649"
+            },
+            {
+              "examId": 10,
+              "title": "DAY2 超时验收 182658"
+            },
+            {
+              "examId": 5,
+              "title": "DAY2 未开始验收 182152"
+            },
+            {
+              "examId": 9,
+              "title": "DAY2 未开始验收 182658"
+            },
+            {
+              "examId": 12,
+              "title": "DAY2-F-R2 真实交互验收考试 200100"
+            },
+            {
+              "examId": 13,
+              "title": "DAY2-F-R2 超时边界验证考试 200100"
+            },
+            {
+              "examId": 14,
+              "title": "DAY2-F-R2 原生交卷验收考试 220453"
+            },
+            {
+              "examId": 15,
+              "title": "DAY2-F-R2 原生交卷最终验收考试 222727"
+            },
+            {
+              "examId": 16,
+              "title": "DAY2-F-R2 原生交卷验收考试 223541"
+            },
+            {
+              "examId": 17,
+              "title": "DAY2-F-R2 原生交卷弹窗验收考试 224136"
+            },
+            {
+              "examId": 18,
+              "title": "DAY2-F-R2 真实超时等待考试 224619"
+            },
+            {
+              "examId": 19,
+              "title": "DAY2-F-R2 真实超时等待考试 224741"
+            },
+            {
+              "examId": 20,
+              "title": "DAY2-F-R2 回归考试 225005"
+            },
+            {
+              "examId": 21,
+              "title": "DAY2-F-R2 回归考试 225041"
+            }
+          ]
+        },
+        "calendarToDetail": {
+          "examId": "1",
+          "returnedSelectedDate": "2026-12-11",
+          "statePreserved": true,
+          "stackBackHome": [
+            "pages/home/home"
+          ]
+        }
+      }
+    },
+    {
+      "name": "旧 answer 页面真实 409 业务冲突与返回大厅",
+      "status": "PASS",
+      "at": "2026-12-16T08:42:00.208Z",
+      "data": {
+        "http": {
+          "recordId": "1",
+          "status": 409,
+          "code": 409,
+          "message": "本场考试已交卷"
+        },
+        "page": {
+          "queryRecordId": "1",
+          "error": "本场考试已交卷",
+          "paperLoaded": false
+        },
+        "modalConfirmed": true,
+        "returnedTo": "pages/hall/hall"
+      }
+    },
+    {
+      "name": "已登录状态进入登录页回首页且无路由循环",
+      "status": "PASS",
+      "at": "2026-12-16T08:42:12.727Z",
+      "data": {
+        "finalPath": "pages/home/home",
+        "stack": [
+          "pages/home/home"
+        ],
+        "loop": false
+      }
+    },
+    {
+      "name": "退出登录清会话并返回登录页",
+      "status": "PASS",
+      "at": "2026-12-16T08:42:17.347Z",
+      "data": {
+        "path": "pages/login/login",
+        "stack": [
+          "pages/login/login"
+        ],
+        "tokenCleared": true,
+        "userCleared": true
+      }
+    }
+  ],
+  "error": null,
+  "finalState": {
+    "path": "pages/home/home",
+    "displayName": "李同学",
+    "stack": [
+      "pages/home/home"
+    ]
+  },
+  "finishedAt": "2026-12-16T08:42:18.965Z"
+}

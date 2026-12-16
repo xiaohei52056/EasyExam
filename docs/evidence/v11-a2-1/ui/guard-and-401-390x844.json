@@ -1,0 +1,119 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T08:42:44.107Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "SDKVersion": "3.18.2"
+  },
+  "unauthorized401": {
+    "http": {
+      "status": 401,
+      "code": 401,
+      "message": "无效的登录凭证"
+    },
+    "trigger": "首页 onShow -> loadData Promise.all(getMe,listExams,history) 三个并发请求携带相同无效 token；后端均返回真实 401",
+    "storageBefore": "invalid-a2-1-token (长度 18)",
+    "result": {
+      "path": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ],
+      "tokenCleared": true,
+      "userCleared": true,
+      "loopObserved": false,
+      "note": "页面栈稳定为单页登录；未出现重复 reLaunch 叠加页面"
+    }
+  },
+  "guards": {
+    "detailAfterLogout": {
+      "requested": "pages/detail/detail?examId=1",
+      "landed": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ],
+      "tokenCleared": true,
+      "redirected": true
+    },
+    "homeAfterLogout": {
+      "requested": "pages/home/home",
+      "landed": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ],
+      "tokenCleared": true,
+      "redirected": true
+    },
+    "oldIndex": {
+      "requested": "pages/index/index",
+      "landed": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ],
+      "loopObserved": false
+    }
+  },
+  "checks": [
+    {
+      "name": "Token 失效与首页三并发 401 单次跳转",
+      "status": "PASS",
+      "at": "2026-12-16T08:42:59.437Z",
+      "data": {
+        "http": {
+          "status": 401,
+          "code": 401,
+          "message": "无效的登录凭证"
+        },
+        "trigger": "首页 onShow -> loadData Promise.all(getMe,listExams,history) 三个并发请求携带相同无效 token；后端均返回真实 401",
+        "storageBefore": "invalid-a2-1-token (长度 18)",
+        "result": {
+          "path": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ],
+          "tokenCleared": true,
+          "userCleared": true,
+          "loopObserved": false,
+          "note": "页面栈稳定为单页登录；未出现重复 reLaunch 叠加页面"
+        }
+      }
+    },
+    {
+      "name": "退出后重新进入受保护页面与旧 index 跳转登录",
+      "status": "PASS",
+      "at": "2026-12-16T08:43:37.143Z",
+      "data": {
+        "detailAfterLogout": {
+          "requested": "pages/detail/detail?examId=1",
+          "landed": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ],
+          "tokenCleared": true,
+          "redirected": true
+        },
+        "homeAfterLogout": {
+          "requested": "pages/home/home",
+          "landed": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ],
+          "tokenCleared": true,
+          "redirected": true
+        },
+        "oldIndex": {
+          "requested": "pages/index/index",
+          "landed": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ],
+          "loopObserved": false
+        }
+      }
+    }
+  ],
+  "error": null,
+  "startedFrom": "pages/home/home (logged in)",
+  "finishedAt": "2026-12-16T08:43:37.144Z"
+}
