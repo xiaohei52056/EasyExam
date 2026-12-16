@@ -489,6 +489,20 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 证据安全扫描：`docs/evidence/v11-a2-5/` 无 `eyJhbGci` JWT 明文、无密码变量/明文；临时回归脚本 `scripts/_a25_*.js` 已清理
 - [x] Git 按功能拆分提交：后端修复 `5176253`、小程序实现 `11b1695`、验证脚本 `53cc1f7`、验收证据 `aa274ee`、文档与进度（见 `git log`）
 
+### V1.1 A3-0 全项目集成审计与发布准备（2026-12-17）
+
+状态：**PASS（仅审计范围完成；产品当前不可直接公网部署；等待负责人验收，不进入 A3-1）**
+
+- [x] 基线核实：分支 `feature/v1.1-a2-student-exam`，HEAD `a5e02ea0bbe768f442d6b59e3a71bafc10b738f2`（与 A2-5 短 SHA `a5e02ea` 一致），工作区 clean，无未完成 merge/rebase
+- [x] 只读审计范围：后端（48 端点）、Vue 教师端（7 视图）、微信小程序（16 注册页 / 26 规划页）、七题型闭环、CloudBase/存储方案、公网部署配置、数据库/安全/稳定性、测试覆盖、答辩演示能力
+- [x] 本阶段复跑验证：`mvn -q test` 31 suites / 236 tests / 0 fail / 0 error；`npm test` 3 files / 53 passed；`npm run build` 成功（主 JS 1,737.13 kB / gzip 563.31 kB，>500 kB 警告）；`node scripts/check-miniprogram.js` PASS
+- [x] 只读数据库快照：12 表；`exam=160`、`exam_record=150`、`answer_record=786`、有效 `question=182`（七题型齐全）、`file_object=121`、`answer_attachment=57`、`grading_audit=103`；关键一致性异常 0
+- [x] 未鉴权端点探测：`/api/health` 200；`/api/health/db` 200（DB 元信息）；`/v3/api-docs` 200；`/swagger-ui/index.html` 200；`/api/student/exams` 401
+- [x] 关键结论：教师人工阅卷/发布 UI 12 项能力全部缺失（仅后端 API）；CloudBase 仅契约桩/`UnavailableCloudStorageClient`，未接通；小程序 `apiBaseUrl` 写死 `http://127.0.0.1:8080` + `urlCheck:false`；无生产 profile/HTTPS/CORS 生产来源；七题型仅 4 自动题型闭环，SHORT/MEDIA/CODE 在教师 UI 断点
+- [x] 问题登记：共 22 项（P0=2、P1=7、P2=8、P3=5），见 `docs/v1.1/a3-0/RELEASE_GAP_LIST.md`
+- [x] 交付：`docs/v1.1/a3-0/` 14 份文档 + `docs/evidence/v11-a3-0/` 3 个脱敏 JSON；未修改任何业务代码、迁移、页面、配置或数据库；未自动进入 A3-1
+- [x] 推荐下一阶段：**A3-1 教师人工阅卷与成绩发布 UI（含教师端 V1.1 七题型集成）**，随后 A3-2（推荐 COS 生产存储）→ A3-3（生产配置/HTTPS/部署/备份）→ A3-4（全链路、真机与答辩准备）
+
 ## 下一步
 
-V1.1 A2-5 已完成并申请 PASS，立即停止开发，等待负责人验收。未经再次授权，不进入后续阶段，不修改教师端或其他未授权功能。
+V1.1 A3-0 审计完成（阶段结论 PASS，产品不可公网发布），立即停止，等待负责人验收。未经再次授权，不进入 A3-1，不修改业务代码、数据库、配置或部署。

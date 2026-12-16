@@ -1,0 +1,18 @@
+{
+  "stage": "V1.1 / A3-0",
+  "classification": "sanitized local unauthenticated endpoint probes against existing 127.0.0.1:8080 development process; no mutations",
+  "probes": [
+    {"method": "GET", "url": "http://127.0.0.1:8080/api/health", "http": 200, "contentLength": 140, "observation": "Public app health/version/time"},
+    {"method": "GET", "url": "http://127.0.0.1:8080/api/health/db", "http": 200, "contentLength": 128, "observation": "Public database metadata without authentication; returns db name, MySQL version, current DB account"},
+    {"method": "GET", "url": "http://127.0.0.1:8080/v3/api-docs", "http": 200, "contentLength": 45748, "observation": "OpenAPI document publicly reachable"},
+    {"method": "GET", "url": "http://127.0.0.1:8080/swagger-ui/index.html", "http": 200, "contentLength": 734, "observation": "Swagger UI publicly reachable"},
+    {"method": "GET", "url": "http://127.0.0.1:8080/api/student/exams", "http": 401, "observation": "Protected student API correctly rejects anonymous request"}
+  ],
+  "sanitizedHealthDbResponseShape": {
+    "code": 0,
+    "message": "OK",
+    "dataKeys": ["db", "version", "current_user_name", "status"],
+    "notes": "Development-only account name and DB name are returned; no password or token is returned."
+  },
+  "conclusion": "Public diagnostic endpoints are useful for local development but must be disabled, restricted, or placed behind authentication/network ACL before public deployment."
+}

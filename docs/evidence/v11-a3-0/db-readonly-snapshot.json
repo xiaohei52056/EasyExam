@@ -1,0 +1,77 @@
+{
+  "stage": "V1.1 / A3-0",
+  "classification": "sanitized read-only MySQL snapshot; no data or schema changed",
+  "server": {
+    "version": "8.0.39",
+    "database": "easyexam",
+    "defaultCharacterSet": "utf8mb4",
+    "defaultCollation": "utf8mb4_0900_ai_ci",
+    "globalTimeZone": "SYSTEM",
+    "sessionTimeZone": "SYSTEM",
+    "nowAtQuery": "2026-12-17 00:46:49",
+    "utcAtQuery": "2026-12-16 16:46:49"
+  },
+  "tables": [
+    {"name": "sys_user", "rows": 8, "active": 8, "logicallyDeleted": 0},
+    {"name": "subject", "rows": 4, "active": 2, "logicallyDeleted": 2},
+    {"name": "question", "rows": 183, "active": 182, "logicallyDeleted": 1},
+    {"name": "paper", "rows": 52, "active": 50, "logicallyDeleted": 2},
+    {"name": "paper_question", "rows": 223},
+    {"name": "exam", "rows": 160, "active": 160, "logicallyDeleted": 0},
+    {"name": "exam_record", "rows": 150, "active": 150, "logicallyDeleted": 0},
+    {"name": "answer_record", "rows": 786},
+    {"name": "announcement", "rows": 1},
+    {"name": "file_object", "rows": 121},
+    {"name": "answer_attachment", "rows": 57},
+    {"name": "grading_audit", "rows": 103}
+  ],
+  "activeQuestionsByType": {
+    "SINGLE": 29,
+    "MULTIPLE": 26,
+    "JUDGE": 19,
+    "FILL": 36,
+    "SHORT": 24,
+    "MEDIA": 24,
+    "CODE": 24
+  },
+  "examRecordStatus": {
+    "SUBMITTED": 112,
+    "TIMEOUT_SUBMITTED": 29,
+    "IN_PROGRESS": 9
+  },
+  "fileObjectStatus": {
+    "BOUND": 57,
+    "TEMP": 28,
+    "PENDING_DELETE": 0,
+    "DELETED": 36
+  },
+  "dataAnomaliesChecked": {
+    "publishedCompletedRecordsWithoutReleasedAt": 0,
+    "manualGradedAnswersWithoutGradedAt": 0,
+    "boundAttachmentsWithMissingOrMismatchedFile": 0
+  },
+  "dataPollutionIndicators": {
+    "examsWithTestLikeTitleKeywords": 125,
+    "examsTotal": 160,
+    "note": "Title keyword match is a coarse indicator (A2/测试/回归/HTTP/验证/fixture), not an exact test-data count."
+  },
+  "appAccountGrants": {
+    "account": "easyexam_dev@localhost",
+    "privilegesOnEasyexam": ["SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP", "REFERENCES", "INDEX", "ALTER"],
+    "note": "Development account; includes DDL privileges. Do not use as production application account."
+  },
+  "indexCoverageSample": {
+    "foreignKeys": 26,
+    "uniqueConstraints": [
+      "exam_record(exam_id, student_id)",
+      "answer_record(exam_record_id, question_id)",
+      "answer_attachment(answer_record_id, file_id)",
+      "file_object(file_key)"
+    ],
+    "gradingReleaseIndexes": [
+      "exam_record(exam_id, grading_status)",
+      "exam_record(exam_id, release_status)",
+      "answer_record(exam_record_id, grading_status)"
+    ]
+  }
+}

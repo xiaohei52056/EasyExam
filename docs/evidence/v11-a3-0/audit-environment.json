@@ -1,0 +1,72 @@
+{
+  "stage": "V1.1 / A3-0",
+  "auditDate": "2026-12-17",
+  "classification": "sanitized audit evidence",
+  "git": {
+    "branch": "feature/v1.1-a2-student-exam",
+    "head": "a5e02ea0bbe768f442d6b59e3a71bafc10b738f2",
+    "headShort": "a5e02ea",
+    "matchesA25Baseline": true,
+    "workingTreePorcelain": "",
+    "mergeOrRebaseInProgress": false
+  },
+  "environment": {
+    "os": "Windows local",
+    "shell": "PowerShell 7.6.4",
+    "javaRuntime": "OpenJDK 21.0.13.1 (project target: Java 17)",
+    "maven": "3.9.16",
+    "node": "22.23.2",
+    "npm": "10.9.8",
+    "mysql": "8.0.39",
+    "git": "2.50.1.windows.1",
+    "wechatDevTools": "Stable 2.02.2609250 (from prior A2-5 evidence; not re-driven in A3-0)"
+  },
+  "verificationRuns": {
+    "backendMavenTest": {
+      "command": "mvn -q test (JAVA_HOME=D:\\jdk21)",
+      "exitCode": 0,
+      "suites": 31,
+      "tests": 236,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "note": "Mockito/MockMvc-style tests; not a real MySQL run"
+    },
+    "teacherWebVitest": {
+      "command": "npm test",
+      "testFiles": 3,
+      "tests": 53,
+      "passed": 53,
+      "durationSeconds": 47.16,
+      "note": "API mocked in component tests; stderr contains Vue Router test-harness warning"
+    },
+    "teacherWebBuild": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "viteVersion": "8.4.2",
+      "modulesTransformed": 2286,
+      "dist": [
+        {"file": "dist/index.html", "size": "0.57 kB", "gzip": "0.38 kB"},
+        {"file": "dist/assets/index-*.css", "size": "383.38 kB", "gzip": "52.89 kB"},
+        {"file": "dist/assets/index-*.js", "size": "1737.13 kB", "gzip": "563.31 kB"}
+      ],
+      "warning": "Some chunks are larger than 500 kB after minification"
+    },
+    "miniprogramStaticCheck": {
+      "command": "node scripts/check-miniprogram.js",
+      "status": "PASS",
+      "checked": {"js": 32, "json": 22, "wxml": 18, "wxss": 19},
+      "registeredPages": 16
+    },
+    "postVerificationGitPorcelain": ""
+  },
+  "liveLocalProbe": {
+    "ports": {
+      "8080": "LISTEN (java)",
+      "3306": "LISTEN (mysqld)",
+      "9420": "LISTEN (wechat DevTools)",
+      "5173": "not listening"
+    },
+    "health": {"url": "http://127.0.0.1:8080/api/health", "http": 200, "version": "0.3.0-day2"}
+  }
+}
