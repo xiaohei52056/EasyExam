@@ -2,6 +2,19 @@
 
 ## 当前阶段
 
+**V1.1 A3-1：教师人工阅卷与成绩发布 UI**
+
+状态：**PASS（前端 86 tests；后端 236 tests；真实 HTTP+MySQL 38/38；真实浏览器 36/36；等待负责人验收，不进入 A3-2）**
+
+- [x] 分支 `feature/v1.1-a2-student-exam`，开工基线 `1e50a32d115167b6861fa2c984c61d0bbdadcb62`（A3-0 审计提交，工作区 clean）
+- [x] 新增 `/grading` 人工阅卷工作台、`/grading/exams/:examId/records` 学生答卷管理、`/grading/records/:recordId` 逐题阅卷、`/grading/exams/:examId/publish` 成绩发布中心
+- [x] SHORT/MEDIA/CODE 逐题评分、评语、保存/修改、防重复提交；MEDIA 授权附件预览/播放/下载；CODE 只读文本/复制不执行；PUBLISHED 锁定
+- [x] 单份发布、勾选 READY 逐份批量、整场批量 `BatchReleaseResult` 明细与幂等；成绩列表/详情/统计/CSV 与七题型标签联动
+- [x] 后端业务代码、迁移 01–07、学生端与依赖清单零改动；无真实 API 缺口
+- [x] 9 份 A3-1 文档与脱敏证据齐备；阶段完成后停止，不进入 A3-2（详见下文 A3-1 章节）
+
+### V1.0 历史阶段状态（基线记录）
+
 **Day 3-F：最终问题修复、全链路回归与交付收口**
 
 状态：**PASS（Day 2 30/30；D3-A 46/46、D3-B 57/57、D3-C 43/43 + 页面 21/21、D3-D 98/98；后端单测 44/44；安全 22/22；CSV 19/19；数据库一致性 12/12）**
@@ -503,6 +516,31 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 交付：`docs/v1.1/a3-0/` 14 份文档 + `docs/evidence/v11-a3-0/` 3 个脱敏 JSON；未修改任何业务代码、迁移、页面、配置或数据库；未自动进入 A3-1
 - [x] 推荐下一阶段：**A3-1 教师人工阅卷与成绩发布 UI（含教师端 V1.1 七题型集成）**，随后 A3-2（推荐 COS 生产存储）→ A3-3（生产配置/HTTPS/部署/备份）→ A3-4（全链路、真机与答辩准备）
 
+### V1.1 A3-1 教师人工阅卷与成绩发布 UI（2026-12-17）
+
+状态：**PASS（申请负责人验收；等待验收，不进入 A3-2）**
+
+- [x] 分支 `feature/v1.1-a2-student-exam`，开工基线 `1e50a32d115167b6861fa2c984c61d0bbdadcb62`（A3-0 PASS，工作区 clean）
+- [x] API 复核：`docs/v1.1/a3-1/API_REUSE_AND_GAP_REPORT.md`；现有后端覆盖全部核心能力，GAP-01～GAP-10 均由前端显式映射或记录，无真实 API 缺口需改后端
+- [x] 新增前端 API 封装：`listGradingExams`、`gradeAnswer`、`releaseExamRecord`、`releaseExamResults`、`getGradingAttachment`（复用既有 axios http 与教师 Token）
+- [x] 新增 `domain/grading.js`：7 类工作台状态映射、汇总、空值/过程分遮蔽、READY/PUBLISHED 判定、评分校验、七题型答案/配置解析、筛选参数映射
+- [x] `/grading` 阅卷工作台：`GET /api/grading/exams` 真实数据、5 张汇总卡片、考试行/计数/状态、关键词/课程/状态/截止日期筛选、客户端分页、加载/空/错误重试
+- [x] `/grading/exams/:examId/records` 学生答卷管理：服务端分页+关键字+阅卷/发布状态筛选、空值语义、READY 勾选限制、单份发布确认与刷新、逐份批量结果明细
+- [x] `/grading/exams/:examId/publish` 发布中心：单份/勾选 READY/整场批量三入口；整场调用 `POST /api/exams/{examId}/release-results` 并展示 released/already/skipped 明细与完全幂等
+- [x] `/grading/records/:recordId` 逐题阅卷：三栏→≤1180 两栏→≤760 单栏；七题型导航；自动题型只读；SHORT/MEDIA/CODE 评分/评语；MEDIA 授权附件 Blob 预览/播放/下载；CODE 安全文本与复制；保存防重、失败保留输入、READY 仅由后端确认、PUBLISHED 锁定
+- [x] 教师端联动：顶部导航“人工阅卷”；`GradesView` 增加阅卷/发布列与筛选、未发布总分空值、详情七题型只读明细/评分评语、阅卷入口；`GradeStatisticsPanel` 明示统计口径；`PaperView` 等统一七题型标签
+- [x] 前端自动化：`npm run test` **10 files / 86 tests PASS**（新增 7 文件 33 tests；`docs/evidence/v11-a3-1/frontend-test.log`）
+- [x] 前端构建：`npm run build` PASS，2295 modules，3.09 s；主 JS 1,804.82 kB（gzip 580.53 kB），仅 >500 kB 提示（`frontend-build.log`）
+- [x] 后端全量回归：`mvn test` **236 tests / 0 failures / 0 errors / 0 skipped**，BUILD SUCCESS（`maven-test.log`）；后端代码零改动
+- [x] 真实 HTTP + MySQL：`node scripts/verify-v11-a3-1-http.js` **38/38 PASS**（考试 #614/试卷 #468/记录 #770–#772；覆盖 401/403/跨教师 404、附件授权、7 类评分校验、评分/修改/幂等、READY 隔离、单份/整场批量幂等、发布后 409、学生可见性、统计/CSV、旧记录与 V1 基线不变；`http-a3-1.json`、`a3-1-seed.sql`）
+- [x] 真实浏览器：`node scripts/prepare-v11-a3-1-ui-fixture.js` + `node scripts/verify-v11-a3-1-ui.js` **36/36 PASS**，16 张截图、2 个真实下载、剪贴板一致、0 consoleErrors、0 requestErrors；考试 #834 记录 #803/#804/#805 覆盖七题型真实登录→阅卷→MEDIA 预览下载→CODE 转义复制→单份/勾选/整场发布→锁定→成绩/统计/详情/CSV→刷新持久化→四档视口无溢出→数据库终态（`browser-a3-1.json`、`ui-fixtures.json`、`screenshots/`、`ui-downloads/`）
+- [x] 证据补充：`docs/evidence/v11-a3-1/STATE_COMPARISON.md`（发布前后状态对比）、`SANITIZED_SCORING_RECORDS.md`（脱敏评分与发布记录）；证据无 JWT/明文密码/真实个人隐私
+- [x] 文档：`docs/v1.1/a3-1/` 9 份（实施计划、API 复用与差距、工作台/答卷列表/逐题阅卷/发布中心设计、测试报告、浏览器验收报告、最终验收报告）
+- [x] Git 按功能拆分：`f464e12`（生产代码）、`898350f`（前端测试）、`1f37124`（验收脚本与脱敏证据）、`a071457`（补跟踪测试/构建日志）；文档与进度为收尾提交
+- [x] 服务清理：Vite 5173、Chrome CDP 9222、后端 8080 已释放；MySQL 3306 保留运行；工作区 clean（最终 HEAD 见 `git log -1`）
+- [x] 非阻断遗留：前端 chunk 未拆包；GAP-01/03/04/05/06/07/08/09/10 的后端能力增强建议已登记在最终验收报告；A3-1 仅验证本地 headless Chrome，不含真机
+- [ ] A3-2（COS 生产对象存储适配）：按停止条件未开工，等待负责人验收与下一阶段指令
+
 ## 下一步
 
-V1.1 A3-0 审计完成（阶段结论 PASS，产品不可公网发布），立即停止，等待负责人验收。未经再次授权，不进入 A3-1，不修改业务代码、数据库、配置或部署。
+V1.1 A3-1 教师人工阅卷与成绩发布 UI 已完成并给出 **PASS** 结论，立即停止，等待负责人验收。未经再次授权，不进入 A3-2，不修改业务代码、数据库、配置或部署。
