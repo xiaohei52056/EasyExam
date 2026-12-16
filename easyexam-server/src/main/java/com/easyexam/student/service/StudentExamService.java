@@ -77,6 +77,7 @@ public class StudentExamService {
 
     private static final String GRADING_AUTO_COMPLETED = "AUTO_COMPLETED";
     private static final String GRADING_PENDING_MANUAL = "PENDING_MANUAL";
+    private static final String GRADING_COMPLETED = "COMPLETED";
     private static final String RELEASE_NOT_READY = "NOT_READY";
     private static final String RELEASE_PUBLISHED = "PUBLISHED";
 
@@ -1209,7 +1210,8 @@ public class StudentExamService {
                 : (hasManual ? GRADING_PENDING_MANUAL : GRADING_AUTO_COMPLETED);
         boolean published;
         if (storedRelease) {
-            published = RELEASE_PUBLISHED.equals(release);
+            // 发布门禁双保险：含人工题的记录只有阅卷状态 COMPLETED 才允许学生看到成绩/答案详情。
+            published = RELEASE_PUBLISHED.equals(release) && (!hasManual || GRADING_COMPLETED.equals(grading));
         } else {
             // 旧 V1.0 记录没有 release_status 字段时按题面兼容为已发布；含人工题的新快照不允许走此兜底。
             published = !hasManual;

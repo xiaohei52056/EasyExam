@@ -131,6 +131,17 @@ public class FileStorageService {
         if (file == null || !accessPolicy.canRead(file, user) || !isReadableStatus(file.getStatus())) {
             throw new BusinessException(404, "文件不存在或无权访问");
         }
+        return openAuthorizedFile(file);
+    }
+
+    /**
+     * 供专用授权服务在完成独立业务鉴权后打开已确认可读的文件内容。
+     * 调用方必须先完成归属、绑定、考试与状态校验；通用文件接口仍走 download() 的本人策略。
+     */
+    public FileDownload openAuthorizedFile(FileObject file) {
+        if (file == null || !isReadableStatus(file.getStatus())) {
+            throw new BusinessException(404, "文件不存在或无权访问");
+        }
         try {
             InputStream content = storageProvider.open(file.getStoredPath());
             if (content == null) {
@@ -141,9 +152,13 @@ public class FileStorageService {
             if (ex.isNotFound()) {
                 throw new BusinessException(404, "文件内容不存在或已失效");
             }
-            log.warn("文件读取失败 fileKey={}", key);
+            log.warn("文件读取失败 fileKey={}", file.getFileKey());
             throw storageBusinessError(ex);
         }
+    }
+
+    public String validateFileKeyForReview(String fileKey) {
+        return requireValidFileKey(fileKey);
     }
 
     public FileDeleteResponse delete(String fileKey) {

@@ -44,8 +44,11 @@ public class GradeController {
             @RequestParam(required = false) BigDecimal minScore,
             @RequestParam(required = false) BigDecimal maxScore,
             @RequestParam(required = false) String sortBy,
-            @RequestParam(required = false) String order) {
-        return ApiResponse.ok(gradeService.list(examId, page, size, keyword, status, minScore, maxScore, sortBy, order));
+            @RequestParam(required = false) String order,
+            @RequestParam(required = false) String gradingStatus,
+            @RequestParam(required = false) String releaseStatus) {
+        return ApiResponse.ok(gradeService.list(examId, page, size, keyword, status, minScore, maxScore,
+                sortBy, order, gradingStatus, releaseStatus));
     }
 
     @GetMapping("/records/export")

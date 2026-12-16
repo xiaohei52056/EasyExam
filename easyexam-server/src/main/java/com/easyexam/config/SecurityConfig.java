@@ -60,7 +60,8 @@ public class SecurityConfig {
                                 "/error"
                         ).permitAll()
                         .requestMatchers("/api/files/**").authenticated()
-                        .requestMatchers("/api/subjects/**", "/api/questions/**", "/api/papers/**", "/api/exams/**")
+                        .requestMatchers("/api/grading/**", "/api/subjects/**", "/api/questions/**",
+                                "/api/papers/**", "/api/exams/**")
                         .hasRole("TEACHER")
                         .requestMatchers("/api/student/**").hasRole("STUDENT")
                         .anyRequest().authenticated()
