@@ -1,0 +1,194 @@
+{
+  "stage": "A2-2",
+  "status": "PASS",
+  "total": 44,
+  "passed": 44,
+  "failed": 0,
+  "startedAt": "2026-12-16T10:21:05.406Z",
+  "finishedAt": "2026-12-16T10:21:10.072Z",
+  "environment": {
+    "startedAt": "2026-12-16T10:21:05.406Z",
+    "node": "v22.23.2",
+    "root": "D:\\vibe coding\\EasyExam",
+    "miniprogramRoot": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+    "note": "自动化测试使用 mock wx/Page/Component 与 mock API；真实运行、真实 HTTP 与真实 UI 证据另见同目录文件。"
+  },
+  "results": [
+    {
+      "name": "静态检查 check-miniprogram.js 通过，新页面文件完整",
+      "status": "PASS"
+    },
+    {
+      "name": "app.json 保留五 Tab、旧页面与全局 state-view，并注册新页面",
+      "status": "PASS"
+    },
+    {
+      "name": "详情页不再直接调用 start 接口，确认页使用后端 recordId 跳转答题页",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-list 分类定义、状态映射与计数正确",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-list 卡片字段缺省、操作按钮与成绩状态不泄漏分数",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-list 分类/搜索仅基于已加载数据并生成明确范围提示",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-list mergeExamPages 去重且保持已有顺序",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-flow 详情状态映射覆盖 5 种真实状态与未发布结果规则",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-flow 确认页状态映射覆盖 5 种状态与成绩发布规则",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-flow classifyStartError 映射 403/404/409/5xx/断网/超时/401",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：首次加载真实分页、概览/分类计数、范围提示与加载事件",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：分类筛选基于真实 state，切换分类触发 change 且不重复请求",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：搜索范围明确，关键词匹配名称/课程/试卷，空结果与清空恢复",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：分页加载去重、并发点击保护与无更多数据状态",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：加载更多失败独立错误态保留已加载数据，重试成功",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：下拉刷新第一页，失败保留上次数据并显示刷新错误",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：首次加载失败错误态可重试；401 不误报业务错误；空列表状态",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：卡片操作按真实状态跳转 detail/answer/result，未发布成绩不直达结果页",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-browser：独立分类页通过 category 属性固定客户端筛选，不显示分类栏与概览",
+      "status": "PASS"
+    },
+    {
+      "name": "hall 页面：登录守卫、真实用户展示、onShow/onReady 只触发一次 ensureLoaded",
+      "status": "PASS"
+    },
+    {
+      "name": "hall 页面：未登录跳转登录页且不加载数据；dirty 标记触发刷新并复位",
+      "status": "PASS"
+    },
+    {
+      "name": "hall 页面：下拉刷新停止动画、独立分类页入口参数、历史/日历导航保留",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-category 页面：query 分类/标题解析、登录守卫、返回大厅、刷新与脏标记消费",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：AVAILABLE 展示真实详情并进入考试确认页，不直接调用 start",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：NOT_STARTED/ENDED 展示不可参加原因且无开始入口",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：IN_PROGRESS 恢复入口携带 recordId 与 examId 进入旧答题页",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：SUBMITTED 查询真实发布状态，PUBLISHED 展示结果入口且不复制分数",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：SUBMITTED 未发布（待阅卷/待发布）不展示分数且禁用查分入口",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：SUBMITTED 结果状态接口失败时显示待确认入口，不误报已开放",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：加载错误 404/403/500 与 401 语义正确，重试可恢复",
+      "status": "PASS"
+    },
+    {
+      "name": "detail 页面：静默刷新失败保留已展示详情并给出刷新错误，返回按钮与未登录守卫正确",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：AVAILABLE 展示确认信息，确认后调用真实 start 并使用返回 recordId 进入答题页",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：连续点击只触发一次 start，不重复创建考试记录",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：start 返回缺少 recordId 时不进入答题页并给出受控错误",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：redirectTo 失败给出未进入答题页提示，重试恢复同一真实记录",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：401 交给统一认证处理，不展示业务错误；403/404/5xx 错误语义与重试正确",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：409 按后端真实语义展示冲突，不重试、不误报成功，可重新核对状态",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：断网与超时结果不确定，不进入答题页，显式重试走幂等恢复",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：NOT_STARTED/ENDED 不允许 start；IN_PROGRESS 继续答题恢复原记录",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：SUBMITTED 已发布可查结果、未发布禁用查分且不展示分数、不重复创建考试",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：详情加载错误 404/500、静默刷新失败、返回详情与返回大厅行为正确",
+      "status": "PASS"
+    },
+    {
+      "name": "exam-confirm：未登录守卫、缺少 examId 参数受控错误",
+      "status": "PASS"
+    },
+    {
+      "name": "旧页面兼容：answer 仍按 recordId 加载，忽略额外 examId 参数；result/review/history 入口保持",
+      "status": "PASS"
+    },
+    {
+      "name": "旧页面兼容：result/review 对 401 与 409 的原有受控错误保持",
+      "status": "PASS"
+    }
+  ]
+}

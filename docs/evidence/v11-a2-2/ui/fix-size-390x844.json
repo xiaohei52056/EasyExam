@@ -1,0 +1,119 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T10:29:37.791Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2"
+  },
+  "checks": [
+    {
+      "name": "detail-83-notstarted-disabled-readable",
+      "status": "PASS",
+      "primaryLabel": "尚未开始",
+      "primaryDisabled": true
+    },
+    {
+      "name": "confirm-83-notstarted-disabled-readable",
+      "status": "PASS",
+      "primaryLabel": "尚未开始",
+      "primaryDisabled": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-not-started.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 52259,
+      "page": "考试详情 detail（未开始）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "修复后重采：未开始详情顶部；真实会话登录后访问考试 83"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-not-started-bottom.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 64735,
+      "page": "考试详情 detail（未开始，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "A2-2-UI-03 修复后重采：禁用主按钮「尚未开始」为浅蓝底深蓝字，文字清晰可读；次按钮「刷新考试状态」完整"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-not-started.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 60575,
+      "page": "考试确认页 exam-confirm（未开始）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "修复后重采：未开始确认页顶部；真实详情数据"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-not-started-bottom.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 73352,
+      "page": "考试确认页 exam-confirm（未开始，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "A2-2-UI-03 修复后重采：禁用主按钮「尚未开始」浅蓝底深蓝字清晰可读；次按钮「重新核对状态」完整；未触发开始接口"
+    }
+  ],
+  "layout": {
+    "detail-not-started-top": {
+      "page": {
+        "checked": 0,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-not-started-bottom": {
+      "page": {
+        "checked": 0,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-not-started-top": {
+      "page": {
+        "checked": 0,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-not-started-bottom": {
+      "page": {
+        "checked": 0,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    }
+  },
+  "error": null,
+  "loggedIn": true
+}

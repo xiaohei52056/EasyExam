@@ -1,0 +1,298 @@
+{
+  "phase": "A2_2_REAL_409_CONFLICT_390x844",
+  "startedAt": "2026-12-16T09:54:09.395Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "SDKVersion": "3.18.2"
+  },
+  "before": {
+    "exam84Http": {
+      "state": "IN_PROGRESS",
+      "recordId": 664,
+      "recordStatus": "IN_PROGRESS"
+    }
+  },
+  "externalSubmit": {
+    "recordId": 664,
+    "submitHttpStatus": 200,
+    "detailAfterSubmit": {
+      "state": "SUBMITTED",
+      "recordId": 664,
+      "recordStatus": "SUBMITTED"
+    },
+    "resultHttp": {
+      "releaseStatus": "PUBLISHED",
+      "gradingStatus": "AUTO_COMPLETED",
+      "totalScore": 0
+    }
+  },
+  "staleConfirm": {
+    "beforeSubmit": {
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-confirm/exam-confirm"
+      ],
+      "view": {
+        "examId": 84,
+        "title": "A2-2 冲突验收考试",
+        "state": "IN_PROGRESS",
+        "stateLabel": "进行中",
+        "statusTitle": "考试进行中",
+        "statusText": "已有进行中的答题记录，答题截止：2026-12-16 18:49。点击继续答题将调用开始接口恢复原记录。",
+        "primaryLabel": "继续答题",
+        "primaryDisabled": false,
+        "secondaryLabel": "返回考试详情",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": 664,
+        "resultStatusChecked": false
+      }
+    },
+    "afterStart": {
+      "stillOn": "pages/exam-confirm/exam-confirm",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-confirm/exam-confirm"
+      ],
+      "submitting": false,
+      "submitError": {
+        "kind": "conflict",
+        "conflictKind": "submitted",
+        "title": "无法开始考试",
+        "message": "本场考试已交卷",
+        "canRetry": false,
+        "canRefresh": true,
+        "canBack": true,
+        "showResult": false,
+        "note": "该提示来自后端真实考试状态校验，本次未进入答题页。"
+      },
+      "didNotNavigateToAnswer": true
+    },
+    "rendered": {
+      "errorTexts": [
+        "无法开始考试",
+        "本场考试已交卷",
+        "该提示来自后端真实考试状态校验，本次未进入答题页。"
+      ]
+    }
+  },
+  "httpStart409": {
+    "status": 409,
+    "message": "本场考试已交卷",
+    "bodyCode": 409
+  },
+  "reloaded": {
+    "stack": [
+      "pages/hall/hall",
+      "pages/exam-confirm/exam-confirm"
+    ],
+    "view": {
+      "examId": 84,
+      "title": "A2-2 冲突验收考试",
+      "state": "SUBMITTED",
+      "stateLabel": "已交卷",
+      "statusTitle": "已交卷",
+      "statusText": "本场考试已交卷，成绩已开放。继续作答不会创建新记录。",
+      "primaryLabel": "查看结果",
+      "primaryDisabled": false,
+      "secondaryLabel": "返回考试大厅",
+      "scoreStateText": "已出分",
+      "isPublished": true,
+      "recordId": 664,
+      "resultStatusChecked": true
+    }
+  },
+  "resultAfterConflict": {
+    "path": "pages/result/result",
+    "stack": [
+      "pages/hall/hall",
+      "pages/exam-confirm/exam-confirm",
+      "pages/result/result"
+    ],
+    "recordId": 664,
+    "totalScore": 0,
+    "httpScore": 0,
+    "noNewRecordCreated": true
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/05-confirm-in-progress-before-conflict.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 80129,
+      "page": "考试确认页 exam-confirm（提交前：进行中）",
+      "viewport": "390x844",
+      "state": "in-progress-before-conflict",
+      "result": "PASS",
+      "note": "真实 409 冲突前置状态：确认页 84 读取到 IN_PROGRESS，主按钮为「继续答题」，准备通过真实 HTTP 提交该记录制造过期状态"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/05-confirm-409-submitted.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 97865,
+      "page": "考试确认页 exam-confirm（真实 409 业务冲突）",
+      "viewport": "390x844",
+      "state": "error-409-submitted",
+      "result": "PASS",
+      "note": "旧确认页点击「继续答题」触发真实 start 409：后端提示「本场考试已交卷」，展示「无法开始考试」错误卡片、真实语义说明与「重新核对考试状态 / 返回考试大厅」，未进入答题页"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/05-confirm-reloaded-submitted.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 77943,
+      "page": "考试确认页 exam-confirm（冲突后重新核对：已交卷已发布）",
+      "viewport": "390x844",
+      "state": "reloaded-submitted",
+      "result": "PASS",
+      "note": "点击「重新核对考试状态」后重新读取真实详情与结果发布状态：显示已交卷、成绩已开放、recordId 保持 664，主按钮为「查看结果」"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/05-confirm-after-conflict-result.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 67200,
+      "page": "结果页 result（来自 409 冲突后重新核对的记录）",
+      "viewport": "390x844",
+      "state": "result",
+      "result": "PASS",
+      "note": "从冲突后确认页点击「查看结果」进入旧结果页：展示同一 recordId 的真实成绩，未重复创建考试记录"
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实 HTTP 制造确认页过期状态（交卷成功）",
+      "status": "PASS",
+      "at": "2026-12-16T09:54:18.595Z",
+      "data": {
+        "recordId": 664,
+        "submitHttpStatus": 200,
+        "detailAfterSubmit": {
+          "state": "SUBMITTED",
+          "recordId": 664,
+          "recordStatus": "SUBMITTED"
+        },
+        "resultHttp": {
+          "releaseStatus": "PUBLISHED",
+          "gradingStatus": "AUTO_COMPLETED",
+          "totalScore": 0
+        }
+      }
+    },
+    {
+      "name": "真实 409：过期确认页点击开始被后端拒绝并展示业务冲突",
+      "status": "PASS",
+      "at": "2026-12-16T09:54:20.915Z",
+      "data": {
+        "beforeSubmit": {
+          "stack": [
+            "pages/hall/hall",
+            "pages/exam-confirm/exam-confirm"
+          ],
+          "view": {
+            "examId": 84,
+            "title": "A2-2 冲突验收考试",
+            "state": "IN_PROGRESS",
+            "stateLabel": "进行中",
+            "statusTitle": "考试进行中",
+            "statusText": "已有进行中的答题记录，答题截止：2026-12-16 18:49。点击继续答题将调用开始接口恢复原记录。",
+            "primaryLabel": "继续答题",
+            "primaryDisabled": false,
+            "secondaryLabel": "返回考试详情",
+            "scoreStateText": "",
+            "isPublished": false,
+            "recordId": 664,
+            "resultStatusChecked": false
+          }
+        },
+        "afterStart": {
+          "stillOn": "pages/exam-confirm/exam-confirm",
+          "stack": [
+            "pages/hall/hall",
+            "pages/exam-confirm/exam-confirm"
+          ],
+          "submitting": false,
+          "submitError": {
+            "kind": "conflict",
+            "conflictKind": "submitted",
+            "title": "无法开始考试",
+            "message": "本场考试已交卷",
+            "canRetry": false,
+            "canRefresh": true,
+            "canBack": true,
+            "showResult": false,
+            "note": "该提示来自后端真实考试状态校验，本次未进入答题页。"
+          },
+          "didNotNavigateToAnswer": true
+        },
+        "rendered": {
+          "errorTexts": [
+            "无法开始考试",
+            "本场考试已交卷",
+            "该提示来自后端真实考试状态校验，本次未进入答题页。"
+          ]
+        }
+      }
+    },
+    {
+      "name": "真实 HTTP start 接口 409 语义核对",
+      "status": "PASS",
+      "at": "2026-12-16T09:54:20.936Z",
+      "data": {
+        "status": 409,
+        "message": "本场考试已交卷",
+        "bodyCode": 409
+      }
+    },
+    {
+      "name": "409 后重新核对状态恢复为已交卷已发布",
+      "status": "PASS",
+      "at": "2026-12-16T09:54:22.781Z",
+      "data": {
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-confirm/exam-confirm"
+        ],
+        "view": {
+          "examId": 84,
+          "title": "A2-2 冲突验收考试",
+          "state": "SUBMITTED",
+          "stateLabel": "已交卷",
+          "statusTitle": "已交卷",
+          "statusText": "本场考试已交卷，成绩已开放。继续作答不会创建新记录。",
+          "primaryLabel": "查看结果",
+          "primaryDisabled": false,
+          "secondaryLabel": "返回考试大厅",
+          "scoreStateText": "已出分",
+          "isPublished": true,
+          "recordId": 664,
+          "resultStatusChecked": true
+        }
+      }
+    },
+    {
+      "name": "冲突后查看结果仍为同一考试记录",
+      "status": "PASS",
+      "at": "2026-12-16T09:54:25.557Z",
+      "data": {
+        "path": "pages/result/result",
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-confirm/exam-confirm",
+          "pages/result/result"
+        ],
+        "recordId": 664,
+        "totalScore": 0,
+        "httpScore": 0,
+        "noNewRecordCreated": true
+      }
+    }
+  ],
+  "error": null,
+  "completedAt": "2026-12-16T09:54:25.558Z"
+}

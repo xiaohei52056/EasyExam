@@ -1,0 +1,85 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T10:41:05.430Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2"
+  },
+  "checks": [
+    {
+      "name": "tab-learning-rendered",
+      "status": "PASS",
+      "path": "pages/learning-center/learning-center",
+      "shot": "docs/evidence/v11-a2-2/ui/390x844/10-learning-center.png"
+    },
+    {
+      "name": "tab-messages-rendered",
+      "status": "PASS",
+      "path": "pages/messages/messages",
+      "shot": "docs/evidence/v11-a2-2/ui/390x844/11-messages.png"
+    },
+    {
+      "name": "tab-profile-rendered",
+      "status": "PASS",
+      "path": "pages/profile/profile",
+      "shot": "docs/evidence/v11-a2-2/ui/390x844/12-profile.png"
+    },
+    {
+      "name": "exam-calendar-routed",
+      "status": "PASS",
+      "path": "pages/exam-calendar/exam-calendar",
+      "shot": "docs/evidence/v11-a2-2/ui/390x844/13-exam-calendar.png"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/10-learning-center.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 55376,
+      "page": "学习中心 learning-center",
+      "viewport": "390x844",
+      "state": "tab-selected",
+      "result": "PASS",
+      "note": "学习 Tab 选中状态，真实登录会话下页面正常渲染，五 Tab 底部导航完整可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/11-messages.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 38220,
+      "page": "消息中心 messages",
+      "viewport": "390x844",
+      "state": "tab-selected",
+      "result": "PASS",
+      "note": "消息 Tab 选中状态，真实登录会话下页面正常渲染，五 Tab 底部导航完整可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/12-profile.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 45912,
+      "page": "我的 profile",
+      "viewport": "390x844",
+      "state": "tab-selected",
+      "result": "PASS",
+      "note": "我的 Tab 选中状态，展示真实登录用户信息与退出入口，五 Tab 底部导航完整可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/13-exam-calendar.png",
+      "width": 307,
+      "height": 663,
+      "bytes": 52624,
+      "page": "考试日历 exam-calendar",
+      "viewport": "390x844",
+      "state": "loaded",
+      "result": "PASS",
+      "note": "考试日历真实页面：原有入口仍可打开，数据来自真实考试列表接口（最近 20 场范围）"
+    }
+  ],
+  "error": null,
+  "finishedAt": "2026-12-16T10:41:23.877Z"
+}

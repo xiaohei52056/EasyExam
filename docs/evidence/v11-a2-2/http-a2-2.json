@@ -1,0 +1,322 @@
+{
+  "stage": "A2-2",
+  "status": "PASS",
+  "capturedAt": "2026-12-16T09:34:04.214Z",
+  "baseUrl": "http://127.0.0.1:8080",
+  "note": "真实 HTTP 联调：所有结果来自本机运行中的 Spring Boot 后端与 MySQL；本脚本不改数据库结构，仅通过教师真实接口创建/发布 A2-2 验收考试数据。",
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "testData": {
+    "createdAt": "2026-12-16T09:34:03.422Z",
+    "baseUrl": "http://127.0.0.1:8080",
+    "exams": {
+      "notStarted": {
+        "key": "notStarted",
+        "title": "A2-2 未开始验收考试",
+        "description": "A2-2 真实后端验收：未开始状态、禁止开始 409、分类筛选",
+        "paperId": 1,
+        "startTime": "2026-12-18 09:00:00",
+        "endTime": "2026-12-18 11:00:00",
+        "durationMinutes": 60,
+        "examId": 83,
+        "created": true,
+        "status": "PUBLISHED"
+      },
+      "conflict": {
+        "key": "conflict",
+        "title": "A2-2 冲突验收考试",
+        "description": "A2-2 真实后端验收：确认页过期状态 409 冲突场景",
+        "paperId": 1,
+        "startTime": "2026-12-09 07:00:00",
+        "endTime": "2026-12-31 23:59:00",
+        "durationMinutes": 60,
+        "examId": 84,
+        "created": true,
+        "status": "PUBLISHED"
+      },
+      "available": {
+        "key": "available",
+        "title": "A2-2 可参加验收考试",
+        "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+        "paperId": 1,
+        "startTime": "2026-12-09 08:00:00",
+        "endTime": "2026-12-31 23:59:00",
+        "durationMinutes": 90,
+        "examId": 85,
+        "created": true,
+        "status": "PUBLISHED"
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "学生账号真实登录成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "role": "STUDENT"
+      }
+    },
+    {
+      "name": "教师账号真实登录成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "role": "TEACHER"
+      }
+    },
+    {
+      "name": "学生 /api/auth/me 返回真实用户",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "userId": 2,
+        "username": "student01",
+        "realName": "李同学",
+        "role": "STUDENT"
+      }
+    },
+    {
+      "name": "通过教师真实接口创建并发布验收考试数据",
+      "status": "PASS",
+      "detail": {
+        "createdCount": 3,
+        "reusedCount": 0,
+        "exams": {
+          "notStarted": {
+            "examId": 83,
+            "title": "A2-2 未开始验收考试",
+            "created": true
+          },
+          "conflict": {
+            "examId": 84,
+            "title": "A2-2 冲突验收考试",
+            "created": true
+          },
+          "available": {
+            "examId": 85,
+            "title": "A2-2 可参加验收考试",
+            "created": true
+          }
+        }
+      }
+    },
+    {
+      "name": "学生列表真实分页 total 与学生端首屏排序正确",
+      "status": "PASS",
+      "detail": {
+        "beforeTotal": 43,
+        "createdCount": 3,
+        "total": 46,
+        "page": 1,
+        "size": 20,
+        "firstTwo": [
+          {
+            "examId": 84,
+            "title": "A2-2 冲突验收考试",
+            "paperTitle": "Vue 与小程序期末考试卷（演示）",
+            "subjectName": "Vue 与微信小程序开发",
+            "startTime": "2026-12-09 07:00:00",
+            "endTime": "2026-12-31 23:59:00",
+            "durationMinutes": 60,
+            "totalScore": 100,
+            "questionCount": 5,
+            "state": "AVAILABLE",
+            "recordId": null,
+            "recordStatus": null,
+            "deadline": null,
+            "remainingSeconds": null,
+            "gradingStatus": null,
+            "releaseStatus": null
+          },
+          {
+            "examId": 85,
+            "title": "A2-2 可参加验收考试",
+            "paperTitle": "Vue 与小程序期末考试卷（演示）",
+            "subjectName": "Vue 与微信小程序开发",
+            "startTime": "2026-12-09 08:00:00",
+            "endTime": "2026-12-31 23:59:00",
+            "durationMinutes": 90,
+            "totalScore": 100,
+            "questionCount": 5,
+            "state": "AVAILABLE",
+            "recordId": null,
+            "recordStatus": null,
+            "deadline": null,
+            "remainingSeconds": null,
+            "gradingStatus": null,
+            "releaseStatus": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "学生列表首屏分类/搜索数据包含真实 AVAILABLE 考试与既有 SUBMITTED/ENDED 考试",
+      "status": "PASS",
+      "detail": {
+        "stateCounts": {
+          "AVAILABLE": 2,
+          "SUBMITTED": 14,
+          "ENDED": 4
+        }
+      }
+    },
+    {
+      "name": "真实分页可加载到未开始考试（NOT_STARTED 位于靠后页，证明必须真实分页而非伪造首屏分类）",
+      "status": "PASS",
+      "detail": {
+        "page2Count": 20,
+        "lastPage": 3,
+        "lastPageCount": 6,
+        "notStartedExam": {
+          "examId": 83,
+          "title": "A2-2 未开始验收考试",
+          "paperTitle": "Vue 与小程序期末考试卷（演示）",
+          "subjectName": "Vue 与微信小程序开发",
+          "startTime": "2026-12-18 09:00:00",
+          "endTime": "2026-12-18 11:00:00",
+          "durationMinutes": 60,
+          "totalScore": 100,
+          "questionCount": 5,
+          "state": "NOT_STARTED",
+          "recordId": null,
+          "recordStatus": null,
+          "deadline": null,
+          "remainingSeconds": null,
+          "gradingStatus": null,
+          "releaseStatus": null
+        }
+      }
+    },
+    {
+      "name": "GET /api/student/exams/{id} 返回未开始考试真实详情且不泄露答案",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "fields": [
+          "deadline",
+          "description",
+          "durationMinutes",
+          "endTime",
+          "examId",
+          "examStatus",
+          "paperTitle",
+          "questionCount",
+          "recordId",
+          "recordStatus",
+          "remainingSeconds",
+          "serverTime",
+          "startTime",
+          "state",
+          "subjectName",
+          "title",
+          "totalScore"
+        ],
+        "state": "NOT_STARTED",
+        "forbiddenKeys": []
+      }
+    },
+    {
+      "name": "开考前调用真实 start 返回 409「考试尚未开始」且不生成记录",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "code": 409,
+        "message": "考试尚未开始"
+      }
+    },
+    {
+      "name": "冲突验收考试初始真实状态为 AVAILABLE（供确认页 stale 409 真实验收）",
+      "status": "PASS",
+      "detail": {
+        "examId": 84,
+        "state": "AVAILABLE",
+        "serverTime": "2026-12-16 17:34:04"
+      }
+    },
+    {
+      "name": "可参加验收考试详情字段真实完整（课程/试卷/时间/时长/总分/题量/服务端时间）",
+      "status": "PASS",
+      "detail": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "subjectName": "Vue 与微信小程序开发",
+        "paperTitle": "Vue 与小程序期末考试卷（演示）",
+        "startTime": "2026-12-09 08:00:00",
+        "endTime": "2026-12-31 23:59:00",
+        "durationMinutes": 90,
+        "totalScore": 100,
+        "questionCount": 5,
+        "state": "AVAILABLE",
+        "serverTime": "2026-12-16 17:34:04"
+      }
+    },
+    {
+      "name": "既有 SUBMITTED 考试真实结果接口返回发布状态（用于详情/确认页未开放规则核对）",
+      "status": "PASS",
+      "detail": {
+        "examId": 1,
+        "recordId": 1,
+        "gradingStatus": "AUTO_COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "totalScorePresent": true
+      }
+    },
+    {
+      "name": "已结束考试调用真实 start 返回 409「考试已结束」",
+      "status": "PASS",
+      "detail": {
+        "examId": 7,
+        "httpStatus": 409,
+        "code": 409,
+        "message": "考试已结束"
+      }
+    },
+    {
+      "name": "不存在考试详情返回 404 受控错误",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404,
+        "code": 404,
+        "message": "考试不存在"
+      }
+    },
+    {
+      "name": "未携带 Token 访问学生接口返回 401",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 401,
+        "message": "未登录或登录已过期"
+      }
+    },
+    {
+      "name": "无效 Token 访问真实接口返回 401",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 401,
+        "message": "无效的登录凭证"
+      }
+    },
+    {
+      "name": "教师 Token 访问学生接口返回 403（角色权限真实校验）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 403,
+        "message": "无权限访问该资源"
+      }
+    },
+    {
+      "name": "学生分页 size 由后端限制到 1..50（size=100 返回 size=50）",
+      "status": "PASS",
+      "detail": {
+        "requestedSize": 100,
+        "returnedSize": 50,
+        "records": 46,
+        "total": 46
+      }
+    }
+  ]
+}

@@ -1,0 +1,1029 @@
+{
+  "phase": "A2_2_ONLINE_390x844",
+  "startedAt": "2026-12-16T09:45:10.747Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "platform": "devtools",
+    "statusBarHeight": 47
+  },
+  "login": {
+    "defaultForm": {
+      "username": "student01",
+      "passwordEmpty": true,
+      "loading": false,
+      "error": ""
+    },
+    "realUser": {
+      "username": "student01",
+      "realName": "李同学",
+      "role": "STUDENT"
+    },
+    "afterLoginPath": "pages/hall/hall"
+  },
+  "hall": {
+    "initial": {
+      "loadedCount": 20,
+      "total": 46,
+      "page": 1,
+      "hasMore": true,
+      "overview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 2,
+        "inProgress": 0,
+        "submitted": 14,
+        "ended": 4
+      },
+      "expectedOverview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 2,
+        "inProgress": 0,
+        "submitted": 14,
+        "ended": 4
+      },
+      "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。",
+      "listSummary": "已加载 20/46 场 · 全部考试 20 场",
+      "firstRecords": [
+        {
+          "examId": 84,
+          "title": "A2-2 冲突验收考试",
+          "state": "AVAILABLE",
+          "stateLabel": "可参加",
+          "action": "detail",
+          "actionLabel": "查看详情",
+          "recordId": null,
+          "scoreStateText": "",
+          "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+          "durationText": "60 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分"
+        },
+        {
+          "examId": 85,
+          "title": "A2-2 可参加验收考试",
+          "state": "AVAILABLE",
+          "stateLabel": "可参加",
+          "action": "detail",
+          "actionLabel": "查看详情",
+          "recordId": null,
+          "scoreStateText": "",
+          "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+          "durationText": "90 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分"
+        },
+        {
+          "examId": 1,
+          "title": "2026 秋季期末考试（演示）",
+          "state": "SUBMITTED",
+          "stateLabel": "已交卷",
+          "action": "result",
+          "actionLabel": "查看成绩",
+          "recordId": 1,
+          "scoreStateText": "已出分",
+          "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+          "durationText": "60 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分"
+        }
+      ],
+      "matchesHttpPage1": true
+    }
+  },
+  "categoryFilter": {
+    "available": {
+      "count": 2,
+      "ids": [
+        84,
+        85
+      ],
+      "rawCount": 20,
+      "listSummary": "已加载 20/46 场 · 可参加 2 场"
+    },
+    "notStarted": {
+      "count": 1,
+      "exam": {
+        "examId": 83,
+        "title": "A2-2 未开始验收考试",
+        "state": "NOT_STARTED",
+        "stateLabel": "未开始",
+        "action": "detail",
+        "actionLabel": "查看详情",
+        "recordId": null,
+        "scoreStateText": "",
+        "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分"
+      },
+      "scopeNote": "已加载全部 46 场考试 · 分类与搜索仅基于这些真实考试数据。",
+      "listSummary": "已加载 46/46 场 · 未开始 1 场"
+    }
+  },
+  "search": {
+    "keyword": {
+      "keyword": "可参加",
+      "filteredCount": 1,
+      "ids": [
+        85
+      ],
+      "searchScopeNote": "搜索范围：当前已加载的 20 场考试（共 46 场），按考试名称/课程/试卷匹配，不代表全部考试。",
+      "rawCount": 20
+    },
+    "empty": {
+      "keyword": "不存在的考试关键词",
+      "filteredCount": 0,
+      "rawCount": 20,
+      "hasMore": true,
+      "listSummary": "已加载 20/46 场 · 可参加 0 场"
+    }
+  },
+  "pagination": {
+    "afterFirstLoadMore": {
+      "loadedCount": 40,
+      "page": 2,
+      "hasMore": true,
+      "uniqueIds": 40
+    },
+    "afterSecondLoadMore": {
+      "loadedCount": 46,
+      "page": 3,
+      "hasMore": false,
+      "total": 46,
+      "uniqueIds": 46
+    },
+    "concurrentDoubleLoadMore": {
+      "beforePage": 2,
+      "resolvedTrueCount": 1,
+      "finalPage": 3,
+      "finalLoaded": 46
+    }
+  },
+  "pullRefresh": {
+    "stopCalls": 1,
+    "loadedCount": 20,
+    "page": 1,
+    "hasMore": true,
+    "total": 46,
+    "activeCategory": "all"
+  },
+  "categoryPage": {
+    "available": {
+      "path": "pages/exam-category/exam-category",
+      "category": "available",
+      "title": "可参加考试",
+      "stacked": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category"
+      ],
+      "activeCategory": "available",
+      "showOverview": false,
+      "showCategoryBar": false,
+      "filteredCount": 2,
+      "ids": [
+        84,
+        85
+      ],
+      "rawCount": 20,
+      "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。",
+      "listSummary": "已加载 20/46 场 · 可参加 2 场"
+    }
+  },
+  "detail": {
+    "available": {
+      "examId": "85",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category",
+        "pages/detail/detail"
+      ],
+      "view": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "state": "AVAILABLE",
+        "stateLabel": "可参加",
+        "statusTitle": "当前允许参加",
+        "statusText": "考试已开放，请先前往考试确认页核对信息，再确认开始考试。",
+        "primaryAction": "confirm",
+        "primaryLabel": "前往考试确认",
+        "primaryDisabled": false,
+        "secondaryAction": "",
+        "secondaryLabel": "",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": null,
+        "startText": "2026-12-09 08:00",
+        "endText": "2026-12-31 23:59",
+        "deadlineText": "未生成",
+        "durationText": "90 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+        "resultStatusChecked": false,
+        "resultStatusError": ""
+      },
+      "http": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+        "paperTitle": "Vue 与小程序期末考试卷（演示）",
+        "subjectName": "Vue 与微信小程序开发",
+        "startTime": "2026-12-09 08:00:00",
+        "endTime": "2026-12-31 23:59:00",
+        "durationMinutes": 90,
+        "totalScore": 100,
+        "questionCount": 5,
+        "examStatus": "PUBLISHED",
+        "state": "AVAILABLE",
+        "recordId": null,
+        "recordStatus": null,
+        "deadline": null,
+        "remainingSeconds": null,
+        "serverTime": "2026-12-16 17:45:43"
+      }
+    }
+  },
+  "confirm": {
+    "available": {
+      "examId": "85",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category",
+        "pages/detail/detail",
+        "pages/exam-confirm/exam-confirm"
+      ],
+      "view": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "state": "AVAILABLE",
+        "stateLabel": "可参加",
+        "statusTitle": "当前允许参加",
+        "statusText": "请核对以下考试信息与须知，确认无误后点击「确认并开始考试」。",
+        "primaryAction": "start",
+        "primaryLabel": "确认并开始考试",
+        "primaryDisabled": false,
+        "secondaryAction": "detailBack",
+        "secondaryLabel": "返回考试详情",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": null,
+        "startText": "2026-12-09 08:00",
+        "endText": "2026-12-31 23:59",
+        "deadlineText": "未生成",
+        "durationText": "90 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+        "resultStatusChecked": false,
+        "resultStatusError": ""
+      }
+    }
+  },
+  "start": {
+    "doubleInvoke": {
+      "submitting": true,
+      "locked": true
+    },
+    "afterStartHttp": {
+      "state": "IN_PROGRESS",
+      "recordId": 663,
+      "recordStatus": "IN_PROGRESS",
+      "deadline": "2026-12-16 19:15:55"
+    },
+    "answer": {
+      "path": "pages/answer/answer",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category",
+        "pages/detail/detail",
+        "pages/answer/answer"
+      ],
+      "recordId": "663",
+      "examTitle": "A2-2 可参加验收考试",
+      "paperTitle": "Vue 与小程序期末考试卷（演示）",
+      "questionCount": 5,
+      "countdownText": "1:29:59",
+      "loading": false,
+      "error": ""
+    },
+    "recordApiStatus": 200
+  },
+  "back": {
+    "detailAfterReturn": {
+      "path": "pages/detail/detail",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category",
+        "pages/detail/detail"
+      ],
+      "view": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "state": "IN_PROGRESS",
+        "stateLabel": "进行中",
+        "statusTitle": "考试进行中",
+        "statusText": "服务端返回剩余约 1:29:56，答题截止：2026-12-16 19:15。可继续作答，截止与超时均由服务端判定。",
+        "primaryAction": "answer",
+        "primaryLabel": "继续答题",
+        "primaryDisabled": false,
+        "secondaryAction": "refresh",
+        "secondaryLabel": "刷新考试状态",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": 663,
+        "startText": "2026-12-09 08:00",
+        "endText": "2026-12-31 23:59",
+        "deadlineText": "2026-12-16 19:15",
+        "durationText": "90 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+        "resultStatusChecked": false,
+        "resultStatusError": ""
+      },
+      "refreshing": false
+    },
+    "categoryAfterReturn": {
+      "path": "pages/exam-category/exam-category",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category"
+      ],
+      "rawCount": 20,
+      "filteredCount": 2,
+      "activeCategory": "available",
+      "exam85State": "AVAILABLE",
+      "exam85ActionLabel": "查看详情",
+      "freshOnReturn": false
+    }
+  },
+  "detailStates": {},
+  "oldPages": {},
+  "notFound": {},
+  "guard": {},
+  "layout": {
+    "hall-top": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 51,
+        "issues": []
+      }
+    },
+    "hall-bottom-page1": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 51,
+        "issues": []
+      }
+    },
+    "hall-category-available": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 15,
+        "issues": []
+      }
+    },
+    "hall-search-keyword": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 13,
+        "issues": []
+      }
+    },
+    "hall-search-empty": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 13,
+        "issues": []
+      }
+    },
+    "hall-all-loaded": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 102,
+        "issues": []
+      }
+    },
+    "hall-all-not-started": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 12,
+        "issues": []
+      }
+    },
+    "exam-category-available": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 10,
+        "issues": []
+      }
+    },
+    "detail-available-top": {
+      "page": {
+        "checked": 19,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-available-bottom": {
+      "page": {
+        "checked": 19,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-available-top": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-available-bottom": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "answer-started": {
+      "page": {
+        "checked": 7,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-in-progress": {
+      "page": {
+        "checked": 21,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-top.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89773,
+      "page": "考试大厅 hall（顶部）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "首页登录后进入考试大厅：真实用户李同学、考试概览、数据口径提示、搜索框、分类 chip 与首批考试卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-bottom-page1.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 72614,
+      "page": "考试大厅 hall（第一页底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "第一页 20 条末尾：加载更多按钮显示已加载 20 / 共 46 场，底部提示不被 TabBar 遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-category-available.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89646,
+      "page": "考试大厅 hall（分类：可参加）",
+      "viewport": "390x844",
+      "state": "filtered",
+      "result": "PASS",
+      "note": "分类「可参加」筛选：当前已加载 20 场中筛出 2 场（冲突验收/可参加验收），概览计数仍按已加载 20 场口径"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-search-keyword.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 90852,
+      "page": "考试大厅 hall（搜索：可参加）",
+      "viewport": "390x844",
+      "state": "search-result",
+      "result": "PASS",
+      "note": "关键词「可参加」仅在已加载 20 场中匹配 1 场（A2-2 可参加验收考试），并展示搜索范围提示"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-search-empty.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89842,
+      "page": "考试大厅 hall（搜索无结果）",
+      "viewport": "390x844",
+      "state": "filter-empty",
+      "result": "PASS",
+      "note": "关键词无匹配：展示筛选空态与「加载更多」引导，不将当前已加载数据的空结果误写为全部考试为空"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-all-loaded.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 69813,
+      "page": "考试大厅 hall（三页全部加载）",
+      "viewport": "390x844",
+      "state": "all-loaded-bottom",
+      "result": "PASS",
+      "note": "连续加载三页后已加载 46 / 共 46 场：底部显示“已展示全部已加载的 46 场考试”，无重复考试卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-all-not-started.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89837,
+      "page": "考试大厅 hall（加载全部后：未开始）",
+      "viewport": "390x844",
+      "state": "filtered-all-loaded",
+      "result": "PASS",
+      "note": "加载全部 46 场后分类「未开始」筛出 A2-2 未开始验收考试（examId=83），说明分类基于已加载 46 场"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-after-refresh.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89774,
+      "page": "考试大厅 hall（下拉刷新后）",
+      "viewport": "390x844",
+      "state": "after-pull-refresh",
+      "result": "PASS",
+      "note": "真实 onPullDownRefresh 重新加载第一页：列表回到已加载 20 / 共 46 场并重新出现加载更多，wx.stopPullDownRefresh 已调用"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-exam-category-available.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 91341,
+      "page": "考试分类页 exam-category（可参加）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "独立分类路由 pages/exam-category/exam-category?category=available：标题「可参加考试」、无概览/分类条、2 场可参加考试与数据范围说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-available.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 73758,
+      "page": "考试详情 detail（可参加）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "考试 85 真实详情：页面标题、可参加状态卡片、课程/试卷/起止时间/时长/题量/总分，主按钮为「前往考试确认」而非直接开始"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-available-bottom.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 81523,
+      "page": "考试详情 detail（可参加，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "详情底部：考试规则、主按钮「前往考试确认」与后端规则提示，全部可见可点击"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-available.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 81667,
+      "page": "考试确认页 exam-confirm（可参加）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "确认页顶部：考试名称、可参加状态、课程/试卷/时间/时长/题量/总分核对信息，来源为真实详情接口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-available-bottom.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 98387,
+      "page": "考试确认页 exam-confirm（可参加，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "确认页底部：考试须知、重要操作提示与「确认并开始考试」主按钮完整可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/06-answer-started.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 65134,
+      "page": "答题页 answer（考试 85 已真实开始）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "确认页调用真实 start 后 redirectTo 进入既有答题页：recordId 与后端返回/HTTP 详情一致，真实试卷题目与倒计时可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-in-progress.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 75932,
+      "page": "考试详情 detail（进行中）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "从答题页返回详情：onShow 静默刷新为「考试进行中」，主按钮变为「继续答题」，recordId 与开始记录一致"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-exam-category-after-return.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 91406,
+      "page": "考试分类页 exam-category（从答题返回后）",
+      "viewport": "390x844",
+      "state": "after-return",
+      "result": "PASS",
+      "note": "从答题/详情返回独立分类页：页面实例与已加载数据保留；同时记录该列表在返回瞬间是否刷新为最新状态"
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实登录并进入考试大厅",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:20.986Z",
+      "data": {
+        "realUser": {
+          "username": "student01",
+          "realName": "李同学",
+          "role": "STUDENT"
+        },
+        "path": "pages/hall/hall"
+      }
+    },
+    {
+      "name": "大厅加载第一页真实数据并与 HTTP 对齐",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:20.989Z",
+      "data": {
+        "total": 46,
+        "loaded": 20,
+        "overview": {
+          "all": 20,
+          "notStarted": 0,
+          "available": 2,
+          "inProgress": 0,
+          "submitted": 14,
+          "ended": 4
+        },
+        "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。"
+      }
+    },
+    {
+      "name": "大厅分类筛选（可参加）",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:27.366Z",
+      "data": {
+        "count": 2,
+        "ids": [
+          84,
+          85
+        ],
+        "rawCount": 20,
+        "listSummary": "已加载 20/46 场 · 可参加 2 场"
+      }
+    },
+    {
+      "name": "大厅关键词搜索（命中）",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:28.986Z",
+      "data": {
+        "keyword": "可参加",
+        "filteredCount": 1,
+        "ids": [
+          85
+        ],
+        "searchScopeNote": "搜索范围：当前已加载的 20 场考试（共 46 场），按考试名称/课程/试卷匹配，不代表全部考试。",
+        "rawCount": 20
+      }
+    },
+    {
+      "name": "大厅关键词搜索（空态）",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:30.634Z",
+      "data": {
+        "keyword": "不存在的考试关键词",
+        "filteredCount": 0,
+        "rawCount": 20,
+        "hasMore": true,
+        "listSummary": "已加载 20/46 场 · 可参加 0 场"
+      }
+    },
+    {
+      "name": "真实分页加载与并发去重",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:34.667Z",
+      "data": {
+        "afterFirstLoadMore": {
+          "loadedCount": 40,
+          "page": 2,
+          "hasMore": true,
+          "uniqueIds": 40
+        },
+        "afterSecondLoadMore": {
+          "loadedCount": 46,
+          "page": 3,
+          "hasMore": false,
+          "total": 46,
+          "uniqueIds": 46
+        },
+        "concurrentDoubleLoadMore": {
+          "beforePage": 2,
+          "resolvedTrueCount": 1,
+          "finalPage": 3,
+          "finalLoaded": 46
+        }
+      }
+    },
+    {
+      "name": "未开始分类筛选（全量已加载）",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:36.753Z",
+      "data": {
+        "count": 1,
+        "exam": {
+          "examId": 83,
+          "title": "A2-2 未开始验收考试",
+          "state": "NOT_STARTED",
+          "stateLabel": "未开始",
+          "action": "detail",
+          "actionLabel": "查看详情",
+          "recordId": null,
+          "scoreStateText": "",
+          "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+          "durationText": "60 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分"
+        },
+        "scopeNote": "已加载全部 46 场考试 · 分类与搜索仅基于这些真实考试数据。",
+        "listSummary": "已加载 46/46 场 · 未开始 1 场"
+      }
+    },
+    {
+      "name": "大厅下拉刷新重新加载第一页",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:38.914Z",
+      "data": {
+        "stopCalls": 1,
+        "loadedCount": 20,
+        "page": 1,
+        "hasMore": true,
+        "total": 46,
+        "activeCategory": "all"
+      }
+    },
+    {
+      "name": "独立考试分类页",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:42.315Z",
+      "data": {
+        "path": "pages/exam-category/exam-category",
+        "category": "available",
+        "title": "可参加考试",
+        "stacked": [
+          "pages/hall/hall",
+          "pages/exam-category/exam-category"
+        ],
+        "activeCategory": "available",
+        "showOverview": false,
+        "showCategoryBar": false,
+        "filteredCount": 2,
+        "ids": [
+          84,
+          85
+        ],
+        "rawCount": 20,
+        "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。",
+        "listSummary": "已加载 20/46 场 · 可参加 2 场"
+      }
+    },
+    {
+      "name": "详情页真实字段与可参加状态",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:48.386Z",
+      "data": {
+        "examId": "85",
+        "primaryLabel": "前往考试确认",
+        "fieldsMatchHttp": true
+      }
+    },
+    {
+      "name": "考试确认页展示真实信息",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:54.553Z",
+      "data": {
+        "examId": "85",
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-category/exam-category",
+          "pages/detail/detail",
+          "pages/exam-confirm/exam-confirm"
+        ],
+        "view": {
+          "examId": 85,
+          "title": "A2-2 可参加验收考试",
+          "state": "AVAILABLE",
+          "stateLabel": "可参加",
+          "statusTitle": "当前允许参加",
+          "statusText": "请核对以下考试信息与须知，确认无误后点击「确认并开始考试」。",
+          "primaryAction": "start",
+          "primaryLabel": "确认并开始考试",
+          "primaryDisabled": false,
+          "secondaryAction": "detailBack",
+          "secondaryLabel": "返回考试详情",
+          "scoreStateText": "",
+          "isPublished": false,
+          "recordId": null,
+          "startText": "2026-12-09 08:00",
+          "endText": "2026-12-31 23:59",
+          "deadlineText": "未生成",
+          "durationText": "90 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分",
+          "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+          "resultStatusChecked": false,
+          "resultStatusError": ""
+        }
+      }
+    },
+    {
+      "name": "确认后真实开始考试并进入既有答题页",
+      "status": "PASS",
+      "at": "2026-12-16T09:45:58.318Z",
+      "data": {
+        "doubleInvoke": {
+          "submitting": true,
+          "locked": true
+        },
+        "afterStartHttp": {
+          "state": "IN_PROGRESS",
+          "recordId": 663,
+          "recordStatus": "IN_PROGRESS",
+          "deadline": "2026-12-16 19:15:55"
+        },
+        "answer": {
+          "path": "pages/answer/answer",
+          "stack": [
+            "pages/hall/hall",
+            "pages/exam-category/exam-category",
+            "pages/detail/detail",
+            "pages/answer/answer"
+          ],
+          "recordId": "663",
+          "examTitle": "A2-2 可参加验收考试",
+          "paperTitle": "Vue 与小程序期末考试卷（演示）",
+          "questionCount": 5,
+          "countdownText": "1:29:59",
+          "loading": false,
+          "error": ""
+        },
+        "recordApiStatus": 200
+      }
+    },
+    {
+      "name": "返回详情静默刷新为进行中",
+      "status": "PASS",
+      "at": "2026-12-16T09:46:00.970Z",
+      "data": {
+        "path": "pages/detail/detail",
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-category/exam-category",
+          "pages/detail/detail"
+        ],
+        "view": {
+          "examId": 85,
+          "title": "A2-2 可参加验收考试",
+          "state": "IN_PROGRESS",
+          "stateLabel": "进行中",
+          "statusTitle": "考试进行中",
+          "statusText": "服务端返回剩余约 1:29:56，答题截止：2026-12-16 19:15。可继续作答，截止与超时均由服务端判定。",
+          "primaryAction": "answer",
+          "primaryLabel": "继续答题",
+          "primaryDisabled": false,
+          "secondaryAction": "refresh",
+          "secondaryLabel": "刷新考试状态",
+          "scoreStateText": "",
+          "isPublished": false,
+          "recordId": 663,
+          "startText": "2026-12-09 08:00",
+          "endText": "2026-12-31 23:59",
+          "deadlineText": "2026-12-16 19:15",
+          "durationText": "90 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分",
+          "description": "A2-2 真实后端验收：可参加 → 详情 → 确认 → 开始 → 进入答题页",
+          "resultStatusChecked": false,
+          "resultStatusError": ""
+        },
+        "refreshing": false
+      }
+    },
+    {
+      "name": "从答题返回详情与分类页（记录返回行为）",
+      "status": "PASS",
+      "at": "2026-12-16T09:46:03.814Z",
+      "data": {
+        "path": "pages/exam-category/exam-category",
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-category/exam-category"
+        ],
+        "rawCount": 20,
+        "filteredCount": 2,
+        "activeCategory": "available",
+        "exam85State": "AVAILABLE",
+        "exam85ActionLabel": "查看详情",
+        "freshOnReturn": false
+      }
+    }
+  ],
+  "problems": [
+    {
+      "id": "A2-2-UI-01",
+      "title": "开始考试后返回独立分类页，分类列表未随 examListDirty 刷新",
+      "detail": "确认页开始考试成功后设置 app.globalData.examListDirty=true；返回独立分类页时 exam-category.syncBrowserOnShow 仅调用 ensureLoaded()，已加载时直接返回，导致刚开始的考试仍显示旧状态（可参加/查看详情），直到手动刷新或回大厅触发刷新。",
+      "reproduce": [
+        "考试大厅 → 可参加分类 → 独立分类页",
+        "打开可参加考试详情 → 前往考试确认 → 确认并开始考试",
+        "进入答题页后返回详情（已为进行中），再返回独立分类页",
+        "观察分类页仍显示该考试为「可参加 / 查看详情」"
+      ],
+      "observed": {
+        "path": "pages/exam-category/exam-category",
+        "stack": [
+          "pages/hall/hall",
+          "pages/exam-category/exam-category"
+        ],
+        "rawCount": 20,
+        "filteredCount": 2,
+        "activeCategory": "available",
+        "exam85State": "AVAILABLE",
+        "exam85ActionLabel": "查看详情",
+        "freshOnReturn": false
+      }
+    }
+  ],
+  "error": {
+    "message": "等待条件超时: 大厅回到 Tab 后刷新为进行中",
+    "stack": "Error: 等待条件超时: 大厅回到 Tab 后刷新为进行中\n    at waitFor (D:\\vibe coding\\EasyExam\\logs\\a2-2-ui-lib.js:62:9)\n    at async D:\\vibe coding\\EasyExam\\logs\\a2-2-ui-online.js:497:3"
+  },
+  "endedAt": "2026-12-16T09:46:24.007Z"
+}

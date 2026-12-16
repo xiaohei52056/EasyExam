@@ -1,0 +1,134 @@
+{
+  "phase": "A2_2_FIX_REGRESSION_HALL_CONTINUE",
+  "startedAt": "2026-12-16T09:49:47.262Z",
+  "before": {
+    "path": "pages/exam-category/exam-category",
+    "stack": [
+      "pages/hall/hall",
+      "pages/exam-category/exam-category"
+    ],
+    "activeCategory": "available",
+    "rawCount": 20,
+    "filteredCount": 0,
+    "overview": {
+      "all": 20,
+      "notStarted": 0,
+      "available": 0,
+      "inProgress": 2,
+      "submitted": 14,
+      "ended": 4
+    },
+    "categories": [
+      {
+        "key": "all",
+        "label": "全部考试",
+        "count": 20
+      },
+      {
+        "key": "notStarted",
+        "label": "未开始",
+        "count": 0
+      },
+      {
+        "key": "available",
+        "label": "可参加",
+        "count": 0
+      },
+      {
+        "key": "inProgress",
+        "label": "进行中",
+        "count": 2
+      },
+      {
+        "key": "submitted",
+        "label": "已交卷",
+        "count": 14
+      },
+      {
+        "key": "ended",
+        "label": "已结束",
+        "count": 4
+      }
+    ],
+    "dirtyBeforeHallReturn": true,
+    "listSummary": "已加载 20/46 场 · 可参加 0 场"
+  },
+  "after": {
+    "path": "pages/hall/hall",
+    "stack": [
+      "pages/hall/hall"
+    ],
+    "activeCategory": "all",
+    "rawCount": 20,
+    "total": 46,
+    "overview": {
+      "all": 20,
+      "notStarted": 0,
+      "available": 0,
+      "inProgress": 2,
+      "submitted": 14,
+      "ended": 4
+    },
+    "filteredCount": 20,
+    "exam84": {
+      "examId": 84,
+      "title": "A2-2 冲突验收考试",
+      "state": "IN_PROGRESS",
+      "stateLabel": "进行中",
+      "action": "answer",
+      "actionLabel": "继续答题",
+      "recordId": 664,
+      "scoreStateText": "",
+      "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+      "durationText": "60 分钟",
+      "questionCountText": "5 题",
+      "totalScoreText": "100 分"
+    },
+    "exam85": {
+      "examId": 85,
+      "title": "A2-2 可参加验收考试",
+      "state": "IN_PROGRESS",
+      "stateLabel": "进行中",
+      "action": "answer",
+      "actionLabel": "继续答题",
+      "recordId": 663,
+      "scoreStateText": "",
+      "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+      "durationText": "90 分钟",
+      "questionCountText": "5 题",
+      "totalScoreText": "100 分"
+    },
+    "dirtyConsumed": true,
+    "listSummary": "已加载 20/46 场 · 全部考试 20 场"
+  },
+  "layout": {
+    "page": {
+      "checked": 3,
+      "issues": []
+    },
+    "component": {
+      "checked": 50,
+      "issues": []
+    },
+    "screenshot": {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-after-fix-regression.png",
+      "width": 375,
+      "height": 811
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-hall-after-fix-regression.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89820,
+      "page": "考试大厅 hall（修复验证后返回）",
+      "viewport": "390x844",
+      "state": "after-return-refreshed",
+      "result": "PASS",
+      "note": "返回考试大厅 Tab：大厅消费 examListDirty 后刷新真实列表，examId=84 与 85 均显示「进行中」，无过期可参加状态"
+    }
+  ],
+  "error": null,
+  "completedAt": "2026-12-16T09:49:52.622Z"
+}

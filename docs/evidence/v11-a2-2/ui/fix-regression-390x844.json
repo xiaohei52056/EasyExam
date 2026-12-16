@@ -1,0 +1,175 @@
+{
+  "phase": "A2_2_FIX_REGRESSION_390x844",
+  "startedAt": "2026-12-16T09:48:51.503Z",
+  "defectId": "A2-2-UI-01",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "SDKVersion": "3.18.2"
+  },
+  "regression": {
+    "beforeHttp": {
+      "exam84": {
+        "state": "AVAILABLE",
+        "recordId": null
+      },
+      "exam85": {
+        "state": "IN_PROGRESS",
+        "recordId": 663
+      }
+    },
+    "categoryBefore": {
+      "filteredCount": 1,
+      "ids": [
+        84
+      ],
+      "categories": [
+        {
+          "key": "all",
+          "label": "全部考试",
+          "count": 20
+        },
+        {
+          "key": "notStarted",
+          "label": "未开始",
+          "count": 0
+        },
+        {
+          "key": "available",
+          "label": "可参加",
+          "count": 1
+        },
+        {
+          "key": "inProgress",
+          "label": "进行中",
+          "count": 1
+        },
+        {
+          "key": "submitted",
+          "label": "已交卷",
+          "count": 14
+        },
+        {
+          "key": "ended",
+          "label": "已结束",
+          "count": 4
+        }
+      ]
+    },
+    "started": {
+      "examId": 84,
+      "recordId": 664,
+      "answerPath": "pages/answer/answer",
+      "stack": [
+        "pages/hall/hall",
+        "pages/exam-category/exam-category",
+        "pages/detail/detail",
+        "pages/answer/answer"
+      ],
+      "questionCount": 5,
+      "httpState": "IN_PROGRESS"
+    },
+    "categoryAfterReturn": {
+      "filteredCount": 0,
+      "rawCount": 20,
+      "overview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 2,
+        "submitted": 14,
+        "ended": 4
+      },
+      "categories": [
+        {
+          "key": "all",
+          "label": "全部考试",
+          "count": 20
+        },
+        {
+          "key": "notStarted",
+          "label": "未开始",
+          "count": 0
+        },
+        {
+          "key": "available",
+          "label": "可参加",
+          "count": 0
+        },
+        {
+          "key": "inProgress",
+          "label": "进行中",
+          "count": 2
+        },
+        {
+          "key": "submitted",
+          "label": "已交卷",
+          "count": 14
+        },
+        {
+          "key": "ended",
+          "label": "已结束",
+          "count": 4
+        }
+      ],
+      "listSummary": "已加载 20/46 场 · 可参加 0 场",
+      "dirtyAfterCategoryRefresh": true,
+      "staleCardRemoved": true
+    },
+    "layout": {
+      "category-fixed": {
+        "page": {
+          "checked": 3,
+          "issues": []
+        },
+        "component": {
+          "checked": 7,
+          "issues": []
+        }
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/fix-regression-confirm-84.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 81547,
+      "page": "考试确认页 exam-confirm（examId=84）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "A2-2-UI-01 回归：从独立分类页进入 examId=84 确认页，真实状态 AVAILABLE，准备开始考试以触发 examListDirty"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/fix-regression-answer-84.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 64709,
+      "page": "答题页 answer（examId=84 开始后）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "A2-2-UI-01 回归：点击「确认并开始考试」后进入既有答题页，recordId 与后端详情一致"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/02-exam-category-after-start-fixed.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 83124,
+      "page": "考试分类页 exam-category（修复后：从开始考试返回）",
+      "viewport": "390x844",
+      "state": "after-return-refreshed",
+      "result": "PASS",
+      "note": "A2-2-UI-01 修复验证：开始考试后返回独立分类页，分类列表按 examListDirty 自动刷新：可参加 0、进行中 2，过期卡片被移除，显示筛选空态与可加载更多提示"
+    }
+  ],
+  "checks": [],
+  "error": {
+    "message": "Cannot set properties of undefined (setting 'categoryFixed')",
+    "stack": "TypeError: Cannot set properties of undefined (setting 'categoryFixed')\n    at D:\\vibe coding\\EasyExam\\logs\\a2-2-ui-fix-regression.js:165:44\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+  }
+}

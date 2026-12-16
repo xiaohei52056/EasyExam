@@ -1,0 +1,638 @@
+{
+  "phase": "DONE",
+  "startedAt": "2026-12-16T10:21:20.649Z",
+  "runtime": {
+    "model": "A2-1 768x1024",
+    "screenWidth": 768,
+    "screenHeight": 1024,
+    "pixelRatio": 2,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 768,
+      "windowHeight": 956,
+      "screenWidth": 768,
+      "screenHeight": 1024,
+      "statusBarHeight": 20,
+      "pixelRatio": 2,
+      "safeArea": {
+        "top": 20,
+        "left": 0,
+        "right": 768,
+        "bottom": 1024,
+        "width": 768,
+        "height": 1004
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "path": "pages/home/home",
+      "scrollState": "top+bottom",
+      "audits": [
+        {
+          "kind": "page",
+          "tag": "home-top",
+          "checked": 13,
+          "issues": []
+        },
+        {
+          "kind": "page",
+          "tag": "home-bottom",
+          "checked": 6,
+          "issues": []
+        }
+      ],
+      "shots": [
+        "docs/evidence/v11-a2-2/ui/768x1024/01-home-top.png",
+        "docs/evidence/v11-a2-2/ui/768x1024/02-home-bottom.png"
+      ]
+    },
+    "hall": {
+      "path": "pages/hall/hall",
+      "total": 46,
+      "loadedCount": 20,
+      "page": 1,
+      "rawCount": 20,
+      "overview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 1,
+        "submitted": 15,
+        "ended": 4
+      },
+      "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。",
+      "searchScopeNote": "搜索范围：仅当前已加载的 20 场考试（共 46 场）。",
+      "listSummary": "已加载 20/46 场 · 全部考试 20 场",
+      "firstExam": {
+        "examId": 84,
+        "title": "A2-2 冲突验收考试",
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "action": "result",
+        "actionLabel": "查看成绩",
+        "recordId": 664,
+        "scoreStateText": "已出分",
+        "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分"
+      },
+      "filter": {
+        "tappedChip": "进行中",
+        "activeCategory": "inProgress",
+        "activeCategoryTitle": "进行中考试",
+        "filteredCount": 1,
+        "examIds": [
+          85
+        ]
+      },
+      "audits": [
+        {
+          "kind": "component",
+          "tag": "hall-top",
+          "checked": 29,
+          "issues": [],
+          "error": null
+        },
+        {
+          "kind": "component",
+          "tag": "hall-bottom",
+          "checked": 21,
+          "issues": [],
+          "error": null
+        },
+        {
+          "kind": "component",
+          "tag": "hall-filter-inprogress",
+          "checked": 2,
+          "issues": [],
+          "error": null
+        }
+      ],
+      "shots": [
+        "docs/evidence/v11-a2-2/ui/768x1024/03-hall-top.png",
+        "docs/evidence/v11-a2-2/ui/768x1024/04-hall-bottom.png",
+        "docs/evidence/v11-a2-2/ui/768x1024/05-hall-filter-inprogress.png"
+      ]
+    },
+    "category": {
+      "path": "pages/exam-category/exam-category",
+      "category": "inProgress",
+      "title": "进行中",
+      "filteredCount": 1,
+      "examIds": [
+        85
+      ],
+      "scopeNote": "当前展示已加载的 20 场考试（共 46 场）· 分类与搜索仅基于已加载数据，不代表全部考试。",
+      "audits": [
+        {
+          "kind": "component",
+          "tag": "category-top",
+          "checked": 6,
+          "issues": [],
+          "error": null
+        },
+        {
+          "kind": "component",
+          "tag": "category-bottom",
+          "checked": 2,
+          "issues": [],
+          "error": null
+        }
+      ],
+      "shots": [
+        "docs/evidence/v11-a2-2/ui/768x1024/06-category-inprogress-top.png",
+        "docs/evidence/v11-a2-2/ui/768x1024/07-category-inprogress-bottom.png"
+      ]
+    },
+    "85-inprogress": {
+      "detail": {
+        "examId": 85,
+        "state": "IN_PROGRESS",
+        "stateLabel": "进行中",
+        "statusTitle": "考试进行中",
+        "primaryLabel": "继续答题",
+        "primaryDisabled": false,
+        "secondaryLabel": "刷新考试状态",
+        "scoreStateText": "",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "detail-85-inprogress-top",
+            "checked": 31,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "detail-85-inprogress-bottom",
+            "checked": 5,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/08-detail-85-inprogress-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/08-detail-85-inprogress-bottom.png"
+        ]
+      },
+      "confirm": {
+        "examId": 85,
+        "state": "IN_PROGRESS",
+        "stateLabel": "进行中",
+        "statusTitle": "考试进行中",
+        "primaryLabel": "继续答题",
+        "primaryDisabled": false,
+        "secondaryLabel": "返回考试详情",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "confirm-85-inprogress-top",
+            "checked": 30,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "confirm-85-inprogress-bottom",
+            "checked": 6,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/10-confirm-85-inprogress-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/10-confirm-85-inprogress-bottom.png"
+        ]
+      }
+    },
+    "84-submitted": {
+      "detail": {
+        "examId": 84,
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "statusTitle": "已交卷",
+        "primaryLabel": "查看结果",
+        "primaryDisabled": false,
+        "secondaryLabel": "查看历史记录",
+        "scoreStateText": "已出分",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "detail-84-submitted-top",
+            "checked": 31,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "detail-84-submitted-bottom",
+            "checked": 5,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/12-detail-84-submitted-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/12-detail-84-submitted-bottom.png"
+        ]
+      },
+      "confirm": {
+        "examId": 84,
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "statusTitle": "已交卷",
+        "primaryLabel": "查看结果",
+        "primaryDisabled": false,
+        "secondaryLabel": "返回考试大厅",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "confirm-84-submitted-top",
+            "checked": 30,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "confirm-84-submitted-bottom",
+            "checked": 6,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/14-confirm-84-submitted-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/14-confirm-84-submitted-bottom.png"
+        ]
+      }
+    },
+    "83-notstarted": {
+      "detail": {
+        "examId": 83,
+        "state": "NOT_STARTED",
+        "stateLabel": "未开始",
+        "statusTitle": "尚未开始",
+        "primaryLabel": "尚未开始",
+        "primaryDisabled": true,
+        "secondaryLabel": "刷新考试状态",
+        "scoreStateText": "",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "detail-83-notstarted-top",
+            "checked": 29,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "detail-83-notstarted-bottom",
+            "checked": 5,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/16-detail-83-notstarted-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/16-detail-83-notstarted-bottom.png"
+        ]
+      },
+      "confirm": {
+        "examId": 83,
+        "state": "NOT_STARTED",
+        "stateLabel": "未开始",
+        "statusTitle": "尚未开始",
+        "primaryLabel": "尚未开始",
+        "primaryDisabled": true,
+        "secondaryLabel": "重新核对状态",
+        "audits": [
+          {
+            "kind": "page",
+            "tag": "confirm-83-notstarted-top",
+            "checked": 28,
+            "issues": []
+          },
+          {
+            "kind": "page",
+            "tag": "confirm-83-notstarted-bottom",
+            "checked": 6,
+            "issues": []
+          }
+        ],
+        "shots": [
+          "docs/evidence/v11-a2-2/ui/768x1024/18-confirm-83-notstarted-top.png",
+          "docs/evidence/v11-a2-2/ui/768x1024/18-confirm-83-notstarted-bottom.png"
+        ]
+      }
+    },
+    "answer": {
+      "path": "pages/answer/answer",
+      "error": "",
+      "paperLoaded": true,
+      "questionCount": 5,
+      "audits": [
+        {
+          "kind": "page",
+          "tag": "answer-663",
+          "checked": 13,
+          "issues": []
+        }
+      ],
+      "shot": "docs/evidence/v11-a2-2/ui/768x1024/20-answer-663.png"
+    },
+    "result": {
+      "path": "pages/result/result",
+      "error": "",
+      "totalScore": 0,
+      "audits": [
+        {
+          "kind": "page",
+          "tag": "result-664",
+          "checked": 13,
+          "issues": []
+        }
+      ],
+      "shot": "docs/evidence/v11-a2-2/ui/768x1024/21-result-664.png"
+    },
+    "review": {
+      "path": "pages/review/review",
+      "error": "",
+      "earnedScore": 0,
+      "audits": [
+        {
+          "kind": "page",
+          "tag": "review-664",
+          "checked": 31,
+          "issues": []
+        }
+      ],
+      "shot": "docs/evidence/v11-a2-2/ui/768x1024/22-review-664.png"
+    },
+    "history": {
+      "path": "pages/history/history",
+      "recordsLength": 30,
+      "audits": [
+        {
+          "kind": "page",
+          "tag": "history-top",
+          "checked": 64,
+          "issues": []
+        }
+      ],
+      "shot": "docs/evidence/v11-a2-2/ui/768x1024/23-history.png"
+    }
+  },
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/01-home-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 93426,
+      "page": "home (首页)",
+      "size": "768x1024 逻辑 px",
+      "state": "top",
+      "result": "PASS",
+      "note": "真实登录态首页顶部：用户、考试概览、口径提示、底部五 Tab 导航（首页选中）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/02-home-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 71331,
+      "page": "home (首页)",
+      "size": "768x1024 逻辑 px",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "首页滚动到底部：最近考试末尾、快捷入口与底部提示完整可见，无横向溢出、不被 TabBar 遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/03-hall-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 93616,
+      "page": "hall (考试大厅)",
+      "size": "768x1024 逻辑 px",
+      "state": "top",
+      "result": "PASS",
+      "note": "考试大厅首屏：hero、真实概览（基于已加载 20 场）、口径提示、搜索、分类条、首张考试卡片与五 Tab（考试选中）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/04-hall-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 65762,
+      "page": "hall (考试大厅)",
+      "size": "768x1024 逻辑 px",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "考试大厅滚动到底部：考试卡片列表末尾与分页/加载更多区域、底部 TabBar 可见且不遮挡内容"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/05-hall-filter-inprogress.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 93918,
+      "page": "hall (考试大厅)",
+      "size": "768x1024 逻辑 px",
+      "state": "filter=inProgress",
+      "result": "PASS",
+      "note": "分类筛选切换为「进行中」：基于已加载 20 场的真实筛选结果 1 场（examId=85）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/06-category-inprogress-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 109633,
+      "page": "exam-category (独立分类页)",
+      "size": "768x1024 逻辑 px",
+      "state": "category=inProgress",
+      "result": "PASS",
+      "note": "独立分类页「进行中」：标题、数据范围说明、真实筛选结果 1 场，可返回大厅"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/07-category-inprogress-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 82682,
+      "page": "exam-category (独立分类页)",
+      "size": "768x1024 逻辑 px",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "独立分类页滚动到底部：分页区、下拉刷新提示与数据口径说明完整可见，无横向溢出"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/08-detail-85-inprogress-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 88099,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=85 IN_PROGRESS(85)",
+      "result": "PASS",
+      "note": "真实详情：IN_PROGRESS(85)；状态卡片 进行中，主按钮「继续答题」（可用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/08-detail-85-inprogress-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 81338,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=85 IN_PROGRESS(85) scrolled-bottom",
+      "result": "PASS",
+      "note": "详情滚动到底部：考试规则、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/10-confirm-85-inprogress-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 96674,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=85 IN_PROGRESS(85)",
+      "result": "PASS",
+      "note": "真实确认页：IN_PROGRESS(85)；状态 进行中，主按钮「继续答题」（可用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/10-confirm-85-inprogress-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 75089,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=85 IN_PROGRESS(85) scrolled-bottom",
+      "result": "PASS",
+      "note": "确认页滚动到底部：考试须知、重要操作提示、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/12-detail-84-submitted-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 82325,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=84 SUBMITTED(84)",
+      "result": "PASS",
+      "note": "真实详情：SUBMITTED(84)；状态卡片 已交卷，主按钮「查看结果」（可用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/12-detail-84-submitted-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 78358,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=84 SUBMITTED(84) scrolled-bottom",
+      "result": "PASS",
+      "note": "详情滚动到底部：考试规则、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/14-confirm-84-submitted-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 94236,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=84 SUBMITTED(84)",
+      "result": "PASS",
+      "note": "真实确认页：SUBMITTED(84)；状态 已交卷，主按钮「查看结果」（可用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/14-confirm-84-submitted-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 73951,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=84 SUBMITTED(84) scrolled-bottom",
+      "result": "PASS",
+      "note": "确认页滚动到底部：考试须知、重要操作提示、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/16-detail-83-notstarted-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 85982,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=83 NOT_STARTED(83)",
+      "result": "PASS",
+      "note": "真实详情：NOT_STARTED(83)；状态卡片 未开始，主按钮「尚未开始」（禁用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/16-detail-83-notstarted-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 84016,
+      "page": "detail (考试详情)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=83 NOT_STARTED(83) scrolled-bottom",
+      "result": "PASS",
+      "note": "详情滚动到底部：考试规则、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/18-confirm-83-notstarted-top.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 95026,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=83 NOT_STARTED(83)",
+      "result": "PASS",
+      "note": "真实确认页：NOT_STARTED(83)；状态 未开始，主按钮「尚未开始」（禁用）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/18-confirm-83-notstarted-bottom.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 80886,
+      "page": "exam-confirm (考试确认)",
+      "size": "768x1024 逻辑 px",
+      "state": "examId=83 NOT_STARTED(83) scrolled-bottom",
+      "result": "PASS",
+      "note": "确认页滚动到底部：考试须知、重要操作提示、操作按钮与提示完整可见，不被底部/安全区遮挡"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/20-answer-663.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 76959,
+      "page": "answer (在线答题，既有页面)",
+      "size": "768x1024 逻辑 px",
+      "state": "recordId=663 IN_PROGRESS",
+      "result": "PASS",
+      "note": "既有 answer 页兼容：真实进行中记录 663 加载，倒计时/题目/操作区布局正常"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/21-result-664.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 71733,
+      "page": "result (考试成绩，既有页面)",
+      "size": "768x1024 逻辑 px",
+      "state": "recordId=664 SUBMITTED",
+      "result": "PASS",
+      "note": "既有 result 页兼容：真实已交卷记录 664 结果展示与操作按钮布局正常"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/22-review-664.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 87009,
+      "page": "review (答题详情，既有页面)",
+      "size": "768x1024 逻辑 px",
+      "state": "recordId=664 SUBMITTED",
+      "result": "PASS",
+      "note": "既有 review 页兼容：真实已交卷记录 664 历史答题详情与选项展示正常"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/768x1024/23-history.png",
+      "width": 498,
+      "height": 663,
+      "bytes": 81420,
+      "page": "history (历史考试，既有页面)",
+      "size": "768x1024 逻辑 px",
+      "state": "top",
+      "result": "PASS",
+      "note": "既有 history 页兼容：历史考试列表首屏（30 条）布局正常"
+    }
+  ],
+  "layoutIssues": [],
+  "error": null,
+  "loggedIn": true,
+  "finishedAt": "2026-12-16T10:22:43.300Z",
+  "shotCount": 23,
+  "layoutIssueCount": 0
+}

@@ -1,0 +1,547 @@
+{
+  "phase": "A2_2_REAL_ERROR_STATES_390x844",
+  "startedAt": "2026-12-16T09:55:14.761Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "SDKVersion": "3.18.2"
+  },
+  "invalid401": {
+    "httpMeStatus": 401,
+    "httpMessage": "无效的登录凭证",
+    "redirectedTo": "pages/login/login",
+    "stack": [
+      "pages/login/login"
+    ],
+    "tokenCleared": true,
+    "userCleared": true,
+    "singleLoginNoLoop": true
+  },
+  "forbidden403": {
+    "hall": {
+      "httpStatus": 403,
+      "httpMessage": "无权限访问该资源",
+      "uiError": "无权限访问该资源",
+      "rawCount": 0,
+      "loaded": false,
+      "role": "TEACHER",
+      "stack": [
+        "pages/hall/hall"
+      ]
+    },
+    "confirm": {
+      "errorTitle": "无权访问该考试",
+      "errorMessage": "无权限访问该资源",
+      "retryable": false,
+      "exam": null
+    }
+  },
+  "backendOffline": {
+    "stoppedPid": 13664,
+    "fetchFailure": {
+      "code": "ECONNREFUSED",
+      "message": "fetch failed"
+    },
+    "port8080Listening": false,
+    "hall": {
+      "error": "网络连接失败，请检查网络或服务是否可用",
+      "loaded": false,
+      "rawCount": 0,
+      "overview": {
+        "all": 0,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 0,
+        "submitted": 0,
+        "ended": 0
+      },
+      "hasMore": false
+    },
+    "confirm": {
+      "errorTitle": "考试确认信息加载失败",
+      "errorMessage": "网络连接失败，请检查网络或服务是否可用",
+      "retryable": true,
+      "exam": null
+    },
+    "category": {
+      "error": "网络连接失败，请检查网络或服务是否可用",
+      "rawCount": 0,
+      "loaded": false
+    }
+  },
+  "backendRecovery": {
+    "started": {
+      "pid": 9852,
+      "startupMs": 21574,
+      "outLog": "logs/a2-2-server.out.log",
+      "errLog": "logs/a2-2-server.err.log"
+    },
+    "hall": {
+      "path": "pages/hall/hall",
+      "rawCount": 20,
+      "total": 46,
+      "loaded": 20,
+      "error": "",
+      "overview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 1,
+        "submitted": 15,
+        "ended": 4
+      },
+      "exam84": {
+        "examId": 84,
+        "title": "A2-2 冲突验收考试",
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "action": "result",
+        "actionLabel": "查看成绩",
+        "recordId": 664,
+        "scoreStateText": "已出分",
+        "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分"
+      },
+      "exam85": {
+        "examId": 85,
+        "title": "A2-2 可参加验收考试",
+        "state": "IN_PROGRESS",
+        "stateLabel": "进行中",
+        "action": "answer",
+        "actionLabel": "继续答题",
+        "recordId": 663,
+        "scoreStateText": "",
+        "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+        "durationText": "90 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分"
+      }
+    },
+    "confirm": {
+      "state": "IN_PROGRESS",
+      "primaryLabel": "继续答题",
+      "recordId": 663
+    }
+  },
+  "timeout": {
+    "apiBaseUrlSet": "http://127.0.0.1:18080",
+    "acceptedConnections": 1,
+    "elapsedMsFromReLaunch": 12614,
+    "hall": {
+      "error": "网络连接超时，请检查网络后重试",
+      "rawCount": 0,
+      "loaded": false,
+      "overview": {
+        "all": 0,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 0,
+        "submitted": 0,
+        "ended": 0
+      }
+    }
+  },
+  "timeoutRecovery": {
+    "restoredApiBaseUrl": "http://127.0.0.1:8080",
+    "path": "pages/hall/hall",
+    "rawCount": 20,
+    "total": 46,
+    "loaded": true,
+    "error": "",
+    "overview": {
+      "all": 20,
+      "notStarted": 0,
+      "available": 0,
+      "inProgress": 1,
+      "submitted": 15,
+      "ended": 4
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-401-login.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 44232,
+      "page": "登录页（无效 Token 触发真实 401）",
+      "viewport": "390x844",
+      "state": "401-redirect",
+      "result": "PASS",
+      "note": "写入无效 Token 后访问大厅，真实后端返回 401；统一请求层清理本地会话并重定向登录页，页面栈仅 [login]，无循环"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-hall-403-role.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 66207,
+      "page": "考试大厅 hall（真实 403：教师角色访问学生接口）",
+      "viewport": "390x844",
+      "state": "error-403-role",
+      "result": "PASS",
+      "note": "使用真实教师账号会话访问学生考试列表：后端返回 403，页面显示受控错误态，不渲染考试卡片/统计，不泄露数据"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-confirm-403-role.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 18703,
+      "page": "考试确认页 exam-confirm（真实 403：教师角色）",
+      "viewport": "390x844",
+      "state": "error-403-role",
+      "result": "PASS",
+      "note": "教师角色会话打开确认页：真实详情接口 403，页面显示「无权访问该考试」且不显示开始按钮/考试信息"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-hall-offline.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 67384,
+      "page": "考试大厅 hall（真实后端不可用）",
+      "viewport": "390x844",
+      "state": "error-offline",
+      "result": "PASS",
+      "note": "真实停止 8080 后端后访问大厅：显示「网络连接失败，请检查网络或服务是否可用」错误态与重试入口，不渲染考试卡片与统计"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-confirm-offline.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 22396,
+      "page": "考试确认页 exam-confirm（真实后端不可用）",
+      "viewport": "390x844",
+      "state": "error-offline",
+      "result": "PASS",
+      "note": "后端不可用时打开确认页：显示加载失败、网络连接失败说明与重试/返回大厅入口，不显示开始按钮，不误报开始成功"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-category-offline.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 65865,
+      "page": "考试分类页 exam-category（真实后端不可用）",
+      "viewport": "390x844",
+      "state": "error-offline",
+      "result": "PASS",
+      "note": "后端不可用时独立分类页显示加载失败与重试入口，不显示分类考试卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/09-hall-recovered.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 88524,
+      "page": "考试大厅 hall（后端恢复后重试）",
+      "viewport": "390x844",
+      "state": "recovered",
+      "result": "PASS",
+      "note": "真实重启后端后原错误页执行重试刷新：恢复 20/46 场真实考试，状态与后端一致（84 已交卷、85 进行中）"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/09-confirm-recovered.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 80305,
+      "page": "考试确认页 exam-confirm（后端恢复后）",
+      "viewport": "390x844",
+      "state": "recovered",
+      "result": "PASS",
+      "note": "后端恢复后重新打开确认页：真实读取到进行中状态、继续答题按钮与 recordId 663"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-hall-timeout.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 66662,
+      "page": "考试大厅 hall（真实 10 秒请求超时）",
+      "viewport": "390x844",
+      "state": "error-timeout",
+      "result": "PASS",
+      "note": "真实本地 TCP 黑洞（accept 后不回包）触发 wx.request 超时：约 10 秒后显示「网络连接超时，请检查网络后重试」错误态，不渲染统计与卡片"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/09-hall-recovered-after-timeout.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 88475,
+      "page": "考试大厅 hall（超时后恢复重试）",
+      "viewport": "390x844",
+      "state": "recovered-after-timeout",
+      "result": "PASS",
+      "note": "还原真实 apiBaseUrl 后原超时错误页执行重试：恢复 20/46 场考试与概览数据，错误状态清除"
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实 401 统一认证处理",
+      "status": "PASS",
+      "at": "2026-12-16T09:55:27.704Z",
+      "data": {
+        "httpMeStatus": 401,
+        "httpMessage": "无效的登录凭证",
+        "redirectedTo": "pages/login/login",
+        "stack": [
+          "pages/login/login"
+        ],
+        "tokenCleared": true,
+        "userCleared": true,
+        "singleLoginNoLoop": true
+      }
+    },
+    {
+      "name": "真实 403 权限拒绝展示（大厅/确认页）",
+      "status": "PASS",
+      "at": "2026-12-16T09:55:39.873Z",
+      "data": {
+        "hall": {
+          "httpStatus": 403,
+          "httpMessage": "无权限访问该资源",
+          "uiError": "无权限访问该资源",
+          "rawCount": 0,
+          "loaded": false,
+          "role": "TEACHER",
+          "stack": [
+            "pages/hall/hall"
+          ]
+        },
+        "confirm": {
+          "errorTitle": "无权访问该考试",
+          "errorMessage": "无权限访问该资源",
+          "retryable": false,
+          "exam": null
+        }
+      }
+    },
+    {
+      "name": "真实后端不可用：大厅/确认页/分类页错误态",
+      "status": "PASS",
+      "at": "2026-12-16T09:56:35.703Z",
+      "data": {
+        "stoppedPid": 13664,
+        "fetchFailure": {
+          "code": "ECONNREFUSED",
+          "message": "fetch failed"
+        },
+        "port8080Listening": false,
+        "hall": {
+          "error": "网络连接失败，请检查网络或服务是否可用",
+          "loaded": false,
+          "rawCount": 0,
+          "overview": {
+            "all": 0,
+            "notStarted": 0,
+            "available": 0,
+            "inProgress": 0,
+            "submitted": 0,
+            "ended": 0
+          },
+          "hasMore": false
+        },
+        "confirm": {
+          "errorTitle": "考试确认信息加载失败",
+          "errorMessage": "网络连接失败，请检查网络或服务是否可用",
+          "retryable": true,
+          "exam": null
+        },
+        "category": {
+          "error": "网络连接失败，请检查网络或服务是否可用",
+          "rawCount": 0,
+          "loaded": false
+        }
+      }
+    },
+    {
+      "name": "后端恢复后重新请求成功",
+      "status": "PASS",
+      "at": "2026-12-16T09:57:05.426Z",
+      "data": {
+        "started": {
+          "pid": 9852,
+          "startupMs": 21574,
+          "outLog": "logs/a2-2-server.out.log",
+          "errLog": "logs/a2-2-server.err.log"
+        },
+        "hall": {
+          "path": "pages/hall/hall",
+          "rawCount": 20,
+          "total": 46,
+          "loaded": 20,
+          "error": "",
+          "overview": {
+            "all": 20,
+            "notStarted": 0,
+            "available": 0,
+            "inProgress": 1,
+            "submitted": 15,
+            "ended": 4
+          },
+          "exam84": {
+            "examId": 84,
+            "title": "A2-2 冲突验收考试",
+            "state": "SUBMITTED",
+            "stateLabel": "已交卷",
+            "action": "result",
+            "actionLabel": "查看成绩",
+            "recordId": 664,
+            "scoreStateText": "已出分",
+            "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+            "durationText": "60 分钟",
+            "questionCountText": "5 题",
+            "totalScoreText": "100 分"
+          },
+          "exam85": {
+            "examId": 85,
+            "title": "A2-2 可参加验收考试",
+            "state": "IN_PROGRESS",
+            "stateLabel": "进行中",
+            "action": "answer",
+            "actionLabel": "继续答题",
+            "recordId": 663,
+            "scoreStateText": "",
+            "subjectPaperText": "Vue 与微信小程序开发 · Vue 与小程序期末考试卷（演示）",
+            "durationText": "90 分钟",
+            "questionCountText": "5 题",
+            "totalScoreText": "100 分"
+          }
+        },
+        "confirm": {
+          "state": "IN_PROGRESS",
+          "primaryLabel": "继续答题",
+          "recordId": 663
+        }
+      }
+    },
+    {
+      "name": "真实请求超时错误态",
+      "status": "PASS",
+      "at": "2026-12-16T09:57:21.423Z",
+      "data": {
+        "apiBaseUrlSet": "http://127.0.0.1:18080",
+        "acceptedConnections": 1,
+        "elapsedMsFromReLaunch": 12614,
+        "hall": {
+          "error": "网络连接超时，请检查网络后重试",
+          "rawCount": 0,
+          "loaded": false,
+          "overview": {
+            "all": 0,
+            "notStarted": 0,
+            "available": 0,
+            "inProgress": 0,
+            "submitted": 0,
+            "ended": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "超时后恢复重试成功",
+      "status": "PASS",
+      "at": "2026-12-16T09:57:23.336Z",
+      "data": {
+        "restoredApiBaseUrl": "http://127.0.0.1:8080",
+        "path": "pages/hall/hall",
+        "rawCount": 20,
+        "total": 46,
+        "loaded": true,
+        "error": "",
+        "overview": {
+          "all": 20,
+          "notStarted": 0,
+          "available": 0,
+          "inProgress": 1,
+          "submitted": 15,
+          "ended": 4
+        }
+      }
+    }
+  ],
+  "error": null,
+  "layout": {
+    "hall-403": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 2,
+        "issues": []
+      }
+    },
+    "confirm-403": {
+      "page": {
+        "checked": 2,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "hall-offline": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 2,
+        "issues": []
+      }
+    },
+    "confirm-offline": {
+      "page": {
+        "checked": 2,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "category-offline": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": []
+      }
+    },
+    "hall-recovered": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 50,
+        "issues": []
+      }
+    },
+    "hall-timeout": {
+      "page": {
+        "checked": 3,
+        "issues": []
+      },
+      "component": {
+        "checked": 2,
+        "issues": []
+      }
+    }
+  },
+  "finalState": {
+    "path": "pages/hall/hall",
+    "stack": [
+      "pages/hall/hall"
+    ],
+    "loaded": true,
+    "apiBaseUrl": "http://127.0.0.1:8080",
+    "tokenStored": true
+  },
+  "completedAt": "2026-12-16T09:57:24.922Z"
+}

@@ -1,0 +1,792 @@
+{
+  "phase": "A2_2_ONLINE_REST_390x844",
+  "startedAt": "2026-12-16T09:52:10.951Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "windowWidth": 390,
+    "windowHeight": 753,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "precondition": {
+      "total": 46,
+      "loaded": 20,
+      "exam84": {
+        "state": "IN_PROGRESS",
+        "recordId": 664
+      },
+      "exam85": {
+        "state": "IN_PROGRESS",
+        "recordId": 663
+      }
+    }
+  },
+  "detailStates": {
+    "notStarted": {
+      "examId": "83",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail"
+      ],
+      "view": {
+        "examId": 83,
+        "title": "A2-2 未开始验收考试",
+        "state": "NOT_STARTED",
+        "stateLabel": "未开始",
+        "statusTitle": "尚未开始",
+        "statusText": "开考时间：2026-12-18 09:00。请到开考时间后再进入确认页，是否可开始以服务端时间为准。",
+        "primaryAction": "none",
+        "primaryLabel": "尚未开始",
+        "primaryDisabled": true,
+        "secondaryAction": "refresh",
+        "secondaryLabel": "刷新考试状态",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": null,
+        "startText": "2026-12-18 09:00",
+        "endText": "2026-12-18 11:00",
+        "deadlineText": "未生成",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "A2-2 真实后端验收：未开始状态、禁止开始 409、分类筛选",
+        "resultStatusChecked": false,
+        "resultStatusError": ""
+      }
+    },
+    "confirmNotStarted": {
+      "examId": "83",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/exam-confirm/exam-confirm"
+      ],
+      "view": {
+        "examId": 83,
+        "title": "A2-2 未开始验收考试",
+        "state": "NOT_STARTED",
+        "stateLabel": "未开始",
+        "statusTitle": "尚未开始",
+        "statusText": "开考时间：2026-12-18 09:00。当前无法开始考试，请到开考时间后重新核对状态。",
+        "primaryAction": "none",
+        "primaryLabel": "尚未开始",
+        "primaryDisabled": true,
+        "secondaryAction": "refresh",
+        "secondaryLabel": "重新核对状态",
+        "scoreStateText": "",
+        "isPublished": false,
+        "recordId": null,
+        "startText": "2026-12-18 09:00",
+        "endText": "2026-12-18 11:00",
+        "deadlineText": "未生成",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "A2-2 真实后端验收：未开始状态、禁止开始 409、分类筛选",
+        "resultStatusChecked": false,
+        "resultStatusError": ""
+      }
+    },
+    "submittedPublished": {
+      "examId": "1",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail"
+      ],
+      "view": {
+        "examId": 1,
+        "title": "2026 秋季期末考试（演示）",
+        "state": "SUBMITTED",
+        "stateLabel": "已交卷",
+        "statusTitle": "已交卷",
+        "statusText": "成绩已开放，可查看结果与历史记录。",
+        "primaryAction": "result",
+        "primaryLabel": "查看结果",
+        "primaryDisabled": false,
+        "secondaryAction": "history",
+        "secondaryLabel": "查看历史记录",
+        "scoreStateText": "已出分",
+        "isPublished": true,
+        "recordId": 1,
+        "startText": "2026-12-10 17:08",
+        "endText": "2027-01-10 17:08",
+        "deadlineText": "2026-12-11 16:08",
+        "durationText": "60 分钟",
+        "questionCountText": "5 题",
+        "totalScoreText": "100 分",
+        "description": "Stage 0 演示考试，可直接用于后续答题闭环联调。",
+        "resultStatusChecked": true,
+        "resultStatusError": ""
+      },
+      "scoreLeakInDetail": false
+    }
+  },
+  "oldPages": {
+    "result": {
+      "path": "pages/result/result",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result"
+      ],
+      "totalScore": 80,
+      "questionCount": 5,
+      "httpScore": 80,
+      "noAnswersLeaked": true
+    },
+    "review": {
+      "path": "pages/review/review",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result",
+        "pages/review/review"
+      ],
+      "questionCount": 5,
+      "earnedScoreText": "80",
+      "matchesHttp": true
+    },
+    "history": {
+      "path": "pages/history/history",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result",
+        "pages/review/review",
+        "pages/history/history"
+      ],
+      "recordsLength": 29,
+      "total": 29,
+      "firstRecord": {
+        "recordId": 91,
+        "examId": 53,
+        "examTitle": "DAY2-F-R2 回归考试 183549",
+        "status": "SUBMITTED",
+        "startTime": "2026-12-12 18:35:51",
+        "deadline": "2026-12-12 19:05:51",
+        "submitTime": "2026-12-12 18:35:51",
+        "objectiveScore": 45,
+        "totalScore": 45,
+        "correctCount": 4,
+        "wrongCount": 0,
+        "unansweredCount": 0,
+        "questionCount": 4,
+        "gradingStatus": "AUTO_COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "subjectiveScore": 0,
+        "hasManualQuestions": false,
+        "statusLabel": "已交卷",
+        "submitText": "2026-12-12 18:35"
+      },
+      "matchesHttp": true
+    },
+    "answer": {
+      "path": "pages/answer/answer",
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result",
+        "pages/review/review",
+        "pages/history/history",
+        "pages/answer/answer"
+      ],
+      "recordId": "663",
+      "examId": 85,
+      "questionCount": 5,
+      "examTitle": "A2-2 可参加验收考试",
+      "countdownText": "1:23:11"
+    }
+  },
+  "notFound": {
+    "detail": {
+      "path": "pages/detail/detail",
+      "errorTitle": "考试不存在或不可见",
+      "errorMessage": "考试不存在、未发布或当前账号不可见。",
+      "retryable": false,
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result",
+        "pages/review/review",
+        "pages/history/history",
+        "pages/answer/answer",
+        "pages/detail/detail"
+      ]
+    },
+    "confirm": {
+      "path": "pages/exam-confirm/exam-confirm",
+      "errorTitle": "考试不存在或不可见",
+      "errorMessage": "考试不存在、未发布或当前账号不可见。",
+      "retryable": false,
+      "stack": [
+        "pages/hall/hall",
+        "pages/detail/detail",
+        "pages/result/result",
+        "pages/review/review",
+        "pages/history/history",
+        "pages/answer/answer",
+        "pages/detail/detail",
+        "pages/exam-confirm/exam-confirm"
+      ]
+    },
+    "confirmMissingParam": {
+      "path": "pages/exam-confirm/exam-confirm",
+      "errorTitle": "考试不存在",
+      "errorMessage": "缺少考试编号，无法打开考试确认页。",
+      "retryable": false
+    }
+  },
+  "guard": {
+    "clearedSession": true,
+    "examConfirm": {
+      "redirectedTo": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ]
+    },
+    "examCategory": {
+      "redirectedTo": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ]
+    },
+    "detail": {
+      "redirectedTo": "pages/login/login",
+      "stack": [
+        "pages/login/login"
+      ]
+    },
+    "tokenCleared": true,
+    "userCleared": true,
+    "relogin": {
+      "finalPath": "pages/hall/hall",
+      "stack": [
+        "pages/hall/hall"
+      ],
+      "hallLoaded": true,
+      "loadedCount": 20,
+      "total": 46,
+      "overview": {
+        "all": 20,
+        "notStarted": 0,
+        "available": 0,
+        "inProgress": 2,
+        "submitted": 14,
+        "ended": 4
+      },
+      "tokenStored": true
+    }
+  },
+  "layout": {
+    "detail-not-started-top": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-not-started-bottom": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-not-started-top": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-not-started-bottom": {
+      "page": {
+        "checked": 20,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-submitted": {
+      "page": {
+        "checked": 21,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "detail-404": {
+      "page": {
+        "checked": 2,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    },
+    "confirm-404": {
+      "page": {
+        "checked": 2,
+        "issues": []
+      },
+      "component": {
+        "checked": 0,
+        "issues": [],
+        "error": "component not found"
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-not-started.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 74697,
+      "page": "考试详情 detail（未开始）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "考试 83 真实详情：状态「尚未开始」，开考时间与规则完整，主按钮禁用为「尚未开始」，不提供进入确认/开始入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-not-started-bottom.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 79690,
+      "page": "考试详情 detail（未开始，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "未开始详情底部：禁用态主按钮与「刷新考试状态」次按钮、规则与后端校验提示完整可见"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-not-started.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 81842,
+      "page": "考试确认页 exam-confirm（未开始）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "未开始考试的确认页：状态说明与考试信息清晰，主按钮禁用"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-not-started-bottom.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 97338,
+      "page": "考试确认页 exam-confirm（未开始，底部）",
+      "viewport": "390x844",
+      "state": "scrolled-bottom",
+      "result": "PASS",
+      "note": "未开始确认页底部：主按钮显示「尚未开始」且禁用，次按钮为「重新核对状态」，不会调用开始接口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-submitted.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 74572,
+      "page": "考试详情 detail（已交卷/已发布）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "考试 1 已交卷记录：详情依据结果接口真实发布状态展示「已交卷/已出分」语义与「查看结果」，不展示分数与答案"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/07-result.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 69012,
+      "page": "旧页面 result（recordId=1）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "从新版详情点击「查看结果」进入旧结果页：后端真实成绩与题量展示正常，无标准答案/题目明细泄露"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/07-review.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 78235,
+      "page": "旧页面 review（recordId=1）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "从结果页进入旧答题详情页：真实题目数、得分与解析展示正常，参数 recordId=1 兼容"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/07-history.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 70839,
+      "page": "旧页面 history",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "旧历史考试页：真实历史记录首条与 HTTP 对齐，参数与列表状态兼容"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/07-answer-in-progress.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 64749,
+      "page": "旧页面 answer（recordId=663&examId=85）",
+      "viewport": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "旧 answer 路由参数 recordId+examId 兼容：进行中记录恢复答题页，真实试卷、倒计时与第 1 题正常显示"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/03-detail-404.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 19295,
+      "page": "考试详情 detail（真实 404）",
+      "viewport": "390x844",
+      "state": "error-404",
+      "result": "PASS",
+      "note": "真实请求 examId=999999 返回 404：受控错误卡片「考试不存在或不可见」，不可重试并保留返回大厅入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-404.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 19392,
+      "page": "考试确认页 exam-confirm（真实 404）",
+      "viewport": "390x844",
+      "state": "error-404",
+      "result": "PASS",
+      "note": "确认页请求不存在考试返回 404：显示「考试不存在或不可见」，无开始按钮，提供返回考试大厅"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/04-confirm-missing-id.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 19677,
+      "page": "考试确认页 exam-confirm（缺少 examId）",
+      "viewport": "390x844",
+      "state": "error-missing-param",
+      "result": "PASS",
+      "note": "缺少 examId 参数：受控错误提示，不调用开始接口、不生成 recordId"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-guard-login.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 44266,
+      "page": "登录页（未登录访问受保护页面被守卫拦截）",
+      "viewport": "390x844",
+      "state": "guard-redirect",
+      "result": "PASS",
+      "note": "清除本地会话后访问 exam-confirm?examId=85 被统一认证守卫重定向到登录页，页面栈稳定为单个登录页，无路由循环"
+    },
+    {
+      "file": "docs/evidence/v11-a2-2/ui/390x844/08-relogin-hall.png",
+      "width": 375,
+      "height": 811,
+      "bytes": 89856,
+      "page": "考试大厅（退出后重新登录）",
+      "viewport": "390x844",
+      "state": "relogin",
+      "result": "PASS",
+      "note": "重新通过真实登录页登录 student01 后切回大厅：真实数据加载正常（20/46），无路由循环"
+    }
+  ],
+  "checks": [
+    {
+      "name": "未开始状态详情/确认页只读禁用",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:28.442Z",
+      "data": {
+        "detail": {
+          "examId": 83,
+          "title": "A2-2 未开始验收考试",
+          "state": "NOT_STARTED",
+          "stateLabel": "未开始",
+          "statusTitle": "尚未开始",
+          "statusText": "开考时间：2026-12-18 09:00。请到开考时间后再进入确认页，是否可开始以服务端时间为准。",
+          "primaryAction": "none",
+          "primaryLabel": "尚未开始",
+          "primaryDisabled": true,
+          "secondaryAction": "refresh",
+          "secondaryLabel": "刷新考试状态",
+          "scoreStateText": "",
+          "isPublished": false,
+          "recordId": null,
+          "startText": "2026-12-18 09:00",
+          "endText": "2026-12-18 11:00",
+          "deadlineText": "未生成",
+          "durationText": "60 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分",
+          "description": "A2-2 真实后端验收：未开始状态、禁止开始 409、分类筛选",
+          "resultStatusChecked": false,
+          "resultStatusError": ""
+        },
+        "confirm": {
+          "examId": 83,
+          "title": "A2-2 未开始验收考试",
+          "state": "NOT_STARTED",
+          "stateLabel": "未开始",
+          "statusTitle": "尚未开始",
+          "statusText": "开考时间：2026-12-18 09:00。当前无法开始考试，请到开考时间后重新核对状态。",
+          "primaryAction": "none",
+          "primaryLabel": "尚未开始",
+          "primaryDisabled": true,
+          "secondaryAction": "refresh",
+          "secondaryLabel": "重新核对状态",
+          "scoreStateText": "",
+          "isPublished": false,
+          "recordId": null,
+          "startText": "2026-12-18 09:00",
+          "endText": "2026-12-18 11:00",
+          "deadlineText": "未生成",
+          "durationText": "60 分钟",
+          "questionCountText": "5 题",
+          "totalScoreText": "100 分",
+          "description": "A2-2 真实后端验收：未开始状态、禁止开始 409、分类筛选",
+          "resultStatusChecked": false,
+          "resultStatusError": ""
+        }
+      }
+    },
+    {
+      "name": "旧页面 result 兼容",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:35.468Z",
+      "data": {
+        "path": "pages/result/result",
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result"
+        ],
+        "totalScore": 80,
+        "questionCount": 5,
+        "httpScore": 80,
+        "noAnswersLeaked": true
+      }
+    },
+    {
+      "name": "旧页面 review 兼容",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:39.119Z",
+      "data": {
+        "path": "pages/review/review",
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result",
+          "pages/review/review"
+        ],
+        "questionCount": 5,
+        "earnedScoreText": "80",
+        "matchesHttp": true
+      }
+    },
+    {
+      "name": "旧页面 history 兼容",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:42.666Z",
+      "data": {
+        "path": "pages/history/history",
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result",
+          "pages/review/review",
+          "pages/history/history"
+        ],
+        "recordsLength": 29,
+        "total": 29,
+        "firstRecord": {
+          "recordId": 91,
+          "examId": 53,
+          "examTitle": "DAY2-F-R2 回归考试 183549",
+          "status": "SUBMITTED",
+          "startTime": "2026-12-12 18:35:51",
+          "deadline": "2026-12-12 19:05:51",
+          "submitTime": "2026-12-12 18:35:51",
+          "objectiveScore": 45,
+          "totalScore": 45,
+          "correctCount": 4,
+          "wrongCount": 0,
+          "unansweredCount": 0,
+          "questionCount": 4,
+          "gradingStatus": "AUTO_COMPLETED",
+          "releaseStatus": "PUBLISHED",
+          "subjectiveScore": 0,
+          "hasManualQuestions": false,
+          "statusLabel": "已交卷",
+          "submitText": "2026-12-12 18:35"
+        },
+        "matchesHttp": true
+      }
+    },
+    {
+      "name": "旧页面 answer 兼容",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:46.178Z",
+      "data": {
+        "path": "pages/answer/answer",
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result",
+          "pages/review/review",
+          "pages/history/history",
+          "pages/answer/answer"
+        ],
+        "recordId": "663",
+        "examId": 85,
+        "questionCount": 5,
+        "examTitle": "A2-2 可参加验收考试",
+        "countdownText": "1:23:11"
+      }
+    },
+    {
+      "name": "真实 404：详情页受控错误",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:50.037Z",
+      "data": {
+        "path": "pages/detail/detail",
+        "errorTitle": "考试不存在或不可见",
+        "errorMessage": "考试不存在、未发布或当前账号不可见。",
+        "retryable": false,
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result",
+          "pages/review/review",
+          "pages/history/history",
+          "pages/answer/answer",
+          "pages/detail/detail"
+        ]
+      }
+    },
+    {
+      "name": "真实 404：确认页受控错误",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:53.669Z",
+      "data": {
+        "path": "pages/exam-confirm/exam-confirm",
+        "errorTitle": "考试不存在或不可见",
+        "errorMessage": "考试不存在、未发布或当前账号不可见。",
+        "retryable": false,
+        "stack": [
+          "pages/hall/hall",
+          "pages/detail/detail",
+          "pages/result/result",
+          "pages/review/review",
+          "pages/history/history",
+          "pages/answer/answer",
+          "pages/detail/detail",
+          "pages/exam-confirm/exam-confirm"
+        ]
+      }
+    },
+    {
+      "name": "确认页缺少参数受控错误",
+      "status": "PASS",
+      "at": "2026-12-16T09:52:57.904Z",
+      "data": {
+        "path": "pages/exam-confirm/exam-confirm",
+        "errorTitle": "考试不存在",
+        "errorMessage": "缺少考试编号，无法打开考试确认页。",
+        "retryable": false
+      }
+    },
+    {
+      "name": "未登录访问受保护页统一守卫",
+      "status": "PASS",
+      "at": "2026-12-16T09:53:32.641Z",
+      "data": {
+        "clearedSession": true,
+        "examConfirm": {
+          "redirectedTo": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ]
+        },
+        "examCategory": {
+          "redirectedTo": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ]
+        },
+        "detail": {
+          "redirectedTo": "pages/login/login",
+          "stack": [
+            "pages/login/login"
+          ]
+        },
+        "tokenCleared": true,
+        "userCleared": true,
+        "relogin": {
+          "finalPath": "pages/hall/hall",
+          "stack": [
+            "pages/hall/hall"
+          ],
+          "hallLoaded": true,
+          "loadedCount": 20,
+          "total": 46,
+          "overview": {
+            "all": 20,
+            "notStarted": 0,
+            "available": 0,
+            "inProgress": 2,
+            "submitted": 14,
+            "ended": 4
+          },
+          "tokenStored": true
+        }
+      }
+    },
+    {
+      "name": "退出后重新登录无路由循环",
+      "status": "PASS",
+      "at": "2026-12-16T09:53:39.057Z",
+      "data": {
+        "finalPath": "pages/hall/hall",
+        "stack": [
+          "pages/hall/hall"
+        ],
+        "hallLoaded": true,
+        "loadedCount": 20,
+        "total": 46,
+        "overview": {
+          "all": 20,
+          "notStarted": 0,
+          "available": 0,
+          "inProgress": 2,
+          "submitted": 14,
+          "ended": 4
+        },
+        "tokenStored": true
+      }
+    }
+  ],
+  "error": null,
+  "completedAt": "2026-12-16T09:53:39.059Z"
+}
