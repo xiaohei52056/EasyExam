@@ -3,7 +3,9 @@ package com.easyexam.student.entity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.baomidou.mybatisplus.annotation.FieldStrategy;
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
@@ -16,7 +18,9 @@ public class AnswerRecord {
     private Long questionId;
     private String questionType;
     private String answer;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String answerText;
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String answerJson;
     private Integer isCorrect;
     private BigDecimal score;

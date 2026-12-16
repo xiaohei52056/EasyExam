@@ -6,6 +6,12 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -46,6 +52,10 @@ public class FileStorageService {
     public static final String STATUS_PENDING_DELETE = "PENDING_DELETE";
     public static final String STATUS_DELETED = "DELETED";
     public static final String STATUS_BOUND = "BOUND";
+
+    /** 答卷附件及其文件对象（供答题服务做权限、类型、大小校验与回显）。 */
+    public record AttachmentFile(AnswerAttachment attachment, FileObject file) {
+    }
 
     private final FileValidationService validationService;
     private final FileStorageProvider storageProvider;
@@ -173,6 +183,249 @@ public class FileStorageService {
             throw new BusinessException(503, "文件删除状态更新失败，请稍后重试");
         }
         return new FileDeleteResponse(key, key, STATUS_DELETED);
+    }
+
+    /**
+     * 查询某道答题记录已绑定的附件（含文件对象），按展示顺序返回。
+     */
+    public List<AttachmentFile> listAttachmentsForAnswer(Long answerRecordId) {
+        if (answerRecordId == null) {
+            return List.of();
+        }
+        List<AnswerAttachment> attachments = answerAttachmentMapper.selectList(
+                Wrappers.<AnswerAttachment>lambdaQuery()
+                        .eq(AnswerAttachment::getAnswerRecordId, answerRecordId)
+                        .orderByAsc(AnswerAttachment::getSortOrder)
+                        .orderByAsc(AnswerAttachment::getId));
+        return withFiles(attachments);
+    }
+
+    /**
+     * 查询某场考试记录已绑定的全部附件（含文件对象），用于学生答题页回显本人附件元数据。
+     */
+    public List<AttachmentFile> listAttachmentsForExamRecord(Long examRecordId) {
+        if (examRecordId == null) {
+            return List.of();
+        }
+        List<AnswerAttachment> attachments = answerAttachmentMapper.selectList(
+                Wrappers.<AnswerAttachment>lambdaQuery()
+                        .eq(AnswerAttachment::getExamRecordId, examRecordId)
+                        .orderByAsc(AnswerAttachment::getQuestionId)
+                        .orderByAsc(AnswerAttachment::getSortOrder)
+                        .orderByAsc(AnswerAttachment::getId));
+        return withFiles(attachments);
+    }
+
+    /**
+     * 统计同一考试记录中除指定答题记录外，其他题目已绑定附件的总字节数（用于单场 200MB 配额）。
+     */
+    public long sumBoundBytesForExamRecordExcludingAnswer(Long examRecordId, Long excludeAnswerRecordId) {
+        if (examRecordId == null || excludeAnswerRecordId == null) {
+            return 0L;
+        }
+        Long sum = answerAttachmentMapper.sumBoundBytesForExamRecordExcludingAnswer(examRecordId, excludeAnswerRecordId);
+        return sum == null ? 0L : sum;
+    }
+
+    /**
+     * 锁定并校验可绑定的 TEMP 文件：必须由当前学生上传、状态为 TEMP、未绑定任何记录且无附件引用。
+     * 不存在或非本人上传统一返回 404，避免泄露他人文件是否存在。
+     */
+    public FileObject lockOwnedTempFileForBinding(String fileKey, Long uploaderId) {
+        String key = requireValidFileKey(fileKey);
+        if (uploaderId == null) {
+            throw new BusinessException(404, "附件不存在或无权使用");
+        }
+        FileObject file = fileObjectMapper.selectByFileKeyForUpdate(key);
+        if (file == null || !uploaderId.equals(file.getUploaderId())) {
+            throw new BusinessException(404, "附件不存在或无权使用");
+        }
+        if (STATUS_DELETED.equals(file.getStatus()) || STATUS_PENDING_DELETE.equals(file.getStatus())) {
+            throw new BusinessException(409, "附件已删除或不可用");
+        }
+        if (!STATUS_TEMP.equals(file.getStatus())
+                || file.getBoundRecordId() != null
+                || file.getBoundQuestionId() != null
+                || hasAnswerReference(file.getId())) {
+            throw new BusinessException(409, "附件已绑定其他作答记录，不能重复使用");
+        }
+        return file;
+    }
+
+    /**
+     * 同步一道答题记录的附件绑定关系（幂等）。
+     *
+     * <p>desiredFiles 为本次最终应保留的文件（新的 TEMP 文件已由调用方锁定校验；已有 BOUND 文件沿用原对象）。
+     * 旧附件仅解除当前答题记录的关联并回退为 TEMP（保留物理文件，学生可自行删除或再次使用）；
+     * 不会触碰其他答题记录的附件。任何一步失败都会随外层事务整体回滚。</p>
+     */
+    public void syncAnswerAttachments(Long answerRecordId, Long examRecordId, Long questionId,
+                                      List<FileObject> desiredFiles, LocalDateTime now) {
+        if (answerRecordId == null || examRecordId == null || questionId == null) {
+            throw new BusinessException(400, "附件绑定参数不完整");
+        }
+        List<FileObject> desired = desiredFiles == null ? List.of() : desiredFiles;
+        Set<Long> desiredFileIds = new HashSet<>();
+        for (FileObject file : desired) {
+            if (file == null || file.getId() == null) {
+                throw new BusinessException(400, "附件标识无效");
+            }
+            if (!desiredFileIds.add(file.getId())) {
+                throw new BusinessException(400, "附件标识不能重复");
+            }
+        }
+
+        List<AttachmentFile> existing = listAttachmentsForAnswer(answerRecordId);
+        Map<Long, AttachmentFile> existingByFileId = new HashMap<>();
+        for (AttachmentFile item : existing) {
+            if (item.attachment() != null && item.attachment().getFileId() != null) {
+                existingByFileId.put(item.attachment().getFileId(), item);
+            }
+        }
+
+        // 先校验所有新增/沿用文件状态与归属，再改动旧绑定，避免校验失败时出现部分解绑。
+        for (FileObject file : desired) {
+            AttachmentFile already = existingByFileId.get(file.getId());
+            if (already != null) {
+                AnswerAttachment attachment = already.attachment();
+                if (attachment == null
+                        || !examRecordId.equals(attachment.getExamRecordId())
+                        || !questionId.equals(attachment.getQuestionId())) {
+                    throw new BusinessException(409, "附件绑定状态异常，请重新保存");
+                }
+                continue;
+            }
+            if (!STATUS_TEMP.equals(file.getStatus())
+                    || file.getBoundRecordId() != null
+                    || file.getBoundQuestionId() != null) {
+                throw new BusinessException(409, "附件已绑定其他作答记录，不能重复使用");
+            }
+        }
+
+        for (AttachmentFile item : existing) {
+            if (item.attachment() == null) {
+                continue;
+            }
+            if (!desiredFileIds.contains(item.attachment().getFileId())) {
+                releaseAttachment(item, now);
+            }
+        }
+
+        LocalDateTime effectiveNow = now == null ? LocalDateTime.now(clock) : now;
+        for (int index = 0; index < desired.size(); index++) {
+            FileObject file = desired.get(index);
+            AttachmentFile already = existingByFileId.get(file.getId());
+            if (already != null) {
+                AnswerAttachment attachment = already.attachment();
+                if (!examRecordId.equals(attachment.getExamRecordId()) || !questionId.equals(attachment.getQuestionId())) {
+                    throw new BusinessException(409, "附件绑定状态异常，请重新保存");
+                }
+                int nextOrder = index;
+                if (attachment.getSortOrder() == null || attachment.getSortOrder() != nextOrder) {
+                    attachment.setSortOrder(nextOrder);
+                    attachment.setUpdatedAt(effectiveNow);
+                    if (answerAttachmentMapper.updateById(attachment) != 1) {
+                        throw new IllegalStateException("更新附件顺序失败");
+                    }
+                }
+                continue;
+            }
+
+            if (!STATUS_TEMP.equals(file.getStatus())
+                    || file.getBoundRecordId() != null
+                    || file.getBoundQuestionId() != null) {
+                throw new BusinessException(409, "附件已绑定其他作答记录，不能重复使用");
+            }
+            AnswerAttachment attachment = new AnswerAttachment();
+            attachment.setAnswerRecordId(answerRecordId);
+            attachment.setExamRecordId(examRecordId);
+            attachment.setQuestionId(questionId);
+            attachment.setFileId(file.getId());
+            attachment.setSortOrder(index);
+            attachment.setCreatedAt(effectiveNow);
+            attachment.setUpdatedAt(effectiveNow);
+            if (answerAttachmentMapper.insert(attachment) != 1) {
+                throw new IllegalStateException("写入附件绑定失败");
+            }
+            file.setStatus(STATUS_BOUND);
+            file.setBoundRecordId(examRecordId);
+            file.setBoundQuestionId(questionId);
+            file.setUpdatedAt(effectiveNow);
+            if (fileObjectMapper.updateById(file) != 1) {
+                throw new IllegalStateException("更新附件绑定状态失败");
+            }
+        }
+    }
+
+    /** 清除一道答题记录的全部附件关联，并把不再被引用的文件回退为 TEMP。 */
+    public void clearAnswerAttachments(Long answerRecordId, LocalDateTime now) {
+        if (answerRecordId == null) {
+            return;
+        }
+        LocalDateTime effectiveNow = now == null ? LocalDateTime.now(clock) : now;
+        for (AttachmentFile item : listAttachmentsForAnswer(answerRecordId)) {
+            if (item.attachment() != null) {
+                releaseAttachment(item, effectiveNow);
+            }
+        }
+    }
+
+    private void releaseAttachment(AttachmentFile item, LocalDateTime now) {
+        AnswerAttachment attachment = item.attachment();
+        if (attachment == null || attachment.getId() == null) {
+            return;
+        }
+        answerAttachmentMapper.deleteById(attachment.getId());
+        FileObject file = item.file();
+        if (file == null || file.getId() == null) {
+            return;
+        }
+        Long remaining = answerAttachmentMapper.selectCount(
+                Wrappers.<AnswerAttachment>lambdaQuery().eq(AnswerAttachment::getFileId, file.getId()));
+        if (remaining != null && remaining > 0) {
+            return;
+        }
+        if (STATUS_BOUND.equals(file.getStatus())) {
+            file.setStatus(STATUS_TEMP);
+            file.setBoundRecordId(null);
+            file.setBoundQuestionId(null);
+            file.setUpdatedAt(now);
+            // MyBatis-Plus 默认忽略 null 字段，必须用显式 UPDATE 清空 bound_* 两列。
+            int updated = fileObjectMapper.releaseBindingToTemp(file.getId(), now);
+            if (updated != 1) {
+                throw new IllegalStateException("释放附件绑定状态失败");
+            }
+        }
+    }
+
+    private List<AttachmentFile> withFiles(List<AnswerAttachment> attachments) {
+        if (attachments == null || attachments.isEmpty()) {
+            return List.of();
+        }
+        List<Long> fileIds = attachments.stream()
+                .map(AnswerAttachment::getFileId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+        Map<Long, FileObject> files = new HashMap<>();
+        if (!fileIds.isEmpty()) {
+            List<FileObject> loaded = fileObjectMapper.selectBatchIds(fileIds);
+            if (loaded != null) {
+                for (FileObject file : loaded) {
+                    if (file != null && file.getId() != null) {
+                        files.put(file.getId(), file);
+                    }
+                }
+            }
+        }
+        List<AttachmentFile> result = new ArrayList<>();
+        for (AnswerAttachment attachment : attachments) {
+            FileObject file = attachment == null ? null : files.get(attachment.getFileId());
+            if (attachment != null && file != null) {
+                result.add(new AttachmentFile(attachment, file));
+            }
+        }
+        return result;
     }
 
     private DeleteState prepareDelete(String fileKey, LoginUser user) {
