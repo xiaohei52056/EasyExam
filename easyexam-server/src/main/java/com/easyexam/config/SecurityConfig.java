@@ -59,6 +59,7 @@ public class SecurityConfig {
                                 "/swagger-ui.html",
                                 "/error"
                         ).permitAll()
+                        .requestMatchers("/api/files/**").authenticated()
                         .requestMatchers("/api/subjects/**", "/api/questions/**", "/api/papers/**", "/api/exams/**")
                         .hasRole("TEACHER")
                         .requestMatchers("/api/student/**").hasRole("STUDENT")
