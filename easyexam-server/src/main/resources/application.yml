@@ -1,5 +1,8 @@
 server:
   port: 8080
+  tomcat:
+    # 超过 multipart 上限时允许吞掉剩余请求体，确保客户端能稳定收到 413 JSON 响应
+    max-swallow-size: 32MB
 
 spring:
   application:
@@ -18,6 +21,10 @@ spring:
   jackson:
     time-zone: Asia/Shanghai
     date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
 
 mybatis-plus:
   configuration:
@@ -39,6 +46,37 @@ app:
   jwt:
     secret: ${JWT_SECRET:}
     expire-minutes: ${JWT_EXPIRE_MINUTES:120}
+
+easyexam:
+  file:
+    # 存储类型：local（开发/隔离验证）或 cloudbase（生产）。配置缺失或不合法时启动失败，绝不自动回退。
+    storage-type: ${FILE_STORAGE_TYPE:local}
+    max-size: ${EASYEXAM_FILE_MAX_SIZE:20MB}
+    allowed-types:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - mp3
+      - m4a
+      - aac
+      - mp4
+      - mov
+      - pdf
+      - doc
+      - docx
+      - txt
+      - zip
+    local:
+      # 默认根目录位于用户目录，禁止指向 Git 仓库内；可用 EASYEXAM_FILE_ROOT 覆盖。
+      root: ${EASYEXAM_FILE_ROOT:${user.home}/.easyexam/uploads}
+    cloudbase:
+      env-id: ${CLOUDBASE_ENV_ID:}
+      bucket: ${CLOUDBASE_BUCKET:}
+      region: ${CLOUDBASE_REGION:}
+      secret-id: ${CLOUDBASE_SECRET_ID:}
+      secret-key: ${CLOUDBASE_SECRET_KEY:}
+      endpoint: ${CLOUDBASE_ENDPOINT:}
 
 logging:
   level:

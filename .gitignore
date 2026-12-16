@@ -62,3 +62,5 @@ logs/
 uploads/
 temp/
 tmp/
+.easyexam-uploads/
+easyexam-uploads/
