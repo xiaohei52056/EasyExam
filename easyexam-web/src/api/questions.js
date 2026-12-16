@@ -8,6 +8,10 @@ export function createQuestion(data) {
   return http.post('/questions', data)
 }
 
+export function getQuestion(id) {
+  return http.get(`/questions/${id}`)
+}
+
 export function updateQuestion(id, data) {
   return http.put(`/questions/${id}`, data)
 }

@@ -24,7 +24,10 @@ http.interceptors.response.use(
     }
     const body = response.data
     if (body && typeof body.code === 'number' && body.code !== 0) {
-      return Promise.reject(new Error(body.message || '请求失败'))
+      return Promise.reject(createHttpError(body.message || '请求失败', {
+        status: response.status,
+        code: body.code
+      }))
     }
     return body
   },
@@ -52,8 +55,21 @@ http.interceptors.response.use(
         // 非 JSON 错误体沿用 axios 的原始错误信息
       }
     }
-    return Promise.reject(new Error(message))
+    return Promise.reject(createHttpError(message, {
+      status,
+      code: body?.code ?? status,
+      backendMessage: body?.message || ''
+    }))
   }
 )
+
+function createHttpError(message, { status, code, backendMessage } = {}) {
+  const requestError = new Error(message || '请求失败')
+  requestError.status = Number.isFinite(Number(status)) ? Number(status) : null
+  requestError.code = code ?? requestError.status
+  requestError.backendMessage = backendMessage || ''
+  requestError.isNetworkError = !requestError.status
+  return requestError
+}
 
 export default http

@@ -1,21 +1,34 @@
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { onBeforeRouteLeave } from 'vue-router'
 import * as questionApi from '../api/questions'
 import * as subjectApi from '../api/subjects'
-
-const typeLabels = { SINGLE: '单选题', MULTIPLE: '多选题', JUDGE: '判断题' }
-const typeTagTypes = { SINGLE: 'primary', MULTIPLE: 'warning', JUDGE: 'success' }
+import QuestionForm from '../components/question/QuestionForm.vue'
+import QuestionDetailDialog from '../components/question/QuestionDetailDialog.vue'
+import {
+  GRADING_MODE_META,
+  QUESTION_TYPES,
+  formatDateTime,
+  getGradingModeForType,
+  getQuestionTypeLabel,
+  summarizeContent
+} from '../domain/questionTypes'
+import {
+  applyQuestionToForm,
+  createDefaultForm,
+  resetFormInPlace,
+  validateQuestionForm
+} from '../domain/questionForm'
+import { parseQuestionApiError } from '../domain/questionApiError'
+import '../components/question/question-forms.css'
 
 const loading = ref(false)
 const saving = ref(false)
+const openingId = ref(null)
 const rows = ref([])
 const total = ref(0)
 const subjects = ref([])
-const dialogVisible = ref(false)
-const dialogMode = ref('create')
-const editingId = ref(null)
-const formRef = ref()
 
 const query = reactive({
   page: 1,
@@ -26,55 +39,65 @@ const query = reactive({
   status: null
 })
 
-const form = reactive({
-  subjectId: null,
-  type: 'SINGLE',
-  content: '',
-  options: [],
-  answerSingle: 'A',
-  answerMultiple: [],
-  answerJudge: 'T',
-  analysis: '',
-  difficulty: 3,
-  defaultScore: 5,
-  status: 1
-})
+const form = reactive(createDefaultForm())
+const formErrors = ref({})
+const formServerMessage = ref('')
+const dialogVisible = ref(false)
+const dialogMode = ref('create')
+const editingId = ref(null)
+const initialType = ref('SINGLE')
+const initialSnapshot = ref('')
 
-const rules = {
-  subjectId: [{ required: true, message: '请选择所属课程', trigger: 'change' }],
-  type: [{ required: true, message: '请选择题型', trigger: 'change' }],
-  content: [{ required: true, message: '请输入题干', trigger: 'blur' }],
-  defaultScore: [{ required: true, message: '请填写默认分值', trigger: 'blur' }]
+const detailVisible = ref(false)
+const detailLoading = ref(false)
+const detailQuestion = ref(null)
+
+const dialogTitle = computed(() => (dialogMode.value === 'create' ? '新增题目' : '编辑题目'))
+const isFormDirty = computed(() => (
+  dialogVisible.value && JSON.stringify(form) !== initialSnapshot.value
+))
+
+function snapshotForm() {
+  return JSON.stringify(form)
 }
 
-const isChoice = computed(() => form.type !== 'JUDGE')
-
-function defaultOptions() {
-  return ['A', 'B', 'C', 'D'].map((key) => ({ key, text: '' }))
+function formatScore(value) {
+  const number = Number(value)
+  return Number.isFinite(number) ? String(Number(number.toFixed(2))) : '-'
 }
 
-function resetForm() {
-  form.subjectId = null
-  form.type = 'SINGLE'
-  form.content = ''
-  form.options = defaultOptions()
-  form.answerSingle = 'A'
-  form.answerMultiple = []
-  form.answerJudge = 'T'
-  form.analysis = ''
-  form.difficulty = 3
-  form.defaultScore = 5
-  form.status = 1
-  editingId.value = null
-  formRef.value?.clearValidate()
+function rowGradingMode(row) {
+  return row.gradingMode || getGradingModeForType(row.type)
+}
+
+function gradingMeta(mode) {
+  return GRADING_MODE_META[mode] || GRADING_MODE_META.AUTO
+}
+
+function toListRow(record) {
+  // 列表只需要展示信息；不把标准答案、answerConfig、解析等敏感字段留在列表状态中。
+  return {
+    id: record.id,
+    subjectId: record.subjectId,
+    subjectName: record.subjectName,
+    type: record.type,
+    gradingMode: record.gradingMode,
+    content: record.content,
+    difficulty: record.difficulty,
+    defaultScore: record.defaultScore,
+    creatorId: record.creatorId,
+    status: record.status,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt
+  }
 }
 
 async function loadSubjects() {
   try {
     const body = await subjectApi.listSubjects({ page: 1, size: 100 })
-    subjects.value = body.data.records
+    subjects.value = body.data.records || []
   } catch (error) {
-    ElMessage.error(`课程列表加载失败：${error.message}`)
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
   }
 }
 
@@ -86,13 +109,14 @@ async function load() {
       size: query.size,
       subjectId: query.subjectId ?? undefined,
       type: query.type || undefined,
-      keyword: query.keyword || undefined,
+      keyword: query.keyword.trim() || undefined,
       status: query.status === null || query.status === '' ? undefined : query.status
     })
-    rows.value = body.data.records
-    total.value = body.data.total
+    const records = body.data?.records || []
+    rows.value = records.map(toListRow)
+    total.value = body.data?.total || 0
   } catch (error) {
-    ElMessage.error(error.message)
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
   } finally {
     loading.value = false
   }
@@ -124,128 +148,127 @@ function handleSize(size) {
 }
 
 function openCreate() {
+  resetFormInPlace(form)
+  formErrors.value = {}
+  formServerMessage.value = ''
   dialogMode.value = 'create'
-  resetForm()
+  editingId.value = null
+  initialType.value = 'SINGLE'
   form.subjectId = query.subjectId || subjects.value[0]?.id || null
+  initialSnapshot.value = snapshotForm()
   dialogVisible.value = true
 }
 
-function openEdit(row) {
-  resetForm()
-  dialogMode.value = 'edit'
-  editingId.value = row.id
-  form.subjectId = row.subjectId
-  form.type = row.type
-  form.content = row.content
-  form.options = (row.options || []).map((option) => ({ key: option.key, text: option.text }))
-  if (form.options.length < 2) {
-    form.options = defaultOptions()
-  }
-  form.answerSingle = row.type === 'SINGLE' ? row.answer : (form.options[0]?.key || 'A')
-  form.answerMultiple = row.type === 'MULTIPLE' ? row.answer.split(',') : []
-  form.answerJudge = row.answer === 'F' ? 'F' : 'T'
-  form.analysis = row.analysis || ''
-  form.difficulty = row.difficulty
-  form.defaultScore = Number(row.defaultScore)
-  form.status = row.status
-  dialogVisible.value = true
-}
-
-function handleTypeChange(value) {
-  if (value === 'JUDGE') {
-    form.answerJudge = 'T'
+async function openEdit(row) {
+  if (openingId.value) {
     return
   }
-  if (form.options.length < 2) {
-    form.options = defaultOptions()
-  }
-  if (value === 'SINGLE') {
-    form.answerSingle = form.options[0]?.key || 'A'
-  } else {
-    form.answerMultiple = []
+  openingId.value = row.id
+  try {
+    const body = await questionApi.getQuestion(row.id)
+    const detail = body.data
+    formErrors.value = {}
+    formServerMessage.value = ''
+    applyQuestionToForm(form, detail)
+    dialogMode.value = 'edit'
+    editingId.value = detail.id
+    initialType.value = detail.type
+    initialSnapshot.value = snapshotForm()
+    dialogVisible.value = true
+  } catch (error) {
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
+  } finally {
+    openingId.value = null
   }
 }
 
-function addOption() {
-  for (let index = 0; index < 8; index += 1) {
-    const key = String.fromCharCode(65 + index)
-    if (!form.options.some((option) => option.key === key)) {
-      form.options.push({ key, text: '' })
+async function openDetail(row) {
+  if (detailLoading.value) {
+    return
+  }
+  detailQuestion.value = null
+  detailVisible.value = true
+  detailLoading.value = true
+  try {
+    const body = await questionApi.getQuestion(row.id)
+    detailQuestion.value = body.data
+  } catch (error) {
+    detailVisible.value = false
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
+  } finally {
+    detailLoading.value = false
+  }
+}
+
+function handleDialogClosed() {
+  resetFormInPlace(form)
+  formErrors.value = {}
+  formServerMessage.value = ''
+  editingId.value = null
+  initialType.value = 'SINGLE'
+  initialSnapshot.value = ''
+}
+
+async function confirmDiscardChanges() {
+  try {
+    await ElMessageBox.confirm(
+      '当前题目表单有未保存的修改，关闭后将丢失这些修改。确定放弃并关闭吗？',
+      '未保存提示',
+      {
+        type: 'warning',
+        confirmButtonText: '放弃修改',
+        cancelButtonText: '继续编辑'
+      }
+    )
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function requestCloseForm() {
+  if (saving.value) {
+    return
+  }
+  if (isFormDirty.value) {
+    const discard = await confirmDiscardChanges()
+    if (!discard) {
       return
     }
   }
-  ElMessage.warning('最多支持 8 个选项')
+  dialogVisible.value = false
 }
 
-function removeOption(index) {
-  if (form.options.length <= 2) {
-    ElMessage.warning('选择题至少保留 2 个选项')
+async function handleBeforeClose(done) {
+  if (saving.value) {
     return
   }
-  const removed = form.options[index].key
-  form.options.splice(index, 1)
-  if (form.answerSingle === removed) {
-    form.answerSingle = form.options[0]?.key || ''
-  }
-  form.answerMultiple = form.answerMultiple.filter((key) => key !== removed)
-}
-
-function validateAnswer() {
-  if (form.type === 'JUDGE') {
-    return ['T', 'F'].includes(form.answerJudge) ? '' : '请选择判断题答案'
-  }
-  if (!form.options || form.options.length < 2) {
-    return '选择题至少需要 2 个选项'
-  }
-  const keys = []
-  for (const option of form.options) {
-    if (!option.text?.trim()) {
-      return `选项 ${option.key} 内容不能为空`
+  if (isFormDirty.value) {
+    const discard = await confirmDiscardChanges()
+    if (!discard) {
+      return
     }
-    if (keys.includes(option.key)) {
-      return '选项标识不能重复'
-    }
-    keys.push(option.key)
   }
-  if (form.type === 'SINGLE') {
-    return keys.includes(form.answerSingle) ? '' : '请选择单选题正确答案'
-  }
-  if (form.answerMultiple.length < 2) {
-    return '多选题至少选择 2 个正确答案'
-  }
-  return form.answerMultiple.every((key) => keys.includes(key)) ? '' : '多选题答案包含不存在的选项'
+  done()
 }
 
 async function save() {
-  const valid = await formRef.value?.validate().catch(() => false)
-  if (!valid) {
+  if (saving.value) {
     return
   }
-  const answerError = validateAnswer()
-  if (answerError) {
-    ElMessage.warning(answerError)
+  formErrors.value = {}
+  formServerMessage.value = ''
+  const validation = validateQuestionForm(form)
+  if (!validation.valid) {
+    formErrors.value = validation.errors
+    formServerMessage.value = '表单校验未通过，请检查标红字段后重试。'
+    ElMessage.warning('请先修正表单中的校验错误')
     return
   }
 
   saving.value = true
   try {
-    const payload = {
-      subjectId: form.subjectId,
-      type: form.type,
-      content: form.content.trim(),
-      options: isChoice.value
-        ? form.options.map((option) => ({ key: option.key, text: option.text.trim() }))
-        : null,
-      answer: form.type === 'SINGLE'
-        ? form.answerSingle
-        : form.type === 'MULTIPLE'
-          ? [...form.answerMultiple].sort().join(',')
-          : form.answerJudge,
-      analysis: form.analysis.trim(),
-      difficulty: form.difficulty,
-      defaultScore: Number(form.defaultScore),
-      status: form.status
-    }
+    const payload = validation.payload
     if (dialogMode.value === 'create') {
       await questionApi.createQuestion(payload)
       ElMessage.success('题目已创建')
@@ -256,7 +279,10 @@ async function save() {
     dialogVisible.value = false
     await load()
   } catch (error) {
-    ElMessage.error(error.message)
+    const parsed = parseQuestionApiError(error)
+    formErrors.value = parsed.fieldErrors || {}
+    formServerMessage.value = parsed.general
+    ElMessage.error(parsed.general)
   } finally {
     saving.value = false
   }
@@ -264,7 +290,7 @@ async function save() {
 
 async function remove(row) {
   try {
-    await ElMessageBox.confirm(`确定删除题目“${row.content.slice(0, 30)}”吗？`, '删除题目', {
+    await ElMessageBox.confirm(`确定删除题目“${summarizeContent(row.content, 30)}”吗？`, '删除题目', {
       type: 'warning',
       confirmButtonText: '删除',
       cancelButtonText: '取消'
@@ -280,7 +306,7 @@ async function remove(row) {
     }
     await load()
   } catch (error) {
-    ElMessage.error(error.message)
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
   }
 }
 
@@ -290,79 +316,152 @@ async function toggleStatus(row, value) {
     ElMessage.success(value === 1 ? '题目已启用' : '题目已停用')
     await load()
   } catch (error) {
-    ElMessage.error(error.message)
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
     await load()
   }
 }
 
-function difficultyText(value) {
-  const level = Number(value) || 0
-  return `${'★'.repeat(level)}${'☆'.repeat(Math.max(0, 5 - level))}`
+function handleBeforeUnload(event) {
+  if (!isFormDirty.value) {
+    return undefined
+  }
+  event.preventDefault()
+  event.returnValue = ''
+  return ''
 }
 
+onBeforeRouteLeave(async () => {
+  if (!isFormDirty.value) {
+    return true
+  }
+  try {
+    await ElMessageBox.confirm(
+      '当前题目表单有未保存的修改，离开页面将丢失这些修改。确定离开吗？',
+      '未保存提示',
+      {
+        type: 'warning',
+        confirmButtonText: '放弃修改并离开',
+        cancelButtonText: '留在本页'
+      }
+    )
+    return true
+  } catch {
+    return false
+  }
+})
+
 onMounted(async () => {
+  window.addEventListener('beforeunload', handleBeforeUnload)
   await loadSubjects()
   await load()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('beforeunload', handleBeforeUnload)
 })
 </script>
 
 <template>
-  <section>
+  <section class="question-page">
     <div class="page-heading">
       <div>
         <h1>题库管理</h1>
-        <p>按课程维护单选、多选和判断题，题目答案仅教师端可见。</p>
+        <p>按课程维护单选、多选、判断、填空、简答、多媒体与编程七种题型；列表仅展示题目摘要与阅卷模式，答案和评分细则在详情/编辑中查看。</p>
       </div>
-      <el-button type="primary" :disabled="subjects.length === 0" @click="openCreate">新增题目</el-button>
+      <el-button
+        type="primary"
+        :disabled="subjects.length === 0"
+        data-testid="create-question-button"
+        @click="openCreate"
+      >
+        新增题目
+      </el-button>
     </div>
 
     <el-card class="page-card" shadow="never">
       <div class="toolbar">
         <div class="toolbar-left question-toolbar">
-          <el-select v-model="query.subjectId" placeholder="全部课程" clearable class="toolbar-select" @change="search">
+          <el-select
+            v-model="query.subjectId"
+            placeholder="全部课程"
+            clearable
+            class="toolbar-select question-subject-select"
+            data-testid="filter-subject"
+            @change="search"
+          >
             <el-option v-for="subject in subjects" :key="subject.id" :label="subject.name" :value="subject.id" />
           </el-select>
-          <el-select v-model="query.type" placeholder="全部题型" clearable class="toolbar-select" @change="search">
-            <el-option label="单选题" value="SINGLE" />
-            <el-option label="多选题" value="MULTIPLE" />
-            <el-option label="判断题" value="JUDGE" />
+          <el-select
+            v-model="query.type"
+            placeholder="全部题型"
+            clearable
+            class="toolbar-select question-type-filter"
+            data-testid="filter-type"
+            @change="search"
+          >
+            <el-option
+              v-for="item in QUESTION_TYPES"
+              :key="item.code"
+              :label="`${item.label}（${item.code}）`"
+              :value="item.code"
+            />
           </el-select>
-          <el-select v-model="query.status" placeholder="全部状态" clearable class="toolbar-select" @change="search">
+          <el-select
+            v-model="query.status"
+            placeholder="全部状态"
+            clearable
+            class="toolbar-select"
+            data-testid="filter-status"
+            @change="search"
+          >
             <el-option label="启用" :value="1" />
             <el-option label="停用" :value="0" />
           </el-select>
           <el-input
             v-model="query.keyword"
-            placeholder="搜索题干"
+            placeholder="搜索题干关键词"
             clearable
             class="toolbar-search"
+            data-testid="filter-keyword"
             @keyup.enter="search"
             @clear="search"
           />
-          <el-button @click="search">查询</el-button>
-          <el-button @click="resetQuery">重置</el-button>
+          <el-button data-testid="search-button" @click="search">查询</el-button>
+          <el-button data-testid="reset-button" @click="resetQuery">重置</el-button>
         </div>
         <el-tag type="info" effect="plain">共 {{ total }} 道题</el-tag>
       </div>
 
-      <el-table v-loading="loading" :data="rows" row-key="id" stripe>
-        <el-table-column label="题型" width="82">
+      <el-table v-loading="loading" :data="rows" row-key="id" stripe data-testid="question-table">
+        <el-table-column label="题型" width="96">
           <template #default="{ row }">
-            <el-tag :type="typeTagTypes[row.type]" effect="plain">{{ typeLabels[row.type] || row.type }}</el-tag>
+            <el-tag class="type-tag" :class="`type-tag--${row.type}`" effect="plain">
+              {{ getQuestionTypeLabel(row.type) }}
+            </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="content" label="题干" min-width="240" show-overflow-tooltip />
-        <el-table-column prop="subjectName" label="所属课程" width="120" show-overflow-tooltip>
+        <el-table-column label="题目内容摘要" min-width="250">
+          <template #default="{ row }">
+            <div class="content-summary" :title="row.content">{{ summarizeContent(row.content, 64) }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column prop="subjectName" label="所属课程" width="130" show-overflow-tooltip>
           <template #default="{ row }">{{ row.subjectName || '-' }}</template>
         </el-table-column>
-        <el-table-column label="难度" width="82">
+        <el-table-column label="分值" width="82" align="right">
+          <template #default="{ row }">{{ formatScore(row.defaultScore) }} 分</template>
+        </el-table-column>
+        <el-table-column label="阅卷模式" width="142">
           <template #default="{ row }">
-            <span class="difficulty-stars">{{ difficultyText(row.difficulty) }}</span>
+            <el-tag :type="gradingMeta(rowGradingMode(row)).tagType" effect="plain" size="small">
+              {{ rowGradingMode(row) }} · {{ gradingMeta(rowGradingMode(row)).label }}
+            </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="defaultScore" label="默认分值" width="84" />
-        <el-table-column prop="answer" label="答案" width="70" />
-        <el-table-column label="状态" width="76">
+        <el-table-column label="创建时间" width="142">
+          <template #default="{ row }">{{ formatDateTime(row.createdAt) }}</template>
+        </el-table-column>
+        <el-table-column label="状态" width="72">
           <template #default="{ row }">
             <el-switch
               :model-value="row.status"
@@ -372,12 +471,33 @@ onMounted(async () => {
             />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="112" fixed="right">
+        <el-table-column label="操作" width="164" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="danger" @click="remove(row)">删除</el-button>
+            <el-button link type="primary" data-testid="detail-question-button" @click="openDetail(row)">
+              详情
+            </el-button>
+            <el-button
+              link
+              type="primary"
+              :loading="openingId === row.id"
+              data-testid="edit-question-button"
+              @click="openEdit(row)"
+            >
+              编辑
+            </el-button>
+            <el-button link type="danger" data-testid="delete-question-button" @click="remove(row)">
+              删除
+            </el-button>
           </template>
         </el-table-column>
+
+        <template #empty>
+          <el-empty :image-size="72" description="暂无符合条件的题目">
+            <el-button v-if="subjects.length > 0" type="primary" plain @click="openCreate">
+              新增题目
+            </el-button>
+          </el-empty>
+        </template>
       </el-table>
 
       <div class="pagination-row">
@@ -395,105 +515,47 @@ onMounted(async () => {
 
     <el-dialog
       v-model="dialogVisible"
-      :title="dialogMode === 'create' ? '新增题目' : '编辑题目'"
-      width="780px"
-      destroy-on-close
+      :title="dialogTitle"
+      width="960px"
+      top="4vh"
+      class="question-dialog"
       :close-on-click-modal="false"
-      @closed="resetForm"
+      :before-close="handleBeforeClose"
+      @closed="handleDialogClosed"
     >
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="92px">
-        <el-form-item label="所属课程" prop="subjectId">
-          <el-select v-model="form.subjectId" placeholder="请选择课程" style="width: 100%">
-            <el-option v-for="subject in subjects" :key="subject.id" :label="subject.name" :value="subject.id" />
-          </el-select>
-        </el-form-item>
-
-        <el-form-item label="题型" prop="type">
-          <el-radio-group v-model="form.type" @change="handleTypeChange">
-            <el-radio value="SINGLE">单选题</el-radio>
-            <el-radio value="MULTIPLE">多选题</el-radio>
-            <el-radio value="JUDGE">判断题</el-radio>
-          </el-radio-group>
-        </el-form-item>
-
-        <el-form-item label="题干" prop="content">
-          <el-input
-            v-model="form.content"
-            type="textarea"
-            :rows="3"
-            maxlength="5000"
-            show-word-limit
-            placeholder="请输入题干内容"
-          />
-        </el-form-item>
-
-        <el-form-item v-if="isChoice" label="选项">
-          <div class="option-editor">
-            <div v-for="(option, index) in form.options" :key="option.key" class="option-row">
-              <span class="option-key">{{ option.key }}</span>
-              <el-input v-model="option.text" class="option-input" maxlength="500" :placeholder="`选项 ${option.key}`" />
-              <el-button link type="danger" :disabled="form.options.length <= 2" @click="removeOption(index)">
-                删除
-              </el-button>
-            </div>
-            <el-button link type="primary" :disabled="form.options.length >= 8" @click="addOption">
-              添加选项
-            </el-button>
-          </div>
-        </el-form-item>
-
-        <el-form-item label="正确答案">
-          <el-radio-group v-if="form.type === 'SINGLE'" v-model="form.answerSingle">
-            <el-radio v-for="option in form.options" :key="option.key" :value="option.key">
-              {{ option.key }}
-            </el-radio>
-          </el-radio-group>
-          <el-checkbox-group v-else-if="form.type === 'MULTIPLE'" v-model="form.answerMultiple">
-            <el-checkbox v-for="option in form.options" :key="option.key" :value="option.key">
-              {{ option.key }}
-            </el-checkbox>
-          </el-checkbox-group>
-          <el-radio-group v-else v-model="form.answerJudge">
-            <el-radio value="T">正确</el-radio>
-            <el-radio value="F">错误</el-radio>
-          </el-radio-group>
-        </el-form-item>
-
-        <el-form-item label="难度">
-          <el-select v-model="form.difficulty" style="width: 160px">
-            <el-option v-for="level in 5" :key="level" :label="`${level} 星`" :value="level" />
-          </el-select>
-        </el-form-item>
-
-        <el-form-item label="默认分值" prop="defaultScore">
-          <el-input-number v-model="form.defaultScore" :min="0.01" :max="999.99" :precision="2" :step="0.5" />
-          <span class="form-hint">组卷时可覆盖此分值</span>
-        </el-form-item>
-
-        <el-form-item label="解析">
-          <el-input
-            v-model="form.analysis"
-            type="textarea"
-            :rows="3"
-            maxlength="2000"
-            show-word-limit
-            placeholder="可选，教师端和学生成绩页可见"
-          />
-        </el-form-item>
-
-        <el-form-item label="状态">
-          <el-radio-group v-model="form.status">
-            <el-radio :value="1">启用</el-radio>
-            <el-radio :value="0">停用</el-radio>
-          </el-radio-group>
-        </el-form-item>
-      </el-form>
-
+      <QuestionForm
+        :form="form"
+        :subjects="subjects"
+        :errors="formErrors"
+        :mode="dialogMode"
+        :initial-type="initialType"
+        :server-message="formServerMessage"
+        :saving="saving"
+      />
       <template #footer>
-        <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" :loading="saving" @click="save">保存</el-button>
+        <span class="dialog-footer-hint">
+          {{ saving ? '正在保存，请稍候…' : '保存前按当前题型校验；后端会再次校验必填项与 answerConfig 白名单' }}
+        </span>
+        <el-button :disabled="saving" data-testid="cancel-question-button" @click="requestCloseForm">
+          取消
+        </el-button>
+        <el-button
+          type="primary"
+          :loading="saving"
+          :disabled="saving"
+          data-testid="save-question-button"
+          @click="save"
+        >
+          {{ saving ? '保存中…' : '保存' }}
+        </el-button>
       </template>
     </el-dialog>
+
+    <QuestionDetailDialog
+      v-model="detailVisible"
+      :question="detailQuestion"
+      :loading="detailLoading"
+    />
   </section>
 </template>
 
@@ -502,45 +564,42 @@ onMounted(async () => {
   flex-wrap: wrap;
 }
 
-.difficulty-stars {
-  color: #f59e0b;
-  letter-spacing: 1px;
-  font-size: 12px;
-  white-space: nowrap;
+.question-subject-select {
+  width: 180px;
 }
 
-.option-editor {
-  width: 100%;
+.question-type-filter {
+  width: 164px;
 }
 
-.option-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.option-key {
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: #eef4ff;
-  color: #1d4ed8;
+.content-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  color: #1f2937;
   font-size: 13px;
-  font-weight: 700;
+  line-height: 1.55;
+  word-break: break-word;
 }
 
-.option-input {
-  flex: 1;
-}
-
-.form-hint {
-  margin-left: 10px;
-  color: #7a8599;
+.dialog-footer-hint {
+  max-width: 460px;
+  margin-right: auto;
+  color: #667085;
   font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .question-subject-select,
+  .question-type-filter {
+    width: 100%;
+  }
+
+  .dialog-footer-hint {
+    display: none;
+  }
 }
 </style>
