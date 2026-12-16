@@ -1,3 +1,7 @@
+.detail-hero {
+  padding-bottom: 30rpx;
+}
+
 .detail-head {
   display: flex;
   align-items: flex-start;
@@ -7,14 +11,144 @@
 
 .detail-head .hero-title {
   flex: 1;
+  min-width: 0;
   font-size: 38rpx;
   line-height: 1.45;
 }
 
-.safety {
+.inline-refresh-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: #fef0c7;
+}
+
+.inline-refresh-text {
+  flex: 1;
+  min-width: 0;
+  color: #93370d;
+  font-size: 24rpx;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.inline-refresh-link {
+  flex: none;
+  color: #0b3d91;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.status-card {
+  border-left: 8rpx solid #98a2b3;
+}
+
+.status-card.tone-ready {
+  border-left-color: #12b76a;
+  background: #f6fef9;
+}
+
+.status-card.tone-wait {
+  border-left-color: #f79009;
+  background: #fffcf5;
+}
+
+.status-card.tone-progress {
+  border-left-color: #1f6feb;
+  background: #f5f9ff;
+}
+
+.status-card.tone-done {
+  border-left-color: #667085;
+  background: #f9fafb;
+}
+
+.status-card.tone-ended {
+  border-left-color: #f04438;
+  background: #fff6f5;
+}
+
+.status-label {
+  color: #667085;
+  font-size: 22rpx;
+  line-height: 1.4;
+}
+
+.status-title {
+  margin-top: 8rpx;
+  color: #101828;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.status-text {
+  margin-top: 10rpx;
+  color: #475467;
+  font-size: 25rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.status-score-row {
+  margin-top: 12rpx;
+}
+
+.status-refreshing {
+  margin-top: 10rpx;
+  color: #1f6feb;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.desc-text {
+  margin-top: 10rpx;
+  white-space: pre-wrap;
+}
+
+.rules-card {
   background: #f8fbff;
 }
 
-.safety .muted {
+.rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12rpx;
+  margin-top: 12rpx;
+}
+
+.rule-dot {
+  flex: none;
+  color: #1f6feb;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.rule-text {
+  flex: 1;
+  min-width: 0;
+  color: #475467;
+  font-size: 25rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.detail-actions {
   margin-top: 8rpx;
 }
+
+.detail-page .hint {
+  margin-top: 24rpx;
+  padding: 0 8rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+}
+
