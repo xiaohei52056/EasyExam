@@ -8,6 +8,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.easyexam.common.ApiResponse;
+import com.easyexam.file.dto.FileDeleteResponse;
 import com.easyexam.file.dto.FileUploadResponse;
 import com.easyexam.file.entity.FileObject;
 import com.easyexam.file.service.FileDownload;
@@ -56,6 +58,11 @@ public class FileController {
                 .header("X-Content-Type-Options", "nosniff")
                 .cacheControl(CacheControl.noStore().cachePrivate())
                 .body(new InputStreamResource(download.content()));
+    }
+
+    @DeleteMapping("/{fileKey}")
+    public ApiResponse<FileDeleteResponse> delete(@PathVariable String fileKey) {
+        return ApiResponse.ok(fileStorageService.delete(fileKey));
     }
 
     static String attachmentDisposition(String originalName) {
