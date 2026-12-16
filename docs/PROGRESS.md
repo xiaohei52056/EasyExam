@@ -467,6 +467,28 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 提交：`1fd45cb` 主代码+迁移；`d0f851a` 测试+真实 HTTP 脚本；验收文档/证据/进度为收尾提交（`git log -1`）
 - [ ] 非阻塞遗留：教师阅卷 UI 不在本阶段范围；未引入发布后改分/REOPENED；A2-PRE-1 独立隔离库脚本未另起后端复跑，由全量单测+最终 HTTP 覆盖
 
+### V1.1 A2-5 答题卡与考试恢复能力完善（2026-12-16）
+
+状态：**PASS（申请负责人验收；等待验收，不进入后续阶段）**
+
+- [x] 分支 `feature/v1.1-a2-student-exam`，开工基线 `a0c6d35079abd42d294649d95e306b370af699ed`（A2-4 PASS，工作区 clean）
+- [x] 基线审计：`docs/v1.1/a2-5/A2_5_PRE_AUDIT.md`；确认 A2-5 不新增接口/表/迁移，唯一必要后端变更为超时自动交卷 409 事务提交修复
+- [x] 新增 `utils/answer-session.js`（版本化会话缓存、活跃记录指针、同设备页面写入租约、损坏/版本/归属探测）并接入登出清理
+- [x] `utils/answer-model.js`：七题型答题卡保存状态（含部分作答/已作答未保存/待完善/保存失败）、本地标记、仅保留服务端 bound 附件的 MEDIA 归一化、服务端答案指纹与恢复补丁
+- [x] `utils/answer-saver.js`：保留防抖/串行/版本保护；新增 `canSend`、在途回调、响应缺失回显保护、`retryPending()`；旧响应不覆盖新答案
+- [x] `pages/answer/*`：服务端优先恢复、草稿基线校验、答题卡 8 图例/跳题/标记、服务端时钟倒计时（本地回拨不延长）、超时自动交卷幂等、403/404/409/401/网络异常受控处理、MEDIA 恢复
+- [x] `pages/home/*`：`onShow` 校验活跃记录并展示「继续未结束的考试」恢复卡片（小程序重启入口），已交卷/失效记录自动清理本地上下文
+- [x] 后端最小修复：新增 `ExamTimeoutSubmittedException`，`StudentExamService.start/paper/saveAnswers` 使用 `@Transactional(noRollbackFor = ExamTimeoutSubmittedException.class)`，超时 409 当次即持久化 `TIMEOUT_SUBMITTED`；新增 `timeoutAutoSubmitUsesNoRollbackException` 单测
+- [x] 前端自动化：`node scripts/verify-v11-a2-5.js` **26/26 PASS**（证据 `docs/evidence/v11-a2-5/automated-results.json`）
+- [x] 官方编译器：`docs/evidence/v11-a2-5/official-compiler-check.json`（wcc 18/18、wcsc 19/19 PASS）
+- [x] Maven 后端全量：**236 tests / 0 failure / 0 error / 0 skipped**（31 suites；`docs/evidence/v11-a2-5/mvn-test-summary.json`、`mvn-test.log`）
+- [x] 真实 HTTP：`node scripts/verify-v11-a2-5-http.js` **63/63 PASS**（真实后端 8080 + MySQL + JWT；含重复 start 幂等、覆盖保存恢复、非法答案 400 不污染、超时 409 立即持久化且重复获取不重复交卷；`http-a2-5.json`、`a2-5-seed.sql`）
+- [x] 回归：A2-PRE-1 12/12（隔离库 + 8081 隔离后端）、A2-PRE-2 79/79、A2-3 HTTP 59/59、A2-4 前端 49/49、A2-4 HTTP 62/62 全部 PASS；旧 A2-3 前端脚本 23/36（13 项为已被 A2-5 新状态契约取代的旧断言，失败证据保留在 `regression-a2-3/`，不改写为 PASS）
+- [x] 真实 UI 主流程（390×844）：`node scripts/verify-v11-a2-5-ui.js` **20/20 PASS**，9 张截图，0 layoutIssues；覆盖恢复、标记、改答案保存、答题卡跳题、MEDIA 恢复、重启首页恢复卡片、继续答题、超时自动交卷（recordId 762 约 13 秒后 `TIMEOUT_SUBMITTED` 且数据库一致；`ui/ui-a2-5.json`）
+- [x] 四档真实尺寸：375×667、430×932、768×1024 各 **6/6 PASS**，各 2 张截图，0 布局问题（`ui/ui-size-*.json`）；430/768 经 DevTools 原生「机型」菜单实际选中，脚本首先校验运行时 `mp.systemInfo()`；390×844 由主流程覆盖
+- [x] 证据安全扫描：`docs/evidence/v11-a2-5/` 无 `eyJhbGci` JWT 明文、无密码变量/明文；临时回归脚本 `scripts/_a25_*.js` 已清理
+- [x] Git 按功能拆分提交：后端修复 `5176253`、小程序实现 `11b1695`、验证脚本 `53cc1f7`、验收证据 `aa274ee`、文档与进度（见 `git log`）
+
 ## 下一步
 
-V1.1 A2-PRE-2 已完成并申请 PASS，立即停止开发，等待负责人验收。未经再次授权，不进入 A2-4，不开发教师阅卷页面，不修改学生端交互。
+V1.1 A2-5 已完成并申请 PASS，立即停止开发，等待负责人验收。未经再次授权，不进入后续阶段，不修改教师端或其他未授权功能。
