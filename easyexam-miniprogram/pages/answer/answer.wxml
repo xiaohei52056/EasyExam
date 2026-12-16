@@ -1,72 +1,346 @@
 <view class="page answer-page">
-  <view wx:if="{{loading}}" class="card">
-    <view class="muted">正在加载答题页...</view>
+  <view wx:if="{{loading}}" class="state-card">
+    <view class="state-icon loading-dot">…</view>
+    <view class="state-title">正在加载试卷</view>
+    <view class="state-desc">正在从服务器恢复你的作答记录与剩余时间…</view>
   </view>
 
-  <view wx:elif="{{error}}" class="alert">{{error}}</view>
+  <view wx:elif="{{errorTitle}}" class="state-card">
+    <view class="state-icon error-icon">!</view>
+    <view class="state-title">{{errorTitle}}</view>
+    <view class="state-desc">{{error}}</view>
+    <view class="state-actions">
+      <button class="btn btn-secondary state-btn" bindtap="retryLoad">重新加载</button>
+      <button class="btn btn-ghost state-btn" bindtap="goHall">返回考试大厅</button>
+    </view>
+  </view>
 
-  <view wx:elif="{{paper}}">
-    <view class="hero answer-hero">
-      <view class="answer-title">{{paper.examTitle}}</view>
-      <view class="answer-sub">{{paper.paperTitle}}</view>
-      <view class="countdown {{urgent ? 'urgent' : ''}}">
-        <text class="countdown-label">剩余时间</text>
-        <text class="countdown-value">{{countdownText}}</text>
+  <block wx:elif="{{paper}}">
+    <view wx:if="{{questions.length === 0}}" class="state-card">
+      <view class="state-icon">?</view>
+      <view class="state-title">试卷暂无题目</view>
+      <view class="state-desc">本场考试试卷没有可作答题目，请联系教师或返回考试大厅。</view>
+      <view class="state-actions">
+        <button class="btn btn-secondary state-btn" bindtap="goHall">返回考试大厅</button>
       </view>
-      <view class="answer-progress">已答 {{answeredCount}} / {{paper.questionCount}} · 未答 {{unansweredCount}}</view>
     </view>
 
-    <view class="card question-card" wx:if="{{current}}">
-      <view class="q-head">
-        <text class="q-index">第 {{currentIndex + 1}} 题</text>
-        <text class="q-score">{{current.score}} 分</text>
-      </view>
-      <view class="q-type">{{current.type === 'SINGLE' ? '单选题' : (current.type === 'MULTIPLE' ? '多选题' : '判断题')}}</view>
-      <view class="q-content">{{current.content}}</view>
-
-      <radio-group wx:if="{{current.type === 'SINGLE'}}" class="option-list" bindchange="selectSingle">
-        <label class="option" wx:for="{{current.options}}" wx:key="key">
-          <radio value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
-          <text class="option-key">{{item.key}}</text>
-          <text class="option-text">{{item.text}}</text>
-        </label>
-      </radio-group>
-
-      <checkbox-group wx:elif="{{current.type === 'MULTIPLE'}}" class="option-list" bindchange="selectMultiple">
-        <label class="option" wx:for="{{current.options}}" wx:key="key">
-          <checkbox value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
-          <text class="option-key">{{item.key}}</text>
-          <text class="option-text">{{item.text}}</text>
-        </label>
-      </checkbox-group>
-
-      <view wx:elif="{{current.type === 'JUDGE'}}" class="judge-row">
-        <view class="judge-btn {{current.selectedAnswer === 'T' ? 'active' : ''}}" data-value="T" bindtap="selectJudge">正确</view>
-        <view class="judge-btn {{current.selectedAnswer === 'F' ? 'active' : ''}}" data-value="F" bindtap="selectJudge">错误</view>
-      </view>
-
-      <view class="save-line">{{saveStatus || '答案会自动保存'}}</view>
-    </view>
-
-    <view class="answer-actions">
-      <button class="btn btn-ghost action-btn" bindtap="prev" disabled="{{currentIndex === 0}}">上一题</button>
-      <button class="btn btn-secondary action-btn" bindtap="toggleCard">答题卡</button>
-      <button class="btn btn-secondary action-btn" bindtap="next" disabled="{{currentIndex === questions.length - 1}}">下一题</button>
-    </view>
-
-    <button class="btn submit-btn" bindtap="manualSubmit" loading="{{submitting}}">交卷</button>
-
-    <view wx:if="{{showCard}}" class="card-mask" bindtap="toggleCard">
-      <view class="card-panel" catchtap="noop">
-        <view class="card-head">
-          <text>答题卡</text>
-          <text class="close" bindtap="toggleCard">×</text>
+    <block wx:else>
+      <view class="answer-hero">
+        <view class="hero-top">
+          <view class="hero-title-wrap">
+            <view class="hero-kicker">在线考试</view>
+            <view class="answer-title">{{paper.examTitle || '考试答题'}}</view>
+            <view class="answer-sub">{{paper.paperTitle || '试卷名称未提供'}}</view>
+          </view>
+          <view class="countdown-pill {{urgent ? 'urgent' : ''}}">
+            <view class="countdown-label">剩余时间</view>
+            <view class="countdown-value">{{countdownText}}</view>
+          </view>
         </view>
+        <view class="hero-stats">
+          <view class="stat-item">
+            <view class="stat-num">{{answeredCount}}</view>
+            <view class="stat-label">已保存作答</view>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <view class="stat-num">{{unansweredCount}}</view>
+            <view class="stat-label">未作答</view>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <view class="stat-num">{{paper.totalScoreText}}</view>
+            <view class="stat-label">试卷总分</view>
+          </view>
+          <view class="stat-divider"></view>
+          <view class="stat-item">
+            <view class="stat-num">{{questions.length}}</view>
+            <view class="stat-label">题目数量</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="sticky-bar">
+        <view class="sticky-progress">第 {{currentIndex + 1}} / {{questions.length}} 题</view>
+        <view class="sticky-timer {{urgent ? 'urgent' : ''}}">{{countdownText}}</view>
+        <view class="sticky-save save-state-{{saveBannerState}}" bindtap="retrySave">{{saveBanner}}</view>
+      </view>
+
+      <view wx:if="{{locked}}" class="locked-banner">本场考试已结束或已交卷，答案已锁定，不能继续修改。</view>
+
+      <view class="card question-card">
+        <view class="q-head">
+          <view class="q-head-left">
+            <text class="q-index">第 {{currentIndex + 1}} 题</text>
+            <text class="type-badge type-{{current.type}}">{{current.typeLabel}}</text>
+          </view>
+          <text class="q-score">{{current.score}} 分</text>
+        </view>
+        <view class="q-mode {{current.gradingMode === 'MANUAL' ? 'manual' : 'auto'}}">{{current.gradingHint}}</view>
+        <view class="q-content">{{current.content}}</view>
+
+        <view wx:if="{{current.configError}}" class="alert">该题配置异常，暂时无法作答。请联系教师处理，不要提交空白答案代替。</view>
+
+        <!-- SINGLE -->
+        <view wx:elif="{{current.type === 'SINGLE'}}" class="options-wrap">
+          <radio-group class="options-group" bindchange="selectSingle">
+            <label wx:for="{{current.options}}" wx:key="key" class="option-item {{item.checked ? 'option-checked' : ''}}">
+              <radio class="option-radio" value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
+              <view class="option-body">
+                <text class="option-key">{{item.key}}</text>
+                <text class="option-text">{{item.text}}</text>
+              </view>
+            </label>
+          </radio-group>
+        </view>
+
+        <!-- MULTIPLE -->
+        <view wx:elif="{{current.type === 'MULTIPLE'}}" class="options-wrap">
+          <view class="multi-tip">多选题：请选择所有正确选项，漏选或多选均不得分。</view>
+          <checkbox-group class="options-group" bindchange="selectMultiple">
+            <label wx:for="{{current.options}}" wx:key="key" class="option-item {{item.checked ? 'option-checked' : ''}}">
+              <checkbox class="option-radio" value="{{item.key}}" checked="{{item.checked}}" color="#1f6feb" />
+              <view class="option-body">
+                <text class="option-key">{{item.key}}</text>
+                <text class="option-text">{{item.text}}</text>
+              </view>
+            </label>
+          </checkbox-group>
+        </view>
+
+        <!-- JUDGE -->
+        <view wx:elif="{{current.type === 'JUDGE'}}" class="judge-wrap">
+          <view class="judge-btn {{current.selectedAnswer === 'T' ? 'active' : ''}}" data-value="T" bindtap="selectJudge">
+            <text class="judge-mark">✓</text>
+            <text>正确</text>
+          </view>
+          <view class="judge-btn {{current.selectedAnswer === 'F' ? 'active' : ''}}" data-value="F" bindtap="selectJudge">
+            <text class="judge-mark">×</text>
+            <text>错误</text>
+          </view>
+        </view>
+
+        <!-- FILL -->
+        <view wx:elif="{{current.type === 'FILL'}}" class="fill-wrap">
+          <view class="fill-status-row">
+            <text class="fill-status-text">{{current.fillStatusText}}</text>
+            <text wx:if="{{current.fillPartial}}" class="fill-state-tag partial">部分填写</text>
+            <text wx:elif="{{current.fillFull}}" class="fill-state-tag full">全部填写</text>
+            <text wx:else class="fill-state-tag empty">尚未填写</text>
+          </view>
+          <view wx:if="{{current.fillTotalCount === 0}}" class="muted">该题未提供可填写的空格配置，请联系教师。</view>
+          <view wx:else class="fill-list">
+            <view wx:for="{{current.fillBlanks}}" wx:key="no" class="fill-row">
+              <view class="fill-row-head">
+                <text class="fill-no">第 {{item.no}} 空</text>
+                <text class="fill-flag">{{item.ignoreCase ? '不区分大小写' : '区分大小写'}}</text>
+              </view>
+              <input
+                class="fill-input {{item.filled ? 'has-value' : ''}}"
+                value="{{item.value}}"
+                data-blank-index="{{index}}"
+                bindinput="onFillInput"
+                maxlength="200"
+                placeholder="请输入第 {{item.no}} 空答案"
+                placeholder-class="input-placeholder"
+                cursor-spacing="28"
+                confirm-type="done"
+              />
+              <view class="fill-row-foot">{{item.filled ? '已填写' : '未填写'}} · 保留原始空格与大小写</view>
+            </view>
+          </view>
+        </view>
+
+        <!-- SHORT -->
+        <view wx:elif="{{current.type === 'SHORT'}}" class="text-answer-wrap">
+          <view class="field-head">
+            <text class="field-label">作答内容</text>
+            <text class="counter">{{current.textLength}} / {{current.shortMaxLength}} 字</text>
+          </view>
+          <textarea
+            class="answer-textarea short-textarea"
+            value="{{current.textAnswer}}"
+            data-field="textAnswer"
+            bindinput="onTextInput"
+            maxlength="{{current.shortMaxLength}}"
+            placeholder="请围绕题目要求分点作答…"
+            placeholder-class="input-placeholder"
+            cursor-spacing="30"
+            show-confirm-bar="{{false}}"
+            disable-default-padding="{{true}}"
+          />
+          <view class="text-tip">{{current.shortTip}}</view>
+          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+        </view>
+
+        <!-- MEDIA -->
+        <view wx:elif="{{current.type === 'MEDIA'}}" class="media-wrap">
+          <view wx:if="{{current.mediaInstruction}}" class="media-instruction">{{current.mediaInstruction}}</view>
+          <view class="media-meta-line">
+            允许：{{current.allowedKindsText || '未配置'}} · 最多 {{current.mediaMaxCount}} 个 · 单个不超过 {{current.mediaMaxFileSizeMb}}MB
+          </view>
+          <view class="field-head">
+            <text class="field-label">文字说明{{current.mediaTextRequired ? '（必填）' : '（选填）'}}</text>
+            <text class="counter">{{current.mediaTextLength}} / {{current.maxTextLength}} 字</text>
+          </view>
+          <textarea
+            class="answer-textarea media-textarea"
+            value="{{current.mediaText}}"
+            data-field="mediaText"
+            bindinput="onTextInput"
+            maxlength="{{current.maxTextLength}}"
+            placeholder="补充说明作答内容或附件用途…"
+            placeholder-class="input-placeholder"
+            cursor-spacing="30"
+            show-confirm-bar="{{false}}"
+            disable-default-padding="{{true}}"
+          />
+          <view class="attach-head">
+            <text class="field-label">附件</text>
+            <text class="attach-count">已选 {{current.mediaSlotCount}} / {{current.mediaMaxCount}} 个</text>
+          </view>
+          <view class="attach-list" wx:if="{{current.attachments.length > 0}}">
+            <view class="attach-item" wx:for="{{current.attachments}}" wx:key="localId">
+              <view class="attach-thumb-wrap">
+                <image wx:if="{{item.localPath && item.kind === 'IMAGE'}}" class="attach-thumb" src="{{item.localPath}}" mode="aspectFill" />
+                <view wx:else class="attach-kind">{{item.kindShort}}</view>
+              </view>
+              <view class="attach-info">
+                <view class="attach-name">{{item.originalName}}</view>
+                <view class="attach-meta">{{item.metaText}}</view>
+                <view class="attach-status attach-status-{{item.status}}">
+                  <text class="status-dot"></text>{{item.statusLabel}}
+                </view>
+                <view wx:if="{{item.error}}" class="attach-error">{{item.error}}</view>
+              </view>
+              <view class="attach-actions">
+                <view wx:if="{{item.canRetry}}" class="attach-link retry" data-local-id="{{item.localId}}" bindtap="retryUpload">{{item.status === 'failed' ? '重试' : '上传'}}</view>
+                <view wx:if="{{item.canRemove}}" class="attach-link remove" data-local-id="{{item.localId}}" bindtap="removeAttachment">移除</view>
+                <text wx:if="{{item.status === 'uploading'}}" class="attach-disabled">上传中</text>
+                <text wx:if="{{item.status === 'deleting'}}" class="attach-disabled">删除中</text>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="attach-empty">暂无附件，请根据题目要求选择图片、音频、视频或文档。</view>
+
+          <view class="attach-buttons">
+            <button wx:if="{{current.canChooseMedia}}" class="btn btn-secondary btn-compact attach-add-btn" bindtap="chooseMediaFiles" disabled="{{submitting || locked}}">{{current.chooseMediaLabel}}</button>
+            <button wx:if="{{current.canChooseFile}}" class="btn btn-secondary btn-compact attach-add-btn" bindtap="chooseMessageFiles" disabled="{{submitting || locked}}">{{current.chooseFileLabel}}</button>
+          </view>
+          <view wx:if="{{current.mediaNotice}}" class="inline-notice">{{current.mediaNotice}}</view>
+          <view class="text-tip">附件上传成功后仍需保存绑定；只有后端确认绑定后，答题卡才会计为已作答。未上传成功的文件不会计入答案。</view>
+          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+        </view>
+
+        <!-- CODE -->
+        <view wx:elif="{{current.type === 'CODE'}}" class="code-wrap">
+          <view class="field-head">
+            <text class="field-label">选择编程语言</text>
+            <text class="counter">{{current.codeLength}} / {{current.codeMaxLength}} 字符</text>
+          </view>
+          <view wx:if="{{current.languages.length === 0}}" class="muted">题目未配置允许的编程语言，请联系教师。</view>
+          <view wx:else class="lang-row">
+            <view
+              wx:for="{{current.languageOptions}}"
+              wx:key="value"
+              class="lang-chip {{item.selected ? 'active' : ''}}"
+              data-lang="{{item.value}}"
+              bindtap="selectCodeLanguage"
+            >
+              <text class="lang-check">{{item.selected ? '✓' : '○'}}</text>
+              <text>{{item.label}}</text>
+            </view>
+          </view>
+          <view wx:if="{{current.codeLanguageInvalid}}" class="inline-notice">已恢复的代码语言不在本题允许范围内，请重新选择语言。</view>
+
+          <view wx:if="{{current.ioExamples.length > 0}}" class="io-wrap">
+            <view class="io-title">题目示例</view>
+            <view class="io-item" wx:for="{{current.ioExamples}}" wx:key="key">
+              <view class="io-line"><text class="io-label">输入</text><text class="io-value">{{item.input}}</text></view>
+              <view class="io-line"><text class="io-label">输出</text><text class="io-value">{{item.output}}</text></view>
+              <view wx:if="{{item.explanation}}" class="io-note">{{item.explanation}}</view>
+            </view>
+          </view>
+
+          <view class="code-editor-head">
+            <text class="field-label">代码作答</text>
+            <view class="code-tools">
+              <text wx:if="{{current.starterCode}}" class="code-tool" bindtap="insertStarterCode">填入初始模板</text>
+              <text wx:if="{{current.codeText}}" class="code-tool danger" bindtap="clearCode">清空</text>
+            </view>
+          </view>
+          <textarea
+            class="code-textarea"
+            value="{{current.codeText}}"
+            data-field="codeText"
+            bindinput="onTextInput"
+            maxlength="{{current.codeMaxLength}}"
+            placeholder="在此输入代码（可多行，保留缩进与换行）…"
+            placeholder-class="input-placeholder"
+            cursor-spacing="30"
+            show-confirm-bar="{{false}}"
+            disable-default-padding="{{true}}"
+          />
+          <view class="text-tip">仅提交代码文本，系统不会执行、编译或测试学生代码；交卷后由教师人工评分。</view>
+          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+        </view>
+
+        <view class="question-footer">
+          <view wx:if="{{current.saveState === 'error'}}" class="qf-error" bindtap="retrySave">保存失败：{{current.saveError || '请重试'}} · 点击重试</view>
+          <view wx:elif="{{current.saveState === 'blocked'}}" class="qf-blocked">{{current.saveReason || '当前答案暂不可保存'}}</view>
+          <view wx:elif="{{current.saveState === 'saving' || current.saveState === 'dirty'}}" class="qf-saving">{{current.saveReason || '正在保存...'}}</view>
+          <view wx:elif="{{current.saveState === 'idle' && current.savedAnswered}}" class="qf-saved">本题答案已保存到服务器</view>
+          <view wx:else class="qf-idle">修改答案后将自动保存；切题时会立即提交未保存修改。</view>
+        </view>
+      </view>
+
+      <view class="pager-row">
+        <button class="btn btn-ghost pager-btn" bindtap="prev" disabled="{{currentIndex === 0 || submitting}}">上一题</button>
+        <button class="btn btn-secondary pager-btn card-open-btn" bindtap="toggleCard" disabled="{{submitting}}">答题卡 {{answeredCount}}/{{questions.length}}</button>
+        <button class="btn btn-secondary pager-btn" bindtap="next" disabled="{{currentIndex === questions.length - 1 || submitting}}">下一题</button>
+      </view>
+
+      <view class="submit-zone">
+        <button class="btn submit-btn" bindtap="manualSubmit" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '正在交卷...' : '交卷'}}</button>
+        <view class="submit-hint">交卷前会核对已答/未答及未保存内容；交卷成功后答案锁定。含人工阅卷题时，成绩将在教师阅卷发布后显示。</view>
+      </view>
+    </block>
+  </block>
+
+  <!-- Answer card overlay -->
+  <view wx:if="{{showCard}}" class="card-mask" bindtap="toggleCard">
+    <view class="card-panel" catchtap="noop">
+      <view class="card-panel-head">
+        <view>
+          <view class="card-panel-title">答题卡</view>
+          <view class="card-panel-sub">已作答 {{answeredCount}} 题 · 未作答 {{unansweredCount}} 题</view>
+        </view>
+        <view class="card-close" bindtap="toggleCard">×</view>
+      </view>
+      <view class="card-legend">
+        <view class="legend-item"><text class="legend-mark mark-answered">✓</text><text>已作答</text></view>
+        <view class="legend-item"><text class="legend-mark mark-saving">…</text><text>保存中</text></view>
+        <view class="legend-item"><text class="legend-mark mark-error">!</text><text>保存失败</text></view>
+        <view class="legend-item"><text class="legend-mark mark-empty">○</text><text>未作答</text></view>
+        <view class="legend-item"><text class="legend-mark mark-current">1</text><text>当前题</text></view>
+      </view>
+      <scroll-view class="card-grid-scroll" scroll-y="{{true}}">
         <view class="card-grid">
-          <view wx:for="{{questions}}" wx:key="questionId" class="card-item {{item.answered ? 'done' : ''}} {{index === currentIndex ? 'current' : ''}}" data-index="{{index}}" bindtap="jump">{{index + 1}}</view>
+          <view
+            wx:for="{{questions}}"
+            wx:key="questionId"
+            class="card-item card-{{item.cardState}} {{index === currentIndex ? 'current' : ''}}"
+            data-index="{{index}}"
+            bindtap="jump"
+          >
+            <text wx:if="{{index === currentIndex}}" class="card-current-tag">当前</text>
+            <text class="card-no">{{index + 1}}</text>
+            <text class="card-mark">{{item.cardMark}}</text>
+          </view>
         </view>
-        <view class="muted">蓝色为已答，灰色为未答。</view>
-      </view>
+      </scroll-view>
+      <view class="card-panel-foot">颜色与符号共同表示状态；MEDIA 题附件完成上传并经后端保存绑定后才计为已作答。点击题号立即跳转。</view>
     </view>
   </view>
 </view>
