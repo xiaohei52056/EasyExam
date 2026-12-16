@@ -1,4 +1,7 @@
 {
   "navigationBarTitleText": "考试大厅",
-  "enablePullDownRefresh": true
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "exam-browser": "/components/exam-browser/exam-browser"
+  }
 }

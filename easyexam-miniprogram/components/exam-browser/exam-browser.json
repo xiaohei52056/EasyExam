@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "state-view": "/components/state-view/state-view"
+  }
+}

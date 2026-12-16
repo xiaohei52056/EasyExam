@@ -28,80 +28,11 @@
   line-height: 1.5;
 }
 
-.hall-count {
-  margin: 28rpx 4rpx 0;
-  color: #667085;
-  font-size: 24rpx;
-  line-height: 1.5;
-}
-
-.exam-card {
-  padding: 26rpx 26rpx 22rpx;
-}
-
-.exam-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18rpx;
-}
-
-.exam-title {
-  flex: 1;
-  min-width: 0;
-  color: #101828;
-  font-size: 31rpx;
-  font-weight: 700;
-  line-height: 1.45;
-  word-break: break-word;
-}
-
-.exam-sub {
-  margin-top: 8rpx;
-}
-
-.exam-score-row {
-  margin-top: 12rpx;
-}
-
-.exam-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  margin-top: 18rpx;
-}
-
-.exam-chip {
-  padding: 6rpx 16rpx;
-  border-radius: 12rpx;
-  color: #0b3d91;
-  background: #f3f7ff;
-  font-size: 23rpx;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.time-line {
-  margin-top: 12rpx;
-  color: #667085;
-  font-size: 24rpx;
-  line-height: 1.5;
-  word-break: break-word;
-}
-
-.enter {
-  margin-top: 20rpx;
-  color: #1f6feb;
-  font-size: 26rpx;
-  font-weight: 600;
-  line-height: 1.4;
-  text-align: right;
-}
-
-.hint {
+.hall-page .hint {
   margin-top: 28rpx;
+  padding: 0 8rpx;
   color: #98a2b3;
   font-size: 23rpx;
-  line-height: 1.5;
+  line-height: 1.6;
   text-align: center;
 }
