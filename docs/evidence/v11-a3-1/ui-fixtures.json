@@ -1,0 +1,314 @@
+{
+  "capturedAt": "2026-12-16T18:11:20.673Z",
+  "note": "A3-1 真实浏览器验收夹具；仅保存 ID/名称/题目元信息，不包含密码、JWT 或完整 Token。",
+  "examId": 834,
+  "examTitle": "A3-1 UI真实阅卷验收考试 678923",
+  "paperId": 688,
+  "teacherId": 1,
+  "questions": [
+    {
+      "key": "single",
+      "id": 899,
+      "type": "SINGLE",
+      "score": 10
+    },
+    {
+      "key": "multiple",
+      "id": 900,
+      "type": "MULTIPLE",
+      "score": 10
+    },
+    {
+      "key": "judge",
+      "id": 901,
+      "type": "JUDGE",
+      "score": 5
+    },
+    {
+      "key": "fill",
+      "id": 902,
+      "type": "FILL",
+      "score": 10
+    },
+    {
+      "key": "short",
+      "id": 903,
+      "type": "SHORT",
+      "score": 15
+    },
+    {
+      "key": "media",
+      "id": 904,
+      "type": "MEDIA",
+      "score": 15
+    },
+    {
+      "key": "code",
+      "id": 905,
+      "type": "CODE",
+      "score": 20
+    }
+  ],
+  "qById": {
+    "single": {
+      "key": "single",
+      "id": 899,
+      "type": "SINGLE",
+      "grading": "AUTO",
+      "score": 10,
+      "content": "A3-1 UI 单选：Java 中用于定义接口的关键字是？",
+      "options": [
+        {
+          "key": "A",
+          "text": "interface"
+        },
+        {
+          "key": "B",
+          "text": "class"
+        },
+        {
+          "key": "C",
+          "text": "enum"
+        },
+        {
+          "key": "D",
+          "text": "record"
+        }
+      ],
+      "answer": "A",
+      "config": null,
+      "analysis": "interface 用于定义接口。"
+    },
+    "multiple": {
+      "key": "multiple",
+      "id": 900,
+      "type": "MULTIPLE",
+      "grading": "AUTO",
+      "score": 10,
+      "content": "A3-1 UI 多选：以下属于常见 HTTP 安全响应头的有？",
+      "options": [
+        {
+          "key": "A",
+          "text": "X-Content-Type-Options"
+        },
+        {
+          "key": "B",
+          "text": "Content-Disposition"
+        },
+        {
+          "key": "C",
+          "text": "X-Frame-Options"
+        },
+        {
+          "key": "D",
+          "text": "Set-Cookie"
+        }
+      ],
+      "answer": "A,C",
+      "config": null,
+      "analysis": "A 与 C 属于常见安全响应头。"
+    },
+    "judge": {
+      "key": "judge",
+      "id": 901,
+      "type": "JUDGE",
+      "grading": "AUTO",
+      "score": 5,
+      "content": "A3-1 UI 判断：Spring Boot 默认内嵌 Tomcat，默认端口为 8080。",
+      "options": [
+        {
+          "key": "T",
+          "text": "正确"
+        },
+        {
+          "key": "F",
+          "text": "错误"
+        }
+      ],
+      "answer": "T",
+      "config": null,
+      "analysis": "Spring Boot 默认使用 Tomcat 与 8080 端口。"
+    },
+    "fill": {
+      "key": "fill",
+      "id": 902,
+      "type": "FILL",
+      "grading": "AUTO",
+      "score": 10,
+      "content": "A3-1 UI 填空：Spring Boot 默认内嵌容器是 ______，默认端口是 ______。",
+      "options": [],
+      "answer": "",
+      "analysis": "Tomcat / 8080。",
+      "config": {
+        "version": 1,
+        "blanks": [
+          {
+            "no": 1,
+            "acceptAnswers": [
+              "Tomcat"
+            ],
+            "ignoreCase": true
+          },
+          {
+            "no": 2,
+            "acceptAnswers": [
+              "8080"
+            ],
+            "ignoreCase": false
+          }
+        ],
+        "scoring": "ALL_OR_NOTHING",
+        "whitespaceMode": "TRIM"
+      }
+    },
+    "short": {
+      "key": "short",
+      "id": 903,
+      "type": "SHORT",
+      "grading": "MANUAL",
+      "score": 15,
+      "content": "A3-1 UI 简答：请说明教师人工阅卷与成绩发布的核心步骤。",
+      "options": [],
+      "answer": "",
+      "analysis": "人工阅卷参考。",
+      "config": {
+        "version": 1,
+        "referenceAnswer": "A3-1 UI 参考简答：教师逐题评分并填写评语；全部人工题完成后由后端确认 READY；发布后学生端可见且评分锁定。",
+        "rubric": "A3-1 UI 简答评分标准：流程完整性 6 分，安全性说明 5 分，表达 4 分。",
+        "minWords": 5,
+        "maxWords": 300
+      }
+    },
+    "media": {
+      "key": "media",
+      "id": 904,
+      "type": "MEDIA",
+      "grading": "MANUAL",
+      "score": 15,
+      "content": "A3-1 UI 多媒体：请上传图片附件并填写文字说明。",
+      "options": [],
+      "answer": "",
+      "analysis": "人工阅卷附件题。",
+      "config": {
+        "version": 1,
+        "instruction": "请上传 1 张图片附件，并填写不少于 5 个字的文字说明。",
+        "allowedKinds": [
+          "IMAGE",
+          "AUDIO",
+          "VIDEO",
+          "DOC"
+        ],
+        "maxCount": 3,
+        "maxFileSizeMb": 5,
+        "textRequired": false,
+        "maxTextLength": 500,
+        "referenceAnswer": "A3-1 UI 媒体参考：附件清晰，文字说明准确。",
+        "rubric": "A3-1 UI 媒体评分标准：附件清晰 8 分，说明完整 7 分。"
+      }
+    },
+    "code": {
+      "key": "code",
+      "id": 905,
+      "type": "CODE",
+      "grading": "MANUAL",
+      "score": 20,
+      "content": "A3-1 UI 编程：编写一个返回两个整数之和的方法（仅文本提交，不执行）。",
+      "options": [],
+      "answer": "",
+      "analysis": "人工阅卷参考。",
+      "config": {
+        "version": 1,
+        "languages": [
+          "JAVA",
+          "PYTHON",
+          "C",
+          "CPP",
+          "JAVASCRIPT"
+        ],
+        "starterCode": "public class Solution {\n    public int add(int a, int b) {\n        return 0;\n    }\n}",
+        "ioExamples": [
+          {
+            "input": "1 2",
+            "output": "3",
+            "explanation": "返回两数之和"
+          }
+        ],
+        "referenceAnswer": "A3-1 UI 代码参考：public int add(int a, int b) { return a + b; }",
+        "rubric": "A3-1 UI 代码评分标准：逻辑正确 12 分，边界处理 4 分，可读性 4 分。"
+      }
+    }
+  },
+  "students": {
+    "pending": {
+      "recordId": 803,
+      "fileKey": "f_43a27a1713ac44d3b76e1ec2a64f14b7",
+      "username": "student01",
+      "name": "李同学"
+    },
+    "ready": {
+      "recordId": 804,
+      "fileKey": "f_ea8fae01f90448eca5d9505ef8dec12e",
+      "username": "student02",
+      "name": "王同学"
+    },
+    "grading": {
+      "recordId": 805,
+      "fileKey": "f_1c36c0cf0e484870963cacd49d6ad31b",
+      "username": "a3ui_678923_s3",
+      "name": "A3-1 UI学生三"
+    }
+  },
+  "initialOverview": {
+    "examId": 834,
+    "examTitle": "A3-1 UI真实阅卷验收考试 678923",
+    "subjectName": "Vue 与微信小程序开发",
+    "status": "PUBLISHED",
+    "endTime": "2026-12-18 02:11:19",
+    "manualQuestionCount": 3,
+    "manualTotalScore": 50,
+    "recordCount": 3,
+    "submittedCount": 3,
+    "pendingManualCount": 1,
+    "gradingCount": 1,
+    "completedCount": 1,
+    "readyToReleaseCount": 1,
+    "publishedCount": 0,
+    "unreleasedCount": 3
+  },
+  "expected": {
+    "paperTotalScore": 85,
+    "objectiveScore": 35,
+    "pending": {
+      "gradingStatus": "PENDING_MANUAL",
+      "releaseStatus": "NOT_READY"
+    },
+    "ready": {
+      "gradingStatus": "COMPLETED",
+      "releaseStatus": "READY",
+      "totalScore": 72
+    },
+    "grading": {
+      "gradingStatus": "GRADING",
+      "releaseStatus": "NOT_READY",
+      "totalScore": 44
+    },
+    "afterS1Graded": {
+      "short": 12.5,
+      "media": 13.5,
+      "code": 18.5,
+      "totalScore": 79.5
+    },
+    "afterPublish": {
+      "pending": {
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "PUBLISHED",
+        "totalScore": 79.5
+      },
+      "grading": {
+        "gradingStatus": "GRADING",
+        "releaseStatus": "NOT_READY",
+        "totalScore": 44
+      }
+    }
+  }
+}

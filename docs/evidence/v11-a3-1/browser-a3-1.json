@@ -1,0 +1,587 @@
+{
+  "stage": "V1.1-A3-1",
+  "kind": "real-browser-cdp",
+  "startedAt": "2026-12-16T18:11:22.131Z",
+  "baseWeb": "http://127.0.0.1:5173",
+  "fixture": {
+    "examId": 834,
+    "examTitle": "A3-1 UI真实阅卷验收考试 678923",
+    "records": {
+      "pending": 803,
+      "ready": 804,
+      "grading": 805
+    },
+    "questionTypes": [
+      "SINGLE",
+      "MULTIPLE",
+      "JUDGE",
+      "FILL",
+      "SHORT",
+      "MEDIA",
+      "CODE"
+    ]
+  },
+  "checks": [
+    {
+      "name": "浏览器真实登录页输入教师账号登录成功并持久化会话",
+      "status": "PASS",
+      "detail": {
+        "pathname": "/",
+        "headerVisible": true
+      }
+    },
+    {
+      "name": "工作台页面真实展示 A3-1 UI 考试行及阅卷/发布计数",
+      "status": "PASS",
+      "detail": {
+        "rowText": "A3-1 UI真实阅卷验收考试 678923 考试 ID #834 · 人工题 3 题 / 50 分 Vue 与微信小程序开发 截止 2026-12-18 02:11:19 考试状态：已发布 3 记录 3 1 1 1 1 0 阅卷中 查看答卷 去阅卷 发布中心",
+        "summaryCards": [
+          "待阅卷考试数 47场 含待阅卷与阅卷中考试",
+          "待阅卷学生人数 34人 另有阅卷中 26 人",
+          "已完成阅卷人数 46人 全部人工题已评分的记录",
+          "待发布成绩人数 13人 READY 且尚未发布",
+          "已发布人数 33人 学生端已可查看成绩"
+        ]
+      }
+    },
+    {
+      "name": "工作台关键字筛选可命中并可通过重置筛选清空",
+      "status": "PASS",
+      "detail": {
+        "filteredRowsCount": 1,
+        "keywordAfterReset": ""
+      }
+    },
+    {
+      "name": "工作台“去阅卷”跳转答卷列表并按 PENDING_MANUAL 仅返回待阅卷学生",
+      "status": "PASS",
+      "detail": {
+        "url": "/grading/exams/834/records?gradingStatus=PENDING_MANUAL",
+        "pendingListRowCount": 1
+      }
+    },
+    {
+      "name": "逐题阅卷页初次加载真实七题型导航、初始状态与未完成分数遮蔽",
+      "status": "PASS",
+      "detail": {
+        "initialDetail": {
+          "header": "学生\n李同学\nstudent01 · 提交时间 2026-12-17 02:11:20\n待阅卷\n未就绪\n已交卷",
+          "objective": "35",
+          "manual": "—",
+          "total": "— / 85",
+          "progress": "0 / 3",
+          "navTexts": [
+            "1 单选题 自动评分 ●",
+            "2 多选题 自动评分",
+            "3 判断题 自动评分",
+            "4 填空题 自动评分",
+            "5 简答题 待阅卷",
+            "6 多媒体题 待阅卷",
+            "7 编程题 待阅卷"
+          ]
+        }
+      }
+    },
+    {
+      "name": "自动阅卷题型（单选/多选/判断/填空）只读展示学生答案与正确答案，不出现人工评分表单",
+      "status": "PASS",
+      "detail": {
+        "autoChecks": [
+          {
+            "key": "single",
+            "content": "A3-1 UI 单选：Java 中用于定义接口的关键字是？",
+            "notice": "自动阅卷题型，不支持人工修改\n\n单选题由后端自动评分，人工阅卷页只读展示。",
+            "hasScoreInput": false,
+            "student": "A",
+            "correct": "A"
+          },
+          {
+            "key": "multiple",
+            "content": "A3-1 UI 多选：以下属于常见 HTTP 安全响应头的有？",
+            "notice": "自动阅卷题型，不支持人工修改\n\n多选题由后端自动评分，人工阅卷页只读展示。",
+            "hasScoreInput": false,
+            "student": "A、C",
+            "correct": "A,C"
+          },
+          {
+            "key": "judge",
+            "content": "A3-1 UI 判断：Spring Boot 默认内嵌 Tomcat，默认端口为 8080。",
+            "notice": "自动阅卷题型，不支持人工修改\n\n判断题由后端自动评分，人工阅卷页只读展示。",
+            "hasScoreInput": false,
+            "student": "正确（T）",
+            "correct": "T"
+          },
+          {
+            "key": "fill",
+            "content": "A3-1 UI 填空：Spring Boot 默认内嵌容器是 ______，默认端口是 ______。",
+            "notice": "自动阅卷题型，不支持人工修改\n\n填空题由后端自动评分，人工阅卷页只读展示。",
+            "hasScoreInput": false,
+            "student": "第1空：Tomcat；第2空：8080",
+            "correct": "空1：Tomcat；空2：8080"
+          }
+        ]
+      }
+    },
+    {
+      "name": "简答题展示 rubric、参考答案与原始答案",
+      "status": "PASS",
+      "detail": {
+        "rubric": "A3-1 UI 简答评分标准：流程完整性 6 分，安全性说明 5 分，表达 4 分。",
+        "answer": "A3-1 UI 学生一简答原始答案：教师逐题评分并填写评语，全部人工题完成后由后端确认 READY 再发布成绩。"
+      }
+    },
+    {
+      "name": "评分区前端校验拦截超满分并保留原输入、展示可读错误",
+      "status": "PASS",
+      "detail": {
+        "error": "得分不能超过本题满分 15 分",
+        "score": "99"
+      }
+    },
+    {
+      "name": "简答题 12.5 分保存成功：后端返回状态更新为阅卷中，进度 1/3，总分仍遮蔽",
+      "status": "PASS",
+      "detail": {
+        "header": "学生\n李同学\nstudent01 · 提交时间 2026-12-17 02:11:20\n阅卷中\n未就绪\n已交卷",
+        "progress": "1 / 3",
+        "total": "— / 85",
+        "saved": "12.5"
+      }
+    },
+    {
+      "name": "多媒体题展示作答说明/rubric/文字说明，授权附件以 Blob 图片真实加载并可下载",
+      "status": "PASS",
+      "detail": {
+        "instruction": "请上传 1 张图片附件，并填写不少于 5 个字的文字说明。",
+        "rubric": "A3-1 UI 媒体评分标准：附件清晰 8 分，说明完整 7 分。",
+        "answerText": "A3-1待阅卷学生 媒体说明：附件清晰，说明完整。",
+        "imgWidth": 320,
+        "imgHeight": 180,
+        "imgSrcIsBlob": true,
+        "hasDownloadImageBtn": true,
+        "attachmentName": "A3-1-UI-A3-1待阅卷学生-附件.png"
+      }
+    },
+    {
+      "name": "多媒体题“下载图片”触发真实浏览器下载并得到非空 PNG 文件",
+      "status": "PASS",
+      "detail": {
+        "name": "A3-1-UI-A3-1待阅卷学生-附件.png",
+        "size": 18526
+      }
+    },
+    {
+      "name": "多媒体题 13.5 分保存成功：进度 2/3，仍为阅卷中且总分遮蔽",
+      "status": "PASS",
+      "detail": {
+        "progress": "2 / 3",
+        "total": "— / 85",
+        "header": "学生\n李同学\nstudent01 · 提交时间 2026-12-17 02:11:20\n阅卷中\n未就绪\n已交卷"
+      }
+    },
+    {
+      "name": "编程题以只读文本展示 CODE 原文（含脚本字样被转义且未执行），展示语言/rubric/IO 示例",
+      "status": "PASS",
+      "detail": {
+        "language": "Java（JAVA）",
+        "rubric": "A3-1 UI 代码评分标准：逻辑正确 12 分，边界处理 4 分，可读性 4 分。",
+        "codeText": "public class Solution {\n    public int add(int a, int b) {\n        return a + b;\n    }\n}\n// 安全验收：<script>window.__a3xssExecuted = true</script>",
+        "codeHtml": "<code data-v-09cc588d=\"\">public class Solution {\n    public int add(int a, int b) {\n        return a + b;\n    }\n}\n// 安全验收：&lt;script&gt;window.__a3xssExecuted = true&lt;/script&gt;</code>",
+        "scriptInsideCode": false,
+        "xssFlag": "undefined",
+        "hasIoExample": true,
+        "hasCopyBtn": true
+      }
+    },
+    {
+      "name": "编程题复制按钮给出“代码已复制”反馈，剪贴板内容与 CODE 原文一致（兼容 Windows 剪贴板 CRLF）",
+      "status": "PASS",
+      "detail": {
+        "feedback": "代码已复制",
+        "clipboardReadLength": 148,
+        "crlfNormalizedLength": 143,
+        "expectedLength": 143,
+        "matches": true
+      }
+    },
+    {
+      "name": "编程题 18.5 分保存后后端返回 COMPLETED/READY：总分 79.5，进度 3/3，显示待发布提示",
+      "status": "PASS",
+      "detail": {
+        "header": "学生\n李同学\nstudent01 · 提交时间 2026-12-17 02:11:20\n阅卷完成\n待发布\n已交卷\n后端已确认 READY · 待发布",
+        "total": "79.5 / 85",
+        "manual": "44.5",
+        "objective": "35",
+        "progress": "3 / 3",
+        "readyBanner": "后端已确认阅卷完成（READY），成绩尚未发布\n\n所有人工题已评分，当前总分仅教师可见；请前往发布中心或答卷列表执行单份/批量发布。",
+        "xssFlag": "undefined"
+      }
+    },
+    {
+      "name": "三道人工题完成后答卷列表行显示待发布并可单份发布",
+      "status": "PASS",
+      "detail": {
+        "rowText": " 李同学 student01 2026-12-17 02:11:20 已交卷 35 44.5 79.5 阅卷完成 待发布 进入阅卷 发布成绩"
+      }
+    },
+    {
+      "name": "单份发布弹窗展示学生、最终成绩 79.5 与发布后锁定/可见性说明",
+      "status": "PASS",
+      "detail": {
+        "dialogOpened": true
+      }
+    },
+    {
+      "name": "浏览器单份发布成绩成功：列表状态已发布/79.5，数据库 release_status=PUBLISHED 且写入发布人",
+      "status": "PASS",
+      "detail": {
+        "rowText": " 李同学 student01 2026-12-17 02:11:20 已交卷 35 44.5 79.5 阅卷完成 已发布 查看已发布答卷 已发布",
+        "db": "COMPLETED|PUBLISHED|79.50|1"
+      }
+    },
+    {
+      "name": "已发布答卷详情显示已发布徽标/锁定横幅，评分输入与保存按钮全部禁用，总分 79.5 只读",
+      "status": "PASS",
+      "detail": {
+        "badge": "成绩已发布",
+        "banner": "成绩已发布，评分已锁定\n\n该答卷已发布，学生端可查看最终成绩；评分控件全部锁定，后端也会拒绝已发布成绩的修改。 发布时间：2026-12-17 02:11:44",
+        "alert": "成绩已发布，评分已锁定\n\n页面控件已禁用，后端同样拒绝修改已发布成绩。",
+        "scoreDisabled": true,
+        "commentDisabled": true,
+        "saveDisabled": true,
+        "total": "79.5 / 85",
+        "progress": "3 / 3"
+      }
+    },
+    {
+      "name": "1366×768 逐题阅卷已发布页无水平溢出",
+      "status": "PASS",
+      "detail": {
+        "w": 1366,
+        "scrollWidth": 1366
+      }
+    },
+    {
+      "name": "发布中心勾选批量发布调用真实单份接口，结果表展示学生2发布成功（服务端 PUBLISHED）",
+      "status": "PASS",
+      "detail": {
+        "batchSelectedResult": "学生 结果 服务端/失败说明 王同学（记录 #804） 成功 发布成功（服务端状态：PUBLISHED）"
+      }
+    },
+    {
+      "name": "发布中心整场批量发布结果描述表数字为：提交记录数=3、本次发布=0、此前已发布=2、跳过（未就绪）=1",
+      "status": "PASS",
+      "detail": {
+        "map": {
+          "提交记录数": "3",
+          "本次发布": "0",
+          "此前已发布": "2",
+          "跳过（未就绪）": "1",
+          "考试 ID": "#834",
+          "执行方式": "后端单事务整场批量"
+        },
+        "expectedDbFinal": "803|COMPLETED|PUBLISHED|79.50\n804|COMPLETED|PUBLISHED|72.00\n805|GRADING|NOT_READY|44.00",
+        "overflow1024Dialog": true
+      }
+    },
+    {
+      "name": "整场批量发布结果弹窗在 1024×768 无水平溢出",
+      "status": "PASS",
+      "detail": {
+        "w": 1024,
+        "scrollWidth": 1009
+      }
+    },
+    {
+      "name": "成绩管理页真实加载 3 条记录：已发布显示最终分（79.5/72），未就绪/阅卷中遮蔽为 —，筛选与导出控件齐全",
+      "status": "PASS",
+      "detail": {
+        "s1Total": "79.5",
+        "s2Total": "72",
+        "s3Total": "—",
+        "s1Row": "李同学 student01 已交卷 阅卷完成 已发布 35 44.5 79.5 2026-12-17 02:11:20 2026-12-17 02:11:20 4 3 0 7 详情 阅卷",
+        "s2Row": "王同学 student02 已交卷 阅卷完成 已发布 35 37 72 2026-12-17 02:11:20 2026-12-17 02:11:20 4 3 0 7 详情 阅卷",
+        "s3Row": "A3-1 UI学生三 a3ui_678923_s3 已交卷 阅卷中 未就绪 35 9 — 未发布 2026-12-17 02:11:20 2026-12-17 02:11:20 4 3 0 7 详情 阅卷"
+      }
+    },
+    {
+      "name": "统计面板展示“不区分发布状态/过程分”统计口径说明，真实渲染成绩分布与题目正确率 ECharts 画布",
+      "status": "PASS",
+      "detail": {
+        "caliber": "统计口径说明 当前统计接口口径为已交卷且后端已生成总分的答卷（包含自动阅卷完成、待阅卷/阅卷中的过程分、待发布与已发布成绩），不区分发布状态；未发布成绩在成绩列表中仍保持空值。",
+        "canvasCount": 2,
+        "canvases": [
+          {
+            "width": 1278,
+            "height": 320,
+            "dataUrlLength": 21302
+          },
+          {
+            "width": 1278,
+            "height": 320,
+            "dataUrlLength": 38286
+          }
+        ]
+      }
+    },
+    {
+      "name": "成绩页导出 CSV 按钮触发真实浏览器下载，文件包含 3 条成绩记录与表头",
+      "status": "PASS",
+      "detail": {
+        "name": "考试成绩_A3-1 UI真实阅卷验收考试 678923_20261217_021154.csv",
+        "size": 479,
+        "lines": 4,
+        "header": "考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间"
+      }
+    },
+    {
+      "name": "成绩详情弹窗展示已发布只读提示、最终总分 79.5/44.5/35 与七题型逐题明细",
+      "status": "PASS",
+      "detail": {
+        "text": "学生成绩详情 成绩已发布：详情只读展示，不允许在此修改已发布成绩。 考试 A3-1 UI真实阅卷验收考试 678923 学生 李同学（student01） 交卷状态 已交卷 阅卷状态 阅卷完成 发布状态 已发布 发布时间 2026-12-17 02:11:44 开始时间 2026-12-17 02:11:20 截止时间 2026-12-17 03:11:20 交卷时间 2026-12-17 02:11:20 自动评分部分 35 人工评分部分 44.5 最终总分 / 试卷满分 79.5 / 85 答对 / 答错 / 未答 4 / 3 / 0 题目数 7 人工题进度 3 / 3 逐题明细 序号 题型 题干 学生答案 正确答案 判定 得分 / 题分 评语 1 单选题 A3-1 UI 单选：Java 中用于定义接口的关键字是？ A A 正确 10 / 10 — 2 多选题 A3-1 UI 多选：以下属于常见 HTTP 安全响应头的有？ A、C A,C 正确 10 / 10 — 3 判断题 A3-1 UI 判断：Spring Boot 默认内嵌 Tomcat，默认端口为 8080。 正确（T） T 正确 5 / 5 — 4 填空题 A3-1 UI 填空：Spring Boot 默认内嵌容器是 ______，默认端口是 ______。 第1空：Tomcat；第2空：8080 空1：Tomcat",
+        "rowCount": 7,
+        "missingTypes": []
+      }
+    },
+    {
+      "name": "成绩详情展开 CODE 原文（转义未执行）与多媒体附件名/人工评语，判定列显示已评分/待评分语义",
+      "status": "PASS",
+      "detail": {
+        "xssFlag": "false",
+        "hasCode": true,
+        "hasAttachment": true,
+        "hasMediaComment": true,
+        "hasShortComment": true
+      }
+    },
+    {
+      "name": "刷新成绩管理页后仍从真实接口恢复发布结果 79.5/72 与未就绪遮蔽",
+      "status": "PASS",
+      "detail": {
+        "url": "/grades?examId=834"
+      }
+    },
+    {
+      "name": "1366×768 学生答卷管理页展示 3 条记录且无水平溢出",
+      "status": "PASS",
+      "detail": {
+        "ok": true,
+        "w": 1366,
+        "scrollWidth": 1351
+      }
+    },
+    {
+      "name": "1024×768 人工阅卷工作台无水平溢出",
+      "status": "PASS",
+      "detail": {
+        "ok": true,
+        "w": 1024,
+        "scrollWidth": 1009
+      }
+    },
+    {
+      "name": "390×844 人工阅卷工作台无水平溢出且渲染汇总卡片与考试行",
+      "status": "PASS",
+      "detail": {
+        "ok": true,
+        "w": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "390×844 逐题阅卷页无水平溢出并可切换七题型与评分区",
+      "status": "PASS",
+      "detail": {
+        "ok": true,
+        "w": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "390×844 成绩管理与统计面板无水平溢出",
+      "status": "PASS",
+      "detail": {
+        "ok": true,
+        "w": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "浏览器真实操作全程控制台无未捕获异常/console.error，业务网络请求无 4xx/5xx 或加载失败",
+      "status": "PASS",
+      "detail": {
+        "consoleErrors": [],
+        "requestErrors": [],
+        "ignoredNetwork": []
+      }
+    },
+    {
+      "name": "最终数据库核对：学生1/学生2 均已发布（79.50/72.00），学生3 保持 GRADING/NOT_READY/44.00 未被误发布",
+      "status": "PASS",
+      "detail": {
+        "dbFinal": "803|COMPLETED|PUBLISHED|79.50\n804|COMPLETED|PUBLISHED|72.00\n805|GRADING|NOT_READY|44.00"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\01-1440-workbench.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1501
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\02-1440-detail-short.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1113
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\03-1440-detail-media.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1540
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\04-1440-detail-code.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1224
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\05-1440-detail-ready.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1425,
+      "scrollHeight": 1301
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\06-1440-single-release-dialog.png",
+      "fullPage": false,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\07-1366-detail-published-lock.png",
+      "fullPage": true,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 1215
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\08-1440-batch-selected-result.png",
+      "fullPage": false,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\09-1024-publish-all-result.png",
+      "fullPage": false,
+      "viewportWidth": 1024,
+      "viewportHeight": 768,
+      "scrollWidth": 1009,
+      "scrollHeight": 1022
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\10-1440-grades.png",
+      "fullPage": true,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1950
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\11-1440-grades-detail.png",
+      "fullPage": false,
+      "viewportWidth": 1440,
+      "viewportHeight": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 1950
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\12-1366-records.png",
+      "fullPage": false,
+      "viewportWidth": 1366,
+      "viewportHeight": 768,
+      "scrollWidth": 1351,
+      "scrollHeight": 839
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\13-1024-workbench.png",
+      "fullPage": false,
+      "viewportWidth": 1024,
+      "viewportHeight": 768,
+      "scrollWidth": 1009,
+      "scrollHeight": 1703
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\14-390-workbench.png",
+      "fullPage": false,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 2361
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\15-390-detail.png",
+      "fullPage": false,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 2549
+    },
+    {
+      "file": "docs\\evidence\\v11-a3-1\\screenshots\\16-390-grades.png",
+      "fullPage": false,
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 3452
+    }
+  ],
+  "clipboardChecks": [
+    {
+      "feedback": "代码已复制",
+      "clipboardReadMatches": true,
+      "clipboardReadLength": 148,
+      "crlfNormalizedLength": 143
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "attachment-image",
+      "name": "A3-1-UI-A3-1待阅卷学生-附件.png",
+      "size": 18526
+    },
+    {
+      "kind": "grades-csv",
+      "name": "考试成绩_A3-1 UI真实阅卷验收考试 678923_20261217_021154.csv",
+      "size": 479,
+      "lines": 4
+    }
+  ],
+  "consoleErrors": [],
+  "requestErrors": [],
+  "ignoredNetwork": [],
+  "finishedAt": "2026-12-16T18:12:08.070Z",
+  "status": "PASS",
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0
+  }
+}

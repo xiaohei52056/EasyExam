@@ -1,0 +1,655 @@
+{
+  "stage": "V1.1-A3-1",
+  "kind": "real-http-mysql",
+  "startedAt": "2026-12-16T17:54:14.475Z",
+  "checks": [
+    {
+      "name": "后端健康检查 200 且数据库可用",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "app": "easyexam-server"
+      }
+    },
+    {
+      "name": "真实数据库写入 A3-1 独立测试考试/题目与隔离账号（不改动历史记录）",
+      "status": "PASS",
+      "detail": {
+        "suffix": "654940",
+        "questionIds": [
+          {
+            "key": "single",
+            "id": 614,
+            "type": "SINGLE"
+          },
+          {
+            "key": "multiple",
+            "id": 615,
+            "type": "MULTIPLE"
+          },
+          {
+            "key": "fill",
+            "id": 616,
+            "type": "FILL"
+          },
+          {
+            "key": "short",
+            "id": 617,
+            "type": "SHORT"
+          },
+          {
+            "key": "media",
+            "id": 618,
+            "type": "MEDIA"
+          },
+          {
+            "key": "code",
+            "id": 619,
+            "type": "CODE"
+          }
+        ],
+        "paperId": 468,
+        "examId": 614,
+        "clonedUsers": {
+          "teacher2Id": 1108,
+          "student2Id": 1109,
+          "student3Id": 1110
+        }
+      }
+    },
+    {
+      "name": "教师1 / 教师2 / 学生1 / 学生2 / 学生3 五类账号真实登录成功",
+      "status": "PASS",
+      "detail": {
+        "roles": [
+          "TEACHER",
+          "TEACHER",
+          "STUDENT",
+          "STUDENT",
+          "STUDENT"
+        ]
+      }
+    },
+    {
+      "name": "匿名访问阅卷概览 / 答卷列表 / 附件均返回 401",
+      "status": "PASS",
+      "detail": {
+        "overview": 401,
+        "records": 401,
+        "attachment": 401
+      }
+    },
+    {
+      "name": "学生访问阅卷概览 / 答卷列表 / 批量发布均被角色权限拒绝（403）",
+      "status": "PASS",
+      "detail": {
+        "overview": 403,
+        "records": 403,
+        "batchRelease": 403
+      }
+    },
+    {
+      "name": "教师阅卷工作台概览来自真实接口：包含本场考试且只返回教师本人考试",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "summary": {
+          "examId": 614,
+          "examTitle": "A3-1 人工阅卷与发布 UI 验收考试 654940",
+          "subjectName": "Vue 与微信小程序开发",
+          "status": "PUBLISHED",
+          "endTime": "2026-12-18 01:54:15",
+          "manualQuestionCount": 3,
+          "manualTotalScore": 50,
+          "recordCount": 0,
+          "submittedCount": 0,
+          "pendingManualCount": 0,
+          "gradingCount": 0,
+          "completedCount": 0,
+          "readyToReleaseCount": 0,
+          "publishedCount": 0,
+          "unreleasedCount": 0
+        },
+        "otherTeacherCount": 0
+      }
+    },
+    {
+      "name": "学生1开始考试成功：返回 6 道题且不泄露评分标准/参考答案/评语",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 770,
+        "questionCount": 6
+      }
+    },
+    {
+      "name": "学生1上传 MEDIA 图片附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "fileKeyPrefix": "f_a749",
+        "status": "TEMP"
+      }
+    },
+    {
+      "name": "学生1保存六题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 6
+      }
+    },
+    {
+      "name": "学生1交卷成功：记录 SUBMITTED / PENDING_MANUAL / NOT_READY，客观题自动评分入库",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "SUBMITTED",
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "dbObjectiveScore": "30.00"
+      }
+    },
+    {
+      "name": "学生答卷列表接口支持阅卷/发布状态与关键字筛选，返回 UI 所需字段",
+      "status": "PASS",
+      "detail": {
+        "pendingTotal": 1,
+        "keywordTotal": 1,
+        "row": {
+          "recordId": 770,
+          "examId": 614,
+          "examTitle": "A3-1 人工阅卷与发布 UI 验收考试 654940",
+          "studentId": 2,
+          "studentName": "李同学",
+          "studentUsername": "student01",
+          "status": "SUBMITTED",
+          "startTime": "2026-12-17 01:54:16",
+          "deadline": "2026-12-17 02:54:16",
+          "submitTime": "2026-12-17 01:54:16",
+          "objectiveScore": 30,
+          "totalScore": 30,
+          "correctCount": 3,
+          "wrongCount": 3,
+          "unansweredCount": 0,
+          "questionCount": 6,
+          "subjectiveScore": 0,
+          "gradingStatus": "PENDING_MANUAL",
+          "releaseStatus": "NOT_READY",
+          "releasedAt": null,
+          "releasedBy": null
+        }
+      }
+    },
+    {
+      "name": "答卷列表非法阅卷状态筛选返回 400；分页与成绩排序参数生效",
+      "status": "PASS",
+      "detail": {
+        "badFilterStatus": 400,
+        "sortedTotal": 1
+      }
+    },
+    {
+      "name": "逐题阅卷详情接口返回 6 道题、快照题干、人工题标准与未评分空值语义",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "pendingManualCount": 3,
+        "totalScore": 30,
+        "mediaAttachments": [
+          {
+            "fileKey": "f_a7496171ee15488985394445bc028e13",
+            "kind": "IMAGE",
+            "originalName": "a3-1-shot.png",
+            "contentType": "image/png",
+            "sizeBytes": 19
+          }
+        ],
+        "codeLanguage": {
+          "language": "JAVA"
+        }
+      }
+    },
+    {
+      "name": "MEDIA 授权附件接口权限闭环：本人教师 200、匿名 401、学生 403、其他教师 404",
+      "status": "PASS",
+      "detail": {
+        "owner": 200,
+        "ownerBytes": 19,
+        "ownerType": "image/png",
+        "anonymous": 401,
+        "student": 403,
+        "otherTeacher": 404
+      }
+    },
+    {
+      "name": "其他教师访问答卷列表/详情/评分/单份发布/整场批量发布均返回 404",
+      "status": "PASS",
+      "detail": {
+        "list": 404,
+        "detail": 404,
+        "grade": 404,
+        "release": 404,
+        "batch": 404
+      }
+    },
+    {
+      "name": "评分参数校验（空/负分/越界/精度/自动题/HTML/未知字段）全部被拒绝且不产生评分",
+      "status": "PASS",
+      "detail": {
+        "passed": 7,
+        "total": 7,
+        "cases": [
+          {
+            "label": "空分数",
+            "httpStatus": 400,
+            "message": "评分不能为空"
+          },
+          {
+            "label": "负分",
+            "httpStatus": 400,
+            "message": "得分不能小于 0"
+          },
+          {
+            "label": "超过题目满分",
+            "httpStatus": 400,
+            "message": "得分不能超过该题满分"
+          },
+          {
+            "label": "超过两位小数",
+            "httpStatus": 400,
+            "message": "评分最多保留两位小数"
+          },
+          {
+            "label": "自动题调用人工评分",
+            "httpStatus": 400,
+            "message": "该题不支持人工阅卷"
+          },
+          {
+            "label": "评语 HTML",
+            "httpStatus": 400,
+            "message": "评语不能包含 HTML 或脚本内容"
+          },
+          {
+            "label": "未知字段（finalScore）",
+            "httpStatus": 400,
+            "message": "请求体格式错误"
+          }
+        ]
+      }
+    },
+    {
+      "name": "教师首次评分 SHORT 12.5：记录 GRADING/NOT_READY，总分重算 42.5，评语与审计落库",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "GRADING",
+        "releaseStatus": "NOT_READY",
+        "subjectiveScore": 12.5,
+        "totalScore": 42.5,
+        "questionScore": 12.5,
+        "comment": "A3-1 要点完整，示例清晰。"
+      }
+    },
+    {
+      "name": "重复保存相同评分幂等：返回 200 且不新增审计",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "auditCount": "1"
+      }
+    },
+    {
+      "name": "未发布前修改评分 SHORT 12.5→11.5：总分重算 41.5，审计保留两条",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 41.5,
+        "auditCount": "2"
+      }
+    },
+    {
+      "name": "MEDIA 题评分 13.25 成功：仍 GRADING/NOT_READY，总分 54.75，待阅卷 1",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "GRADING",
+        "subjectiveScore": 24.75,
+        "totalScore": 54.75
+      }
+    },
+    {
+      "name": "人工题未全部评分时单份发布被拒绝（409）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "仍有主观题未完成阅卷，不能发布"
+      }
+    },
+    {
+      "name": "CODE 题评分 18.75 成功：全部人工题完成，由后端确认 COMPLETED/READY，总分 73.5",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "COMPLETED",
+        "releaseStatus": "READY",
+        "pendingManualCount": 0,
+        "subjectiveScore": 43.5,
+        "totalScore": 73.5
+      }
+    },
+    {
+      "name": "READY 阶段：列表可按 BACKEND READY 筛选；学生 result 分数仍为 null、review 仍 409",
+      "status": "PASS",
+      "detail": {
+        "readyListTotal": 1,
+        "studentReleaseStatus": "READY",
+        "studentTotalScore": null,
+        "reviewStatus": 409
+      }
+    },
+    {
+      "name": "单份发布成绩成功：releaseStatus=PUBLISHED，发布人/时间写入，最终分 73.5",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "releaseStatus": "PUBLISHED",
+        "releasedBy": 1,
+        "releasedAt": "2026-12-17 01:54:17",
+        "totalScore": 73.5
+      }
+    },
+    {
+      "name": "重复单份发布幂等：200 且 releasedAt 不变",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "releasedAtSame": true
+      }
+    },
+    {
+      "name": "PUBLISHED 后评分锁定：人工评分接口返回 409，数据库成绩保持不变",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409,
+        "message": "成绩已发布，不能修改"
+      }
+    },
+    {
+      "name": "发布后学生1 result 可见最终成绩 73.5（客观 30 + 主观 43.5）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 73.5
+      }
+    },
+    {
+      "name": "学生2与学生3分别完成真实作答并交卷成功（各自独立记录）",
+      "status": "PASS",
+      "detail": {
+        "records": {
+          "s1": 770,
+          "s2": 771,
+          "s3": 772
+        }
+      }
+    },
+    {
+      "name": "学生2三道人工题全部评分完成：后端确认 COMPLETED/READY，总分 67",
+      "status": "PASS",
+      "detail": {
+        "statuses": [
+          200,
+          200,
+          200
+        ],
+        "releaseStatus": "READY",
+        "totalScore": 67
+      }
+    },
+    {
+      "name": "学生3仅评分 1 道人工题：状态 GRADING / NOT_READY，待阅卷 2",
+      "status": "PASS",
+      "detail": {
+        "gradingStatus": "GRADING",
+        "releaseStatus": "NOT_READY",
+        "pendingManualCount": 2
+      }
+    },
+    {
+      "name": "答卷列表状态筛选联动：GRADING 命中学生3、READY 命中学生2、PUBLISHED 命中学生1",
+      "status": "PASS",
+      "detail": {
+        "gradingIds": [
+          772
+        ],
+        "readyIds": [
+          771
+        ],
+        "publishedIds": [
+          770
+        ]
+      }
+    },
+    {
+      "name": "整场批量发布真实返回明细：released=[学生2]、already=[学生1]、skipped=[学生3]",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "result": {
+          "examId": 614,
+          "submittedCount": 3,
+          "releasedCount": 1,
+          "alreadyPublishedCount": 1,
+          "skippedPendingCount": 1,
+          "releasedRecordIds": [
+            771
+          ],
+          "alreadyPublishedRecordIds": [
+            770
+          ],
+          "skippedRecordIds": [
+            772
+          ]
+        }
+      }
+    },
+    {
+      "name": "再次执行整场批量发布幂等：本次发布 0、此前已发布 2、跳过 1",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "result": {
+          "examId": 614,
+          "submittedCount": 3,
+          "releasedCount": 0,
+          "alreadyPublishedCount": 2,
+          "skippedPendingCount": 1,
+          "releasedRecordIds": [],
+          "alreadyPublishedRecordIds": [
+            770,
+            771
+          ],
+          "skippedRecordIds": [
+            772
+          ]
+        }
+      }
+    },
+    {
+      "name": "批量发布后数据库与工作台概览计数一致：3 人已交卷，2 人完成并发布，1 人阅卷中未发布",
+      "status": "PASS",
+      "detail": {
+        "dbBatch": "770|COMPLETED|PUBLISHED|73.50\n771|COMPLETED|PUBLISHED|67.00\n772|GRADING|NOT_READY|39.00",
+        "summary": {
+          "examId": 614,
+          "examTitle": "A3-1 人工阅卷与发布 UI 验收考试 654940",
+          "subjectName": "Vue 与微信小程序开发",
+          "status": "PUBLISHED",
+          "endTime": "2026-12-18 01:54:15",
+          "manualQuestionCount": 3,
+          "manualTotalScore": 50,
+          "recordCount": 3,
+          "submittedCount": 3,
+          "pendingManualCount": 0,
+          "gradingCount": 1,
+          "completedCount": 2,
+          "readyToReleaseCount": 0,
+          "publishedCount": 2,
+          "unreleasedCount": 1
+        }
+      }
+    },
+    {
+      "name": "发布可见性：学生2已发布可见 67 分；学生3未就绪总分仍为 null",
+      "status": "PASS",
+      "detail": {
+        "s2Release": "PUBLISHED",
+        "s2Total": 67,
+        "s3Release": "NOT_READY",
+        "s3Total": null
+      }
+    },
+    {
+      "name": "现有考试统计接口可用（Students/GradesView 联动）：返回真实记录数与题目统计",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "submittedCount": 3,
+        "avgScore": 59.83,
+        "questionTypes": [
+          "SINGLE",
+          "MULTIPLE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ]
+      }
+    },
+    {
+      "name": "现有 CSV 导出接口可用：返回 CSV 文件并包含 3 名已交卷学生（与页面导出参数一致）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "contentType": "text/csv;charset=UTF-8",
+        "bytes": 515,
+        "lineCount": 4
+      }
+    },
+    {
+      "name": "历史记录与 V1 基线数据未被本次验收改变",
+      "status": "PASS",
+      "detail": {
+        "oldRecord1Unchanged": true,
+        "v1Unchanged": true
+      }
+    }
+  ],
+  "artifacts": {
+    "baseline": {
+      "oldRecord1": "SUBMITTED|AUTO_COMPLETED|PUBLISHED|80.00|80.00|0.00|2026-12-11 16:18:03|NULL",
+      "v1Summary": "67|2488.00|54"
+    },
+    "seed": {
+      "suffix": "654940",
+      "questionIds": [
+        {
+          "key": "single",
+          "id": 614,
+          "type": "SINGLE"
+        },
+        {
+          "key": "multiple",
+          "id": 615,
+          "type": "MULTIPLE"
+        },
+        {
+          "key": "fill",
+          "id": 616,
+          "type": "FILL"
+        },
+        {
+          "key": "short",
+          "id": 617,
+          "type": "SHORT"
+        },
+        {
+          "key": "media",
+          "id": 618,
+          "type": "MEDIA"
+        },
+        {
+          "key": "code",
+          "id": 619,
+          "type": "CODE"
+        }
+      ],
+      "paperId": 468,
+      "examId": 614,
+      "clonedUsers": {
+        "teacher2Id": 1108,
+        "student2Id": 1109,
+        "student3Id": 1110
+      }
+    },
+    "identities": {
+      "teacher1Id": 1,
+      "teacher2Id": 1108,
+      "s1Id": 2,
+      "s2Id": 1109,
+      "s3Id": 1110
+    },
+    "records": {
+      "s1": 770,
+      "s2": 771,
+      "s3": 772
+    },
+    "final": {
+      "summary": {
+        "examId": 614,
+        "examTitle": "A3-1 人工阅卷与发布 UI 验收考试 654940",
+        "subjectName": "Vue 与微信小程序开发",
+        "status": "PUBLISHED",
+        "endTime": "2026-12-18 01:54:15",
+        "manualQuestionCount": 3,
+        "manualTotalScore": 50,
+        "recordCount": 3,
+        "submittedCount": 3,
+        "pendingManualCount": 0,
+        "gradingCount": 1,
+        "completedCount": 2,
+        "readyToReleaseCount": 0,
+        "publishedCount": 2,
+        "unreleasedCount": 1
+      },
+      "batchResult": {
+        "examId": 614,
+        "submittedCount": 3,
+        "releasedCount": 1,
+        "alreadyPublishedCount": 1,
+        "skippedPendingCount": 1,
+        "releasedRecordIds": [
+          771
+        ],
+        "alreadyPublishedRecordIds": [
+          770
+        ],
+        "skippedRecordIds": [
+          772
+        ]
+      },
+      "records": {
+        "s1": 770,
+        "s2": 771,
+        "s3": 772
+      }
+    }
+  },
+  "finishedAt": "2026-12-16T17:54:18.863Z",
+  "status": "PASS",
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0
+  }
+}
