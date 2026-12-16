@@ -1,35 +1,71 @@
 <view class="page">
-  <view wx:if="{{loading}}" class="card">
+  <view wx:if="{{loading}}" class="card empty">
     <view class="muted">正在加载答题详情...</view>
   </view>
 
+  <view wx:elif="{{blocked}}" class="card blocked-card">
+    <view class="blocked-title">成绩尚未开放</view>
+    <view class="muted blocked-desc">{{blockedMessage || '成绩尚未开放，暂不能查看答题详情。'}}</view>
+    <view class="muted blocked-note">未发布成绩不展示题目答案、得分与教师评语，请等待教师完成阅卷并发布成绩。</view>
+    <button class="btn" bindtap="goLearningCenter">返回成绩中心</button>
+    <button class="btn btn-secondary" bindtap="goResult">查看当前进度</button>
+  </view>
+
   <view wx:elif="{{error}}" class="card empty">
-    <view class="card-title">无法查看答题详情</view>
+    <view class="card-title">{{errorTitle || '无法查看答题详情'}}</view>
     <view class="muted">{{error}}</view>
-    <button class="btn btn-secondary" bindtap="goHistory">返回历史考试</button>
+    <button class="btn" bindtap="onRetry">重新加载</button>
+    <button class="btn btn-secondary" bindtap="goLearningCenter">返回成绩中心</button>
   </view>
 
   <view wx:elif="{{review}}">
     <view class="hero review-hero">
       <view class="review-eyebrow">历史答题详情</view>
       <view class="hero-title">{{review.examTitle}}</view>
-      <view class="hero-subtitle">{{review.studentName}} · 交卷 {{review.submitText}}</view>
-      <view class="review-score">{{review.earnedScoreText}}<text> / {{review.totalScoreText}} 分</text></view>
-      <view class="review-state">{{review.reviewStatusText}}</view>
+      <view class="hero-subtitle">{{review.studentName}} · 交卷 {{review.submitTimeText}}</view>
+      <block wx:if="{{review.showScore}}">
+        <view class="review-score">{{review.earnedScoreText}}<text> / {{review.totalScoreText}} 分</text></view>
+      </block>
+      <view class="review-state">{{review.statusLabel}}</view>
     </view>
 
     <view class="card">
-      <view class="row"><text class="label">实际得分</text><text class="value">{{review.earnedScoreText}} 分</text></view>
-      <view class="row"><text class="label">试卷总分</text><text class="value">{{review.totalScoreText}} 分</text></view>
-      <view class="row"><text class="label">答对</text><text class="value">{{review.correctCount}} 题</text></view>
-      <view class="row"><text class="label">答错</text><text class="value">{{review.wrongCount}} 题</text></view>
-      <view class="row"><text class="label">未作答</text><text class="value">{{review.unansweredCount}} 题</text></view>
-      <view class="row"><text class="label">题目数量</text><text class="value">{{review.questionCount}} 题</text></view>
-      <view class="row"><text class="label">交卷时间</text><text class="value">{{review.submitText}}</text></view>
+      <view wx:if="{{review.showScore}}" class="row">
+        <text class="label">实际得分</text>
+        <text class="value">{{review.earnedScoreText}} 分</text>
+      </view>
+      <view wx:if="{{review.showScore}}" class="row">
+        <text class="label">试卷总分</text>
+        <text class="value">{{review.totalScoreText}} 分</text>
+      </view>
+      <view wx:if="{{review.subjectiveScoreText !== ''}}" class="row">
+        <text class="label">人工题得分</text>
+        <text class="value">{{review.subjectiveScoreText}} 分</text>
+      </view>
+      <view class="row">
+        <text class="label">答对</text>
+        <text class="value">{{review.correctCountText}} 题</text>
+      </view>
+      <view class="row">
+        <text class="label">答错</text>
+        <text class="value">{{review.wrongCountText}} 题</text>
+      </view>
+      <view class="row">
+        <text class="label">未作答</text>
+        <text class="value">{{review.unansweredCountText}} 题</text>
+      </view>
+      <view class="row">
+        <text class="label">题目数量</text>
+        <text class="value">{{review.questionCountText}} 题</text>
+      </view>
+      <view class="row">
+        <text class="label">交卷时间</text>
+        <text class="value">{{review.submitTimeText}}</text>
+      </view>
     </view>
 
     <view wx:if="{{review.dataIncomplete}}" class="alert">
-      题目数据不完整：概览显示 {{review.questionCount}} 题，当前可展示 {{review.questions.length}} 题。
+      题目数据不完整：概览显示 {{review.questionCountText}} 题，当前可展示 {{review.questions.length}} 题。
     </view>
 
     <view wx:if="{{review.questions.length === 0}}" class="card empty">
@@ -38,38 +74,156 @@
     </view>
 
     <view wx:else>
-      <view class="card question-card" wx:for="{{review.questions}}" wx:key="questionId">
+      <view class="card question-card" wx:for="{{review.questions}}" wx:key="questionId" wx:for-item="q" wx:for-index="qi">
         <view class="question-head">
-          <view class="question-no">第 {{item.questionNo}} 题</view>
-          <view class="badge {{item.statusClass}}">{{item.statusText}}</view>
+          <view class="question-no">第 {{q.questionNo}} 题</view>
+          <view class="question-tags">
+            <text class="type-tag">{{q.typeLabel}}</text>
+            <text class="badge {{q.statusClass}}">{{q.statusText}}</text>
+          </view>
         </view>
-        <view class="question-type">{{item.typeLabel}} · 得分 {{item.earnedScoreText}} / {{item.totalScoreText}}</view>
-        <view class="question-content">{{item.questionContent}}</view>
+        <view class="question-meta">
+          <text wx:if="{{q.hasScore}}">得分 {{q.earnedScoreText}} / {{q.totalScoreText}} 分</text>
+          <text wx:if="{{q.isManual}}" class="manual-tag">人工阅卷</text>
+        </view>
+        <view class="question-content">{{q.questionContent}}</view>
 
-        <view wx:if="{{item.options.length > 0}}" class="option-list">
-          <view wx:for="{{item.options}}" wx:for-item="option" wx:key="key" class="option-row {{option.selected ? 'selected' : ''}} {{option.correct ? 'correct' : ''}}">
+        <view wx:if="{{q.hasOptions}}" class="option-list">
+          <view wx:for="{{q.options}}" wx:key="key" wx:for-item="option" class="option-row {{option.selected ? 'selected' : ''}} {{option.correct ? 'correct' : ''}}">
             <text class="option-key">{{option.key}}</text>
             <text class="option-text">{{option.text}}</text>
-            <text wx:if="{{option.selected}}" class="option-tag">我的选择</text>
-            <text wx:if="{{option.correct}}" class="option-tag correct-tag">正确答案</text>
+            <view class="option-tags">
+              <text wx:if="{{option.selected}}" class="option-tag">我的选择</text>
+              <text wx:if="{{option.correct}}" class="option-tag correct-tag">标准答案</text>
+            </view>
           </view>
         </view>
 
-        <view class="answer-row">
-          <text class="answer-label">我的答案</text>
-          <text class="answer-value">{{item.studentAnswerText}}</text>
+        <block wx:if="{{q.isChoice}}">
+          <view class="answer-row">
+            <text class="answer-label">我的答案</text>
+            <text class="answer-value">{{q.studentAnswerText}}</text>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">标准答案</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{q.isFill}}">
+          <view wx:if="{{q.hasFillRows}}" class="fill-list">
+            <view wx:for="{{q.fillRows}}" wx:key="no" wx:for-item="blank" class="fill-row">
+              <view class="fill-head">
+                <text class="fill-no">{{blank.label}}</text>
+                <text class="badge {{blank.statusClass}}">{{blank.correctLabel}}</text>
+              </view>
+              <view class="fill-line">
+                <text class="fill-label">我的答案</text>
+                <text class="fill-value pre-text">{{blank.studentDisplay}}</text>
+              </view>
+              <view class="fill-line">
+                <text class="fill-label">标准答案</text>
+                <text class="fill-value pre-text">{{blank.acceptedText}}</text>
+              </view>
+            </view>
+          </view>
+          <view wx:else class="answer-row">
+            <text class="answer-label">我的答案</text>
+            <text class="answer-value">{{q.studentAnswerText}}</text>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">标准答案</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{q.isShort}}">
+          <view class="text-block">
+            <view class="block-label">我的作答</view>
+            <view class="text-value pre-text">{{q.shortAnswerDisplay}}</view>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">参考答案</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{q.isMedia}}">
+          <view class="text-block">
+            <view class="block-label">文字说明</view>
+            <view class="text-value pre-text">{{q.mediaTextDisplay}}</view>
+          </view>
+          <view class="attachment-section">
+            <view class="block-label">提交附件</view>
+            <view wx:if="{{!q.hasAttachments}}" class="muted">未提交附件</view>
+            <view wx:for="{{q.attachments}}" wx:key="fileKey" wx:for-item="att" wx:for-index="ai" class="attachment-card">
+              <view class="attachment-head">
+                <text class="attachment-kind">{{att.kindLabel}}</text>
+                <text class="attachment-name">{{att.originalName}}</text>
+              </view>
+              <view class="attachment-meta">
+                <text wx:if="{{att.sizeText}}">{{att.sizeText}}</text>
+                <text wx:if="{{att.contentType}}"> · {{att.contentType}}</text>
+              </view>
+              <button class="btn btn-secondary btn-compact attachment-btn" data-qi="{{qi}}" data-ai="{{ai}}" bindtap="openAttachment" disabled="{{att.downloading}}" loading="{{att.downloading}}">{{att.downloadText}}</button>
+              <view wx:if="{{att.statusText}}" class="attachment-status">{{att.statusText}}</view>
+              <view wx:if="{{att.errorText}}" class="attachment-error">{{att.errorText}}</view>
+              <image wx:if="{{att.isImage && att.localPath}}" class="attachment-image" src="{{att.localPath}}" mode="widthFix" data-qi="{{qi}}" data-ai="{{ai}}" bindtap="openAttachment" />
+            </view>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">参考要点</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <block wx:elif="{{q.isCode}}">
+          <view class="code-head">
+            <text class="block-label">提交代码</text>
+            <text class="language-tag">{{q.codeLanguageLabel}}</text>
+          </view>
+          <view class="code-block">{{q.codeText}}</view>
+          <view class="code-note">仅展示提交的代码文本，不执行、不编译。</view>
+          <view class="answer-row">
+            <text class="answer-label">参考答案</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <block wx:else>
+          <view class="answer-row">
+            <text class="answer-label">我的答案</text>
+            <text class="answer-value">{{q.studentAnswerText}}</text>
+          </view>
+          <view class="answer-row">
+            <text class="answer-label">标准答案</text>
+            <text class="answer-value">{{q.correctAnswerText}}</text>
+          </view>
+        </block>
+
+        <view wx:if="{{q.manual.show}}" class="manual-box">
+          <view class="manual-head">
+            <text class="manual-title">人工评分</text>
+            <text class="manual-score">{{q.manual.scoreText}}</text>
+          </view>
+          <view wx:if="{{q.manual.statusLabel || q.manual.gradedAtText}}" class="manual-meta">
+            <text wx:if="{{q.manual.statusLabel}}">{{q.manual.statusLabel}}</text>
+            <text wx:if="{{q.manual.gradedAtText}}"> · {{q.manual.gradedAtText}}</text>
+          </view>
+          <view wx:if="{{q.manual.hasComment}}" class="comment-box">
+            <view class="comment-label">教师评语</view>
+            <view class="comment-text pre-text">{{q.manual.comment}}</view>
+          </view>
         </view>
-        <view class="answer-row">
-          <text class="answer-label">正确答案</text>
-          <text class="answer-value">{{item.correctAnswerText}}</text>
-        </view>
+
         <view class="analysis">
           <view class="analysis-label">题目解析</view>
-          <view class="analysis-text">{{item.analysisText}}</view>
+          <view class="analysis-text pre-text">{{q.hasAnalysis ? q.analysisText : '暂无解析'}}</view>
         </view>
       </view>
     </view>
 
-    <button class="btn btn-secondary" bindtap="goHistory">返回历史考试</button>
+    <button class="btn" bindtap="goLearningCenter">返回成绩中心</button>
+    <button class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
   </view>
 </view>

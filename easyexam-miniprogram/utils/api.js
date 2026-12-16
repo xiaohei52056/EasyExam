@@ -117,6 +117,71 @@ function uploadFile(filePath, kind) {
   })
 }
 
+const DOWNLOAD_STATUS_MESSAGES = {
+  400: '附件参数有误',
+  401: '登录已失效，请重新登录',
+  403: '附件下载失败：无权访问该附件',
+  404: '附件不存在或无权访问',
+  409: '附件当前不可用',
+  500: '附件下载失败，请稍后重试',
+  502: '附件下载失败，请稍后重试',
+  503: '附件下载失败，请稍后重试',
+  504: '附件下载失败，请稍后重试'
+}
+
+function downloadMessage(statusCode) {
+  if (DOWNLOAD_STATUS_MESSAGES[statusCode]) {
+    return DOWNLOAD_STATUS_MESSAGES[statusCode]
+  }
+  if (statusCode >= 500) {
+    return '附件下载失败，请稍后重试'
+  }
+  return '附件下载失败（HTTP ' + statusCode + '）'
+}
+
+function downloadFile(fileKey) {
+  return new Promise((resolve, reject) => {
+    const key = fileKey === null || fileKey === undefined ? '' : String(fileKey).trim()
+    if (!key) {
+      const err = new Error('附件标识缺失')
+      err.statusCode = 400
+      reject(err)
+      return
+    }
+    const app = getApp()
+    const baseUrl = app.globalData.apiBaseUrl
+    const token = auth.getToken()
+    const header = {}
+    if (token) {
+      header.Authorization = 'Bearer ' + token
+    }
+    wx.downloadFile({
+      url: baseUrl + '/api/files/' + encodeURIComponent(key),
+      header,
+      timeout: 30000,
+      success(res) {
+        const statusCode = res.statusCode
+        if (statusCode >= 200 && statusCode < 300 && res.tempFilePath) {
+          resolve(res.tempFilePath)
+          return
+        }
+        const err = new Error(downloadMessage(statusCode))
+        err.statusCode = statusCode
+        if (statusCode === 401) {
+          err.handled401 = true
+          auth.handleUnauthorized()
+        } else if (statusCode >= 200 && statusCode < 300) {
+          err.message = '附件下载失败，未获取到临时文件'
+        }
+        reject(err)
+      },
+      fail(err) {
+        reject(buildNetworkError(err))
+      }
+    })
+  })
+}
+
 module.exports = {
   login,
   getMe,
@@ -131,5 +196,6 @@ module.exports = {
   getReview,
   history,
   uploadFile,
-  deleteFile
+  deleteFile,
+  downloadFile
 }

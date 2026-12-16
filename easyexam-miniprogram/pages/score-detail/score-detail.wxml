@@ -1,0 +1,140 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card state-card">
+    <view class="loading-bar"></view>
+    <view class="muted">正在加载成绩详情...</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card state-card">
+    <view class="card-title">{{errorTitle || '无法查看成绩详情'}}</view>
+    <view class="muted state-desc">{{error}}</view>
+    <button class="btn" bindtap="onRetry">重新加载</button>
+    <button class="btn btn-secondary" bindtap="goLearningCenter">返回成绩中心</button>
+    <button wx:if="{{errorStatus === 409}}" class="btn btn-ghost" bindtap="goHall">返回考试大厅</button>
+  </view>
+
+  <block wx:elif="{{detail}}">
+    <block wx:if="{{detail.published}}">
+      <view class="hero detail-hero">
+        <view class="detail-eyebrow">单次考试成绩</view>
+        <view class="hero-title">{{detail.examTitle}}</view>
+        <view class="detail-score-line">
+          <text class="detail-score">{{detail.totalScoreText}}</text>
+          <text wx:if="{{detail.showFullScore}}" class="detail-full"> / {{detail.fullScoreText}}</text>
+        </view>
+        <view class="detail-score-label">
+          总分<text wx:if="{{detail.showFullScore}}"> / 满分 {{detail.fullScoreText}}</text>（分）
+        </view>
+        <view class="detail-state">成绩已发布</view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">考试信息</view>
+        <view class="row">
+          <text class="label">考试名称</text>
+          <text class="value">{{detail.examTitle}}</text>
+        </view>
+        <view class="row">
+          <text class="label">考试时间</text>
+          <text class="value">{{detail.examTimeText}}</text>
+        </view>
+        <view class="row">
+          <text class="label">交卷时间</text>
+          <text class="value">{{detail.submitTimeText}}</text>
+        </view>
+        <view wx:if="{{detail.showQuestionCount}}" class="row">
+          <text class="label">题目数量</text>
+          <text class="value">{{detail.questionCountText}} 题</text>
+        </view>
+        <view class="row">
+          <text class="label">成绩发布状态</text>
+          <text class="value"><text class="badge state-ready">已发布</text></text>
+        </view>
+      </view>
+
+      <view class="card">
+        <view class="card-title">成绩概览</view>
+        <view class="row">
+          <text class="label">总分</text>
+          <text class="value">{{detail.totalScoreText}} 分</text>
+        </view>
+        <view wx:if="{{detail.showFullScore}}" class="row">
+          <text class="label">满分</text>
+          <text class="value">{{detail.fullScoreText}} 分</text>
+        </view>
+        <view wx:if="{{detail.showObjectiveScore}}" class="row">
+          <text class="label">客观题得分</text>
+          <text class="value">{{detail.objectiveScoreText}} 分</text>
+        </view>
+        <view wx:if="{{detail.showSubjectiveScore}}" class="row">
+          <text class="label">人工题得分</text>
+          <text class="value">{{detail.subjectiveScoreText}} 分</text>
+        </view>
+        <view wx:if="{{detail.showCorrectCount}}" class="row">
+          <text class="label">正确题数</text>
+          <text class="value">{{detail.correctCountText}} 题</text>
+        </view>
+        <view wx:if="{{detail.showWrongCount}}" class="row">
+          <text class="label">错误题数</text>
+          <text class="value">{{detail.wrongCountText}} 题</text>
+        </view>
+        <view wx:if="{{detail.showUnansweredCount}}" class="row">
+          <text class="label">未作答题数</text>
+          <text class="value">{{detail.unansweredCountText}} 题</text>
+        </view>
+      </view>
+
+      <view class="card tip-card">
+        <view class="card-title">成绩说明</view>
+        <view class="muted">总分与分项成绩均由后端计算并发布，本页面仅展示后端返回的真实结果。</view>
+        <view wx:if="{{detail.isMixedPublished}}" class="muted">本场考试含人工阅卷题，主观题由教师评分后计入总分。</view>
+      </view>
+
+      <button class="btn" bindtap="openReview">查看历史答题详情</button>
+      <button class="btn btn-secondary" bindtap="goLearningCenter">返回成绩中心</button>
+      <button class="btn btn-ghost" bindtap="goHall">返回考试大厅</button>
+    </block>
+
+    <block wx:else>
+      <view class="hero waiting-hero">
+        <view class="detail-eyebrow">单次考试成绩</view>
+        <view class="hero-title">{{detail.examTitle}}</view>
+        <view class="waiting-badge">{{detail.scoreStateLabel}}</view>
+        <view class="waiting-title">{{detail.stage.title}}</view>
+        <view class="waiting-desc">{{detail.stage.description}}</view>
+      </view>
+
+      <view class="card">
+        <view class="row">
+          <text class="label">考试名称</text>
+          <text class="value">{{detail.examTitle}}</text>
+        </view>
+        <view class="row">
+          <text class="label">提交状态</text>
+          <text class="value">{{detail.statusLabel}}</text>
+        </view>
+        <view class="row">
+          <text class="label">交卷时间</text>
+          <text class="value">{{detail.submitTimeText}}</text>
+        </view>
+        <view wx:if="{{detail.showQuestionCount}}" class="row">
+          <text class="label">题目数量</text>
+          <text class="value">{{detail.questionCountText}} 题</text>
+        </view>
+        <view class="row">
+          <text class="label">成绩发布状态</text>
+          <text class="value"><text class="badge {{detail.scoreStateClass}}">{{detail.scoreStateLabel}}</text></text>
+        </view>
+      </view>
+
+      <view class="card tip-card">
+        <view class="card-title">成绩尚未开放</view>
+        <view class="muted">当前不展示总分、分项得分、标准答案与教师评语。</view>
+        <view class="muted">请等待教师完成阅卷并发布成绩后，再返回本页查看。</view>
+      </view>
+
+      <button class="btn" bindtap="goLearningCenter">返回成绩中心</button>
+      <button class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
+      <button class="btn btn-ghost" bindtap="loadDetail">刷新状态</button>
+    </block>
+  </block>
+</view>

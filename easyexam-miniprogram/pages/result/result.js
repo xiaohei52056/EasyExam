@@ -1,63 +1,155 @@
 const api = require('../../utils/api')
 const auth = require('../../utils/auth')
-const format = require('../../utils/format')
+const nav = require('../../utils/nav')
+const score = require('../../utils/score')
+
+function errorInfo(error, fallback) {
+  const statusCode = error && error.statusCode
+  if (statusCode === 404) {
+    return { title: '无法查看成绩', message: '考试记录不存在或无权访问', statusCode }
+  }
+  if (statusCode === 403) {
+    return { title: '无权查看', message: '无权查看该考试记录', statusCode }
+  }
+  if (statusCode === 409) {
+    return {
+      title: '暂时无法查看成绩',
+      message: (error && (error.businessMessage || error.message)) || '当前考试记录暂不能查看成绩',
+      statusCode
+    }
+  }
+  return {
+    title: '加载成绩失败',
+    message: (error && error.message) || fallback || '加载成绩失败，请稍后重试',
+    statusCode: statusCode || 0
+  }
+}
 
 Page({
   data: {
     loading: true,
     error: '',
+    errorTitle: '',
+    errorStatus: 0,
     result: null
   },
 
   onLoad(options) {
+    this.recordId = options && options.recordId ? String(options.recordId) : ''
+    this._requestSeq = 0
+    this._navLocks = {}
+  },
+
+  onShow() {
     if (!auth.requireLogin()) {
       return
     }
-    this.recordId = options && options.recordId
-    this.loadResult()
+    return this.loadResult()
+  },
+
+  onPullDownRefresh() {
+    return this.loadResult().finally(() => {
+      wx.stopPullDownRefresh()
+    })
   },
 
   loadResult() {
-    this.setData({ loading: true, error: '' })
-    api.getResult(this.recordId)
+    const seq = (this._requestSeq || 0) + 1
+    this._requestSeq = seq
+    const recordId = this.recordId
+    this.setData({
+      loading: true,
+      error: '',
+      errorTitle: '',
+      errorStatus: 0,
+      result: null
+    })
+    if (!recordId) {
+      this.setData({
+        loading: false,
+        errorTitle: '无法查看成绩',
+        error: '缺少考试记录编号'
+      })
+      return Promise.resolve()
+    }
+    return api.getResult(recordId)
       .then((response) => {
-        const raw = response.data || {}
-        const scorePublished = raw.releaseStatus === 'PUBLISHED' && raw.totalScore !== null && raw.totalScore !== undefined
-        const scoreState = format.scoreState(raw)
-        const result = Object.assign({}, raw, {
-          statusLabel: format.statusLabel(raw.status),
-          submitText: format.formatTime(raw.submitTime),
-          startText: format.formatTime(raw.startTime),
-          deadlineText: format.formatTime(raw.deadline),
-          scorePublished,
-          pendingTitle: scoreState ? scoreState.text : '成绩暂未发布',
-          pendingClass: scoreState ? scoreState.className : 'state-progress',
-          gradingText: format.gradingLabel(raw.gradingStatus) || (raw.hasManualQuestions ? '待阅卷' : '成绩未发布'),
-          releaseText: format.releaseLabel(raw.releaseStatus) || '待发布'
-        })
-        this.setData({ loading: false, result })
+        if (seq !== this._requestSeq) {
+          return null
+        }
+        const raw = response && response.data ? response.data : {}
+        const stage = score.stageOf(raw)
+        const applyResult = (examDetail) => {
+          if (seq !== this._requestSeq) {
+            return
+          }
+          this.setData({
+            loading: false,
+            error: '',
+            errorTitle: '',
+            errorStatus: 0,
+            result: score.decorateResult(raw, examDetail)
+          })
+        }
+        if (stage.published && raw.examId) {
+          return api.examDetail(raw.examId)
+            .then((detailResponse) => {
+              applyResult(detailResponse && detailResponse.data ? detailResponse.data : null)
+            })
+            .catch((detailError) => {
+              if (detailError && detailError.statusCode === 401) {
+                return
+              }
+              applyResult(null)
+            })
+        }
+        applyResult(null)
+        return null
       })
       .catch((error) => {
-        if (error.statusCode === 401) {
+        if (seq !== this._requestSeq) {
+          return
+        }
+        if (error && error.statusCode === 401) {
           this.setData({ loading: false })
           return
         }
-        this.setData({ loading: false, error: error.message || '加载成绩失败' })
+        const info = errorInfo(error, '加载成绩失败')
+        this.setData({
+          loading: false,
+          result: null,
+          errorTitle: info.title,
+          error: info.message,
+          errorStatus: info.statusCode
+        })
       })
   },
 
-  goHall() {
-    wx.switchTab({ url: '/pages/hall/hall' })
+  onRetry() {
+    return this.loadResult()
   },
 
   openReview() {
-    if (!this.recordId) {
+    const result = this.data.result
+    if (!result || !result.canViewReview || !this.recordId) {
       return
     }
-    wx.navigateTo({ url: '/pages/review/review?recordId=' + this.recordId })
+    nav.navigateTo(this, 'review', '/pages/review/review?recordId=' + encodeURIComponent(this.recordId))
   },
 
-  goHistory() {
-    wx.redirectTo({ url: '/pages/history/history' })
+  openScoreDetail() {
+    const result = this.data.result
+    if (!result || !result.canViewScoreDetail || !this.recordId) {
+      return
+    }
+    nav.navigateTo(this, 'scoreDetail', '/pages/score-detail/score-detail?recordId=' + encodeURIComponent(this.recordId))
+  },
+
+  goHall() {
+    nav.switchTab(this, 'hall', '/pages/hall/hall')
+  },
+
+  goLearningCenter() {
+    nav.switchTab(this, 'learning', '/pages/learning-center/learning-center')
   }
 })

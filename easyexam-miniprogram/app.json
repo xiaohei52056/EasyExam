@@ -12,6 +12,7 @@
     "pages/exam-confirm/exam-confirm",
     "pages/answer/answer",
     "pages/result/result",
+    "pages/score-detail/score-detail",
     "pages/review/review",
     "pages/history/history",
     "pages/index/index"

@@ -54,7 +54,7 @@
   padding: 24rpx 26rpx;
 }
 
-.learning-record-head {
+.score-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -71,25 +71,90 @@
   word-break: break-word;
 }
 
-.learning-record-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16rpx;
-  margin-top: 14rpx;
+.score-meta {
+  margin-top: 12rpx;
   color: #667085;
   font-size: 24rpx;
-  line-height: 1.5;
-}
-
-.learning-record-time {
-  color: #98a2b3;
-  text-align: right;
+  line-height: 1.55;
   word-break: break-word;
 }
 
+.score-published-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-top: 16rpx;
+}
+
+.score-value {
+  color: #0b3d91;
+  font-size: 58rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.score-unit {
+  color: #0b3d91;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.score-status {
+  margin-left: 8rpx;
+  color: #067647;
+  font-size: 23rpx;
+  font-weight: 600;
+}
+
+.score-pending-box {
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  border-radius: 14rpx;
+  background: #f8fafc;
+}
+
+.score-pending-title {
+  color: #344054;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.score-pending-desc {
+  margin-top: 6rpx;
+  color: #667085;
+  font-size: 23rpx;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.score-action-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f2f4f7;
+}
+
+.score-action {
+  color: #1f6feb;
+  font-size: 25rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.load-more-box {
+  margin-top: 20rpx;
+  padding: 20rpx 22rpx;
+  border-radius: 18rpx;
+  background: #ffffff;
+  text-align: center;
+}
+
 .learning-hint {
-  margin-top: 28rpx;
+  margin-top: 22rpx;
   color: #98a2b3;
   font-size: 23rpx;
   line-height: 1.5;
