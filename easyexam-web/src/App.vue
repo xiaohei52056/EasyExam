@@ -23,7 +23,7 @@ async function handleLogout() {
       <div class="header-left">
         <div class="brand-block">
           <div class="brand">考易通 <span>EasyExam</span></div>
-          <div class="subtitle">教师管理端 · Day 1</div>
+          <div class="subtitle">教师管理端</div>
         </div>
 
         <nav class="top-nav" aria-label="主导航">
@@ -32,6 +32,7 @@ async function handleLogout() {
           <RouterLink to="/questions" class="top-nav-link">题库管理</RouterLink>
           <RouterLink to="/papers" class="top-nav-link">试卷管理</RouterLink>
           <RouterLink to="/exams" class="top-nav-link">考试管理</RouterLink>
+          <RouterLink to="/grading" class="top-nav-link">人工阅卷</RouterLink>
           <RouterLink to="/grades" class="top-nav-link">成绩管理</RouterLink>
         </nav>
       </div>
@@ -48,7 +49,7 @@ async function handleLogout() {
     </main>
 
     <footer class="app-footer">
-      本地开发环境 · 后端 http://localhost:8080 · 前端 http://localhost:5173
+      考易通 EasyExam · 教师管理端
     </footer>
   </div>
 </template>

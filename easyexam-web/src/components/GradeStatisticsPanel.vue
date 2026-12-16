@@ -5,6 +5,7 @@ import { BarChart } from 'echarts/charts'
 import { GridComponent, LegendComponent, TooltipComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import * as gradeApi from '../api/grades'
+import { getQuestionTypeLabel } from '../domain/questionTypes'
 
 echarts.use([BarChart, GridComponent, LegendComponent, TooltipComponent, CanvasRenderer])
 
@@ -26,12 +27,6 @@ let distributionChart = null
 let questionChart = null
 let resizeObserver = null
 let requestSeq = 0
-
-const typeLabels = {
-  SINGLE: '单选题',
-  MULTIPLE: '多选题',
-  JUDGE: '判断题'
-}
 
 const bucketTotal = computed(() => {
   if (!stats.value?.scoreBuckets) {
@@ -60,7 +55,7 @@ const overviewCards = computed(() => {
       label: '平均分',
       value: formatScore(data.avgScore),
       suffix: data.avgScore === null || data.avgScore === undefined ? '' : '分',
-      hint: data.avgScore === null ? noValidHint : `试卷满分 ${formatScore(data.paperTotalScore)} 分`
+      hint: data.avgScore === null ? noValidHint : `后端已生成总分（含未发布）· 满分 ${formatScore(data.paperTotalScore)} 分`
     },
     {
       label: '最高分',
@@ -183,7 +178,7 @@ function questionOption() {
         }
         const rate = question.correctRate === null ? '暂无作答' : formatRate(question.correctRate)
         return [
-          `第 ${question.questionNo} 题（${typeLabels[question.type] || question.type}）`,
+          `第 ${question.questionNo} 题（${getQuestionTypeLabel(question.type)}）`,
           `答题人数：${question.answeredCount} 人`,
           `正确人数：${question.correctCount} 人`,
           `正确率：${rate}`
@@ -206,7 +201,7 @@ function questionOption() {
         rotate: questions.length > 8 ? 30 : 0,
         formatter: (value, index) => {
           const question = questions[index]
-          const type = question ? typeLabels[question.type] || question.type : ''
+          const type = question ? getQuestionTypeLabel(question.type) : ''
           return `${value}\n${type}`
         }
       }
@@ -233,7 +228,9 @@ function questionOption() {
           fontSize: 11,
           formatter: (params) => {
             const question = questions[params.dataIndex]
-            return question && question.answeredCount > 0 ? `${formatScore(question.correctRate)}%` : '暂无'
+            return question && question.answeredCount > 0 && question.correctRate !== null && question.correctRate !== undefined
+              ? `${formatScore(question.correctRate)}%`
+              : '暂无'
           }
         }
       }
@@ -320,6 +317,15 @@ onBeforeUnmount(() => {
     </el-alert>
 
     <template v-else-if="stats">
+      <el-alert
+        type="info"
+        :closable="false"
+        show-icon
+        class="stats-caliber-alert"
+        title="统计口径说明"
+        description="当前统计接口口径为已交卷且后端已生成总分的答卷（包含自动阅卷完成、待阅卷/阅卷中的过程分、待发布与已发布成绩），不区分发布状态；未发布成绩在成绩列表中仍保持空值。"
+        data-testid="statistics-caliber-note"
+      />
       <div class="overview-grid">
         <div v-for="card in overviewCards" :key="card.label" class="overview-card">
           <div class="overview-label">{{ card.label }}</div>
@@ -334,7 +340,7 @@ onBeforeUnmount(() => {
         <div class="chart-head">
           <div>
             <h3>成绩分布</h3>
-            <p>按试卷总分 {{ formatScore(stats.paperTotalScore) }} 分折算百分比，仅统计有效成绩。</p>
+            <p>按试卷总分 {{ formatScore(stats.paperTotalScore) }} 分折算百分比，仅统计后端已生成总分的已交卷答卷（含未发布）。</p>
           </div>
           <el-tag type="info" effect="plain">{{ bucketTotal }} 份有效成绩</el-tag>
         </div>
@@ -346,7 +352,7 @@ onBeforeUnmount(() => {
         <div class="chart-head">
           <div>
             <h3>题目正确率</h3>
-            <p>仅统计已交卷并完成阅卷的答卷；未答不计入答题人数。</p>
+            <p>按后端统计接口逐题返回；客观题显示正确率，主观题/人工阅卷题在接口无正确率时显示“暂无”，不参与自动正确率比较。</p>
           </div>
           <el-tag type="info" effect="plain">共 {{ stats.questions?.length || 0 }} 题</el-tag>
         </div>
@@ -370,6 +376,10 @@ onBeforeUnmount(() => {
 
 .retry-button {
   margin-left: 10px;
+}
+
+.stats-caliber-alert {
+  margin-bottom: 12px;
 }
 
 .overview-grid {

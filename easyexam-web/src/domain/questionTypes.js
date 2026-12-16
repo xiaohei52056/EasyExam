@@ -96,8 +96,22 @@ export function getQuestionTypeMeta(type) {
   return QUESTION_TYPE_MAP[type] || null
 }
 
+const QUESTION_TYPE_TAG_TYPES = Object.freeze({
+  SINGLE: 'primary',
+  MULTIPLE: 'warning',
+  JUDGE: 'success',
+  FILL: 'info',
+  SHORT: 'primary',
+  MEDIA: 'success',
+  CODE: 'danger'
+})
+
 export function getQuestionTypeLabel(type) {
   return QUESTION_TYPE_MAP[type]?.label || type || '未知题型'
+}
+
+export function getQuestionTypeTagType(type) {
+  return QUESTION_TYPE_TAG_TYPES[type] || 'info'
 }
 
 export function isLegacyQuestionType(type) {

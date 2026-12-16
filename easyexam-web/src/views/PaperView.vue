@@ -4,9 +4,8 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import * as paperApi from '../api/papers'
 import * as questionApi from '../api/questions'
 import * as subjectApi from '../api/subjects'
+import { getQuestionTypeLabel, getQuestionTypeTagType } from '../domain/questionTypes'
 
-const typeLabels = { SINGLE: '单选题', MULTIPLE: '多选题', JUDGE: '判断题' }
-const typeTagTypes = { SINGLE: 'primary', MULTIPLE: 'warning', JUDGE: 'success' }
 const statusLabels = { DRAFT: '草稿', PUBLISHED: '已发布', CLOSED: '已关闭' }
 const statusTagTypes = { DRAFT: 'info', PUBLISHED: 'success', CLOSED: 'danger' }
 
@@ -402,7 +401,7 @@ onMounted(async () => {
             </el-table-column>
             <el-table-column label="题型" width="82">
               <template #default="{ row }">
-                <el-tag :type="typeTagTypes[row.type]" effect="plain" size="small">{{ typeLabels[row.type] || row.type }}</el-tag>
+                <el-tag :type="getQuestionTypeTagType(row.type)" effect="plain" size="small">{{ getQuestionTypeLabel(row.type) }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column prop="content" label="题干" min-width="360" show-overflow-tooltip />
@@ -418,7 +417,7 @@ onMounted(async () => {
           <el-table :data="selectedQuestions" row-key="questionId" size="small" max-height="220" empty-text="尚未选择题目">
             <el-table-column label="题型" width="82">
               <template #default="{ row }">
-                <el-tag :type="typeTagTypes[row.type]" effect="plain" size="small">{{ typeLabels[row.type] || row.type }}</el-tag>
+                <el-tag :type="getQuestionTypeTagType(row.type)" effect="plain" size="small">{{ getQuestionTypeLabel(row.type) }}</el-tag>
               </template>
             </el-table-column>
             <el-table-column prop="content" label="题干" min-width="360" show-overflow-tooltip />
@@ -458,7 +457,7 @@ onMounted(async () => {
         <el-table :data="detailData.questions || []" row-key="questionId" size="small" max-height="420">
           <el-table-column label="题型" width="82">
             <template #default="{ row }">
-              <el-tag :type="typeTagTypes[row.type]" effect="plain" size="small">{{ typeLabels[row.type] || row.type }}</el-tag>
+              <el-tag :type="getQuestionTypeTagType(row.type)" effect="plain" size="small">{{ getQuestionTypeLabel(row.type) }}</el-tag>
             </template>
           </el-table-column>
           <el-table-column prop="content" label="题干" min-width="300" show-overflow-tooltip />

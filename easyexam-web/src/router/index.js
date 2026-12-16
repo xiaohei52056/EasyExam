@@ -7,6 +7,9 @@ import QuestionView from '../views/QuestionView.vue'
 import PaperView from '../views/PaperView.vue'
 import ExamView from '../views/ExamView.vue'
 import GradesView from '../views/GradesView.vue'
+import GradingWorkbenchView from '../views/GradingWorkbenchView.vue'
+import GradingRecordsView from '../views/GradingRecordsView.vue'
+import GradingDetailView from '../views/GradingDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -46,6 +49,30 @@ const router = createRouter({
       name: 'exams',
       component: ExamView,
       meta: { title: '考试管理' }
+    },
+    {
+      path: '/grading',
+      name: 'grading-workbench',
+      component: GradingWorkbenchView,
+      meta: { title: '人工阅卷工作台' }
+    },
+    {
+      path: '/grading/exams/:examId/records',
+      name: 'grading-records',
+      component: GradingRecordsView,
+      meta: { title: '学生答卷管理' }
+    },
+    {
+      path: '/grading/exams/:examId/publish',
+      name: 'grading-publish',
+      component: GradingRecordsView,
+      meta: { title: '成绩发布中心', publishMode: true }
+    },
+    {
+      path: '/grading/records/:recordId',
+      name: 'grading-detail',
+      component: GradingDetailView,
+      meta: { title: '逐题阅卷' }
     },
     {
       path: '/grades',
