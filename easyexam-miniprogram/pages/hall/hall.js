@@ -2,20 +2,46 @@ const api = require('../../utils/api')
 const auth = require('../../utils/auth')
 const format = require('../../utils/format')
 
+function decorateExam(item) {
+  const scoreState = format.examScoreState(item)
+  let actionLabel = '查看详情'
+  if (item.state === 'SUBMITTED') {
+    actionLabel = '查看成绩'
+  } else if (item.state === 'IN_PROGRESS') {
+    actionLabel = '继续答题'
+  }
+  return Object.assign({}, item, {
+    stateLabel: format.stateLabel(item.state),
+    stateClass: format.stateClass(item.state),
+    subjectPaperText: (item.subjectName || '-') + ' · ' + (item.paperTitle || '-'),
+    startText: format.formatTime(item.startTime),
+    endText: format.formatTime(item.endTime),
+    scoreStateText: scoreState ? scoreState.text : '',
+    scoreStateClass: scoreState ? scoreState.className : '',
+    actionLabel
+  })
+}
+
 Page({
   data: {
     loading: true,
     exams: [],
+    total: 0,
     error: '',
-    user: {}
+    user: {},
+    displayName: '同学'
   },
 
   onShow() {
     if (!auth.requireLogin()) {
       return
     }
-    this.setData({ user: auth.getUser() || {} })
-    this.loadExams()
+    const user = auth.getUser() || {}
+    this.setData({
+      user,
+      displayName: user.realName || user.username || '同学'
+    })
+    return this.loadExams()
   },
 
   onPullDownRefresh() {
@@ -26,21 +52,27 @@ Page({
     this.setData({ loading: true, error: '' })
     return api.listExams(1, 20)
       .then((response) => {
-        const exams = (response.data.records || []).map((item) => Object.assign({}, item, {
-          stateLabel: format.stateLabel(item.state),
-          stateClass: format.stateClass(item.state),
-          startText: format.formatTime(item.startTime),
-          endText: format.formatTime(item.endTime)
-        }))
-        this.setData({ loading: false, exams })
+        const page = response.data || {}
+        const rawRecords = page.records || []
+        const exams = rawRecords.map(decorateExam)
+        const total = Number(page.total)
+        this.setData({
+          loading: false,
+          exams,
+          total: isNaN(total) ? exams.length : total
+        })
       })
       .catch((error) => {
         if (error.statusCode === 401) {
-          wx.reLaunch({ url: '/pages/login/login' })
+          this.setData({ loading: false })
           return
         }
         this.setData({ loading: false, error: error.message || '加载考试失败' })
       })
+  },
+
+  onRetry() {
+    return this.loadExams()
   },
 
   openExam(event) {
@@ -62,19 +94,5 @@ Page({
 
   goHistory() {
     wx.navigateTo({ url: '/pages/history/history' })
-  },
-
-  logout() {
-    wx.showModal({
-      title: '退出登录',
-      content: '确认退出当前学生账号？',
-      success: (result) => {
-        if (!result.confirm) {
-          return
-        }
-        auth.clearSession()
-        wx.reLaunch({ url: '/pages/login/login' })
-      }
-    })
   }
 })

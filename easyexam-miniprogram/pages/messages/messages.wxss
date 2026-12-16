@@ -1,0 +1,49 @@
+.messages-hero {
+  padding-bottom: 34rpx;
+}
+
+.message-item {
+  padding: 24rpx 26rpx;
+}
+
+.message-item-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.message-item-title {
+  flex: 1;
+  min-width: 0;
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.message-item-time {
+  flex: none;
+  color: #98a2b3;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.message-item-digest {
+  margin-top: 10rpx;
+  color: #667085;
+  font-size: 25rpx;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.messages-note {
+  margin-top: 26rpx;
+  padding: 0 12rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+  word-break: break-word;
+}

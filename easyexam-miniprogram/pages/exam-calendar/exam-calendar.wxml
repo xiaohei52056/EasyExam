@@ -1,0 +1,78 @@
+<view class="page calendar-page">
+  <view class="hero calendar-hero">
+    <view class="hero-title">考试日历</view>
+    <view class="hero-subtitle">按考试开始与结束日期，查看已加载的考试安排。</view>
+  </view>
+
+  <state-view wx:if="{{loading}}" state="loading" title="正在加载考试日历" description="正在获取考试日期" />
+  <state-view wx:elif="{{error}}" state="error" title="考试日历加载失败" description="{{error}}" show-retry="{{true}}" bind:retry="onRetry" />
+
+  <block wx:else>
+    <view class="calendar-scope {{scopePartial ? 'is-partial' : ''}}">{{scopeNote}}</view>
+
+    <view class="card calendar-card">
+      <view class="cal-nav">
+        <view id="cal-prev" class="cal-nav-btn" bindtap="prevMonth">‹ 上一月</view>
+        <view class="cal-month">{{monthLabel}}</view>
+        <view id="cal-next" class="cal-nav-btn" bindtap="nextMonth">下一月 ›</view>
+      </view>
+
+      <view class="cal-weekdays">
+        <view wx:for="{{weekdays}}" wx:key="*this" class="cal-weekday">{{item}}</view>
+      </view>
+
+      <view class="cal-grid">
+        <view
+          wx:for="{{cells}}"
+          wx:key="key"
+          class="cal-cell {{item.empty ? 'is-blank' : ''}} {{item.selected ? 'is-selected' : ''}} {{item.isToday ? 'is-today' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectDate"
+        >
+          <block wx:if="{{!item.empty}}">
+            <view class="cal-day">{{item.day}}</view>
+            <view wx:if="{{item.hasExam}}" class="cal-mark"></view>
+          </block>
+        </view>
+      </view>
+
+      <view class="cal-legend">
+        <view class="cal-legend-dot"></view>
+        <text>有考试的日期</text>
+        <text class="cal-legend-count">{{monthSummaryText}}</text>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title">当日考试</view>
+      <view wx:if="{{selectedDate}}" class="section-sub cal-selected-date">{{selectedDateLabel}}</view>
+    </view>
+
+    <view wx:if="{{!selectedDate}}" class="card cal-empty-state">
+      <view class="cal-empty-title">{{monthHasExam ? '请选择日期' : '本月暂无考试安排'}}</view>
+      <view class="muted">{{monthHasExam ? '点击日历中的日期查看当天考试。' : '可切换月份查看已加载考试的其他日期。'}}</view>
+    </view>
+
+    <view wx:elif="{{selectedExams.length === 0}}" class="card cal-empty-state">
+      <view class="cal-empty-title">当天暂无考试</view>
+      <view class="muted">点击其他带标记的日期查看考试安排。</view>
+    </view>
+
+    <view wx:else>
+      <view wx:for="{{selectedExams}}" wx:key="examId" class="card cal-exam-card" data-id="{{item.examId}}" bindtap="openExam">
+        <view class="cal-exam-head">
+          <view class="cal-exam-title">{{item.title}}</view>
+          <view class="badge {{item.stateClass}}">{{item.stateLabel}}</view>
+        </view>
+        <view class="cal-exam-sub">{{item.subjectPaperText}}</view>
+        <view wx:if="{{item.scoreStateText}}" class="cal-score-row">
+          <text class="badge {{item.scoreStateClass}}">{{item.scoreStateText}}</text>
+        </view>
+        <view class="cal-exam-time">{{item.timeText}}</view>
+        <view class="cal-exam-enter">查看详情 ›</view>
+      </view>
+    </view>
+
+    <view class="calendar-note">日历仅按真实考试开始/结束日期标记，不包含未加载数据，也不支持日程订阅或系统日历同步。</view>
+  </block>
+</view>

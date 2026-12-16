@@ -1,0 +1,71 @@
+<view class="page page-tab profile-page">
+  <view class="hero profile-hero">
+    <view class="profile-head">
+      <view class="profile-avatar">{{userView.avatarText}}</view>
+      <view class="profile-main">
+        <view class="hero-title profile-name">{{userView.displayName}}</view>
+        <view class="profile-identity">
+          <text class="hero-chip">{{userView.roleLabel}}</text>
+          <text class="hero-account">{{userView.username}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loadingMe && !hasUser}}" class="card profile-loading">
+    <view class="muted">正在加载个人信息...</view>
+  </view>
+
+  <view wx:if="{{error}}" class="card profile-error-card">
+    <view class="alert">{{error}}</view>
+    <button class="btn btn-secondary btn-compact" bindtap="retryMe">重新加载</button>
+  </view>
+
+  <block wx:if="{{hasUser}}">
+    <view class="section-head">
+      <view class="section-title">账号信息</view>
+      <view id="profile-refresh" class="section-link" bindtap="retryMe">{{loadingMe ? '同步中...' : '刷新'}}</view>
+    </view>
+    <view class="card profile-info">
+      <view class="row">
+        <text class="label">姓名</text>
+        <text class="value">{{userView.realName}}</text>
+      </view>
+      <view class="row">
+        <text class="label">用户名</text>
+        <text class="value">{{userView.username}}</text>
+      </view>
+      <view class="row">
+        <text class="label">角色</text>
+        <text class="value">{{userView.roleLabel}}</text>
+      </view>
+      <view class="row">
+        <text class="label">用户编号</text>
+        <text class="value">{{userView.userId}}</text>
+      </view>
+    </view>
+  </block>
+
+  <view class="section-head">
+    <view class="section-title">个人与设置</view>
+  </view>
+  <view class="card profile-menu">
+    <view id="profile-edit" class="profile-menu-item" bindtap="showProfileBuilding">
+      <view class="profile-menu-main">
+        <view class="profile-menu-title">个人资料</view>
+        <view class="profile-menu-desc">查看账号基础信息与资料维护</view>
+      </view>
+      <view class="badge state-done">功能建设中</view>
+    </view>
+    <view id="profile-settings" class="profile-menu-item" bindtap="showHelpBuilding">
+      <view class="profile-menu-main">
+        <view class="profile-menu-title">设置与帮助</view>
+        <view class="profile-menu-desc">使用说明与常见问题</view>
+      </view>
+      <view class="badge state-done">功能建设中</view>
+    </view>
+  </view>
+
+  <button id="profile-logout" class="btn btn-danger profile-logout" loading="{{loggingOut}}" disabled="{{loggingOut}}" bindtap="logout">{{loggingOut ? '正在退出...' : '退出登录'}}</button>
+  <view class="profile-note">退出后将清除本机登录状态，并返回登录页。</view>
+</view>

@@ -11,7 +11,7 @@ Page({
 
   onLoad() {
     if (auth.getToken()) {
-      wx.reLaunch({ url: '/pages/hall/hall' })
+      wx.switchTab({ url: auth.HOME_URL })
     }
   },
 
@@ -24,6 +24,9 @@ Page({
   },
 
   submit() {
+    if (this.data.loading) {
+      return
+    }
     const username = (this.data.username || '').trim()
     const password = this.data.password || ''
     if (!username || !password) {
@@ -39,7 +42,7 @@ Page({
           return
         }
         auth.setSession(response.data)
-        wx.reLaunch({ url: '/pages/hall/hall' })
+        wx.switchTab({ url: auth.HOME_URL })
       })
       .catch((error) => {
         this.setData({ loading: false, error: error.message || '登录失败' })

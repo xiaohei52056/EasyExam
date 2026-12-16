@@ -1,0 +1,10 @@
+<view class="state-view state-{{state}}">
+  <view wx:if="{{state === 'loading'}}" class="state-spinner"></view>
+  <view wx:elif="{{state === 'error'}}" class="state-symbol state-symbol-error">!</view>
+  <view wx:else class="state-symbol state-symbol-empty">
+    <view class="state-symbol-line"></view>
+  </view>
+  <view wx:if="{{title}}" class="state-title">{{title}}</view>
+  <view wx:if="{{description}}" class="state-desc">{{description}}</view>
+  <button wx:if="{{showRetry}}" class="state-retry" bindtap="onRetry">{{retryText}}</button>
+</view>

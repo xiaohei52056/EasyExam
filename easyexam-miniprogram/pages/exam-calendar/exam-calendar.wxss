@@ -1,0 +1,229 @@
+.calendar-hero {
+  padding-bottom: 34rpx;
+}
+
+.calendar-scope {
+  margin-top: 22rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  color: #0b3d91;
+  background: #e8f1ff;
+  font-size: 23rpx;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.calendar-scope.is-partial {
+  color: #93370d;
+  background: #fef0c7;
+}
+
+.calendar-card {
+  padding: 24rpx 18rpx 20rpx;
+}
+
+.cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  padding: 0 6rpx;
+}
+
+.cal-nav-btn {
+  flex: none;
+  padding: 12rpx 14rpx;
+  border-radius: 14rpx;
+  color: #1f6feb;
+  background: #f3f7ff;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cal-month {
+  flex: 1;
+  min-width: 0;
+  color: #101828;
+  font-size: 31rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.cal-weekdays {
+  display: flex;
+  margin-top: 22rpx;
+  padding-bottom: 8rpx;
+}
+
+.cal-weekday {
+  width: 14.2857%;
+  color: #98a2b3;
+  font-size: 22rpx;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cal-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 14.2857%;
+  height: 88rpx;
+  padding-top: 8rpx;
+}
+
+.cal-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  color: #1f2937;
+  font-size: 26rpx;
+  line-height: 1;
+}
+
+.cal-cell.is-today .cal-day {
+  border: 2rpx solid #1f6feb;
+  color: #1f6feb;
+  font-weight: 600;
+}
+
+.cal-cell.is-selected .cal-day {
+  border-color: transparent;
+  color: #ffffff;
+  background: #1f6feb;
+  font-weight: 700;
+  box-shadow: 0 8rpx 18rpx rgba(31, 111, 235, 0.26);
+}
+
+.cal-mark {
+  width: 8rpx;
+  height: 8rpx;
+  margin-top: 4rpx;
+  border-radius: 50%;
+  background: #1f6feb;
+}
+
+.cal-cell.is-selected .cal-mark {
+  background: #1f6feb;
+}
+
+.cal-cell.is-blank {
+  pointer-events: none;
+}
+
+.cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-top: 12rpx;
+  padding: 16rpx 8rpx 0;
+  border-top: 1rpx solid #f2f4f7;
+  color: #667085;
+  font-size: 22rpx;
+  line-height: 1.5;
+}
+
+.cal-legend-dot {
+  flex: none;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: #1f6feb;
+}
+
+.cal-legend-count {
+  margin-left: auto;
+  color: #98a2b3;
+  text-align: right;
+}
+
+.cal-selected-date {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  word-break: break-word;
+}
+
+.cal-empty-state {
+  padding: 34rpx 26rpx;
+  text-align: center;
+}
+
+.cal-empty-title {
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.cal-exam-card {
+  padding: 24rpx 26rpx 22rpx;
+}
+
+.cal-exam-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.cal-exam-title {
+  flex: 1;
+  min-width: 0;
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.cal-exam-sub {
+  margin-top: 8rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.cal-score-row {
+  margin-top: 12rpx;
+}
+
+.cal-exam-time {
+  margin-top: 14rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.cal-exam-enter {
+  margin-top: 14rpx;
+  color: #1f6feb;
+  font-size: 25rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.calendar-note {
+  margin-top: 26rpx;
+  padding: 0 12rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+  word-break: break-word;
+}

@@ -1,7 +1,12 @@
 {
   "pages": [
     "pages/login/login",
+    "pages/home/home",
     "pages/hall/hall",
+    "pages/learning-center/learning-center",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/exam-calendar/exam-calendar",
     "pages/detail/detail",
     "pages/answer/answer",
     "pages/result/result",
@@ -15,6 +20,47 @@
     "navigationBarTextStyle": "white",
     "backgroundColor": "#eef3fb",
     "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#667085",
+    "selectedColor": "#1f6feb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/hall/hall",
+        "text": "考试",
+        "iconPath": "assets/tabbar/exam.png",
+        "selectedIconPath": "assets/tabbar/exam-active.png"
+      },
+      {
+        "pagePath": "pages/learning-center/learning-center",
+        "text": "学习",
+        "iconPath": "assets/tabbar/learning.png",
+        "selectedIconPath": "assets/tabbar/learning-active.png"
+      },
+      {
+        "pagePath": "pages/messages/messages",
+        "text": "消息",
+        "iconPath": "assets/tabbar/messages.png",
+        "selectedIconPath": "assets/tabbar/messages-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tabbar/profile.png",
+        "selectedIconPath": "assets/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "usingComponents": {
+    "state-view": "/components/state-view/state-view"
   },
   "style": "v2",
   "sitemapLocation": "sitemap.json"

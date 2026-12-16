@@ -1,0 +1,97 @@
+.learning-hero {
+  padding-bottom: 34rpx;
+}
+
+.learning-menu {
+  padding: 4rpx 26rpx;
+}
+
+.learning-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #f2f4f7;
+}
+
+.learning-item:last-child {
+  border-bottom: none;
+}
+
+.learning-item-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.learning-item-title {
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.learning-item-desc {
+  margin-top: 6rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.learning-arrow {
+  flex: none;
+  color: #98a2b3;
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.learning-item.is-placeholder .learning-item-title {
+  color: #475467;
+}
+
+.learning-record-card {
+  padding: 24rpx 26rpx;
+}
+
+.learning-record-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.learning-record-title {
+  flex: 1;
+  min-width: 0;
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.learning-record-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-top: 14rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.learning-record-time {
+  color: #98a2b3;
+  text-align: right;
+  word-break: break-word;
+}
+
+.learning-hint {
+  margin-top: 28rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.5;
+  text-align: center;
+}

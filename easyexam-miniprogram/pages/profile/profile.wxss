@@ -1,0 +1,122 @@
+.profile-hero {
+  padding: 38rpx 32rpx;
+}
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: 26rpx;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 112rpx;
+  height: 112rpx;
+  border: 3rpx solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.profile-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 40rpx;
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-top: 14rpx;
+}
+
+.hero-chip {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 23rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero-account {
+  font-size: 24rpx;
+  opacity: 0.88;
+  word-break: break-all;
+}
+
+.profile-loading {
+  padding: 30rpx 26rpx;
+}
+
+.profile-error-card {
+  padding: 22rpx 26rpx 26rpx;
+}
+
+.profile-error-card .alert {
+  margin-top: 0;
+}
+
+.profile-info {
+  padding: 10rpx 26rpx;
+}
+
+.profile-menu {
+  padding: 4rpx 26rpx;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #f2f4f7;
+}
+
+.profile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.profile-menu-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.profile-menu-title {
+  color: #101828;
+  font-size: 29rpx;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.profile-menu-desc {
+  margin-top: 6rpx;
+  color: #667085;
+  font-size: 24rpx;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.profile-logout {
+  margin-top: 34rpx;
+}
+
+.profile-note {
+  margin-top: 18rpx;
+  padding: 0 12rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+}

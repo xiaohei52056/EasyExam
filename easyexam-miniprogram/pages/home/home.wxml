@@ -1,0 +1,105 @@
+<view class="page page-tab home-page">
+  <view class="hero home-hero">
+    <view class="home-hero-top">
+      <view class="home-hello">
+        <view class="home-greeting">{{greeting}}</view>
+        <view class="hero-title home-name">{{displayName}}</view>
+      </view>
+      <view id="home-profile-entry" class="home-profile-entry" bindtap="goProfile">个人中心 ›</view>
+    </view>
+    <view class="home-identity">
+      <text class="hero-chip">{{roleLabel}}</text>
+      <text class="hero-account">{{username}}</text>
+    </view>
+    <view class="hero-subtitle home-hero-sub">查看考试安排、成绩记录与学习入口</view>
+  </view>
+
+  <state-view wx:if="{{loading && !hasLoaded}}" state="loading" title="正在加载首页" description="正在获取个人信息、考试与历史记录" />
+  <state-view wx:elif="{{error}}" state="error" title="首页加载失败" description="{{error}}" show-retry="{{true}}" bind:retry="onRetry" />
+
+  <block wx:else>
+    <view class="section-head">
+      <view class="section-title">考试概览</view>
+      <view id="home-go-hall" class="section-link" bindtap="goHall">全部考试 ›</view>
+    </view>
+    <view class="card overview-card">
+      <view class="overview-grid">
+        <view class="overview-item">
+          <view class="overview-value">{{summary.availableCount}}</view>
+          <view class="overview-label">可参加</view>
+        </view>
+        <view class="overview-item">
+          <view class="overview-value">{{summary.inProgressCount}}</view>
+          <view class="overview-label">进行中</view>
+        </view>
+        <view class="overview-item">
+          <view class="overview-value">{{summary.submittedCount}}</view>
+          <view class="overview-label">已交卷</view>
+        </view>
+      </view>
+      <view class="overview-scope">共 {{examsTotal}} 场考试 · {{scopeNote}}</view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title">最近考试</view>
+      <view class="section-link" bindtap="goHall">考试大厅 ›</view>
+    </view>
+    <view wx:if="{{recentExams.length === 0}}" class="card home-inline-empty">
+      <view class="card-title">暂无考试安排</view>
+      <view class="muted">教师发布考试后会显示在这里。</view>
+    </view>
+    <view wx:else>
+      <view wx:for="{{recentExams}}" wx:key="examId" class="card recent-exam-card" data-id="{{item.examId}}" bindtap="openExam">
+        <view class="recent-exam-head">
+          <view class="recent-exam-title">{{item.title}}</view>
+          <view class="badge {{item.stateClass}}">{{item.stateLabel}}</view>
+        </view>
+        <view class="recent-exam-sub">{{item.subjectPaperText}}</view>
+        <view wx:if="{{item.scoreStateText}}" class="recent-score-row">
+          <text class="badge {{item.scoreStateClass}}">{{item.scoreStateText}}</text>
+        </view>
+        <view class="recent-exam-meta">
+          <text class="exam-chip">{{item.questionCount}} 题</text>
+          <text class="exam-chip">{{item.totalScore}} 分</text>
+          <text class="exam-chip">{{item.durationMinutes}} 分钟</text>
+        </view>
+        <view class="recent-exam-foot">
+          <view class="recent-exam-time">{{item.timeText}}</view>
+          <view class="recent-exam-enter">查看详情 ›</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <view class="section-title">常用入口</view>
+    </view>
+    <view class="quick-grid">
+      <view id="quick-learning" class="quick-card quick-learning" bindtap="goLearning">
+        <view class="quick-accent"></view>
+        <view class="quick-title">学习中心</view>
+        <view class="quick-desc">历史成绩与学习功能</view>
+        <view class="quick-arrow">›</view>
+      </view>
+      <view id="quick-history" class="quick-card quick-history" bindtap="goHistory">
+        <view class="quick-accent"></view>
+        <view class="quick-title">成绩记录</view>
+        <view class="quick-desc">{{historySummaryText}}</view>
+        <view class="quick-arrow">›</view>
+      </view>
+      <view id="quick-calendar" class="quick-card quick-calendar" bindtap="goCalendar">
+        <view class="quick-accent"></view>
+        <view class="quick-title">考试日历</view>
+        <view class="quick-desc">按日期查看考试安排</view>
+        <view class="quick-arrow">›</view>
+      </view>
+      <view id="quick-profile" class="quick-card quick-profile" bindtap="goProfile">
+        <view class="quick-accent"></view>
+        <view class="quick-title">个人中心</view>
+        <view class="quick-desc">账号信息与退出登录</view>
+        <view class="quick-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="home-hint">下拉刷新首页数据</view>
+  </block>
+</view>
