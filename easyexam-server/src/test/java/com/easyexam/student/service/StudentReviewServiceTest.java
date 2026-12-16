@@ -29,7 +29,9 @@ import com.easyexam.common.BusinessException;
 import com.easyexam.exam.dto.PaperSnapshotItem;
 import com.easyexam.exam.entity.Exam;
 import com.easyexam.exam.mapper.ExamMapper;
+import com.easyexam.file.service.FileStorageService;
 import com.easyexam.paper.mapper.PaperMapper;
+import com.easyexam.question.domain.AnswerConfigValidator;
 import com.easyexam.question.dto.QuestionOption;
 import com.easyexam.security.LoginUser;
 import com.easyexam.student.dto.StudentReviewDetail;
@@ -66,14 +68,21 @@ class StudentReviewServiceTest {
     @Mock
     private AnswerRecordMapper answerRecordMapper;
 
+    @Mock
+    private FileStorageService fileStorageService;
+
     private final ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
 
     private StudentExamService service;
 
     @BeforeEach
     void setUp() {
+        when(fileStorageService.listAttachmentsForExamRecord(any())).thenReturn(List.of());
+        when(fileStorageService.listAttachmentsForAnswer(any())).thenReturn(List.of());
+        StudentQuestionConfigService configService = new StudentQuestionConfigService(
+                objectMapper, new AnswerConfigValidator(objectMapper));
         service = new StudentExamService(examMapper, paperMapper, subjectMapper,
-                examRecordMapper, answerRecordMapper, objectMapper,
+                examRecordMapper, answerRecordMapper, fileStorageService, configService, objectMapper,
                 Clock.fixed(Instant.parse("2026-12-12T09:00:00Z"), ZONE));
         login(new LoginUser(STUDENT_ID, "student02", "王同学", "STUDENT"));
     }

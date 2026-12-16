@@ -33,7 +33,9 @@ import com.easyexam.common.BusinessException;
 import com.easyexam.exam.dto.PaperSnapshotItem;
 import com.easyexam.exam.entity.Exam;
 import com.easyexam.exam.mapper.ExamMapper;
+import com.easyexam.file.service.FileStorageService;
 import com.easyexam.paper.mapper.PaperMapper;
+import com.easyexam.question.domain.AnswerConfigValidator;
 import com.easyexam.question.dto.QuestionOption;
 import com.easyexam.security.LoginUser;
 import com.easyexam.student.dto.StudentAnswerSaveRequest;
@@ -76,7 +78,10 @@ class StudentExamTimeoutTest {
     @Mock
     private AnswerRecordMapper answerRecordMapper;
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    @Mock
+    private FileStorageService fileStorageService;
+
+    private final ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
 
     private MutableClock clock;
 
@@ -85,8 +90,12 @@ class StudentExamTimeoutTest {
     @BeforeEach
     void setUp() {
         clock = new MutableClock(BASE, ZONE);
+        when(fileStorageService.listAttachmentsForExamRecord(any())).thenReturn(List.of());
+        when(fileStorageService.listAttachmentsForAnswer(any())).thenReturn(List.of());
+        StudentQuestionConfigService configService = new StudentQuestionConfigService(
+                objectMapper, new AnswerConfigValidator(objectMapper));
         service = new StudentExamService(examMapper, paperMapper, subjectMapper,
-                examRecordMapper, answerRecordMapper, objectMapper, clock);
+                examRecordMapper, answerRecordMapper, fileStorageService, configService, objectMapper, clock);
         LoginUser student = new LoginUser(STUDENT_ID, "student01", "学生一", "STUDENT");
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
                 student, null, List.of(new SimpleGrantedAuthority("ROLE_STUDENT"))));
