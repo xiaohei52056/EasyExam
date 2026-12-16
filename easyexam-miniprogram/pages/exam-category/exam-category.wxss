@@ -1,0 +1,38 @@
+.category-hero {
+  padding-bottom: 28rpx;
+}
+
+.hero-kicker {
+  display: inline-block;
+  margin-bottom: 12rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 24rpx;
+}
+
+.pill {
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.category-page .hint {
+  margin-top: 28rpx;
+  padding: 0 8rpx;
+  color: #98a2b3;
+  font-size: 23rpx;
+  line-height: 1.6;
+  text-align: center;
+}

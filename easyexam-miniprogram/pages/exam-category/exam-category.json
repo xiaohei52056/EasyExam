@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "考试分类",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "exam-browser": "/components/exam-browser/exam-browser"
+  }
+}
