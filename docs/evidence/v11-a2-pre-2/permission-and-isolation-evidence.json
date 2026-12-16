@@ -1,0 +1,146 @@
+{
+  "capturedAt": "2026-12-16T12:30:18.592Z",
+  "source": "http-a2-pre-2.json",
+  "selectedCount": 16,
+  "checks": [
+    {
+      "name": "六类真实账号登录成功（教师1/教师2/学生1-4）",
+      "status": "PASS",
+      "detail": {
+        "roles": [
+          "TEACHER",
+          "TEACHER",
+          "STUDENT",
+          "STUDENT",
+          "STUDENT",
+          "STUDENT"
+        ]
+      }
+    },
+    {
+      "name": "未登录访问阅卷概览/评分/附件均返回 401",
+      "status": "PASS",
+      "detail": {
+        "overview": 401,
+        "grade": 401,
+        "attachment": 401
+      }
+    },
+    {
+      "name": "学生访问阅卷概览/评分/发布/批量发布均被角色守卫拒绝（403）",
+      "status": "PASS",
+      "detail": {
+        "overview": 403,
+        "grade": 403,
+        "release": 403,
+        "batch": 403
+      }
+    },
+    {
+      "name": "其他教师阅卷概览不包含本教师考试（列表为空或过滤）",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "count": 0
+      }
+    },
+    {
+      "name": "学生1开始混合考试成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "recordId": 700,
+        "questionCount": 6
+      }
+    },
+    {
+      "name": "学生1上传 MEDIA 图片附件成功（TEMP）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "TEMP"
+      }
+    },
+    {
+      "name": "学生1保存六题型答案与 MEDIA 附件绑定成功",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "answeredCount": 6
+      }
+    },
+    {
+      "name": "学生1交卷成功：自动题评分，人工题 PENDING_MANUAL/NOT_READY",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "status": "SUBMITTED",
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "教师阅卷详情不返回学生密码/Token 字段",
+      "status": "PASS",
+      "detail": {
+        "responseLength": 4983
+      }
+    },
+    {
+      "name": "未发布：history 中该记录总分为 null 且不泄漏参考答案/评语",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": null,
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "其他学生访问该记录 result/review 均返回 404",
+      "status": "PASS",
+      "detail": {
+        "result": 404,
+        "review": 404
+      }
+    },
+    {
+      "name": "记录列表支持阅卷状态/发布状态筛选、学生账号关键字筛选与分页",
+      "status": "PASS",
+      "detail": {
+        "pendingTotal": 1,
+        "keywordTotal": 1
+      }
+    },
+    {
+      "name": "记录列表不返回密码/Token 字段",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "其他教师访问列表/详情/评分/单份发布/批量发布均统一返回 404",
+      "status": "PASS",
+      "detail": {
+        "list": 404,
+        "detail": 404,
+        "grade": 404,
+        "release": 404,
+        "batch": 404
+      }
+    },
+    {
+      "name": "教师访问不存在的记录返回 404",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 404
+      }
+    },
+    {
+      "name": "错误题目 ID / 错误记录 ID 评分返回 404",
+      "status": "PASS",
+      "detail": {
+        "wrongQuestion": 404,
+        "wrongRecord": 404
+      }
+    }
+  ]
+}

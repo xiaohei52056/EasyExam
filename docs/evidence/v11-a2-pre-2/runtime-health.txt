@@ -1,0 +1,5 @@
+A2-PRE-2 runtime health check 2026-12-16T20:31:48.1584559+08:00
+pid=12864
+command="D:\jdk21\bin\java.exe" -jar "D:\vibe coding\EasyExam\easyexam-server\target\easyexam-server-0.1.0-SNAPSHOT.jar"
+port=8080
+healthHTTP=200

@@ -449,6 +449,24 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 临时服务停止：8080 后端、5173 前端已释放；MySQL 3306 保留
 - [ ] 非阻塞：前端 chunk 未拆包；本地演示未配置公网 HTTPS/微信正式域名；考试公告等 P1 增强未在 D3-F 展开
 
+### V1.1 A2-PRE-2 教师人工阅卷与成绩发布后端（2026-12-16）
+
+状态：**PASS（申请负责人验收；等待验收，不进入 A2-4、不开发教师阅卷 UI）**
+
+- [x] 分支 `feature/v1.1-a2-student-exam`，开工基线 `07d53ee5461faee6854b06fed73c390e78239f51`（A2-3 PASS，工作区 clean）
+- [x] 执行前审计：`docs/v1.1/a2-pre-2/A2_PRE_2_PRE_IMPLEMENTATION_AUDIT.md`；确认 05/06 已有阅卷/发布/附件字段，唯一缺口为评分审计表
+- [x] 新增 07 迁移 `database/07_v11_manual_grading_audit.sql` + `07_v11_rollback.sql`；不改 01–06、不重写历史记录；备份在 `D:\EasyExamBackups\`
+- [x] 实现教师阅卷概览、记录列表筛选、快照阅卷详情、SHORT/MEDIA/CODE 评分/修改/评语校验、评分审计、状态机、全量成绩重算、单份/批量发布、独立 MEDIA 附件授权
+- [x] 真实 HTTP 测试驱动修复：未评分人工题详情不再显示 0 分；评分/发布改用 `exam_record` 行锁 + `READ_COMMITTED` 防止并发覆盖与旧快照
+- [x] 单元测试：`mvn test` **235 tests / 0 failures / 0 errors**（既有 200 + 新增 35；日志 `docs/evidence/v11-a2-pre-2/mvn-test.log`）
+- [x] 真实 HTTP：`node scripts/verify-v11-a2-pre-2-http.js` **79/79 PASS**（最终考试 299/300、记录 700–704；证据 `docs/evidence/v11-a2-pre-2/http-a2-pre-2.json`）
+- [x] 权限/隔离：未登录 401、学生 403、其他教师 404、未绑定/临时/已删除附件 404、通用文件接口保持本人策略、发布前后学生 result/history/review 脱敏与开放正确
+- [x] 并发：并发重复评分仅 1 条审计；并发不同题评分无覆盖；并发发布幂等且 releasedAt 一致
+- [x] 数据库一致性：客观分未变、主观分/总分/答案得分之和一致、状态与答案记录一致、审计 13 条（最终运行）、旧记录逐字段未变（`db-consistency-check.txt`）
+- [x] 迁移回滚：回滚表消失且业务表 85/425 不变 → 重放 07 两次幂等 → 恢复审计 46 条 → 最终 HTTP 重跑新增 13 条（当前审计 59 条；`migration-rollback-test.log`）
+- [x] 提交：`1fd45cb` 主代码+迁移；`d0f851a` 测试+真实 HTTP 脚本；验收文档/证据/进度为收尾提交（`git log -1`）
+- [ ] 非阻塞遗留：教师阅卷 UI 不在本阶段范围；未引入发布后改分/REOPENED；A2-PRE-1 独立隔离库脚本未另起后端复跑，由全量单测+最终 HTTP 覆盖
+
 ## 下一步
 
-Day 3-F 已完成并 PASS，停止开发，等待负责人最终验收。未经再次授权，不进入新功能开发阶段。
+V1.1 A2-PRE-2 已完成并申请 PASS，立即停止开发，等待负责人验收。未经再次授权，不进入 A2-4，不开发教师阅卷页面，不修改学生端交互。

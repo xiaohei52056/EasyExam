@@ -1,0 +1,10 @@
+A2-PRE-2 migration 07 rollback/reapply verification 2026-12-16T20:30:02.2738187+08:00
+before exam_record=85 answer_record=425 grading_audit=46
+old1=SUBMITTED|AUTO_COMPLETED|PUBLISHED|80.00|2026-12-11 16:18:03
+after_rollback grading_audit_tables=0 exam_record=85 answer_record=425
+old1=SUBMITTED|AUTO_COMPLETED|PUBLISHED|80.00|2026-12-11 16:18:03
+after_apply1 grading_audit_tables=1 audit_rows=0 exam_record=85 answer_record=425
+indexes=4 fks=3
+after_apply2 repeat_idempotent audit_rows=0 exam_record=85 answer_record=425
+after_restore audit_rows=46 max_id=46 exam_record=85 answer_record=425
+old1=SUBMITTED|AUTO_COMPLETED|PUBLISHED|80.00|2026-12-11 16:18:03

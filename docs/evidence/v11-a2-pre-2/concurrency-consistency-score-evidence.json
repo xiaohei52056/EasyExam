@@ -1,0 +1,94 @@
+{
+  "capturedAt": "2026-12-16T12:30:18.592Z",
+  "source": "http-a2-pre-2.json",
+  "selectedCount": 10,
+  "checks": [
+    {
+      "name": "学生访问阅卷概览/评分/发布/批量发布均被角色守卫拒绝（403）",
+      "status": "PASS",
+      "detail": {
+        "overview": 403,
+        "grade": 403,
+        "release": 403,
+        "batch": 403
+      }
+    },
+    {
+      "name": "交卷后自动题型已评分且人工题未判 0 分绕过阅卷",
+      "status": "PASS",
+      "detail": {
+        "autoScores": "257|AUTO_GRADED|10.00\n258|AUTO_GRADED|10.00\n259|AUTO_GRADED|10.00"
+      }
+    },
+    {
+      "name": "未阅卷未发布：result 返回 200 但所有分数字段为 null",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "totalScore": null,
+        "objectiveScore": null,
+        "subjectiveScore": null
+      }
+    },
+    {
+      "name": "未发布：review 返回 409",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 409
+      }
+    },
+    {
+      "name": "未发布：history 中该记录总分为 null 且不泄漏参考答案/评语",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": null,
+        "releaseStatus": "NOT_READY"
+      }
+    },
+    {
+      "name": "未发布：result/history 原始响应不包含标准答案、评分规则或评语字段",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "记录列表支持阅卷状态/发布状态筛选、学生账号关键字筛选与分页",
+      "status": "PASS",
+      "detail": {
+        "pendingTotal": 1,
+        "keywordTotal": 1
+      }
+    },
+    {
+      "name": "其他教师访问列表/详情/评分/单份发布/批量发布均统一返回 404",
+      "status": "PASS",
+      "detail": {
+        "list": 404,
+        "detail": 404,
+        "grade": 404,
+        "release": 404,
+        "batch": 404
+      }
+    },
+    {
+      "name": "重复提交相同评分/评语幂等（200，不新增审计，不改变评分时间）",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "auditCount": "1",
+        "gradedAtSame": true
+      }
+    },
+    {
+      "name": "未发布前修改评分成功：总分重算为 41.50，审计保留原 12.50→新 11.50 及操作者",
+      "status": "PASS",
+      "detail": {
+        "httpStatus": 200,
+        "totalScore": 41.5,
+        "audit": "NULL|12.50|1|1\n12.50|11.50|1|1"
+      }
+    }
+  ]
+}
