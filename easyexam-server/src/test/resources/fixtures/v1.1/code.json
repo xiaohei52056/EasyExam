@@ -1,0 +1,29 @@
+{
+  "subjectId": 1,
+  "type": "CODE",
+  "gradingMode": "MANUAL",
+  "content": "编写一个函数，接收两个整数并返回它们的和。",
+  "answerConfig": {
+    "version": 1,
+    "languages": ["JAVA", "PYTHON", "C", "CPP", "JAVASCRIPT"],
+    "starterCode": "function solve(a, b) {\n  // 请在这里实现\n}",
+    "ioExamples": [
+      {
+        "input": "1 2",
+        "output": "3",
+        "explanation": "1 加 2 等于 3"
+      },
+      {
+        "input": "-5 8",
+        "output": "3",
+        "explanation": "包含负数的情况"
+      }
+    ],
+    "referenceAnswer": "读取两个整数并输出两数之和；需处理负数与 32 位整数边界。",
+    "rubric": "能够正确读取输入并输出结果得 8 分；存在边界处理问题酌情扣 1-3 分；无法运行或为空得 0 分。"
+  },
+  "analysis": "本题只提交代码文本，由教师人工阅卷，不执行学生代码。",
+  "difficulty": 3,
+  "defaultScore": 10.00,
+  "status": 1
+}

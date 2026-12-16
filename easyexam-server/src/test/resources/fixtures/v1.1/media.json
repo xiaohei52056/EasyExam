@@ -1,0 +1,21 @@
+{
+  "subjectId": 1,
+  "type": "MEDIA",
+  "gradingMode": "MANUAL",
+  "content": "请录制一段不超过 60 秒的演示视频或上传截图，并说明你如何完成小程序页面联调。",
+  "answerConfig": {
+    "version": 1,
+    "instruction": "上传 1-3 个图片或视频附件，并附上不少于 50 字的联调步骤说明。",
+    "allowedKinds": ["IMAGE", "VIDEO"],
+    "maxCount": 3,
+    "maxFileSizeMb": 5,
+    "textRequired": true,
+    "maxTextLength": 500,
+    "referenceAnswer": "应包含接口地址配置、登录态携带、列表加载、异常处理与真机/开发者工具验证等要点。",
+    "rubric": "演示完整且步骤清晰得 8 分；演示基本完成但说明简略得 5-7 分；仅上传附件无有效说明得 0-4 分。"
+  },
+  "analysis": "教师人工查看附件与文字说明后给分。",
+  "difficulty": 3,
+  "defaultScore": 8.00,
+  "status": 1
+}

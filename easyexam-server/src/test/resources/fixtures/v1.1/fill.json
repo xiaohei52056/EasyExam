@@ -1,0 +1,27 @@
+{
+  "subjectId": 1,
+  "type": "FILL",
+  "gradingMode": "AUTO",
+  "content": "Vue 3 中用于创建响应式对象的 API 是 ______，用于组合式 API 入口的函数是 ______。",
+  "answerConfig": {
+    "version": 1,
+    "blanks": [
+      {
+        "no": 1,
+        "acceptAnswers": ["reactive", "响应式对象"],
+        "ignoreCase": true
+      },
+      {
+        "no": 2,
+        "acceptAnswers": ["setup"],
+        "ignoreCase": false
+      }
+    ],
+    "scoring": "ALL_OR_NOTHING",
+    "whitespaceMode": "TRIM_COLLAPSE"
+  },
+  "analysis": "第一空填写 reactive 或“响应式对象”，第二空填写 setup。",
+  "difficulty": 2,
+  "defaultScore": 10.00,
+  "status": 1
+}

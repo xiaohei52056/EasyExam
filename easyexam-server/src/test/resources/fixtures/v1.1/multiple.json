@@ -1,0 +1,16 @@
+{
+  "subjectId": 1,
+  "type": "MULTIPLE",
+  "content": "以下哪些属于 Vue 3 Composition API？",
+  "options": [
+    { "key": "A", "text": "ref" },
+    { "key": "B", "text": "reactive" },
+    { "key": "C", "text": "computed" },
+    { "key": "D", "text": "document.write" }
+  ],
+  "answer": "A,B,C",
+  "analysis": "ref、reactive、computed 都属于 Composition API。",
+  "difficulty": 2,
+  "defaultScore": 8.00,
+  "status": 1
+}

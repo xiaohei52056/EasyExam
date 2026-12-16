@@ -1,0 +1,16 @@
+{
+  "subjectId": 1,
+  "type": "SINGLE",
+  "content": "Vue 3 的响应式核心 API 是？",
+  "options": [
+    { "key": "A", "text": "ref / reactive" },
+    { "key": "B", "text": "document.querySelector" },
+    { "key": "C", "text": "jQuery.ajax" },
+    { "key": "D", "text": "localStorage" }
+  ],
+  "answer": "A",
+  "analysis": "Vue 3 使用 ref 与 reactive 提供响应式能力。",
+  "difficulty": 2,
+  "defaultScore": 5.00,
+  "status": 1
+}

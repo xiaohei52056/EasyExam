@@ -1,0 +1,17 @@
+{
+  "subjectId": 1,
+  "type": "SHORT",
+  "gradingMode": "MANUAL",
+  "content": "请简述 Vue 3 与 Vue 2 在响应式实现上的主要区别。",
+  "answerConfig": {
+    "version": 1,
+    "referenceAnswer": "Vue 2 基于 Object.defineProperty 递归劫持属性；Vue 3 使用 Proxy 拦截对象操作，支持新增/删除属性监听与更细粒度的依赖收集。",
+    "rubric": "答出 Vue 2 的 Object.defineProperty 得 3 分；答出 Vue 3 的 Proxy 得 3 分；说明新增属性监听或性能差异再得 2 分。",
+    "minWords": 20,
+    "maxWords": 800
+  },
+  "analysis": "按要点分档给分，允许合理表述差异。",
+  "difficulty": 3,
+  "defaultScore": 8.00,
+  "status": 1
+}

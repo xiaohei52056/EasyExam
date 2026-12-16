@@ -1,0 +1,10 @@
+{
+  "subjectId": 1,
+  "type": "JUDGE",
+  "content": "微信小程序可以使用 uni-app 替代原生 WXML/WXSS/JavaScript 开发。",
+  "answer": "F",
+  "analysis": "本课程锁定微信原生小程序，禁止使用 uni-app 替代。",
+  "difficulty": 1,
+  "defaultScore": 3.00,
+  "status": 1
+}
