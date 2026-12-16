@@ -25,6 +25,7 @@ import org.springframework.util.StringUtils;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.easyexam.common.BusinessException;
+import com.easyexam.common.ExamTimeoutSubmittedException;
 import com.easyexam.common.PageResult;
 import com.easyexam.exam.dto.PaperSnapshotItem;
 import com.easyexam.exam.entity.Exam;
@@ -164,7 +165,7 @@ public class StudentExamService {
     /**
      * 开始考试。同一学生同一考试只有一条 record；重复请求返回同一条未完成记录。
      */
-    @Transactional
+    @Transactional(noRollbackFor = ExamTimeoutSubmittedException.class)
     public StudentExamPaper start(Long examId) {
         LoginUser student = requireStudent();
         Exam exam = examMapper.selectById(examId);
@@ -190,7 +191,7 @@ public class StudentExamService {
             }
             if (isExpired(locked, now)) {
                 gradeAndSubmit(locked, now, true);
-                throw new BusinessException(409, "考试已超时，系统已自动交卷");
+                throw new ExamTimeoutSubmittedException(409, "考试已超时，系统已自动交卷");
             }
             List<PaperSnapshotItem> existingSnapshot = parseSnapshot(locked.getPaperSnapshot());
             ensureInProgressStateSafe(locked, existingSnapshot);
@@ -238,7 +239,7 @@ public class StudentExamService {
     /**
      * 恢复答题。只允许当前学生读取自己的记录，且记录仍在进行中。
      */
-    @Transactional
+    @Transactional(noRollbackFor = ExamTimeoutSubmittedException.class)
     public StudentExamPaper paper(Long recordId) {
         LoginUser student = requireStudent();
         ExamRecord record = getRecordForUpdate(recordId, student.id());
@@ -248,7 +249,7 @@ public class StudentExamService {
         LocalDateTime now = LocalDateTime.now(clock);
         if (isExpired(record, now)) {
             gradeAndSubmit(record, now, true);
-            throw new BusinessException(409, "考试已超时，系统已自动交卷");
+            throw new ExamTimeoutSubmittedException(409, "考试已超时，系统已自动交卷");
         }
         List<PaperSnapshotItem> snapshot = parseSnapshot(record.getPaperSnapshot());
         ensureInProgressStateSafe(record, snapshot);
@@ -258,7 +259,7 @@ public class StudentExamService {
     /**
      * 批量保存答案。只接受学生作答字段，不读取客户端分值、阅卷状态或正确答案。
      */
-    @Transactional
+    @Transactional(noRollbackFor = ExamTimeoutSubmittedException.class)
     public StudentAnswerSaveResult saveAnswers(Long recordId, StudentAnswerSaveRequest request) {
         LoginUser student = requireStudent();
         ExamRecord record = getRecordForUpdate(recordId, student.id());
@@ -268,7 +269,7 @@ public class StudentExamService {
         LocalDateTime now = LocalDateTime.now(clock);
         if (isExpired(record, now)) {
             gradeAndSubmit(record, now, true);
-            throw new BusinessException(409, "考试已超时，系统已自动交卷");
+            throw new ExamTimeoutSubmittedException(409, "考试已超时，系统已自动交卷");
         }
         if (request == null || request.answers() == null || request.answers().isEmpty()) {
             throw new BusinessException(400, "答案列表不能为空");

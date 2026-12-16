@@ -34,6 +34,9 @@ import org.mockito.quality.Strictness;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.easyexam.common.ExamTimeoutSubmittedException;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.easyexam.common.BusinessException;
@@ -793,6 +796,29 @@ class StudentExamServiceV11Test {
         assertThat(record.getObjectiveScore()).isEqualByComparingTo("5");
         assertThat(record.getUnansweredCount()).isEqualTo(1);
         verify(examRecordMapper, times(1)).updateById(record);
+    }
+
+    @Test
+    @DisplayName("A2-5 超时自动交卷提交事务：专用异常 noRollbackFor 且 start/paper/saveAnswers 均已声明")
+    void timeoutAutoSubmitUsesNoRollbackException() throws Exception {
+        ExamRecord record = inProgressRecord(snapshotJson(List.of(singleItem(1L, "SINGLE", "A", "5"))));
+        record.setDeadline(NOW.minusSeconds(1));
+        when(examRecordMapper.selectOne(any())).thenReturn(record);
+
+        assertThatThrownBy(() -> service.paper(RECORD_ID))
+                .isInstanceOf(ExamTimeoutSubmittedException.class)
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("考试已超时");
+        assertThat(record.getStatus()).isEqualTo("TIMEOUT_SUBMITTED");
+
+        for (String methodName : List.of("start", "paper", "saveAnswers")) {
+            var method = java.util.Arrays.stream(StudentExamService.class.getDeclaredMethods())
+                    .filter(m -> m.getName().equals(methodName)).findFirst().orElseThrow();
+            Transactional tx = method.getAnnotation(Transactional.class);
+            assertThat(tx).as(methodName + " @Transactional").isNotNull();
+            assertThat(List.of(tx.noRollbackFor())).as(methodName + " noRollbackFor")
+                    .contains(ExamTimeoutSubmittedException.class);
+        }
     }
 
     @Test
