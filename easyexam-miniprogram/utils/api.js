@@ -1,4 +1,5 @@
-const { request } = require('./request')
+const { request, buildNetworkError } = require('./request')
+const auth = require('./auth')
 
 function login(username, password) {
   return request({
@@ -60,6 +61,62 @@ function history(page, size) {
   })
 }
 
+function deleteFile(fileKey) {
+  return request({
+    url: '/api/files/' + encodeURIComponent(fileKey),
+    method: 'DELETE'
+  })
+}
+
+function uploadFile(filePath, kind) {
+  return new Promise((resolve, reject) => {
+    const app = getApp()
+    const baseUrl = app.globalData.apiBaseUrl
+    const token = auth.getToken()
+    const header = {}
+    if (token) {
+      header.Authorization = 'Bearer ' + token
+    }
+    const kindQuery = kind ? '?kind=' + encodeURIComponent(kind) : ''
+    wx.uploadFile({
+      url: baseUrl + '/api/files' + kindQuery,
+      filePath,
+      name: 'file',
+      header,
+      timeout: 30000,
+      success(res) {
+        const statusCode = res.statusCode
+        let body = {}
+        if (res.data && typeof res.data === 'object') {
+          body = res.data
+        } else if (typeof res.data === 'string' && res.data) {
+          try {
+            body = JSON.parse(res.data) || {}
+          } catch (error) {
+            body = {}
+          }
+        }
+        if (statusCode >= 200 && statusCode < 300 && body.code === 0) {
+          resolve(body)
+          return
+        }
+        const err = new Error(body.message || ('文件上传失败（HTTP ' + statusCode + '）'))
+        err.statusCode = statusCode
+        err.code = body.code
+        err.businessMessage = body.message || ''
+        if (statusCode === 401) {
+          err.handled401 = true
+          auth.handleUnauthorized()
+        }
+        reject(err)
+      },
+      fail(err) {
+        reject(buildNetworkError(err))
+      }
+    })
+  })
+}
+
 module.exports = {
   login,
   getMe,
@@ -72,5 +129,7 @@ module.exports = {
   submitExam,
   getResult,
   getReview,
-  history
+  history,
+  uploadFile,
+  deleteFile
 }
