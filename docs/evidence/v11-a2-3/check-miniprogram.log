@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "root": "D:\\vibe coding\\EasyExam\\easyexam-miniprogram",
+  "checked": {
+    "js": 28,
+    "json": 21,
+    "wxml": 17,
+    "wxss": 18
+  },
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/hall/hall",
+    "pages/learning-center/learning-center",
+    "pages/messages/messages",
+    "pages/profile/profile",
+    "pages/exam-calendar/exam-calendar",
+    "pages/exam-category/exam-category",
+    "pages/detail/detail",
+    "pages/exam-confirm/exam-confirm",
+    "pages/answer/answer",
+    "pages/result/result",
+    "pages/review/review",
+    "pages/history/history",
+    "pages/index/index"
+  ]
+}
