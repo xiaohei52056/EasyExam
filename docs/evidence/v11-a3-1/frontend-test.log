@@ -1,0 +1,112 @@
+
+> easyexam-web@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90mD:/vibe coding/EasyExam/easyexam-web[39m
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 列表、筛选与详情[2m > [22m[2m加载真实列表 API，展示七题型标签/AUTO-MANUAL/分值/课程/时间，且列表不泄露答案与评分细则
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 列表、筛选与详情[2m > [22m[2m按课程、题型、状态、关键词筛选与分页，并调用真实 listQuestions 参数
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 列表、筛选与详情[2m > [22m[2m点击详情调用真实 getQuestion，展示 CODE answerConfig 配置与人工阅卷标签
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 列表、筛选与详情[2m > [22m[2m空列表展示友好空状态
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+ [32m✓[39m src/views/__tests__/GradesView.spec.js [2m([22m[2m3 tests[22m[2m)[22m[33m 9638[2mms[22m[39m
+     [33m[2m✓[22m[39m 成绩列表未发布总分保持空值、旧成绩兼容并展示阅卷/发布状态列 [33m 4154[2mms[22m[39m
+     [33m[2m✓[22m[39m 成绩详情展示七题型标签、READY 提示与只读逐题明细，并可跳转逐题阅卷页 [33m 3201[2mms[22m[39m
+     [33m[2m✓[22m[39m CSV 导出调用真实导出接口且不携带阅卷/发布状态筛选参数 [33m 2279[2mms[22m[39m
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 创建与编辑[2m > [22m[2m通过表单创建 SINGLE 题目：旧三题型 payload 不含 answerConfig，成功后刷新列表并关闭弹窗
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 创建与编辑[2m > [22m[2m创建 FILL 新题型：发送白名单 answerConfig（两空、多答案、连续编号）且不发送 options/answer
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 创建与编辑[2m > [22m[2m编辑 FILL 题目：编辑前调用 getQuestion 回显 answerConfig，保存调用 updateQuestion 并刷新列表
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+ [32m✓[39m src/components/question/__tests__/QuestionForm.spec.js [2m([22m[2m13 tests[22m[2m)[22m[33m 16463[2mms[22m[39m
+     [33m[2m✓[22m[39m 渲染七种题型、按题型切换配置区与 AUTO/MANUAL，并提示配置变化 [33m 3828[2mms[22m[39m
+     [33m[2m✓[22m[39m 切换题型不会静默丢失已输入内容，切回可恢复 [33m 2474[2mms[22m[39m
+     [33m[2m✓[22m[39m 编辑模式切换题型时明确提示原配置不会随本次保存提交 [33m 924[2mms[22m[39m
+     [33m[2m✓[22m[39m 支持添加/删除空位并自动连续编号，支持每空多个可接受答案 [33m 1155[2mms[22m[39m
+     [33m[2m✓[22m[39m 展示后端 answerConfig 字段级错误，不改动用户输入 [33m 1377[2mms[22m[39m
+     [33m[2m✓[22m[39m 支持多条评分项、评价点与分值，并明确显示 MANUAL [33m 734[2mms[22m[39m
+     [33m[2m✓[22m[39m 展示后端支持的 IMAGE/AUDIO/VIDEO/DOC 类型与大小提示，不包含文件上传入口 [33m 735[2mms[22m[39m
+     [33m[2m✓[22m[39m 附件类型变化时按最小全局上限收紧文件大小并给出提示 [33m 968[2mms[22m[39m
+     [33m[2m✓[22m[39m 展示 MEDIA 配置错误与附件数量错误 [33m 810[2mms[22m[39m
+     [33m[2m✓[22m[39m 支持五种语言选择、代码编辑风格模板、多组示例并明确不执行代码 [33m 1356[2mms[22m[39m
+     [33m[2m✓[22m[39m 在对应示例字段下显示后端 400 错误 [33m 807[2mms[22m[39m
+     [33m[2m✓[22m[39m 字段错误渲染在具体字段下，服务端摘要显示在表单顶部 [33m 636[2mms[22m[39m
+     [33m[2m✓[22m[39m saving 状态下禁用表单控件，防止保存期间继续修改或重复提交 [33m 646[2mms[22m[39m
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 创建与编辑[2m > [22m[2m编辑 SHORT/CODE 等新题型时编辑按钮先取详情并回显相应配置
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m前端校验失败时阻止提交并定位字段，保留用户输入
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m后端 400 时保留表单数据、定位字段错误并在顶部显示摘要
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m后端 500 不暴露内部堆栈，提示稍后重试并保留输入
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m编辑时 404 给出明确提示且不打开编辑弹窗
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m删除遇 409 状态冲突时保留列表并提示后端原因
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m保存中禁用保存按钮，重复点击只发送一次请求
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+[90mstderr[2m | src/views/__tests__/QuestionView.spec.js[2m > [22m[2mQuestionView 错误处理与保护[2m > [22m[2m未保存关闭弹窗时要求确认；选择继续编辑则不关闭并保留输入
+[22m[39m[Vue Router warn]: No active route record was found when calling `onBeforeRouteLeave()`. Make sure you call this function inside a component child of <router-view>. Maybe you called it inside of App.vue?
+
+ [32m✓[39m src/views/__tests__/QuestionView.spec.js [2m([22m[2m15 tests[22m[2m)[22m[33m 32825[2mms[22m[39m
+     [33m[2m✓[22m[39m 加载真实列表 API，展示七题型标签/AUTO-MANUAL/分值/课程/时间，且列表不泄露答案与评分细则 [33m 3398[2mms[22m[39m
+     [33m[2m✓[22m[39m 按课程、题型、状态、关键词筛选与分页，并调用真实 listQuestions 参数 [33m 2912[2mms[22m[39m
+     [33m[2m✓[22m[39m 点击详情调用真实 getQuestion，展示 CODE answerConfig 配置与人工阅卷标签 [33m 1527[2mms[22m[39m
+     [33m[2m✓[22m[39m 空列表展示友好空状态 [33m 1047[2mms[22m[39m
+     [33m[2m✓[22m[39m 通过表单创建 SINGLE 题目：旧三题型 payload 不含 answerConfig，成功后刷新列表并关闭弹窗 [33m 2806[2mms[22m[39m
+     [33m[2m✓[22m[39m 创建 FILL 新题型：发送白名单 answerConfig（两空、多答案、连续编号）且不发送 options/answer [33m 3259[2mms[22m[39m
+     [33m[2m✓[22m[39m 编辑 FILL 题目：编辑前调用 getQuestion 回显 answerConfig，保存调用 updateQuestion 并刷新列表 [33m 2581[2mms[22m[39m
+     [33m[2m✓[22m[39m 编辑 SHORT/CODE 等新题型时编辑按钮先取详情并回显相应配置 [33m 2080[2mms[22m[39m
+     [33m[2m✓[22m[39m 前端校验失败时阻止提交并定位字段，保留用户输入 [33m 2200[2mms[22m[39m
+     [33m[2m✓[22m[39m 后端 400 时保留表单数据、定位字段错误并在顶部显示摘要 [33m 2826[2mms[22m[39m
+     [33m[2m✓[22m[39m 后端 500 不暴露内部堆栈，提示稍后重试并保留输入 [33m 1936[2mms[22m[39m
+     [33m[2m✓[22m[39m 编辑时 404 给出明确提示且不打开编辑弹窗 [33m 995[2mms[22m[39m
+     [33m[2m✓[22m[39m 删除遇 409 状态冲突时保留列表并提示后端原因 [33m 998[2mms[22m[39m
+     [33m[2m✓[22m[39m 保存中禁用保存按钮，重复点击只发送一次请求 [33m 2309[2mms[22m[39m
+     [33m[2m✓[22m[39m 未保存关闭弹窗时要求确认；选择继续编辑则不关闭并保留输入 [33m 1939[2mms[22m[39m
+ [32m✓[39m src/views/__tests__/GradingRecordsView.spec.js [2m([22m[2m5 tests[22m[2m)[22m[33m 6377[2mms[22m[39m
+     [33m[2m✓[22m[39m 调用真实概览与答卷接口，按空值语义展示阅卷/发布状态与操作 [33m 1866[2mms[22m[39m
+     [33m[2m✓[22m[39m 单份发布需要确认，成功后展示反馈并刷新概览与列表；失败时在弹窗内展示后端错误 [33m 1263[2mms[22m[39m
+     [33m[2m✓[22m[39m 勾选批量发布只允许 READY，逐份调用单份接口并展示逐项结果 [33m 1092[2mms[22m[39m
+     [33m[2m✓[22m[39m 发布中心整场发布调用真实批量接口并展示 released/already/skipped 明细，错误时保留弹窗提示 [33m 1151[2mms[22m[39m
+     [33m[2m✓[22m[39m 服务端筛选保留关键字/分页；列表加载失败可重试恢复 [33m 1000[2mms[22m[39m
+ [32m✓[39m src/views/__tests__/GradingWorkbenchView.spec.js [2m([22m[2m3 tests[22m[2m)[22m[33m 5100[2mms[22m[39m
+     [33m[2m✓[22m[39m 调用真实阅卷考试接口，展示汇总卡片、状态列和课程/截止时间信息 [33m 2345[2mms[22m[39m
+     [33m[2m✓[22m[39m 支持关键词/状态客户端筛选，操作按钮跳转到答卷列表与发布中心 [33m 1772[2mms[22m[39m
+     [33m[2m✓[22m[39m 接口失败展示真实错误，重试后恢复；空列表展示空状态 [33m 978[2mms[22m[39m
+ [32m✓[39m src/views/__tests__/GradingDetailView.spec.js [2m([22m[2m4 tests[22m[2m)[22m[33m 2800[2mms[22m[39m
+     [33m[2m✓[22m[39m 加载真实答卷、展示未评分空值语义，并支持七题型导航、MEDIA 附件与 CODE 只读复制 [33m 1217[2mms[22m[39m
+     [33m[2m✓[22m[39m 评分成功以后端返回为准刷新状态；评分失败保留输入并展示错误 [33m 712[2mms[22m[39m
+     [33m[2m✓[22m[39m READY 仅以后端字段为准；PUBLISHED 后显示已发布并锁定全部评分控件 [33m 527[2mms[22m[39m
+     [33m[2m✓[22m[39m 详情加载失败显示真实错误并可重试恢复 [33m 339[2mms[22m[39m
+ [32m✓[39m src/components/grading/__tests__/MediaAttachmentPanel.spec.js [2m([22m[2m3 tests[22m[2m)[22m[33m 386[2mms[22m[39m
+ [32m✓[39m src/domain/__tests__/questionForm.spec.js [2m([22m[2m25 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m src/components/__tests__/GradeStatisticsPanel.spec.js [2m([22m[2m1 test[22m[2m)[22m[33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m 展示统计口径说明，并使 ECharts 七题型标签与主观题暂无正确率正确显示 [33m 445[2mms[22m[39m
+ [32m✓[39m src/domain/__tests__/grading.spec.js [2m([22m[2m14 tests[22m[2m)[22m[32m 34[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m10 passed[39m[22m[90m (10)[39m
+[2m      Tests [22m [1m[32m86 passed[39m[22m[90m (86)[39m
+[2m   Start at [22m 01:54:30
+[2m   Duration [22m 108.72s[2m (transform 4.92s, setup 362ms, import 113.28s, tests 74.19s, environment 110.77s)[22m
+

@@ -1,0 +1,19 @@
+
+> easyexam-web@0.1.0 build
+> vite build
+
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2295 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.57 kB │ gzip:   0.38 kB
+dist/assets/index-Crhw8bGl.css    399.96 kB │ gzip:  55.64 kB
+dist/assets/index-CLNW0Q_q.js   1,804.82 kB │ gzip: 580.53 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 3.09s[39m
