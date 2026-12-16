@@ -74,7 +74,7 @@ Page({
       })
       .catch((error) => {
         if (error.statusCode === 401) {
-          wx.reLaunch({ url: '/pages/login/login' })
+          this.setData({ loading: false })
           return
         }
         this.setData({ loading: false, error: error.message || '加载答题页失败' })
@@ -255,6 +255,10 @@ Page({
             this.pendingSaves[key] = item.answer
           }
         })
+        if (error.statusCode === 401) {
+          this.setData({ saveStatus: '登录已失效，请重新登录' })
+          return
+        }
         if (error.statusCode === 409) {
           this.setData({ expired: true, saveStatus: '考试已结束' })
           this.goResult()
@@ -383,6 +387,9 @@ Page({
       })
       .catch((error) => {
         this.setData({ submitting: false })
+        if (error.statusCode === 401) {
+          return
+        }
         if (error.statusCode === 409) {
           this.goResult()
           return
@@ -409,6 +416,6 @@ Page({
   },
 
   goHall() {
-    wx.reLaunch({ url: '/pages/hall/hall' })
+    wx.switchTab({ url: '/pages/hall/hall' })
   }
 })

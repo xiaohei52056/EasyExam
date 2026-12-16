@@ -41,7 +41,7 @@ Page({
       })
       .catch((error) => {
         if (error.statusCode === 401) {
-          wx.reLaunch({ url: '/pages/login/login' })
+          this.setData({ loading: false })
           return
         }
         this.setData({ loading: false, error: error.message || '加载考试详情失败' })
@@ -100,6 +100,9 @@ Page({
       })
       .catch((error) => {
         this.setData({ actionLoading: false })
+        if (error.statusCode === 401) {
+          return
+        }
         wx.showModal({
           title: '无法开始考试',
           content: error.message || '请稍后重试',

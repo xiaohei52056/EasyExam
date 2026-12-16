@@ -8,6 +8,14 @@ function login(username, password) {
   })
 }
 
+function getMe() {
+  return request({ url: '/api/auth/me' })
+}
+
+function logout() {
+  return request({ url: '/api/auth/logout', method: 'POST' })
+}
+
 function listExams(page, size) {
   return request({
     url: '/api/student/exams?page=' + (page || 1) + '&size=' + (size || 20)
@@ -54,6 +62,8 @@ function history(page, size) {
 
 module.exports = {
   login,
+  getMe,
+  logout,
   listExams,
   examDetail,
   startExam,

@@ -32,7 +32,7 @@ Page({
       })
       .catch((error) => {
         if (error.statusCode === 401) {
-          wx.reLaunch({ url: '/pages/login/login' })
+          this.setData({ loading: false })
           return
         }
         this.setData({ loading: false, error: error.message || '加载历史考试失败' })
@@ -44,6 +44,6 @@ Page({
   },
 
   goHall() {
-    wx.reLaunch({ url: '/pages/hall/hall' })
+    wx.switchTab({ url: '/pages/hall/hall' })
   }
 })

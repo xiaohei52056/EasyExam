@@ -130,7 +130,7 @@ Page({
       })
       .catch((error) => {
         if (error.statusCode === 401) {
-          wx.reLaunch({ url: '/pages/login/login' })
+          this.setData({ loading: false })
           return
         }
         let message = error.message || '加载答题详情失败'
