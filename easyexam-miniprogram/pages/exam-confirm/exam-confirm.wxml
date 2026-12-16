@@ -8,7 +8,7 @@
       show-retry="{{retryable}}"
       bind:retry="onRetry"
     />
-    <button class="btn btn-secondary" bindtap="goHall">返回考试大厅</button>
+    <button class="btn btn-secondary fallback-btn" bindtap="goHall">返回考试大厅</button>
   </block>
 
   <block wx:elif="{{exam}}">
