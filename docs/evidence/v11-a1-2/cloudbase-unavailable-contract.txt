@@ -1,0 +1,10 @@
+# CloudBase adapter configuration-contract runtime evidence (no real connectivity claimed)
+Generated: 2026-12-16 12:17:42 +08:00
+Mode: FILE_STORAGE_TYPE=cloudbase with synthetic non-production config and no real CloudStorageClient implementation
+UploadHttpStatus: 503
+UploadBusinessCode: 503
+UploadMessage: 文件存储服务暂时不可用
+FileObjectCountBefore: 4
+FileObjectCountAfter: 4
+LocalFallbackDirectoryCreated: False
+Result: PASS - unavailable mapped to controlled 503, no local fallback, no metadata persisted

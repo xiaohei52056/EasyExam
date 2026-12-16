@@ -1,0 +1,31 @@
+# A1-2 Automated Test Summary
+Generated: 2026-12-16 12:18:26 +08:00
+Command: mvn -q test (easyexam-server)
+
+Total: 130 tests, 0 failures, 0 errors, 0 skipped, 22 test classes
+A1-1/V1.0 regression: 73 tests in 16 classes, all passed
+A1-2 new file tests: 57 tests in 6 classes, all passed
+
+Per-class results:
+REGRESSION | com.easyexam.common.ApiResponseTest | tests=2 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.exam.dto.PaperSnapshotCompatibilityTest | tests=4 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.exam.service.ExamServiceSnapshotTest | tests=5 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.controller.FileControllerTest | tests=9 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.service.FileStorageServiceTest | tests=21 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.service.OwnerFileAccessPolicyTest | tests=1 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.storage.CloudBaseFileStorageProviderTest | tests=6 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.storage.LocalFileStorageProviderTest | tests=8 failures=0 errors=0 skipped=0
+A1-2 NEW | com.easyexam.file.validation.FileValidationServiceTest | tests=12 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.grade.service.GradeCsvWriterTest | tests=5 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.grade.service.GradeStatisticsCalculatorTest | tests=5 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.paper.service.PaperServiceV11CompatibilityTest | tests=1 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.question.domain.AnswerConfigValidatorTest | tests=8 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.question.domain.QuestionTypeTest | tests=4 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.question.service.QuestionAnswerNormalizerTest | tests=4 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.question.service.QuestionServiceTest | tests=7 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.security.JwtServiceTest | tests=3 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.student.dto.StudentDtoSecurityTest | tests=3 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.student.service.StudentAnswerGraderTest | tests=6 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.student.service.StudentExamTimeoutTest | tests=7 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.student.service.StudentReviewServiceTest | tests=5 failures=0 errors=0 skipped=0
+REGRESSION | com.easyexam.user.service.AuthServiceTest | tests=4 failures=0 errors=0 skipped=0

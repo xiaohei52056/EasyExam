@@ -1,0 +1,55 @@
+# A1-2 Real HTTP Acceptance Summary
+Generated: 2026-12-16 12:16:31 +08:00
+BaseUrl: http://127.0.0.1:18080
+IsolatedDatabase: easyexam_a1_2_test
+StorageRoot: D:\vibe coding\EasyExam-backups\a1-2-http-storage (outside Git repository)
+
+PASS | health | HTTP 200
+PASS | login-teacher-student01-student02 | all three tokens issued (redacted)
+PASS | teacher-upload-valid-pdf | HTTP 200 fileKey=f_eb2ea60b8d674472ab7c074ba5bd7501 kind=DOC size=78 sha256=64a08ce63e6ad8d4d68cc790f31aaee2e2ae2d2f1af8648a8b011aac885e886d
+PASS | upload-response-no-physical-path-or-provider | response keys only expose safe view
+PASS | teacher-db-metadata-and-physical-file | id=1 uploader=1 status=TEMP provider=LOCAL storedPath=2026/12/777138522cdd4af5ba8b8fa5f4b1a8ec.pdf physicalMatch=true
+PASS | teacher-owner-download-sha-and-headers | HTTP 200 sha256=64a08ce63e6ad8d4d68cc790f31aaee2e2ae2d2f1af8648a8b011aac885e886d disposition='attachment; filename="____.pdf"; filename*=UTF-8''%E6%95%99%E5%B8%88%E6%BC%94%E7%A4%BA.pdf' nosniff=nosniff cache='no-store, private'
+PASS | download-without-token-401 | HTTP 401
+PASS | student01-cannot-download-teacher-file-404 | HTTP 404
+PASS | student02-cannot-download-teacher-file-404 | HTTP 404
+PASS | student01-upload-valid-txt | HTTP 200 fileKey=f_277a9915abcf46cab5d127bbb34a8636 size=55 sha256=5684ca76058b3718c77faf2ccb2f245b21945ab5275d18d99ef9b1c3a51e5805
+PASS | student01-db-metadata-and-physical-file | id=2 uploader=2 status=TEMP provider=LOCAL storedPath=2026/12/74fc8dd10a054182a29390df54cf8d40.txt
+PASS | student01-owner-download-sha-and-headers | HTTP 200 sha256=5684ca76058b3718c77faf2ccb2f245b21945ab5275d18d99ef9b1c3a51e5805
+PASS | student02-cannot-download-student01-file-404 | HTTP 404
+PASS | teacher-cannot-download-student01-file-without-binding-404 | HTTP 404
+PASS | student01-cannot-download-teacher-file-404 | HTTP 404
+PASS | student02-cannot-delete-student01-file-404 | HTTP 404 status=TEMP physicalExists=true
+PASS | teacher-cannot-delete-student01-file-404 | HTTP 404
+PASS | student01-cannot-delete-teacher-file-404 | HTTP 404
+PASS | referenced-file-delete-rejected-409 | HTTP 409 message=文件已被作答记录引用，不能删除
+PASS | bound-metadata-delete-rejected-409 | HTTP 409 message=文件已被作答记录或题目引用，不能删除 status=BOUND
+PASS | upload-without-token-401 | HTTP 401
+PASS | reject-unsupported-extension-400 | HTTP 400 message=不支持的文件类型
+PASS | reject-spoofed-magic-400 | HTTP 400 message=文件内容与扩展名不匹配
+PASS | reject-mime-mismatch-400 | HTTP 400 message=文件 MIME 类型与内容不匹配
+PASS | reject-kind-mismatch-400 | HTTP 400 message=文件类别与内容不匹配
+PASS | reject-image-over-5mb-413 | HTTP 413 message=图片大小不能超过 5MB
+PASS | reject-multipart-over-limit-413 | HTTP 413 message=文件大小超过允许上限
+PASS | invalid-uploads-persist-nothing | file_object count unchanged at 3
+PASS | missing-physical-object-download-404 | HTTP 404 message=文件内容不存在或已失效
+PASS | delete-missing-object-converges-to-deleted | HTTP 200 status=DELETED physicalExists=false
+PASS | repeat-delete-idempotent | HTTP 200 status=DELETED
+PASS | teacher-delete-own-file-db-storage-consistent | HTTP 200 status=DELETED physicalExists=false
+PASS | teacher-delete-idempotent-and-download-after-delete-404 | repeatDeleteHTTP=200 getDeletedHTTP=404
+PASS | student01-delete-own-file-db-storage-consistent | HTTP 200 status=DELETED physicalExists=false
+PASS | student01-delete-idempotent | HTTP 200 status=DELETED
+
+Final isolated file_object count: 4
+Final isolated file_object status/provider groups:
+BOUND	LOCAL	1
+DELETED	LOCAL	3
+
+Sanitized response examples:
+POST /api/files (teacher DOC) HTTP 200: {"code":0,"message":"OK","data":{"fileId":"f_eb2ea60b8d674472ab7c074ba5bd7501","fileKey":"f_eb2ea60b8d674472ab7c074ba5bd7501","kind":"DOC","originalName":"教师演示.pdf","contentType":"application/pdf","sizeBytes":78,"sha256":"64a08ce63e6ad8d4d68cc790f31aaee2e2ae2d2f1af8648a8b011aac885e886d","status":"TEMP","uploadedAt":"2026-12-16 12:16:29","url":"/api/files/f_eb2ea60b8d674472ab7c074ba5bd7501"}}
+GET /api/files/f_eb2ea60b8d674472ab7c074ba5bd7501 (owner) HTTP 200: Content-Type=application/pdf; Content-Disposition=attachment; filename="____.pdf"; filename*=UTF-8''%E6%95%99%E5%B8%88%E6%BC%94%E7%A4%BA.pdf; X-Content-Type-Options=nosniff; Cache-Control=no-store, private
+DELETE /api/files/f_277a9915abcf46cab5d127bbb34a8636 (referenced) HTTP 409: {"code":409,"message":"文件已被作答记录引用，不能删除","data":null}
+POST /api/files (bad.exe) HTTP 400: {"code":400,"message":"不支持的文件类型","data":null}
+POST /api/files (big-image.png 5MB+1) HTTP 413: {"code":413,"message":"图片大小不能超过 5MB","data":null}
+DELETE /api/files/f_eb2ea60b8d674472ab7c074ba5bd7501 HTTP 200: {"code":0,"message":"OK","data":{"fileId":"f_eb2ea60b8d674472ab7c074ba5bd7501","fileKey":"f_eb2ea60b8d674472ab7c074ba5bd7501","status":"DELETED"}}
+GET /api/files/f_eb2ea60b8d674472ab7c074ba5bd7501 after delete HTTP 404: {"code":404,"message":"文件不存在或无权访问","data":null}
