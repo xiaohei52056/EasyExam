@@ -1,3 +1,5 @@
+const answerSession = require('./answer-session')
+
 const TOKEN_KEY = 'easyexam_token'
 const USER_KEY = 'easyexam_user'
 
@@ -41,6 +43,8 @@ function setSession(loginData) {
 function clearSession() {
   wx.removeStorageSync(TOKEN_KEY)
   wx.removeStorageSync(USER_KEY)
+  // A2-5：登出或 Token 失效时清理全部考试临时缓存，防止跨账号残留。
+  answerSession.clearAllTemp()
 }
 
 function getCurrentRoute() {

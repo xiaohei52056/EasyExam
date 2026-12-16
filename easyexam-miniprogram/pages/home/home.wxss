@@ -258,3 +258,56 @@
   line-height: 1.5;
   text-align: center;
 }
+/* ---------- A2-5 重启恢复入口 ---------- */
+.resume-card {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  border: 2rpx solid #f0b467;
+  background: #fffaf0;
+}
+
+.resume-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.resume-card-title {
+  color: #b54708;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.resume-card-time {
+  color: #b54708;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.resume-card-name {
+  margin-top: 10rpx;
+  color: #101828;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.resume-card-meta {
+  margin-top: 8rpx;
+  color: #667085;
+  font-size: 22rpx;
+  line-height: 1.55;
+}
+
+.resume-card-btn {
+  margin-top: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: #b54708;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 700;
+  text-align: center;
+}

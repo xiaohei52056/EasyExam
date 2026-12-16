@@ -31,6 +31,8 @@ function createAnswerSaver(options) {
   const onStateChange = opts.onStateChange || function () {}
   const onSaved = opts.onSaved || function () {}
   const onError = opts.onError || function () {}
+  const canSend = typeof opts.canSend === 'function' ? opts.canSend : function () { return true }
+  const onInFlightChange = typeof opts.onInFlightChange === 'function' ? opts.onInFlightChange : function () {}
 
   let versionSeq = 0
   let timer = null
@@ -168,6 +170,28 @@ function createAnswerSaver(options) {
     return count
   }
 
+  /**
+   * A2-5：网络恢复/用户点击重试时，加快所有待保存（dirty 或 error）题目的重试。
+   */
+  function retryPending() {
+    let count = 0
+    Object.keys(entries).forEach((id) => {
+      const entry = entries[id]
+      if (entry.state === 'error' || entry.state === 'dirty') {
+        entry.state = 'dirty'
+        entry.attempts = 0
+        entry.error = ''
+        count++
+        notify(id, 'dirty', { retry: true })
+      }
+    })
+    if (count > 0) {
+      cancelTimer()
+      schedule(0)
+    }
+    return count
+  }
+
   function flushOnce() {
     if (inFlight) return inFlight
     if (disposed) return Promise.resolve(Object.assign({ ok: true, sent: 0, disposed: true }, snapshot()))
@@ -183,6 +207,24 @@ function createAnswerSaver(options) {
       notify(id, 'saving', {})
       return { id, version: entry.version, serialized: entry.serialized }
     })
+    // A2-5：写入租约已丢失（其他页面实例接手）时不发送请求，交给页面锁定旧实例。
+    if (!canSend()) {
+      const lostError = new Error('考试已在其他页面打开，当前页面已停止保存')
+      lostError.code = 'WRITER_LOST'
+      sent.forEach((sentItem) => {
+        const entry = entries[sentItem.id]
+        entry.state = 'error'
+        entry.error = lostError.message
+        entry.lastError = lostError
+        notify(sentItem.id, 'error', { error: lostError.message, errorInfo: lostError })
+        try {
+          onError(Number(sentItem.id), lostError)
+        } catch (callbackError) {
+          // ignore
+        }
+      })
+      return Promise.resolve(Object.assign({ ok: false, sent: 0, paused: true, error: lostError }, snapshot()))
+    }
     const payloads = ids.map((id) => entries[id].payload)
     let request
     try {
@@ -190,8 +232,18 @@ function createAnswerSaver(options) {
     } catch (error) {
       request = Promise.reject(error)
     }
+    try {
+      onInFlightChange(true)
+    } catch (callbackError) {
+      // ignore
+    }
     inFlight = request.then((response) => {
       inFlight = null
+      try {
+        onInFlightChange(false)
+      } catch (callbackError) {
+        // ignore
+      }
       lastSavedAt = Date.now()
       const data = response && response.data ? response.data : response
       const items = data && Array.isArray(data.answers) ? data.answers : []
@@ -207,24 +259,44 @@ function createAnswerSaver(options) {
           // 在途期间用户又修改了该题：旧响应不能覆盖新草稿。
           return
         }
+        if (!byId[sentItem.id]) {
+          // A2-5：响应缺少该题回显时不能伪装保存成功，转为失败等待重试/恢复。
+          const missing = new Error('保存响应缺少该题结果，请重试')
+          missing.code = 'MISSING_SAVED_ITEM'
+          current.state = 'error'
+          current.error = missing.message
+          current.lastError = missing
+          notify(sentItem.id, 'error', { error: missing.message, errorInfo: missing })
+          try {
+            onError(Number(sentItem.id), missing)
+          } catch (callbackError) {
+            // ignore
+          }
+          return
+        }
         delete entries[sentItem.id]
         notify(sentItem.id, 'saved', {
-          saved: byId[sentItem.id] || null,
+          saved: byId[sentItem.id],
           response: data || null
         })
         try {
-          onSaved(Number(sentItem.id), byId[sentItem.id] || null, data || null)
+          onSaved(Number(sentItem.id), byId[sentItem.id], data || null)
         } catch (error) {
           // 回调异常不影响队列释放
         }
       })
       const result = Object.assign({ ok: true, sent: sent.length }, snapshot())
-      if (hasDirty()) {
+      if (hasDirty() && !disposed) {
         schedule(0)
       }
       return result
     }).catch((error) => {
       inFlight = null
+      try {
+        onInFlightChange(false)
+      } catch (callbackError) {
+        // ignore
+      }
       const retryable = isRetryableError(error)
       sent.forEach((sentItem) => {
         const current = entries[sentItem.id]
@@ -317,6 +389,7 @@ function createAnswerSaver(options) {
     setDraft,
     retryQuestion,
     retryFailed,
+    retryPending,
     flushOnce,
     flushNow,
     flushAll,

@@ -40,9 +40,12 @@ const LANGUAGE_ORDER = ['JAVA', 'PYTHON', 'C', 'CPP', 'JAVASCRIPT']
 
 const CARD_MARKS = {
   unanswered: '○',
+  partial: '◐',
   answered: '✓',
+  unsaved: '↑',
   saving: '…',
-  error: '!'
+  error: '!',
+  blocked: '△'
 }
 
 function normalizeType(type) {
@@ -123,22 +126,32 @@ function normalizeFillBlanks(rawBlanks, savedJson, config) {
   return out
 }
 
+/**
+ * A2-5 恢复附件仅信任服务端已绑定记录：
+ * 必须带非空 fileKey，始终视为 bound，不携带本地临时路径。
+ */
 function normalizeAttachments(rawAttachments) {
   if (!Array.isArray(rawAttachments)) {
     return []
   }
-  return rawAttachments.map((item, index) => media.decorateAttachment({
-    localId: item && item.localId ? item.localId : 'bound-' + ((item && item.fileKey) || index) + '-' + index,
-    fileKey: item && item.fileKey ? String(item.fileKey) : '',
-    kind: item && item.kind ? item.kind : '',
-    originalName: item && item.originalName ? String(item.originalName) : '附件',
-    contentType: item && item.contentType ? String(item.contentType) : '',
-    sizeBytes: item && typeof item.sizeBytes === 'number' ? item.sizeBytes : 0,
-    localPath: item && item.localPath ? item.localPath : '',
-    serverUrl: item && item.serverUrl ? item.serverUrl : '',
-    status: item && item.status ? item.status : 'bound',
-    error: item && item.error ? String(item.error) : ''
-  }))
+  const out = []
+  rawAttachments.forEach((item, index) => {
+    const fileKey = item && item.fileKey ? String(item.fileKey) : ''
+    if (!fileKey) return
+    out.push(media.decorateAttachment({
+      localId: 'bound-' + fileKey + '-' + index,
+      fileKey,
+      kind: item && item.kind ? String(item.kind) : '',
+      originalName: item && item.originalName ? String(item.originalName) : '附件',
+      contentType: item && item.contentType ? String(item.contentType) : '',
+      sizeBytes: item && typeof item.sizeBytes === 'number' ? item.sizeBytes : 0,
+      localPath: '',
+      serverUrl: '',
+      status: 'bound',
+      error: ''
+    }))
+  })
+  return out
 }
 
 function normalizeCodeExamples(list) {
@@ -193,6 +206,8 @@ function normalizeQuestion(raw) {
     saveState: 'idle',
     saveError: '',
     saveReason: '',
+    marked: false,
+    serverSerialized: '',
     cardState: 'unanswered',
     cardMark: CARD_MARKS.unanswered,
     cardLabel: '未作答',
@@ -297,7 +312,9 @@ function normalizeQuestion(raw) {
       question.languages = []
     }
   }
-  return decorateQuestion(question)
+  const decorated = decorateQuestion(question)
+  decorated.serverSerialized = serializeServerComparable(decorated)
+  return decorated
 }
 
 /**
@@ -372,18 +389,60 @@ function decorateQuestion(question) {
 }
 
 /**
- * 答题卡态：保存中/保存失败优先于已作答；blocked（本地校验未通过）不伪装已作答。
+ * A2-5 答题卡态（不依据临时输入冒充已保存）：
+ * 保存失败/待完善 > 保存中 > 已作答未保存 / 清理待保存 > 服务端已作答（FILL 区分部分/全部）> 未作答。
+ * 标记与当前题高亮独立叠加，不改变此状态。
  */
+/** 不做 decorate 的轻量判定，供 cardStateOf 调用以避免 decorate 递归。 */
+function coarseMeaningful(question) {
+  const q = question || {}
+  switch (normalizeType(q.type)) {
+    case 'SINGLE':
+    case 'JUDGE':
+      return !!q.selectedAnswer
+    case 'MULTIPLE':
+      return (Array.isArray(q.selectedKeys) && q.selectedKeys.length > 0) || checkboxSelectedKeys(q).length > 0
+    case 'FILL':
+      return (Array.isArray(q.fillBlanks) ? q.fillBlanks : []).some((blank) => hasText(blank && blank.value))
+    case 'SHORT':
+      return hasText(q.textAnswer)
+    case 'MEDIA':
+      return media.activeAttachments(q.attachments).length > 0 || hasText(q.mediaText)
+    case 'CODE':
+      return hasText(q.codeText)
+    default:
+      return false
+  }
+}
+
 function cardStateOf(question) {
   const q = question || {}
-  if (q.saveState === 'saving' || q.saveState === 'dirty') {
-    return { state: 'saving', mark: CARD_MARKS.saving, label: '保存中' }
-  }
   if (q.saveState === 'error') {
     return { state: 'error', mark: CARD_MARKS.error, label: '保存失败' }
   }
+  if (q.saveState === 'blocked') {
+    if (q.type === 'MEDIA' && media.failedAttachments(q.attachments).length > 0) {
+      return { state: 'error', mark: CARD_MARKS.error, label: '保存失败' }
+    }
+    return { state: 'blocked', mark: CARD_MARKS.blocked, label: '待完善' }
+  }
+  if (q.saveState === 'saving') {
+    return { state: 'saving', mark: CARD_MARKS.saving, label: '保存中' }
+  }
+  if (q.saveState === 'dirty' || q.saveState === 'retrying') {
+    if (coarseMeaningful(q)) {
+      return { state: 'unsaved', mark: CARD_MARKS.unsaved, label: '已作答未保存' }
+    }
+    return { state: 'saving', mark: CARD_MARKS.saving, label: '待保存' }
+  }
   if (q.savedAnswered) {
+    if (q.type === 'FILL' && q.fillPartial) {
+      return { state: 'partial', mark: CARD_MARKS.partial, label: '部分作答' }
+    }
     return { state: 'answered', mark: CARD_MARKS.answered, label: '已作答' }
+  }
+  if (coarseMeaningful(q)) {
+    return { state: 'unsaved', mark: CARD_MARKS.unsaved, label: '已作答未保存' }
   }
   return { state: 'unanswered', mark: CARD_MARKS.unanswered, label: '未作答' }
 }
@@ -557,6 +616,145 @@ function mediaPendingSummary(question) {
   }
 }
 
+/**
+ * 将当前题的可作答字段序列化为与服务端保存请求一致的比较指纹。
+ * 用于本地草稿基线与服务端答案比对，不参与计分或最终保存。
+ */
+function serializeServerComparable(question) {
+  const q = decorateQuestion(question || {})
+  const base = { questionId: Number(q.questionId) }
+  let payload
+  switch (q.type) {
+    case 'SINGLE':
+    case 'JUDGE':
+      payload = Object.assign({}, base, { answer: q.selectedAnswer ? String(q.selectedAnswer) : '' })
+      break
+    case 'MULTIPLE': {
+      const keys = (q.selectedKeys.length ? q.selectedKeys : checkboxSelectedKeys(q))
+        .map((key) => String(key).toUpperCase())
+        .filter((key, index, arr) => arr.indexOf(key) === index)
+        .sort()
+      payload = Object.assign({}, base, { answer: keys.join(',') })
+      break
+    }
+    case 'FILL':
+      payload = Object.assign({}, base, {
+        answerJson: {
+          blanks: q.fillBlanks.map((blank) => ({ no: Number(blank.no), value: typeof blank.value === 'string' ? blank.value : '' }))
+        }
+      })
+      break
+    case 'SHORT':
+      payload = Object.assign({}, base, { answerText: q.textAnswer })
+      break
+    case 'MEDIA': {
+      const keys = []
+      media.activeAttachments(q.attachments).forEach((item) => {
+        if (item.fileKey && keys.indexOf(item.fileKey) < 0) keys.push(item.fileKey)
+      })
+      payload = Object.assign({}, base, { answerText: q.mediaText, attachmentKeys: keys })
+      break
+    }
+    case 'CODE':
+      if (!hasText(q.codeText)) {
+        payload = Object.assign({}, base, { answerText: '' })
+      } else {
+        payload = Object.assign({}, base, {
+          answerJson: { language: q.codeLanguage },
+          answerText: q.codeText
+        })
+      }
+      break
+    default:
+      payload = Object.assign({}, base, { answerText: q.textAnswer || '' })
+  }
+  return JSON.stringify(payload)
+}
+
+/**
+ * 从题目当前可编辑字段提取可安全缓存的本地恢复补丁（按题型白名单）。
+ * MEDIA 只缓存文字，不缓存本地临时路径或附件键。
+ */
+function buildRestorePatch(question) {
+  const q = question || {}
+  const type = normalizeType(q.type)
+  if (type === 'SINGLE' || type === 'JUDGE') {
+    return { selectedAnswer: q.selectedAnswer ? String(q.selectedAnswer) : '' }
+  }
+  if (type === 'MULTIPLE') {
+    const keys = (Array.isArray(q.selectedKeys) && q.selectedKeys.length ? q.selectedKeys : checkboxSelectedKeys(q))
+      .map((key) => String(key).toUpperCase())
+      .filter((key, index, arr) => arr.indexOf(key) === index)
+      .sort()
+    return { selectedKeys: keys }
+  }
+  if (type === 'FILL') {
+    return {
+      fillBlanks: (Array.isArray(q.fillBlanks) ? q.fillBlanks : []).map((blank) => ({
+        no: Number(blank.no),
+        value: typeof blank.value === 'string' ? blank.value : ''
+      }))
+    }
+  }
+  if (type === 'SHORT') return { textAnswer: typeof q.textAnswer === 'string' ? q.textAnswer : '' }
+  if (type === 'MEDIA') return { mediaText: typeof q.mediaText === 'string' ? q.mediaText : '' }
+  if (type === 'CODE') {
+    return {
+      codeText: typeof q.codeText === 'string' ? q.codeText : '',
+      codeLanguage: q.codeLanguage ? String(q.codeLanguage) : ''
+    }
+  }
+  return {}
+}
+
+/**
+ * 应用本地恢复补丁（仅在服务端答案与草稿基线一致后调用）。
+ * 类型不匹配或字段越界一律忽略，附件维持服务端已绑定列表。
+ */
+function applyRestorePatch(question, patch) {
+  const q = decorateQuestion(question || {})
+  const p = patch && typeof patch === 'object' ? patch : {}
+  const next = Object.assign({}, q)
+  if (q.type === 'SINGLE' || q.type === 'JUDGE') {
+    const answer = typeof p.selectedAnswer === 'string' ? p.selectedAnswer : ''
+    next.selectedAnswer = answer
+    next.selectedKeys = []
+    next.options = q.options.map((option) => Object.assign({}, option, { checked: option.key === answer }))
+  } else if (q.type === 'MULTIPLE') {
+    const keys = (Array.isArray(p.selectedKeys) ? p.selectedKeys : [])
+      .map((key) => String(key).toUpperCase())
+      .filter((key, index, arr) => arr.indexOf(key) === index)
+      .sort()
+    next.selectedKeys = keys
+    next.selectedAnswer = keys.join(',')
+    next.options = q.options.map((option) => Object.assign({}, option, {
+      checked: keys.indexOf(String(option.key).toUpperCase()) >= 0
+    }))
+  } else if (q.type === 'FILL') {
+    const byNo = {}
+    ;(Array.isArray(p.fillBlanks) ? p.fillBlanks : []).forEach((item) => {
+      if (item && item.no !== undefined && typeof item.value === 'string') {
+        byNo[Number(item.no)] = item.value
+      }
+    })
+    next.fillBlanks = q.fillBlanks.map((blank) => Object.assign({}, blank, {
+      value: Object.prototype.hasOwnProperty.call(byNo, Number(blank.no)) ? byNo[Number(blank.no)] : blank.value
+    }))
+  } else if (q.type === 'SHORT') {
+    if (typeof p.textAnswer === 'string') next.textAnswer = p.textAnswer
+  } else if (q.type === 'MEDIA') {
+    if (typeof p.mediaText === 'string') next.mediaText = p.mediaText
+    next.attachments = q.attachments
+  } else if (q.type === 'CODE') {
+    if (typeof p.codeText === 'string') next.codeText = p.codeText
+    if (typeof p.codeLanguage === 'string' && q.languages.indexOf(p.codeLanguage) >= 0) {
+      next.codeLanguage = p.codeLanguage
+      next.codeLanguageInvalid = false
+    }
+  }
+  return decorateQuestion(next)
+}
+
 function applySaveResult(question, savedItem) {
   const q = decorateQuestion(question)
   if (savedItem && typeof savedItem === 'object') {
@@ -587,5 +785,8 @@ module.exports = {
   buildSaveDraft,
   localMeaningful,
   mediaPendingSummary,
+  serializeServerComparable,
+  buildRestorePatch,
+  applyRestorePatch,
   applySaveResult
 }

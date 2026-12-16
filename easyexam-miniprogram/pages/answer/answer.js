@@ -3,6 +3,7 @@ const auth = require('../../utils/auth')
 const format = require('../../utils/format')
 const model = require('../../utils/answer-model')
 const media = require('../../utils/answer-media')
+const session = require('../../utils/answer-session')
 const { createAnswerSaver } = require('../../utils/answer-saver')
 
 Page({
@@ -25,7 +26,17 @@ Page({
     locked: false,
     showCard: false,
     saveBanner: '答案会自动保存',
-    saveBannerState: 'idle'
+    saveBannerState: 'idle',
+    restorePhase: '正在恢复考试',
+    restoreNotice: '',
+    syncing: false,
+    networkOnline: true,
+    networkBanner: '',
+    superseded: false,
+    markedCount: 0,
+    currentMarked: false,
+    cardSubText: '',
+    cardScrollId: ''
   },
 
   onLoad(options) {
@@ -34,13 +45,24 @@ Page({
     }
     this.recordId = options && options.recordId ? String(options.recordId) : ''
     this.examId = options && options.examId ? String(options.examId) : ''
+    this.ownerKey = session.normalizeOwner(auth.getUser() || {}) || 'u:anonymous'
+    this._instanceToken = 'page-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9)
     this._unloaded = false
     this._finished = false
     this._submitLock = false
+    this._superseded = false
+    this._loadInFlight = null
+    this._resyncing = false
     this._choosing = false
     this._uploading = {}
     this._localSeq = 0
     this._lastToastAt = 0
+    this._clockOffsetMs = 0
+    this._deadlineMs = 0
+    this._lastTickLeft = null
+    this._lastTickAt = 0
+    this._restoreNoticeTimer = null
+    this._networkHandler = null
     this.setData({ recordId: this.recordId || null })
     if (!this.recordId) {
       this.setData({
@@ -50,18 +72,25 @@ Page({
       })
       return
     }
-    this.loadPaper()
+    this.bindNetworkListener()
+    this.prepareLease().then(() => this.loadPaper())
   },
 
   onShow() {
-    if (this.data.paper && !this.data.expired && !this.data.submitting && !this._finished) {
-      this.startTimer()
+    if (!this.data.paper || this.data.expired || this.data.submitting || this._finished) {
+      return
     }
+    if (this._superseded || !this.holdsLease()) {
+      this.handleSuperseded()
+      return
+    }
+    this.startTimer()
+    this.resyncOnShow()
   },
 
   onHide() {
     this.clearTimerOnly()
-    if (this.saver && !this._unloaded && !this._submitLock && !this.data.expired) {
+    if (this.saver && !this._unloaded && !this._submitLock && !this.data.expired && !this._superseded) {
       this.saver.flushNow()
     }
   },
@@ -69,11 +98,135 @@ Page({
   onUnload() {
     this._unloaded = true
     this.clearTimerOnly()
+    this.clearRestoreNotice()
+    this.unbindNetworkListener()
+    let pending = false
     if (this.saver) {
-      if (!this._submitLock && !this.data.expired) {
-        this.saver.flushNow()
+      if (!this._submitLock && !this.data.expired && !this._superseded) {
+        const flush = this.saver.flushNow()
+        const snap = this.saver.snapshot()
+        pending = !!(snap.inFlight || snap.saving > 0 || snap.dirty > 0)
+        if (flush && typeof flush.catch === 'function') {
+          flush.catch(() => {})
+        }
       }
       this.saver.dispose()
+    }
+    if (!pending || this._superseded) {
+      session.releaseLease(this.ownerKey, this.recordId, this._instanceToken)
+    }
+  },
+
+  // ---------------------------------------------------------------------
+  // 页面实例租约与网络监听（A2-5）
+  // ---------------------------------------------------------------------
+
+  holdsLease() {
+    return session.holdsLease(this.ownerKey, this.recordId, this._instanceToken)
+  },
+
+  prepareLease() {
+    if (this._unloaded) return Promise.resolve(false)
+    const self = this
+    return new Promise((resolve) => {
+      let waited = 0
+      const maxWait = 1800
+      const step = () => {
+        if (self._unloaded) {
+          resolve(false)
+          return
+        }
+        const lease = session.readLease(self.ownerKey, self.recordId)
+        if (lease && lease.token !== self._instanceToken && lease.inFlight && waited < maxWait) {
+          waited += 150
+          setTimeout(step, 150)
+          return
+        }
+        const ok = session.claimLease(self.ownerKey, self.recordId, self._instanceToken)
+        resolve(ok !== false)
+      }
+      step()
+    })
+  },
+
+  handleInFlightChange(inFlight) {
+    session.setLeaseInFlight(this.ownerKey, this.recordId, this._instanceToken, !!inFlight)
+    if (!inFlight && this._unloaded) {
+      session.releaseLease(this.ownerKey, this.recordId, this._instanceToken)
+    }
+  },
+
+  handleSuperseded() {
+    if (this._unloaded) return
+    this._superseded = true
+    this.clearTimerOnly()
+    if (this.saver) {
+      this.saver.dispose()
+      this.saver = null
+    }
+    this.setData({
+      loading: false,
+      paper: null,
+      current: null,
+      showCard: false,
+      submitting: false,
+      expired: true,
+      locked: true,
+      superseded: true,
+      errorTitle: '考试已在其他页面打开',
+      error: '为保护答案一致性，当前页面已停止保存。请返回最新答题页面，或点击下方按钮重新接管本场考试。',
+      saveBannerState: 'locked',
+      saveBanner: '当前页面已停止保存'
+    })
+  },
+
+  bindNetworkListener() {
+    if (typeof wx === 'undefined' || typeof wx.onNetworkStatusChange !== 'function') return
+    this._networkHandler = (res) => {
+      if (this._unloaded || this._finished) return
+      const online = !res || res.isConnected !== false
+      if (online) {
+        this.setData({ networkOnline: true, networkBanner: '' })
+        if (this.saver && !this._superseded) {
+          try {
+            this.saver.retryPending()
+          } catch (error) {
+            // 忽略
+          }
+        }
+        this.resyncOnShow()
+      } else {
+        this.setData({
+          networkOnline: false,
+          networkBanner: '网络异常：答案草稿已保留，恢复网络后将自动重试保存并重新校准倒计时。'
+        })
+      }
+    }
+    try {
+      wx.onNetworkStatusChange(this._networkHandler)
+    } catch (error) {
+      this._networkHandler = null
+    }
+  },
+
+  unbindNetworkListener() {
+    if (this._networkHandler && typeof wx !== 'undefined' && typeof wx.offNetworkStatusChange === 'function') {
+      try {
+        wx.offNetworkStatusChange(this._networkHandler)
+      } catch (error) {
+        // 忽略
+      }
+    }
+    this._networkHandler = null
+  },
+
+  markNetworkDown() {
+    if (this._unloaded) return
+    if (!this.data.networkOnline || !this.data.networkBanner) {
+      this.setData({
+        networkOnline: false,
+        networkBanner: '网络异常：答案草稿已保留，恢复网络后将自动重试保存并重新校准倒计时。'
+      })
     }
   },
 
@@ -82,71 +235,370 @@ Page({
   // ---------------------------------------------------------------------
 
   loadPaper() {
-    this.setData({ loading: true, error: '', errorTitle: '' })
-    return api.getRecord(this.data.recordId)
+    if (this._unloaded) return Promise.resolve(null)
+    if (this._loadInFlight) return this._loadInFlight
+    this.setData({ loading: true, error: '', errorTitle: '', restorePhase: '正在恢复考试', superseded: false })
+    const task = api.getRecord(this.data.recordId)
       .then((response) => {
+        this._loadInFlight = null
         if (this._unloaded) return
-        const paper = Object.assign({}, response.data || {}, {
-          totalScoreText: (response.data && response.data.totalScore !== null && response.data.totalScore !== undefined)
-            ? response.data.totalScore
+        const paperData = (response && response.data) || {}
+        if (paperData.recordId !== undefined && paperData.recordId !== null &&
+          String(paperData.recordId) !== String(this.recordId)) {
+          throw Object.assign(new Error('考试记录校验失败，请返回大厅重新进入'), { code: 'RECORD_MISMATCH' })
+        }
+        if (paperData.status && paperData.status !== 'IN_PROGRESS') {
+          // 已交卷/已超时完成等状态：绝不重新打开为答题状态。
+          this._finished = true
+          this.cleanupTemp()
+          this.goResult()
+          return
+        }
+        const paper = Object.assign({}, paperData, {
+          totalScoreText: (paperData.totalScore !== null && paperData.totalScore !== undefined)
+            ? paperData.totalScore
             : '—'
         })
-        const questions = (paper.questions || []).map((item) => model.normalizeQuestion(item))
+        let questions = (paper.questions || []).map((item) => model.normalizeQuestion(item))
+        const loaded = session.loadSession(this.ownerKey, this.recordId, questions)
+        const local = loaded.session
+
+        // 恢复标记（仅本地过程辅助信息，不参与答案与交卷）
+        const marks = local.marks || {}
+        questions = questions.map((q) => {
+          if (marks[String(q.questionId)]) {
+            return model.decorateQuestion(Object.assign({}, q, { marked: true }))
+          }
+          return q
+        })
+
+        // 恢复本地未保存草稿：仅在服务端答案指纹与草稿基线完全一致时恢复为“未保存草稿”，
+        // 服务端答案优先；过期/基线不一致的本地旧数据一律丢弃。
+        const keptDrafts = {}
+        let restoredDraftCount = 0
+        questions = questions.map((q) => {
+          const cached = local.drafts ? local.drafts[String(q.questionId)] : null
+          if (!cached) return q
+          if (cached.serverSerialized !== q.serverSerialized) return q
+          if (cached.draftSerialized === q.serverSerialized) return q
+          let next = model.applyRestorePatch(q, cached.patch)
+          if (model.serializeServerComparable(next) !== cached.draftSerialized) return q
+          next = model.decorateQuestion(Object.assign({}, next, { saveState: 'dirty', saveReason: '已恢复本地未保存草稿，等待自动保存...' }))
+          keptDrafts[String(q.questionId)] = Object.assign({}, cached, {
+            draftSerialized: cached.draftSerialized,
+            patch: model.buildRestorePatch(next),
+            state: 'dirty'
+          })
+          restoredDraftCount += 1
+          return next
+        })
+
+        let currentIndex = 0
+        if (local.currentQuestionId !== null && local.currentQuestionId !== undefined) {
+          const found = questions.findIndex((q) => String(q.questionId) === String(local.currentQuestionId))
+          if (found >= 0) currentIndex = found
+          else if (Number(local.currentIndex) >= 0 && Number(local.currentIndex) < questions.length) currentIndex = Number(local.currentIndex)
+        } else if (Number(local.currentIndex) >= 0 && Number(local.currentIndex) < questions.length) {
+          currentIndex = Number(local.currentIndex)
+        }
+        const current = questions[currentIndex] || null
         const answered = typeof paper.answeredCount === 'number'
           ? paper.answeredCount
           : questions.filter((q) => q.savedAnswered).length
         const total = questions.length
-        const current = questions[0] || null
-        const remaining = Math.max(0, Number(paper.remainingSeconds) || 0)
-        const statusLocked = paper.status && paper.status !== 'IN_PROGRESS'
+
+        this.applyServerClock(paperData, true)
+        const remaining = this._lastTickLeft !== null ? this._lastTickLeft : Math.max(0, Number(paperData.remainingSeconds) || 0)
         this.setupSaver()
+        const cardInfo = buildCardSummary(questions)
+        const savedLocal = {
+          version: session.SESSION_VERSION,
+          examId: paper.examId ? String(paper.examId) : '',
+          currentQuestionId: current ? current.questionId : null,
+          currentIndex,
+          marks: questions.reduce((acc, q) => {
+            if (q.marked) acc[String(q.questionId)] = true
+            return acc
+          }, {}),
+          drafts: keptDrafts,
+          updatedAt: Date.now()
+        }
+        session.saveSession(this.ownerKey, this.recordId, savedLocal, questions)
+        session.rememberActive(this.ownerKey, this.recordId, paper.examId || this.examId)
+
         this.setData({
           loading: false,
           error: '',
           paper,
           questions,
-          currentIndex: 0,
+          currentIndex,
           current,
           answeredCount: answered,
           unansweredCount: Math.max(0, total - answered),
           remainingSeconds: remaining,
           countdownText: format.formatRemaining(remaining),
           urgent: remaining <= 300,
-          expired: !!statusLocked,
-          locked: !!statusLocked,
+          expired: false,
+          locked: false,
           submitting: false,
-          showCard: false
+          showCard: false,
+          restorePhase: '',
+          syncing: false,
+          networkOnline: true,
+          networkBanner: '',
+          superseded: false,
+          markedCount: cardInfo.marked,
+          currentMarked: !!(current && current.marked),
+          cardSubText: cardInfo.text,
+          cardScrollId: 'card-item-' + currentIndex
         })
-        this.countdownEndAt = Date.now() + remaining * 1000
-        if (statusLocked) {
-          this.setData({ saveBannerState: 'locked', saveBanner: '本场考试已交卷，答案已锁定' })
+        this._lastTickAt = Date.now()
+        this.startTimer()
+        this.updateSaveBanner()
+        if (restoredDraftCount > 0) {
+          questions.forEach((q) => {
+            if (q.saveState === 'dirty') {
+              const draft = model.buildSaveDraft(q)
+              if (this.saver && draft && draft.valid) {
+                this.saver.setDraft(q.questionId, draft)
+              }
+            }
+          })
+          this.showRestoreNotice('已恢复考试：服务端已保存 ' + answered + ' 题，本地未保存草稿 ' + restoredDraftCount + ' 题待同步')
         } else {
-          this.startTimer()
-          this.updateSaveBanner()
+          this.showRestoreNotice('已恢复考试进度与剩余时间（服务端已保存 ' + answered + ' 题）')
         }
       })
       .catch((error) => {
+        this._loadInFlight = null
         if (this._unloaded) return
         if (error && error.statusCode === 401) {
           this.setData({ loading: false })
           return
         }
         if (error && error.statusCode === 409) {
+          // 已交卷 / 已超时由后端自动交卷：清理临时数据并跳转结果页。
           this._finished = true
+          this.cleanupTemp()
           this.goResult()
           return
         }
+        if (error && (error.statusCode === 404 || error.code === 'RECORD_MISMATCH')) {
+          session.clearRecord(this.ownerKey, this.recordId)
+          this.setData({
+            loading: false,
+            errorTitle: '考试记录不存在',
+            error: (error && error.message) || '该考试记录不存在或已失效，请安全返回考试大厅。',
+            restorePhase: ''
+          })
+          return
+        }
+        if (error && error.statusCode === 403) {
+          session.clearRecord(this.ownerKey, this.recordId)
+          this.setData({
+            loading: false,
+            errorTitle: '无权访问该考试记录',
+            error: '当前账号无权访问该考试记录，已清理本地无效上下文，请返回考试大厅。',
+            restorePhase: ''
+          })
+          return
+        }
+        if (error && (error.network || error.timeout)) {
+          this.setData({ networkOnline: false, networkBanner: '网络异常：暂时无法恢复考试，本地草稿已保留，请重试。' })
+        }
         this.setData({
           loading: false,
-          errorTitle: '无法加载答题页',
-          error: (error && error.message) || '加载答题页失败，请返回考试大厅重试'
+          errorTitle: '无法恢复考试',
+          error: (error && error.message) || '加载答题页失败，请重试或返回考试大厅',
+          restorePhase: ''
         })
       })
+    this._loadInFlight = task
+    return task
   },
 
   retryLoad() {
-    this.setData({ loading: true, error: '', errorTitle: '' })
-    this.loadPaper()
+    if (this._loadInFlight) return
+    this._superseded = false
+    this.setData({ loading: true, error: '', errorTitle: '', restorePhase: '正在恢复考试', superseded: false })
+    this.prepareLease().then(() => {
+      if (this._unloaded) return
+      this.loadPaper()
+    })
+  },
+
+  applyServerClock(data, resetBaseline) {
+    const serverMs = parseServerTime(data && data.serverTime)
+    const now = Date.now()
+    if (serverMs !== null) {
+      this._clockOffsetMs = serverMs - now
+    }
+    const deadlineMs = parseServerTime(data && data.deadline)
+    if (deadlineMs !== null) {
+      this._deadlineMs = deadlineMs
+    } else if (data && data.remainingSeconds !== undefined && data.remainingSeconds !== null && isFinite(Number(data.remainingSeconds))) {
+      this._deadlineMs = now + this._clockOffsetMs + Math.max(0, Number(data.remainingSeconds)) * 1000
+    }
+    let left = this.computeServerRemaining()
+    if (!resetBaseline && this._lastTickLeft !== null && left > this._lastTickLeft) {
+      // 不因本地时钟回拨或校准抖动而延长可见倒计时；服务端仍是最终裁判。
+      left = this._lastTickLeft
+    }
+    this._lastTickLeft = left
+    this._lastTickAt = now
+    if (this.data.paper) {
+      this.setData({
+        remainingSeconds: left,
+        countdownText: format.formatRemaining(left),
+        urgent: left <= 300
+      })
+    }
+    return left
+  },
+
+  computeServerRemaining() {
+    if (!this._deadlineMs) return 0
+    const serverNow = Date.now() + this._clockOffsetMs
+    const ms = this._deadlineMs - serverNow
+    return Math.max(0, Math.ceil(ms / 1000))
+  },
+
+  calibrateFromServerTime(serverTime) {
+    const serverMs = parseServerTime(serverTime)
+    if (serverMs === null) return
+    this._clockOffsetMs = serverMs - Date.now()
+    if (this._deadlineMs) {
+      const left = this.computeServerRemaining()
+      if (this._lastTickLeft === null || left <= this._lastTickLeft + 1) {
+        this._lastTickLeft = left
+        this._lastTickAt = Date.now()
+        this.setData({
+          remainingSeconds: left,
+          countdownText: format.formatRemaining(left),
+          urgent: left <= 300
+        })
+      }
+    }
+  },
+
+  resyncOnShow() {
+    if (this._unloaded || this._finished || this._superseded || !this.data.paper) return Promise.resolve(null)
+    if (this._resyncing) return Promise.resolve(null)
+    if (this.data.submitting || this.data.expired) return Promise.resolve(null)
+    this._resyncing = true
+    this.setData({ syncing: true })
+    return api.getRecord(this.data.recordId)
+      .then((response) => {
+        this._resyncing = false
+        if (this._unloaded || this._finished) return null
+        const data = (response && response.data) || {}
+        if (data.status && data.status !== 'IN_PROGRESS') {
+          this._finished = true
+          this.cleanupTemp()
+          this.goResult()
+          return null
+        }
+        this.applyServerClock(data, false)
+        this.setData({ syncing: false, networkOnline: true, networkBanner: '' })
+        if (this.saver && !this._superseded) {
+          try {
+            const snap = this.saver.snapshot()
+            if (snap.error > 0 || snap.dirty > 0) this.saver.retryPending()
+          } catch (error) {
+            // 忽略
+          }
+        }
+        return data
+      })
+      .catch((error) => {
+        this._resyncing = false
+        if (this._unloaded || this._finished) return null
+        if (error && error.statusCode === 401) {
+          this.setData({ syncing: false })
+          return null
+        }
+        if (error && error.statusCode === 409) {
+          this._finished = true
+          this.cleanupTemp()
+          this.goResult()
+          return null
+        }
+        if (error && error.statusCode === 404) {
+          this.handleRecordGone()
+          return null
+        }
+        if (error && error.statusCode === 403) {
+          this.handleRecordForbidden()
+          return null
+        }
+        this.markNetworkDown()
+        this.setData({ syncing: false })
+        return null
+      })
+  },
+
+  handleRecordGone() {
+    this._finished = true
+    this.clearTimerOnly()
+    if (this.saver) {
+      this.saver.dispose()
+      this.saver = null
+    }
+    session.clearRecord(this.ownerKey, this.recordId)
+    this.setData({
+      loading: false,
+      paper: null,
+      current: null,
+      showCard: false,
+      expired: true,
+      locked: true,
+      syncing: false,
+      errorTitle: '考试记录不存在',
+      error: '该考试记录不存在或已失效，已保留本地临时数据以外不覆盖服务端，请安全返回考试大厅。'
+    })
+  },
+
+  handleRecordForbidden() {
+    this._finished = true
+    this.clearTimerOnly()
+    if (this.saver) {
+      this.saver.dispose()
+      this.saver = null
+    }
+    session.clearRecord(this.ownerKey, this.recordId)
+    this.setData({
+      loading: false,
+      paper: null,
+      current: null,
+      showCard: false,
+      expired: true,
+      locked: true,
+      syncing: false,
+      errorTitle: '无权访问该考试记录',
+      error: '当前账号无权访问该记录，已清理本地无效上下文，请返回考试大厅。'
+    })
+  },
+
+  cleanupTemp() {
+    session.clearRecord(this.ownerKey, this.recordId)
+    session.releaseLease(this.ownerKey, this.recordId, this._instanceToken)
+  },
+
+  showRestoreNotice(text) {
+    if (this._unloaded) return
+    this.clearRestoreNotice()
+    this.setData({ restoreNotice: text || '' })
+    this._restoreNoticeTimer = setTimeout(() => {
+      this._restoreNoticeTimer = null
+      if (!this._unloaded) this.setData({ restoreNotice: '' })
+    }, 3200)
+  },
+
+  clearRestoreNotice() {
+    if (this._restoreNoticeTimer) {
+      clearTimeout(this._restoreNoticeTimer)
+      this._restoreNoticeTimer = null
+    }
   },
 
   setupSaver() {
@@ -156,13 +608,22 @@ Page({
     }
     this.saver = createAnswerSaver({
       saveFn: (payloads) => api.saveAnswers(this.data.recordId, payloads),
+      canSend: () => !this._superseded && this.holdsLease(),
+      onInFlightChange: (inFlight) => this.handleInFlightChange(inFlight),
       debounceMs: 450,
       maxAutoRetries: 2,
       retryDelayMs: 1200,
       onStateChange: (questionId, state, info) => this.onSaveStateChange(questionId, state, info),
-      onSaved: (questionId, savedItem, data) => this.applySaved(questionId, savedItem, data),
+      onSaved: (questionId, savedItem, data) => this.handleSaved(questionId, savedItem, data),
       onError: (questionId, error) => this.handleSaveError(questionId, error)
     })
+  },
+
+  handleSaved(questionId, savedItem, data) {
+    if (this._superseded) return
+    session.removeDraft(this.ownerKey, this.recordId, questionId)
+    if (this._unloaded) return
+    this.applySaved(questionId, savedItem, data)
   },
 
   // ---------------------------------------------------------------------
@@ -171,15 +632,23 @@ Page({
 
   startTimer() {
     this.clearTimerOnly()
-    if (!this.countdownEndAt || this.data.expired || this.data.submitting || this._finished) {
+    if (!this._deadlineMs || this.data.expired || this.data.submitting || this._finished || this._superseded) {
       return
     }
     this.tick()
-    this.timer = setInterval(() => this.tick(), 1000)
+    if (!this.data.expired && !this.data.submitting && !this._finished) {
+      this.timer = setInterval(() => this.tick(), 1000)
+    }
   },
 
   tick() {
-    const left = Math.max(0, Math.ceil((this.countdownEndAt - Date.now()) / 1000))
+    let left = this.computeServerRemaining()
+    // 本地时钟回拨防护：可见倒计时只允许递减或按服务端校准，不因本地时间变化而增加。
+    if (this._lastTickLeft !== null && left > this._lastTickLeft) {
+      left = this._lastTickLeft
+    }
+    this._lastTickLeft = left
+    this._lastTickAt = Date.now()
     this.setData({
       remainingSeconds: left,
       countdownText: format.formatRemaining(left),
@@ -203,7 +672,7 @@ Page({
   // ---------------------------------------------------------------------
 
   editableCurrent() {
-    if (this.data.submitting || this._submitLock || this.data.expired || this.data.locked) {
+    if (this.data.submitting || this._submitLock || this.data.expired || this.data.locked || this._superseded) {
       return null
     }
     const q = this.data.current
@@ -220,10 +689,14 @@ Page({
     const questions = this.data.questions.slice()
     questions[index] = next
     const answered = questions.filter((q) => q.savedAnswered).length
+    const cardInfo = buildCardSummary(questions)
     const patch = Object.assign({
       ['questions[' + index + ']']: next,
       answeredCount: answered,
-      unansweredCount: Math.max(0, questions.length - answered)
+      unansweredCount: Math.max(0, questions.length - answered),
+      markedCount: cardInfo.marked,
+      cardSubText: cardInfo.text,
+      currentMarked: !!(this.data.currentIndex === index ? next.marked : (questions[this.data.currentIndex] && questions[this.data.currentIndex].marked))
     }, extraPatch || {})
     if (index === this.data.currentIndex) {
       patch.current = next
@@ -246,11 +719,32 @@ Page({
   },
 
   syncDraftFor(index, question) {
-    if (!this.saver || !question) return
+    if (!this.saver || !question || this._superseded) return
     if (this.data.expired || this.data.locked) return
     const draft = model.buildSaveDraft(question)
     this.saver.setDraft(question.questionId, draft)
+    this.persistDraftCache(question, draft && draft.valid ? draft.serialized : model.serializeServerComparable(question), draft && draft.valid ? 'dirty' : 'blocked')
     this.updateSaveBanner()
+  },
+
+  persistDraftCache(question, draftSerialized, state) {
+    if (!question || this._superseded) return
+    try {
+      const payload = {
+        questionId: question.questionId,
+        serverSerialized: question.serverSerialized,
+        draftSerialized,
+        state,
+        patch: model.buildRestorePatch(question)
+      }
+      if (!question.serverSerialized || draftSerialized === question.serverSerialized) {
+        session.removeDraft(this.ownerKey, this.recordId, question.questionId)
+      } else {
+        session.putDraft(this.ownerKey, this.recordId, payload)
+      }
+    } catch (error) {
+      // 本地缓存失败不影响答题与保存
+    }
   },
 
   selectSingle(event) {
@@ -731,7 +1225,7 @@ Page({
   // ---------------------------------------------------------------------
 
   onSaveStateChange(questionId, state, info) {
-    if (this._unloaded) return
+    if (this._unloaded || this._superseded) return
     const idx = this.indexOfQuestion(questionId)
     if (idx < 0) return
     const q = this.data.questions[idx]
@@ -753,30 +1247,80 @@ Page({
     }
     const next = model.decorateQuestion(Object.assign({}, q, patch))
     this.replaceQuestion(idx, next)
+    const entry = this.saver ? this.saver.stateOf(questionId) : null
+    if (entry && (state === 'dirty' || state === 'saving' || state === 'error' || state === 'blocked' || state === 'retrying')) {
+      const serialized = entry.serialized || model.serializeServerComparable(next)
+      const cacheState = state === 'retrying' ? 'dirty' : state
+      this.persistDraftCache(next, serialized, cacheState)
+    }
     this.updateSaveBanner()
   },
 
   applySaved(questionId, savedItem, data) {
-    if (this._unloaded) return
+    if (this._unloaded || this._superseded) return
     const idx = this.indexOfQuestion(questionId)
     if (idx < 0) return
     const q = this.data.questions[idx]
     const patch = { saveState: 'idle', saveError: '', saveReason: '' }
+    let next = q
     if (savedItem) {
       patch.savedAnswered = !!savedItem.answered
       patch.answered = !!savedItem.answered
-      if (q.type === 'MEDIA') {
+      // 以服务端回显的规范答案作为本页该题最新基线，保证“服务端答案指纹”与重新加载一致。
+      if (q.type === 'SINGLE' || q.type === 'JUDGE') {
+        const answer = savedItem.selectedAnswer == null ? '' : String(savedItem.selectedAnswer)
+        patch.selectedAnswer = answer
+        patch.selectedKeys = []
+        patch.options = q.options.map((option) => Object.assign({}, option, { checked: option.key === answer }))
+      } else if (q.type === 'MULTIPLE') {
+        const answer = savedItem.selectedAnswer == null ? '' : String(savedItem.selectedAnswer)
+        const keys = answer ? answer.split(',').map((x) => x.trim().toUpperCase()).filter(Boolean).sort() : []
+        patch.selectedAnswer = keys.join(',')
+        patch.selectedKeys = keys
+        patch.options = q.options.map((option) => Object.assign({}, option, {
+          checked: keys.indexOf(String(option.key).toUpperCase()) >= 0
+        }))
+      } else if (q.type === 'FILL' && savedItem.answerJson && Array.isArray(savedItem.answerJson.blanks)) {
+        const byNo = {}
+        savedItem.answerJson.blanks.forEach((item) => {
+          if (item && item.no !== undefined) byNo[Number(item.no)] = typeof item.value === 'string' ? item.value : ''
+        })
+        patch.fillBlanks = q.fillBlanks.map((blank) => Object.assign({}, blank, {
+          value: Object.prototype.hasOwnProperty.call(byNo, Number(blank.no)) ? byNo[Number(blank.no)] : ''
+        }))
+      } else if (q.type === 'FILL' && savedItem.answered === false) {
+        patch.fillBlanks = q.fillBlanks.map((blank) => Object.assign({}, blank, { value: '' }))
+      } else if (q.type === 'SHORT') {
+        patch.textAnswer = savedItem.answerText == null ? '' : String(savedItem.answerText)
+      } else if (q.type === 'MEDIA') {
+        patch.mediaText = savedItem.answerText == null ? '' : String(savedItem.answerText)
         const keys = Array.isArray(savedItem.attachmentKeys) ? savedItem.attachmentKeys : []
         patch.attachments = (q.attachments || []).map((att) => {
           if (att.status === 'uploaded' && att.fileKey && keys.indexOf(att.fileKey) >= 0) {
             return Object.assign({}, att, { status: 'bound', statusLabel: media.STATUS_LABELS.bound, error: '' })
           }
           return att
-        })
+        }).filter((att) => att.status !== 'uploaded' || keys.indexOf(att.fileKey) >= 0)
+      } else if (q.type === 'CODE') {
+        patch.codeText = savedItem.answerText == null ? '' : String(savedItem.answerText)
+        const lang = savedItem.answerJson && savedItem.answerJson.language ? String(savedItem.answerJson.language).toUpperCase() : ''
+        if (!savedItem.answerText) {
+          patch.codeLanguage = ''
+          patch.codeLanguageInvalid = false
+        } else if (lang) {
+          patch.codeLanguage = lang
+          patch.codeLanguageInvalid = false
+        }
       }
+      next = model.decorateQuestion(Object.assign({}, q, patch))
+      next.serverSerialized = model.serializeServerComparable(next)
+    } else {
+      next = model.decorateQuestion(Object.assign({}, q, patch))
     }
-    const next = model.decorateQuestion(Object.assign({}, q, patch))
     this.replaceQuestion(idx, next)
+    if (data && data.serverTime) {
+      this.calibrateFromServerTime(data.serverTime)
+    }
     if (data && typeof data.answeredCount === 'number' && typeof data.unansweredCount === 'number') {
       // 保存响应由后端计算；页面同步服务端口径的已答/未答计数。
       this.setData({ answeredCount: data.answeredCount, unansweredCount: data.unansweredCount })
@@ -785,12 +1329,21 @@ Page({
   },
 
   handleSaveError(questionId, error) {
-    if (this._unloaded) return
+    if (this._unloaded || this._superseded) return
     const message = (error && (error.businessMessage || error.message)) || '保存失败'
-    if (error && error.statusCode === 409 && /已交卷|考试已结束|超时|考试时间/.test(message)) {
+    if (error && error.statusCode === 401) {
+      return
+    }
+    if (error && error.statusCode === 409) {
+      // 已交卷 / 已超时：后端已锁定，客户端清理临时状态并跳转结果页。
+      this._finished = true
       this.setData({ expired: true, locked: true, saveBannerState: 'locked', saveBanner: '考试已结束，答案已锁定' })
+      this.cleanupTemp()
       this.goResult()
       return
+    }
+    if (error && (error.network || error.timeout || /网络/.test(message))) {
+      this.markNetworkDown()
     }
     const now = Date.now()
     if (now - this._lastToastAt > 1500) {
@@ -800,17 +1353,22 @@ Page({
   },
 
   retrySave() {
-    if (!this.saver) return
+    if (!this.saver || this._superseded) return
     if (this.data.expired || this.data.locked) return
     const q = this.data.current
     if (q && q.saveState === 'error' && this.saver.retryQuestion(q.questionId)) {
       return
     }
-    if (this.saver.retryFailed() === 0) {
-      const draft = q ? model.buildSaveDraft(q) : null
-      if (draft && draft.valid) {
-        this.saver.retryQuestion(q.questionId)
-      }
+    if (this.saver.retryPending() > 0) {
+      return
+    }
+    if (q && (q.saveState === 'dirty' || q.saveState === 'saving')) {
+      this.saver.flushNow()
+      return
+    }
+    const draft = q ? model.buildSaveDraft(q) : null
+    if (draft && draft.valid) {
+      this.saver.setDraft(q.questionId, draft)
     }
   },
 
@@ -847,40 +1405,70 @@ Page({
   // ---------------------------------------------------------------------
 
   prev() {
-    if (this.data.currentIndex <= 0 || this.data.submitting) return
+    if (this.data.currentIndex <= 0 || this.data.submitting || this._superseded) return
     this.jumpTo(this.data.currentIndex - 1)
   },
 
   next() {
-    if (this.data.currentIndex >= this.data.questions.length - 1 || this.data.submitting) return
+    if (this.data.currentIndex >= this.data.questions.length - 1 || this.data.submitting || this._superseded) return
     this.jumpTo(this.data.currentIndex + 1)
   },
 
   jump(event) {
-    if (this.data.submitting) return
+    if (this.data.submitting || this._superseded) return
     this.jumpTo(Number(event.currentTarget.dataset.index))
   },
 
   jumpTo(index) {
     const question = this.data.questions[index]
     if (!question) return
-    if (this.saver && !this.data.expired && !this.data.locked) {
+    if (this.saver && !this.data.expired && !this.data.locked && !this._superseded) {
       this.saver.flushNow()
     }
+    const cardInfo = buildCardSummary(this.data.questions)
     this.setData({
       currentIndex: index,
       current: question,
-      showCard: false
+      showCard: false,
+      currentMarked: !!question.marked,
+      cardSubText: cardInfo.text,
+      markedCount: cardInfo.marked,
+      cardScrollId: 'card-item-' + index
     })
+    if (!this._superseded && !this._finished && !this.data.expired) {
+      session.setCurrentPosition(this.ownerKey, this.recordId, question.questionId, index)
+    }
     this.updateSaveBanner()
     if (wx.pageScrollTo) {
       wx.pageScrollTo({ scrollTop: 0, duration: 0 })
     }
   },
 
+  toggleMark() {
+    if (this.data.submitting || this._superseded || this._finished) return
+    const q = this.data.current
+    if (!q) return
+    if (this.data.expired || this.data.locked) {
+      this.toast('考试已结束，不能继续标记')
+      return
+    }
+    // 标记仅本地持久化，按 recordId 隔离；不调用保存接口、不改答案、不触发交卷。
+    const marked = session.toggleMark(this.ownerKey, this.recordId, q.questionId)
+    const next = model.decorateQuestion(Object.assign({}, q, { marked }))
+    this.replaceQuestion(this.data.currentIndex, next)
+    this.toast(marked ? '已标记待检查' : '已取消标记')
+  },
+
   toggleCard() {
-    if (this.data.submitting) return
-    this.setData({ showCard: !this.data.showCard })
+    if (this.data.submitting || this._superseded) return
+    const nextShow = !this.data.showCard
+    const cardInfo = buildCardSummary(this.data.questions)
+    this.setData({
+      showCard: nextShow,
+      cardSubText: cardInfo.text,
+      markedCount: cardInfo.marked,
+      cardScrollId: nextShow ? 'card-item-' + this.data.currentIndex : this.data.cardScrollId
+    })
   },
 
   noop() {},
@@ -943,7 +1531,7 @@ Page({
   },
 
   manualSubmit() {
-    if (this.data.submitting || this._submitLock || this._finished) return
+    if (this.data.submitting || this._submitLock || this._finished || this._superseded) return
     const summary = this.buildSubmitSummary()
     wx.showModal({
       title: '确认交卷',
@@ -952,7 +1540,7 @@ Page({
       cancelText: '继续答题',
       success: (result) => {
         if (!result.confirm) return
-        if (this._submitLock || this.data.submitting) return
+        if (this._submitLock || this.data.submitting || this._superseded) return
         this._submitLock = true
         this.clearTimerOnly()
         this.prepareAndSubmit(false)
@@ -962,7 +1550,7 @@ Page({
 
   autoSubmit() {
     if (this.data.expired && this._submitLock) return
-    if (this.data.submitting || this._submitLock || this._finished) return
+    if (this.data.submitting || this._submitLock || this._finished || this._superseded) return
     this._submitLock = true
     this.setData({ expired: true, locked: true, saveBannerState: 'saving', saveBanner: '时间到，正在保存并交卷...' })
     this.clearTimerOnly()
@@ -970,7 +1558,7 @@ Page({
   },
 
   retrySubmit() {
-    if (this.data.submitting || this._submitLock || this._finished) return
+    if (this.data.submitting || this._submitLock || this._finished || this._superseded) return
     this._submitLock = true
     this.setData({ submitting: true })
     this.prepareAndSubmit(!!this.data.expired)
@@ -993,6 +1581,10 @@ Page({
 
   prepareAndSubmit(auto) {
     if (this._unloaded) return Promise.resolve(null)
+    if (this._superseded) {
+      this._submitLock = false
+      return Promise.resolve({ ok: false, superseded: true })
+    }
     this.setData({
       submitting: true,
       saveBannerState: 'saving',
@@ -1043,6 +1635,11 @@ Page({
 
   doSubmit(auto) {
     if (this._finished) return Promise.resolve({ ok: true })
+    if (this._superseded) {
+      this._submitLock = false
+      this.setData({ submitting: false })
+      return Promise.resolve({ ok: false, superseded: true })
+    }
     this.setData({
       submitting: true,
       saveBannerState: 'saving',
@@ -1120,10 +1717,16 @@ Page({
   goResult() {
     if (this._resultNavigating) return
     this._resultNavigating = true
+    this.cleanupTemp()
     wx.redirectTo({ url: '/pages/result/result?recordId=' + this.data.recordId })
   },
 
   goHall() {
+    if (this.saver) {
+      try { this.saver.dispose() } catch (error) { /* ignore */ }
+      this.saver = null
+    }
+    session.releaseLease(this.ownerKey, this.recordId, this._instanceToken)
     wx.switchTab({ url: '/pages/hall/hall' })
   },
 
@@ -1138,4 +1741,39 @@ function formatClock(timestamp) {
   const date = new Date(timestamp)
   const pad = (n) => (n < 10 ? '0' + n : String(n))
   return pad(date.getHours()) + ':' + pad(date.getMinutes()) + ':' + pad(date.getSeconds())
+}
+
+function parseServerTime(value) {
+  if (value === undefined || value === null || value === '') return null
+  if (typeof value === 'number') return isFinite(value) ? value : null
+  const text = String(value).trim()
+  if (!text) return null
+  const normalized = text.indexOf(' ') > 0 && text.indexOf('T') < 0 ? text.replace(' ', 'T') : text
+  const ms = new Date(normalized).getTime()
+  return isFinite(ms) ? ms : null
+}
+
+function buildCardSummary(questions) {
+  const list = Array.isArray(questions) ? questions : []
+  let saved = 0
+  let partial = 0
+  let pending = 0
+  let empty = 0
+  let marked = 0
+  list.forEach((q) => {
+    if (q && q.marked) marked += 1
+    const state = q && q.cardState
+    if (state === 'answered') saved += 1
+    else if (state === 'partial') partial += 1
+    else if (state === 'unanswered') empty += 1
+    else pending += 1
+  })
+  return {
+    saved,
+    partial,
+    pending,
+    empty,
+    marked,
+    text: '已保存 ' + saved + ' · 部分作答 ' + partial + ' · 待同步 ' + pending + ' · 未作答 ' + empty + ' · 标记 ' + marked
+  }
 }

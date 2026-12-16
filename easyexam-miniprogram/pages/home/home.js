@@ -1,6 +1,7 @@
 const api = require('../../utils/api')
 const auth = require('../../utils/auth')
 const format = require('../../utils/format')
+const session = require('../../utils/answer-session')
 
 function greetingText(now) {
   const hour = (now || new Date()).getHours()
@@ -78,7 +79,8 @@ Page({
       inProgressCount: 0,
       submittedCount: 0
     },
-    scopeNote: ''
+    scopeNote: '',
+    resumeExam: null
   },
 
   onLoad() {
@@ -95,7 +97,70 @@ Page({
       this.applyUser(cached)
     }
     this.setData({ greeting: greetingText(new Date()) })
-    return this.loadData()
+    return this.loadData().then(() => this.checkResumeExam())
+  },
+
+  /**
+   * A2-5 小程序重启恢复入口：读取当前学生本地保存的进行中考试指针，
+   * 向后端校验真实状态后展示“继续考试”卡片；已交卷/无效记录清理本地上下文。
+   */
+  checkResumeExam() {
+    const owner = session.normalizeOwner(auth.getUser() || {}) || 'u:anonymous'
+    const active = session.getActive(owner)
+    if (!active) {
+      if (this.data.resumeExam) this.setData({ resumeExam: null })
+      return Promise.resolve(null)
+    }
+    return api.getRecord(active.recordId).then((response) => {
+      const data = (response && response.data) || {}
+      if (data.status && data.status !== 'IN_PROGRESS') {
+        session.clearRecord(owner, active.recordId)
+        this.setData({ resumeExam: null })
+        return null
+      }
+      const view = {
+        recordId: data.recordId !== undefined && data.recordId !== null ? data.recordId : active.recordId,
+        examId: data.examId !== undefined && data.examId !== null ? data.examId : active.examId,
+        title: data.examTitle || '进行中的考试',
+        paperTitle: data.paperTitle || '',
+        remainingText: format.formatRemaining(Math.max(0, Number(data.remainingSeconds) || 0)),
+        answeredCount: typeof data.answeredCount === 'number' ? data.answeredCount : null,
+        questionCount: typeof data.questionCount === 'number' ? data.questionCount : (data.questions || []).length,
+        offline: false
+      }
+      this.setData({ resumeExam: view })
+      return view
+    }).catch((error) => {
+      if (error && error.statusCode === 401) return null
+      if (error && (error.statusCode === 409 || error.statusCode === 404 || error.statusCode === 403)) {
+        session.clearRecord(owner, active.recordId)
+        this.setData({ resumeExam: null })
+        return null
+      }
+      // 网络异常：保留本地指针与草稿缓存，展示可重试的继续入口。
+      this.setData({
+        resumeExam: {
+          recordId: active.recordId,
+          examId: active.examId,
+          title: '继续上次未结束的考试',
+          paperTitle: '',
+          remainingText: '--:--',
+          answeredCount: null,
+          questionCount: null,
+          offline: true
+        }
+      })
+      return null
+    })
+  },
+
+  goResumeExam() {
+    const resume = this.data.resumeExam
+    if (!resume || !resume.recordId) return
+    wx.navigateTo({
+      url: '/pages/answer/answer?recordId=' + encodeURIComponent(resume.recordId) +
+        (resume.examId ? '&examId=' + encodeURIComponent(resume.examId) : '')
+    })
   },
 
   onPullDownRefresh() {

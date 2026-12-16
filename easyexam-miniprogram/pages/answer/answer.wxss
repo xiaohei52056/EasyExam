@@ -1262,3 +1262,149 @@
     height: 440px;
   }
 }
+/* ---------- A2-5 答题卡、标记与恢复状态 ---------- */
+.q-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex: none;
+}
+
+.q-mark-btn {
+  padding: 6rpx 14rpx;
+  border: 1rpx solid #cbd5e1;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: #475467;
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.q-mark-btn.marked {
+  border-color: #b54708;
+  background: #fff4e5;
+  color: #b54708;
+  font-weight: 700;
+}
+
+.restore-banner {
+  margin: 0 0 18rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid #a6d7b8;
+  border-radius: 16rpx;
+  background: #ecfdf3;
+  color: #05603a;
+  font-size: 23rpx;
+  line-height: 1.55;
+}
+
+.network-banner {
+  margin: 0 0 18rpx;
+  padding: 16rpx 20rpx;
+  border: 1rpx solid #f0b467;
+  border-radius: 16rpx;
+  background: #fff7e8;
+  color: #b54708;
+  font-size: 23rpx;
+  line-height: 1.55;
+}
+
+.sticky-sync {
+  flex: none;
+  padding: 4rpx 10rpx;
+  border-radius: 999rpx;
+  background: #e8f1ff;
+  color: #0b3d91;
+  font-size: 19rpx;
+  line-height: 1.4;
+}
+
+.card-sync-note {
+  margin-top: 4rpx;
+  color: #1f6feb;
+  font-size: 21rpx;
+}
+
+.mark-partial { background: #eef2ff; color: #3538cd; border: 1rpx solid #a5b4fc; }
+.mark-unsaved { background: #f0f9ff; color: #026aa2; border: 1rpx solid #7cd4fd; }
+.mark-blocked { background: #f2f4f7; color: #475467; border: 1rpx solid #98a2b3; }
+.mark-marked { background: #fff4e5; color: #b54708; border: 1rpx solid #f0b467; }
+
+.card-grid {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx 16rpx;
+}
+
+.card-item {
+  height: 128rpx;
+  padding: 8rpx 4rpx 6rpx;
+}
+
+.card-no { font-size: 27rpx; }
+.card-mark { font-size: 21rpx; }
+
+.card-status-label {
+  margin-top: 2rpx;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 18rpx;
+  line-height: 1.25;
+  opacity: 0.92;
+}
+
+.card-item.card-partial {
+  border-color: #3538cd;
+  background: #eef2ff;
+  color: #3538cd;
+}
+
+.card-item.card-unsaved {
+  border-color: #026aa2;
+  background: #f0f9ff;
+  color: #026aa2;
+}
+
+.card-item.card-blocked {
+  border-color: #98a2b3;
+  background: #f2f4f7;
+  color: #475467;
+  border-style: dashed;
+}
+
+.card-item.marked {
+  border-style: solid;
+  box-shadow: inset 0 0 0 2rpx #f79009;
+}
+
+.card-item.current {
+  box-shadow: 0 0 0 4rpx #0b3d91;
+}
+
+.card-item.current.marked {
+  box-shadow: 0 0 0 4rpx #0b3d91, inset 0 0 0 2rpx #f79009;
+}
+
+.card-marked-tag {
+  position: absolute;
+  top: -12rpx;
+  left: -4rpx;
+  padding: 1rpx 7rpx;
+  border-radius: 8rpx;
+  background: #f79009;
+  color: #ffffff;
+  font-size: 18rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.card-grid-scroll {
+  height: 46vh;
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
