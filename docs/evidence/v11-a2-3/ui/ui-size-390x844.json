@@ -1,0 +1,339 @@
+{
+  "phase": "UI_SIZE_390x844",
+  "startedAt": "2026-12-16T11:39:47.320Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2",
+    "windowInfo": {
+      "windowWidth": 390,
+      "windowHeight": 753,
+      "screenWidth": 390,
+      "screenHeight": 844,
+      "statusBarHeight": 47,
+      "pixelRatio": 3
+    }
+  },
+  "checks": [
+    {
+      "name": "真实设备尺寸匹配目标 390x844",
+      "status": "PASS",
+      "detail": {
+        "model": "iPhone 12/13 (Pro)",
+        "screenWidth": 390,
+        "screenHeight": 844,
+        "SDKVersion": "3.18.2",
+        "windowInfo": {
+          "windowWidth": 390,
+          "windowHeight": 753,
+          "screenWidth": 390,
+          "screenHeight": 844,
+          "statusBarHeight": 47,
+          "pixelRatio": 3
+        }
+      }
+    },
+    {
+      "name": "390x844 恢复 7 题作答与答题卡状态",
+      "status": "PASS",
+      "detail": {
+        "answeredCount": 7,
+        "cardStates": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ]
+      }
+    },
+    {
+      "name": "390x844 待阅卷结果页不展示分数",
+      "status": "PASS",
+      "detail": {
+        "scorePublished": false,
+        "pendingTitle": "待阅卷",
+        "gradingText": "待阅卷",
+        "releaseText": "待发布",
+        "totalScore": null
+      }
+    },
+    {
+      "name": "390x844 历史考试展示待阅卷且无虚假 0 分",
+      "status": "PASS",
+      "detail": {
+        "recordId": 681,
+        "scorePublished": false,
+        "totalScore": null,
+        "scoreStateText": "待阅卷"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/01-answer-single.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 84727,
+      "page": "answer",
+      "size": "390x844",
+      "type": "SINGLE",
+      "result": "PASS",
+      "note": "单选题：题干、4 选项、已选 B 与分值"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/02-answer-multiple.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 86049,
+      "page": "answer",
+      "size": "390x844",
+      "type": "MULTIPLE",
+      "result": "PASS",
+      "note": "多选题：题干、选项与已选 A、C"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/03-answer-judge.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 89698,
+      "page": "answer",
+      "size": "390x844",
+      "type": "JUDGE",
+      "result": "PASS",
+      "note": "判断题：正确选中态与分值"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/04-answer-fill.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87955,
+      "page": "answer",
+      "size": "390x844",
+      "type": "FILL",
+      "result": "PASS",
+      "note": "填空题：2 个独立空格，全部填写"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/05-answer-short.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 91021,
+      "page": "answer",
+      "size": "390x844",
+      "type": "SHORT",
+      "result": "PASS",
+      "note": "简答题：多行文本、字数统计与人工阅卷说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/06-answer-media.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 93435,
+      "page": "answer",
+      "size": "390x844",
+      "type": "MEDIA",
+      "result": "PASS",
+      "note": "多媒体题：文字说明、附件入口与人工阅卷说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/08-answer-media-attachments.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 89098,
+      "page": "answer",
+      "size": "390x844",
+      "type": "MEDIA",
+      "state": "attachments",
+      "result": "PASS",
+      "note": "多媒体题附件区：图片与文档附件、已绑定状态、选择入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/07-answer-code.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87928,
+      "page": "answer",
+      "size": "390x844",
+      "type": "CODE",
+      "result": "PASS",
+      "note": "编程题：5 种语言、Python 选中、代码输入与不执行声明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/08b-answer-code-editor.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 60519,
+      "page": "answer",
+      "size": "390x844",
+      "type": "CODE",
+      "state": "editor",
+      "result": "PASS",
+      "note": "编程题编辑区：代码文本、缩进换行与不执行说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/09-answer-card.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 82290,
+      "page": "answer",
+      "size": "390x844",
+      "state": "showCard",
+      "result": "PASS",
+      "note": "答题卡：五态图例、7 题已作答 ✓、当前题角标"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/10-answer-submit-zone.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 67458,
+      "page": "answer",
+      "size": "390x844",
+      "state": "bottom",
+      "result": "PASS",
+      "note": "答题页底部：上一题/答题卡/下一题与交卷区域"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/11-result-pending-top.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 81004,
+      "page": "result",
+      "size": "390x844",
+      "state": "NOT_READY/PENDING_MANUAL",
+      "result": "PASS",
+      "note": "待阅卷成绩页：待阅卷标题、阅卷/发布状态与说明，无分数与答题详情入口"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/12-result-pending-bottom.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 97900,
+      "page": "result",
+      "size": "390x844",
+      "state": "bottom",
+      "result": "PASS",
+      "note": "待阅卷成绩页底部：成绩未发布说明与返回大厅/历史考试按钮"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/390x844/13-history-pending.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 72709,
+      "page": "history",
+      "size": "390x844",
+      "state": "top",
+      "result": "PASS",
+      "note": "历史考试：最近记录待阅卷/待发布展示，不显示分数"
+    }
+  ],
+  "layoutIssues": [],
+  "pages": {
+    "answer": {
+      "recordId": "680",
+      "answeredCount": 7,
+      "unansweredCount": 0,
+      "totalScoreText": 90,
+      "remainingSeconds": 2506,
+      "cardStates": [
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "audits": [
+        {
+          "tag": "answer-SINGLE",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-MULTIPLE",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-JUDGE",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-FILL",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-SHORT",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-MEDIA",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-MEDIA-attachments",
+          "checked": 5,
+          "issues": []
+        },
+        {
+          "tag": "answer-CODE",
+          "checked": 6,
+          "issues": []
+        },
+        {
+          "tag": "answer-card",
+          "checked": 10,
+          "issues": []
+        },
+        {
+          "tag": "answer-bottom",
+          "checked": 6,
+          "issues": []
+        }
+      ]
+    },
+    "result": {
+      "scorePublished": false,
+      "pendingTitle": "待阅卷",
+      "audits": [
+        {
+          "tag": "result-top",
+          "checked": 8,
+          "issues": []
+        },
+        {
+          "tag": "result-bottom",
+          "checked": 3,
+          "issues": []
+        }
+      ]
+    },
+    "history": {
+      "first": {
+        "recordId": 681,
+        "examTitle": "A2-3 七题型UI验收考试 475144-D",
+        "scorePublished": false,
+        "scoreStateText": "待阅卷"
+      },
+      "audits": [
+        {
+          "tag": "history-top",
+          "checked": 35,
+          "issues": []
+        }
+      ]
+    }
+  },
+  "error": null,
+  "status": "PASS",
+  "finishedAt": "2026-12-16T11:40:28.387Z"
+}

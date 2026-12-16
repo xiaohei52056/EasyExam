@@ -1,0 +1,4 @@
+id	exam_id	title	status	grading_status	release_status	objective_score	subjective_score	total_score	correct_count	wrong_count	question_count	answer_count
+677	171	A2-3 七题型UI待阅卷结果验收考试 475144	SUBMITTED	PENDING_MANUAL	NOT_READY	10.00	0.00	10.00	1	0	7	7
+680	173	A2-3 七题型UI验收考试 475144-C	IN_PROGRESS	PENDING_MANUAL	NOT_READY	0.00	0.00	0.00	0	0	7	7
+681	174	A2-3 七题型UI验收考试 475144-D	SUBMITTED	PENDING_MANUAL	NOT_READY	30.00	0.00	30.00	3	4	7	7

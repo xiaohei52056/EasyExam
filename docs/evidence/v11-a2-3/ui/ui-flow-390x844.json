@@ -1,0 +1,547 @@
+{
+  "phase": "UI_FLOW_390x844",
+  "startedAt": "2026-12-16T11:37:32.967Z",
+  "runtime": {
+    "model": "iPhone 12/13 (Pro)",
+    "screenWidth": 390,
+    "screenHeight": 844,
+    "pixelRatio": 3,
+    "SDKVersion": "3.18.2"
+  },
+  "steps": [
+    {
+      "name": "真实学生登录会话就绪",
+      "at": "2026-12-16T11:37:35.853Z",
+      "detail": {
+        "screen": "390x844"
+      }
+    },
+    {
+      "name": "模拟器用户目录测试附件写入完成",
+      "at": "2026-12-16T11:37:35.896Z",
+      "detail": {
+        "dir": "http://usr"
+      }
+    },
+    {
+      "name": "已开始考试并进入 pages/answer/answer",
+      "at": "2026-12-16T11:37:45.287Z",
+      "detail": {
+        "recordId": "681"
+      }
+    },
+    {
+      "name": "离开并重新进入恢复七题型全部答案",
+      "at": "2026-12-16T11:38:21.273Z",
+      "detail": {
+        "answeredCount": 7,
+        "remainingSeconds": 2663,
+        "single": "B",
+        "multiple": "A,C",
+        "judge": "T",
+        "fill": [
+          "springboot",
+          "8080"
+        ],
+        "short": "JWT 认证流程：\n1. 用户登录，服务端校验账号并签发 JWT；\n2. 客户端携带 Bearer Token，服务端验签并鉴权。",
+        "mediaText": "UI验收：上传图片与文档附件，说明作答内容。",
+        "mediaAttachments": [
+          {
+            "kind": "IMAGE",
+            "status": "bound",
+            "hasKey": true
+          },
+          {
+            "kind": "DOC",
+            "status": "bound",
+            "hasKey": true
+          }
+        ],
+        "codeLanguage": "PYTHON",
+        "codeText": "def solve():\n\tresult = \"hello <>&\"\n\treturn result",
+        "cardStates": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ]
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-3/ui/01-detail-available.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 82364,
+      "page": "detail",
+      "state": "AVAILABLE",
+      "note": "考试详情：可参加，主按钮前往考试确认"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/02-confirm-top.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 88460,
+      "page": "exam-confirm",
+      "state": "ready",
+      "note": "考试确认页：核对信息与服务端时间"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/03-confirm-bottom.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 105205,
+      "page": "exam-confirm",
+      "state": "bottom",
+      "note": "确认页底部：须知与开始考试按钮"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/04-answer-single-initial.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 85684,
+      "page": "answer",
+      "type": "SINGLE",
+      "state": "initial",
+      "note": "单选初始态：题头/题型/分值/人工或自动提示"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/05-answer-single-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 84122,
+      "page": "answer",
+      "type": "SINGLE",
+      "state": "saved",
+      "note": "单选题选择 B 并已保存到服务器"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/06-answer-multiple-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 85486,
+      "page": "answer",
+      "type": "MULTIPLE",
+      "state": "saved",
+      "note": "多选题选择 A、C 并保存"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/07-answer-judge-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 89199,
+      "page": "answer",
+      "type": "JUDGE",
+      "state": "saved",
+      "note": "判断题选择正确并保存"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/08-answer-fill-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87354,
+      "page": "answer",
+      "type": "FILL",
+      "state": "saved",
+      "note": "填空题两空独立输入并保存，全部填写"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/09-answer-short-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 90498,
+      "page": "answer",
+      "type": "SHORT",
+      "state": "saved",
+      "note": "简答题多行输入、字数统计与人工阅卷说明"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/10-answer-media-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 91982,
+      "page": "answer",
+      "type": "MEDIA",
+      "state": "saved",
+      "note": "MEDIA：真实点击选择按钮（mock 选择器返回本地 fixture），wx.uploadFile 上传并经后端绑定"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/11-answer-media-attachments.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87820,
+      "page": "answer",
+      "type": "MEDIA",
+      "state": "attachments",
+      "note": "MEDIA 附件列表：图片与文档附件状态已绑定"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/12-answer-code-saved.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87129,
+      "page": "answer",
+      "type": "CODE",
+      "state": "saved",
+      "note": "CODE：语言选择 Python，缩进/换行/特殊字符保留，人工阅卷不执行"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/13-answer-card-all-answered.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 81449,
+      "page": "answer",
+      "state": "showCard=true",
+      "note": "答题卡：7 题全部已作答（✓），当前题高亮与图例"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/14-answer-fill-card-jump.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 87300,
+      "page": "answer",
+      "type": "FILL",
+      "state": "card-jump",
+      "note": "答题卡点击题号跳转到第 4 题，输入值保留"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/15-answer-restored-single.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 84901,
+      "page": "answer",
+      "type": "SINGLE",
+      "state": "restored",
+      "note": "重新进入恢复：单选题选中 B，已保存作答 7/7"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/16-answer-restored-code.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 88194,
+      "page": "answer",
+      "type": "CODE",
+      "state": "restored",
+      "note": "重新进入恢复：经答题卡跳转 CODE，语言 Python 与多行代码完整回显"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/17-answer-card-restored.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 82337,
+      "page": "answer",
+      "state": "restored showCard",
+      "note": "恢复后答题卡：7 题已作答，当前题 CODE"
+    }
+  ],
+  "checks": [
+    {
+      "name": "真实设备为 390×844（iPhone 12/13）",
+      "status": "PASS",
+      "detail": {
+        "screenWidth": 390,
+        "screenHeight": 844,
+        "model": "iPhone 12/13 (Pro)",
+        "SDKVersion": "3.18.2"
+      }
+    },
+    {
+      "name": "详情页展示真实考试状态「可参加」与「前往考试确认」入口",
+      "status": "PASS",
+      "detail": {
+        "state": "AVAILABLE",
+        "primaryLabel": "前往考试确认"
+      }
+    },
+    {
+      "name": "确认页展示 7 题、90 分与开始按钮",
+      "status": "PASS",
+      "detail": {
+        "questionCountText": "7 题",
+        "totalScoreText": "90 分",
+        "state": "AVAILABLE",
+        "primaryLabel": "确认并开始考试"
+      }
+    },
+    {
+      "name": "确认后真实 start 生成 recordId 并进入 7 题型答题页",
+      "status": "PASS",
+      "detail": {
+        "recordId": "681",
+        "types": [
+          "SINGLE",
+          "MULTIPLE",
+          "JUDGE",
+          "FILL",
+          "SHORT",
+          "MEDIA",
+          "CODE"
+        ],
+        "remainingSeconds": 2699
+      }
+    },
+    {
+      "name": "单选题渲染 4 个选项",
+      "status": "PASS",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "单选题点击选项 B 后真实保存到服务器",
+      "status": "PASS",
+      "detail": {
+        "selectedAnswer": "B",
+        "saved": {
+          "savedAnswered": true,
+          "saveState": "idle",
+          "saveError": "",
+          "answeredCount": 1,
+          "saveBannerState": "saved",
+          "saveBanner": "已保存 19:37:47"
+        },
+        "answeredCount": 1
+      }
+    },
+    {
+      "name": "多选题渲染 4 个选项",
+      "status": "PASS",
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "name": "多选题选择 A、C 后真实保存",
+      "status": "PASS",
+      "detail": {
+        "selectedAnswer": "A,C",
+        "answeredCount": 2
+      }
+    },
+    {
+      "name": "判断题渲染正确/错误两个按钮",
+      "status": "PASS",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "判断题选择「正确」后真实保存",
+      "status": "PASS",
+      "detail": {
+        "selectedAnswer": "T",
+        "answeredCount": 3
+      }
+    },
+    {
+      "name": "填空题按配置渲染 2 个独立输入框",
+      "status": "PASS",
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "name": "填空题仅填写第 1 空时显示部分填写状态",
+      "status": "PASS",
+      "detail": {
+        "fillStatusText": "已填写 1 / 2 空",
+        "fillPartial": true
+      }
+    },
+    {
+      "name": "填空题两空填写后真实保存并显示全部填写",
+      "status": "PASS",
+      "detail": {
+        "blanks": [
+          "springboot",
+          "8080"
+        ],
+        "fillFull": true,
+        "answeredCount": 4
+      }
+    },
+    {
+      "name": "简答题渲染多行文本输入区域",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "简答题输入多行文本后真实保存并显示长度与人工阅卷说明",
+      "status": "PASS",
+      "detail": {
+        "textLength": 65,
+        "expectedLength": 65,
+        "answeredCount": 5
+      }
+    },
+    {
+      "name": "多媒体题渲染文字说明与附件区域",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "MEDIA 按能力显示图片/视频与音频/文档两个选择入口",
+      "status": "PASS",
+      "detail": {
+        "buttons": [
+          "选择图片/视频",
+          "选择音频/文档"
+        ]
+      }
+    },
+    {
+      "name": "MEDIA 文档选择入口可点击",
+      "status": "PASS",
+      "detail": {
+        "buttons": [
+          "选择图片/视频",
+          "选择音频/文档"
+        ]
+      }
+    },
+    {
+      "name": "MEDIA 两类附件真实上传并绑定，题卡计为已作答",
+      "status": "PASS",
+      "detail": {
+        "attachments": [
+          {
+            "kind": "IMAGE",
+            "name": "a23-image.png",
+            "status": "bound",
+            "hasKey": true
+          },
+          {
+            "kind": "DOC",
+            "name": "a23-doc.txt",
+            "status": "bound",
+            "hasKey": true
+          }
+        ],
+        "answeredCount": 6
+      }
+    },
+    {
+      "name": "CODE 渲染后端允许的 5 种语言选项",
+      "status": "PASS",
+      "detail": {
+        "languages": [
+          "○Java",
+          "○Python",
+          "○C",
+          "○C++",
+          "○JavaScript"
+        ]
+      }
+    },
+    {
+      "name": "CODE 存在 Python 语言选项",
+      "status": "PASS",
+      "detail": {
+        "languages": [
+          "○Java",
+          "○Python",
+          "○C",
+          "○C++",
+          "○JavaScript"
+        ]
+      }
+    },
+    {
+      "name": "CODE 渲染多行代码输入区域且声明不执行",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "CODE 选择 Python 并输入多行缩进/特殊字符代码后真实保存，不执行代码",
+      "status": "PASS",
+      "detail": {
+        "language": "PYTHON",
+        "codeLength": 49,
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "答题卡展示 7 题且全部为已作答状态",
+      "status": "PASS",
+      "detail": {
+        "cardCount": 7,
+        "cardStates": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ],
+        "answeredCount": 7
+      }
+    },
+    {
+      "name": "点击答题卡第4题跳转并保留两空输入",
+      "status": "PASS",
+      "detail": {
+        "currentIndex": 3,
+        "blanks": [
+          "springboot",
+          "8080"
+        ]
+      }
+    },
+    {
+      "name": "离开后重新进入试卷，七题型答案与 MEDIA 附件全部从后端恢复",
+      "status": "PASS",
+      "detail": {
+        "answeredCount": 7,
+        "remainingSeconds": 2663,
+        "single": "B",
+        "multiple": "A,C",
+        "judge": "T",
+        "fill": [
+          "springboot",
+          "8080"
+        ],
+        "short": "JWT 认证流程：\n1. 用户登录，服务端校验账号并签发 JWT；\n2. 客户端携带 Bearer Token，服务端验签并鉴权。",
+        "mediaText": "UI验收：上传图片与文档附件，说明作答内容。",
+        "mediaAttachments": [
+          {
+            "kind": "IMAGE",
+            "status": "bound",
+            "hasKey": true
+          },
+          {
+            "kind": "DOC",
+            "status": "bound",
+            "hasKey": true
+          }
+        ],
+        "codeLanguage": "PYTHON",
+        "codeText": "def solve():\n\tresult = \"hello <>&\"\n\treturn result",
+        "cardStates": [
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered",
+          "answered"
+        ]
+      }
+    },
+    {
+      "name": "恢复后答题卡展示 7 个题号节点",
+      "status": "PASS",
+      "detail": {
+        "count": 7
+      }
+    }
+  ],
+  "recordId": "681",
+  "error": null,
+  "status": "FLOW_COMPLETE_PENDING_SIZE_CAPTURES",
+  "finishedAt": "2026-12-16T11:38:26.544Z"
+}

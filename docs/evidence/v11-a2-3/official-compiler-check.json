@@ -1,0 +1,267 @@
+{
+  "capturedAt": "2026-12-16T11:16:59.030Z",
+  "note": "Official WeChat DevTools standalone compilers executed on all WXML/WXSS files; validates syntax/compilation only, not simulator rendering or screenshot UI acceptance.",
+  "wcc": {
+    "version": "Wechat WXML Compiler, core version v0.5vv_20211229_syb_scopedata, cli version 20230804",
+    "path": "D:\\微信web开发者工具\\resources\\app.asar.unpacked\\node_modules\\wcc-exec\\wcc.exe",
+    "total": 17,
+    "passed": 17,
+    "failed": 0,
+    "files": [
+      {
+        "file": "components/exam-browser/exam-browser.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 53613,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "components/state-view/state-view.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 40836,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/answer/answer.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 77331,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/detail/detail.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 50181,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-calendar/exam-calendar.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 47085,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-category/exam-category.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 40825,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-confirm/exam-confirm.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 53047,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/hall/hall.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 41044,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/history/history.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 43286,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/home/home.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 49818,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/index/index.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 39745,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/learning-center/learning-center.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 45525,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/login/login.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 41820,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/messages/messages.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 41569,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/profile/profile.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 45503,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/result/result.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 46300,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/review/review.wxml",
+        "exitCode": 0,
+        "stdoutBytes": 49373,
+        "stderrBytes": 0,
+        "message": ""
+      }
+    ]
+  },
+  "wcsc": {
+    "path": "D:\\微信web开发者工具\\resources\\app.asar.unpacked\\node_modules\\wcc-exec\\wcsc.exe",
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "files": [
+      {
+        "file": "app.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 3819,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "components/exam-browser/exam-browser.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 8587,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "components/state-view/state-view.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 1955,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/answer/answer.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 22145,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/detail/detail.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 3348,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-calendar/exam-calendar.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 4139,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-category/exam-category.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 764,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/exam-confirm/exam-confirm.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 4644,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/hall/hall.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 660,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/history/history.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 1158,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/home/home.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 4701,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/index/index.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 2521,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/learning-center/learning-center.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 1742,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/login/login.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 674,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/messages/messages.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 862,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/profile/profile.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 2169,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/result/result.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 1048,
+        "stderrBytes": 0,
+        "message": ""
+      },
+      {
+        "file": "pages/review/review.wxss",
+        "exitCode": 0,
+        "stdoutBytes": 3310,
+        "stderrBytes": 0,
+        "message": ""
+      }
+    ]
+  },
+  "status": "PASS"
+}

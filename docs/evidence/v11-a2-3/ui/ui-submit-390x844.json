@@ -1,0 +1,129 @@
+{
+  "phase": "UI_SUBMIT_390x844",
+  "startedAt": "2026-12-16T11:38:52.035Z",
+  "recordId": "681",
+  "checks": [
+    {
+      "name": "交卷验收设备为 390×844",
+      "status": "PASS",
+      "detail": {
+        "model": "iPhone 12/13 (Pro)",
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "交卷成功后进入结果页并显示人工阅卷待阅卷/成绩未发布",
+      "status": "PASS",
+      "detail": {
+        "scorePublished": false,
+        "pendingTitle": "待阅卷",
+        "gradingText": "待阅卷",
+        "releaseText": "待发布",
+        "statusLabel": "已交卷",
+        "totalScore": null,
+        "gradingStatus": "PENDING_MANUAL",
+        "releaseStatus": "NOT_READY",
+        "questionCount": 7
+      }
+    },
+    {
+      "name": "未发布成绩页不提供“查看答题详情”入口",
+      "status": "PASS",
+      "detail": {
+        "buttons": [
+          "返回考试大厅",
+          "查看历史考试"
+        ]
+      }
+    },
+    {
+      "name": "历史考试中该记录显示待阅卷/待发布，不显示虚假 0 分",
+      "status": "PASS",
+      "detail": {
+        "recordId": 681,
+        "examTitle": "A2-3 七题型UI验收考试 475144-D",
+        "releaseStatus": "NOT_READY",
+        "gradingStatus": "PENDING_MANUAL",
+        "totalScore": null,
+        "scorePublished": false,
+        "scoreStateText": "待阅卷"
+      }
+    },
+    {
+      "name": "已交卷后重新进入答题页由后端 409 受控跳转结果页",
+      "status": "PASS",
+      "detail": {
+        "path": "pages/result/result",
+        "scorePublished": false,
+        "recordId": 681
+      }
+    }
+  ],
+  "shots": [
+    {
+      "file": "docs/evidence/v11-a2-3/ui/18-answer-submit-zone.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 85396,
+      "page": "answer",
+      "state": "bottom/submit",
+      "note": "答题页底部：交卷按钮与交卷提示，7 题全部已保存"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/19-result-pending-top.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 80644,
+      "page": "result",
+      "state": "NOT_READY/PENDING_MANUAL",
+      "note": "真实交卷后成绩页：待阅卷，不展示分数/对错统计，仅展示状态与时间"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/20-result-pending-bottom.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 97671,
+      "page": "result",
+      "state": "bottom",
+      "note": "成绩页底部：成绩尚未发布说明、返回大厅与查看历史考试"
+    },
+    {
+      "file": "docs/evidence/v11-a2-3/ui/21-history-pending.png",
+      "width": 381,
+      "height": 823,
+      "bytes": 72233,
+      "page": "history",
+      "state": "top",
+      "note": "历史考试：已交卷记录显示待阅卷/待发布状态，不显示分数"
+    }
+  ],
+  "error": null,
+  "result": {
+    "scorePublished": false,
+    "pendingTitle": "待阅卷",
+    "gradingText": "待阅卷",
+    "releaseText": "待发布",
+    "statusLabel": "已交卷",
+    "totalScore": null,
+    "gradingStatus": "PENDING_MANUAL",
+    "releaseStatus": "NOT_READY",
+    "questionCount": 7
+  },
+  "historyCurrent": {
+    "recordId": 681,
+    "examTitle": "A2-3 七题型UI验收考试 475144-D",
+    "releaseStatus": "NOT_READY",
+    "gradingStatus": "PENDING_MANUAL",
+    "totalScore": null,
+    "scorePublished": false,
+    "scoreStateText": "待阅卷"
+  },
+  "afterReentry": {
+    "path": "pages/result/result",
+    "scorePublished": false,
+    "recordId": 681
+  },
+  "status": "PASS",
+  "finishedAt": "2026-12-16T11:39:11.667Z"
+}
