@@ -15,9 +15,11 @@ public class Question {
     private Long id;
     private Long subjectId;
     private String type;
+    private String gradingMode;
     private String content;
     private String options;
     private String answer;
+    private String answerConfig;
     private String analysis;
     private Integer difficulty;
     private BigDecimal defaultScore;
@@ -52,6 +54,14 @@ public class Question {
         this.type = type;
     }
 
+    public String getGradingMode() {
+        return gradingMode;
+    }
+
+    public void setGradingMode(String gradingMode) {
+        this.gradingMode = gradingMode;
+    }
+
     public String getContent() {
         return content;
     }
@@ -74,6 +84,14 @@ public class Question {
 
     public void setAnswer(String answer) {
         this.answer = answer;
+    }
+
+    public String getAnswerConfig() {
+        return answerConfig;
+    }
+
+    public void setAnswerConfig(String answerConfig) {
+        this.answerConfig = answerConfig;
     }
 
     public String getAnalysis() {

@@ -22,11 +22,16 @@ public class ExamRecord {
     private LocalDateTime deadline;
     private LocalDateTime submitTime;
     private BigDecimal objectiveScore;
+    private BigDecimal subjectiveScore;
     private BigDecimal totalScore;
     private Integer correctCount;
     private Integer wrongCount;
     private Integer unansweredCount;
     private Integer questionCount;
+    private String gradingStatus;
+    private String releaseStatus;
+    private LocalDateTime releasedAt;
+    private Long releasedBy;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
     @TableLogic
@@ -150,6 +155,46 @@ public class ExamRecord {
 
     public void setQuestionCount(Integer questionCount) {
         this.questionCount = questionCount;
+    }
+
+    public BigDecimal getSubjectiveScore() {
+        return subjectiveScore;
+    }
+
+    public void setSubjectiveScore(BigDecimal subjectiveScore) {
+        this.subjectiveScore = subjectiveScore;
+    }
+
+    public String getGradingStatus() {
+        return gradingStatus;
+    }
+
+    public void setGradingStatus(String gradingStatus) {
+        this.gradingStatus = gradingStatus;
+    }
+
+    public String getReleaseStatus() {
+        return releaseStatus;
+    }
+
+    public void setReleaseStatus(String releaseStatus) {
+        this.releaseStatus = releaseStatus;
+    }
+
+    public LocalDateTime getReleasedAt() {
+        return releasedAt;
+    }
+
+    public void setReleasedAt(LocalDateTime releasedAt) {
+        this.releasedAt = releasedAt;
+    }
+
+    public Long getReleasedBy() {
+        return releasedBy;
+    }
+
+    public void setReleasedBy(Long releasedBy) {
+        this.releasedBy = releasedBy;
     }
 
     public LocalDateTime getCreatedAt() {

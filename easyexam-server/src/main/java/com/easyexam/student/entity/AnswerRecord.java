@@ -16,9 +16,15 @@ public class AnswerRecord {
     private Long questionId;
     private String questionType;
     private String answer;
+    private String answerText;
+    private String answerJson;
     private Integer isCorrect;
     private BigDecimal score;
     private BigDecimal questionScore;
+    private String gradingStatus;
+    private Long gradedBy;
+    private LocalDateTime gradedAt;
+    private String graderComment;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
@@ -84,6 +90,54 @@ public class AnswerRecord {
 
     public void setQuestionScore(BigDecimal questionScore) {
         this.questionScore = questionScore;
+    }
+
+    public String getAnswerText() {
+        return answerText;
+    }
+
+    public void setAnswerText(String answerText) {
+        this.answerText = answerText;
+    }
+
+    public String getAnswerJson() {
+        return answerJson;
+    }
+
+    public void setAnswerJson(String answerJson) {
+        this.answerJson = answerJson;
+    }
+
+    public String getGradingStatus() {
+        return gradingStatus;
+    }
+
+    public void setGradingStatus(String gradingStatus) {
+        this.gradingStatus = gradingStatus;
+    }
+
+    public Long getGradedBy() {
+        return gradedBy;
+    }
+
+    public void setGradedBy(Long gradedBy) {
+        this.gradedBy = gradedBy;
+    }
+
+    public LocalDateTime getGradedAt() {
+        return gradedAt;
+    }
+
+    public void setGradedAt(LocalDateTime gradedAt) {
+        this.gradedAt = gradedAt;
+    }
+
+    public String getGraderComment() {
+        return graderComment;
+    }
+
+    public void setGraderComment(String graderComment) {
+        this.graderComment = graderComment;
     }
 
     public LocalDateTime getCreatedAt() {

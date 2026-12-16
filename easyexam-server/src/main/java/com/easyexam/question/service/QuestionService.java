@@ -17,6 +17,10 @@ import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.easyexam.common.BusinessException;
 import com.easyexam.common.PageResult;
+import com.easyexam.question.domain.AnswerConfigValidator;
+import com.easyexam.question.domain.GradingMode;
+import com.easyexam.question.domain.QuestionType;
+import com.easyexam.question.domain.ValidatedAnswerConfig;
 import com.easyexam.question.dto.QuestionOption;
 import com.easyexam.question.dto.QuestionRequest;
 import com.easyexam.question.dto.QuestionView;
@@ -28,24 +32,26 @@ import com.easyexam.subject.mapper.SubjectMapper;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 @Service
 public class QuestionService {
 
-    private static final Set<String> TYPES = Set.of("SINGLE", "MULTIPLE", "JUDGE");
-
     private final QuestionMapper questionMapper;
     private final SubjectMapper subjectMapper;
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
+    private final AnswerConfigValidator answerConfigValidator;
 
     public QuestionService(QuestionMapper questionMapper, SubjectMapper subjectMapper,
-            JdbcTemplate jdbcTemplate, ObjectMapper objectMapper) {
+            JdbcTemplate jdbcTemplate, ObjectMapper objectMapper,
+            AnswerConfigValidator answerConfigValidator) {
         this.questionMapper = questionMapper;
         this.subjectMapper = subjectMapper;
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
+        this.answerConfigValidator = answerConfigValidator;
     }
 
     @Transactional(readOnly = true)
@@ -61,10 +67,7 @@ public class QuestionService {
         }
         String normalizedType = null;
         if (StringUtils.hasText(type)) {
-            normalizedType = type.trim().toUpperCase(Locale.ROOT);
-            if (!TYPES.contains(normalizedType)) {
-                throw new BusinessException(400, "题型只能是 SINGLE、MULTIPLE 或 JUDGE");
-            }
+            normalizedType = QuestionType.fromCode(type).name();
         }
         if (subjectId != null) {
             getOwnedSubject(subjectId);
@@ -180,9 +183,11 @@ public class QuestionService {
                 question.getSubjectId(),
                 subjectName,
                 question.getType(),
+                resolveGradingModeForView(question),
                 question.getContent(),
                 parseOptions(question.getOptions()),
                 question.getAnswer(),
+                parseAnswerConfig(question.getAnswerConfig()),
                 question.getAnalysis(),
                 question.getDifficulty(),
                 question.getDefaultScore(),
@@ -191,6 +196,14 @@ public class QuestionService {
                 question.getCreatedAt(),
                 question.getUpdatedAt()
         );
+    }
+
+    private String resolveGradingModeForView(Question question) {
+        if (StringUtils.hasText(question.getGradingMode())) {
+            return question.getGradingMode().trim().toUpperCase(Locale.ROOT);
+        }
+        QuestionType type = QuestionType.fromCodeOrNull(question.getType());
+        return type == null ? null : type.getGradingMode().name();
     }
 
     private List<QuestionOption> parseOptions(String options) {
@@ -205,14 +218,27 @@ public class QuestionService {
         }
     }
 
-    private NormalizedQuestion normalize(QuestionRequest request) {
-        String type = request.type() == null ? "" : request.type().trim().toUpperCase(Locale.ROOT);
-        if (!TYPES.contains(type)) {
-            throw new BusinessException(400, "题型只能是 SINGLE、MULTIPLE 或 JUDGE");
+    private JsonNode parseAnswerConfig(String answerConfig) {
+        if (!StringUtils.hasText(answerConfig)) {
+            return null;
         }
+        try {
+            return objectMapper.readTree(answerConfig);
+        } catch (JsonProcessingException exception) {
+            throw new BusinessException(500, "题目题型配置数据异常");
+        }
+    }
+
+    private NormalizedQuestion normalize(QuestionRequest request) {
+        QuestionType type = QuestionType.fromCode(request.type());
+        GradingMode gradingMode = type.resolveGradingMode(request.gradingMode());
+
         String content = request.content() == null ? "" : request.content().trim();
         if (content.isEmpty()) {
             throw new BusinessException(400, "题干不能为空");
+        }
+        if (request.difficulty() == null || request.difficulty() < 1 || request.difficulty() > 5) {
+            throw new BusinessException(400, "难度只能是 1-5");
         }
         if (request.defaultScore() == null || request.defaultScore().compareTo(BigDecimal.ZERO) <= 0) {
             throw new BusinessException(400, "默认分值必须大于 0");
@@ -224,34 +250,61 @@ public class QuestionService {
 
         String answer;
         String optionsJson = null;
-        if ("JUDGE".equals(type)) {
-            answer = QuestionAnswerNormalizer.normalizeJudge(request.answer());
-        } else {
-            List<QuestionOption> options = QuestionAnswerNormalizer.normalizeOptions(request.options());
-            Set<String> keys = options.stream().map(QuestionOption::key)
-                    .collect(java.util.stream.Collectors.toSet());
-            answer = "SINGLE".equals(type)
-                    ? QuestionAnswerNormalizer.normalizeSingle(request.answer(), keys)
-                    : QuestionAnswerNormalizer.normalizeMultiple(request.answer(), keys);
-            try {
-                optionsJson = objectMapper.writeValueAsString(options);
-            } catch (JsonProcessingException exception) {
-                throw new BusinessException(400, "题目选项格式不正确");
+        String answerConfigJson = null;
+
+        if (type.isLegacyObjective()) {
+            ValidatedAnswerConfig rejected = answerConfigValidator.validate(type, request.answerConfig());
+            if (rejected != null) {
+                throw new BusinessException(400, "该题型不支持 answerConfig");
             }
+            if (!StringUtils.hasText(request.answer())) {
+                throw new BusinessException(400, "标准答案不能为空");
+            }
+            if (type == QuestionType.JUDGE) {
+                answer = QuestionAnswerNormalizer.normalizeJudge(request.answer());
+            } else {
+                List<QuestionOption> options = QuestionAnswerNormalizer.normalizeOptions(request.options());
+                Set<String> keys = options.stream().map(QuestionOption::key)
+                        .collect(java.util.stream.Collectors.toSet());
+                answer = type == QuestionType.SINGLE
+                        ? QuestionAnswerNormalizer.normalizeSingle(request.answer(), keys)
+                        : QuestionAnswerNormalizer.normalizeMultiple(request.answer(), keys);
+                try {
+                    optionsJson = objectMapper.writeValueAsString(options);
+                } catch (JsonProcessingException exception) {
+                    throw new BusinessException(400, "题目选项格式不正确");
+                }
+            }
+        } else {
+            if (request.options() != null && !request.options().isEmpty()) {
+                throw new BusinessException(400, "该题型不支持选项");
+            }
+            ValidatedAnswerConfig validated = answerConfigValidator.validate(type, request.answerConfig());
+            try {
+                answerConfigJson = objectMapper.writeValueAsString(validated.config());
+            } catch (JsonProcessingException exception) {
+                throw new BusinessException(400, "题型配置格式不正确");
+            }
+            answer = validated.answerSummary();
         }
 
         String analysis = request.analysis() == null ? "" : request.analysis().trim();
         int status = request.status() == null ? 1 : request.status();
-        return new NormalizedQuestion(type, content, optionsJson, answer, analysis,
-                request.difficulty(), score, status);
+        if (status != 0 && status != 1) {
+            throw new BusinessException(400, "题目状态只能是 0 或 1");
+        }
+        return new NormalizedQuestion(type.name(), gradingMode.name(), content, optionsJson, answer,
+                answerConfigJson, analysis, request.difficulty(), score, status);
     }
 
     private void apply(Question question, Long subjectId, NormalizedQuestion normalized) {
         question.setSubjectId(subjectId);
         question.setType(normalized.type());
+        question.setGradingMode(normalized.gradingMode());
         question.setContent(normalized.content());
         question.setOptions(normalized.optionsJson());
         question.setAnswer(normalized.answer());
+        question.setAnswerConfig(normalized.answerConfigJson());
         question.setAnalysis(normalized.analysis());
         question.setDifficulty(normalized.difficulty());
         question.setDefaultScore(normalized.defaultScore());
@@ -260,9 +313,11 @@ public class QuestionService {
 
     private record NormalizedQuestion(
             String type,
+            String gradingMode,
             String content,
             String optionsJson,
             String answer,
+            String answerConfigJson,
             String analysis,
             Integer difficulty,
             BigDecimal defaultScore,
