@@ -1,0 +1,25 @@
+EasyExam V1.1 A1-1 Maven test summary
+GeneratedAt: 
+2026-12-16 11:19:32
+Command: mvn -q -DskipTests=false test (working dir: easyexam-server)
+ExitCode: 0
+
+Per-class results:
+com.easyexam.common.ApiResponseTest | tests=2 failures=0 errors=0 skipped=0 time=0.206s
+com.easyexam.exam.dto.PaperSnapshotCompatibilityTest | tests=4 failures=0 errors=0 skipped=0 time=0.536s
+com.easyexam.exam.service.ExamServiceSnapshotTest | tests=5 failures=0 errors=0 skipped=0 time=3.345s
+com.easyexam.grade.service.GradeCsvWriterTest | tests=5 failures=0 errors=0 skipped=0 time=0.14s
+com.easyexam.grade.service.GradeStatisticsCalculatorTest | tests=5 failures=0 errors=0 skipped=0 time=0.056s
+com.easyexam.paper.service.PaperServiceV11CompatibilityTest | tests=1 failures=0 errors=0 skipped=0 time=0.604s
+com.easyexam.question.domain.AnswerConfigValidatorTest | tests=8 failures=0 errors=0 skipped=0 time=0.131s
+com.easyexam.question.domain.QuestionTypeTest | tests=4 failures=0 errors=0 skipped=0 time=0.026s
+com.easyexam.question.service.QuestionAnswerNormalizerTest | tests=4 failures=0 errors=0 skipped=0 time=0.022s
+com.easyexam.question.service.QuestionServiceTest | tests=7 failures=0 errors=0 skipped=0 time=0.395s
+com.easyexam.security.JwtServiceTest | tests=3 failures=0 errors=0 skipped=0 time=0.44s
+com.easyexam.student.dto.StudentDtoSecurityTest | tests=3 failures=0 errors=0 skipped=0 time=0.137s
+com.easyexam.student.service.StudentAnswerGraderTest | tests=6 failures=0 errors=0 skipped=0 time=0.033s
+com.easyexam.student.service.StudentExamTimeoutTest | tests=7 failures=0 errors=0 skipped=0 time=0.369s
+com.easyexam.student.service.StudentReviewServiceTest | tests=5 failures=0 errors=0 skipped=0 time=0.109s
+com.easyexam.user.service.AuthServiceTest | tests=4 failures=0 errors=0 skipped=0 time=1.169s
+
+TOTAL classes=16 tests=73 failures=0 errors=0 skipped=0

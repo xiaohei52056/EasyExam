@@ -1,0 +1,56 @@
+{
+  "capturedAt": "2026-12-16T11:17:00+08:00",
+  "baseUrl": "http://localhost:8080",
+  "mode": "read-only real HTTP against local Spring Boot + MySQL dev database; tokens/passwords omitted",
+  "health": {
+    "httpStatus": 200,
+    "code": 0,
+    "db": "easyexam",
+    "mysqlVersion": "8.0.39",
+    "status": "UP"
+  },
+  "teacher": {
+    "login": { "httpStatus": 200, "code": 0, "role": "TEACHER", "username": "teacher01" },
+    "me": { "httpStatus": 200, "username": "teacher01", "role": "TEACHER" },
+    "reads": {
+      "subjects": { "httpStatus": 200, "total": 2 },
+      "questions": { "httpStatus": 200, "total": 9, "types": ["JUDGE", "MULTIPLE", "SINGLE"], "gradingModes": ["AUTO"] },
+      "papers": { "httpStatus": 200, "total": 2 },
+      "exams": { "httpStatus": 200, "total": 44, "sampleManualQuestionCount": 0, "sampleManualTotalScore": 0.0, "sampleHasSnapshot": true }
+    },
+    "examReadChecks": {
+      "examId": 53,
+      "title": "DAY2-F-R2 回归考试 183549",
+      "status": "PUBLISHED",
+      "detailHttpStatus": 200,
+      "hasSnapshot": true,
+      "manualQuestionCount": 0,
+      "manualTotalScore": 0.0,
+      "recordsHttpStatus": 200,
+      "recordsTotal": 1,
+      "recordDetailHttpStatus": 200,
+      "recordDetailQuestionCount": 4,
+      "statisticsHttpStatus": 200,
+      "statistics": { "recordCount": 1, "submittedCount": 1, "avgScore": 45.0, "maxScore": 45.0, "minScore": 45.0, "questionStatisticsCount": 4 },
+      "csvExportHttpStatus": 200,
+      "csvContentType": "text/csv; charset=UTF-8",
+      "csvLineCount": 2,
+      "csvHeader": "考试名称,学生姓名,学生成绩,试卷总分,正确题数,错误题数,未答题数,考试状态,开始时间,交卷时间"
+    }
+  },
+  "student": {
+    "login": { "httpStatus": 200, "code": 0, "role": "STUDENT", "username": "student01" },
+    "me": { "httpStatus": 200, "username": "student01", "role": "STUDENT" },
+    "exams": { "httpStatus": 200, "total": 43, "sampleExamId": 1, "sampleTitle": "2026 秋季期末考试（演示）", "sampleState": "SUBMITTED" },
+    "examDetail": { "httpStatus": 200, "code": 0, "title": "2026 秋季期末考试（演示）", "questionCount": 5 },
+    "history": { "httpStatus": 200, "total": 29, "firstRecordId": 91, "firstExamId": 53, "firstStatus": "SUBMITTED", "firstTotalScore": 45.0 },
+    "result": { "httpStatus": 200, "code": 0, "recordId": 91, "objectiveScore": 45.0, "totalScore": 45.0 },
+    "review": { "httpStatus": 200, "code": 0, "questionCount": 4, "note": "历史答题详情接口在交卷后可查看解析与答案，属于 V1.0 既有行为，A1-1 未修改该业务逻辑" },
+    "authorization": {
+      "studentGetQuestions": { "httpStatus": 403, "message": "无权限访问该资源" },
+      "teacherGetStudentExams": { "httpStatus": 403, "message": "无权限访问该资源" }
+    }
+  },
+  "serverProcess": "stopped after smoke test; port 8080 confirmed free",
+  "databaseMutation": "none (read-only GET endpoints; POST only /api/auth/login which is @Transactional(readOnly = true))"
+}

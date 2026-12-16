@@ -1,0 +1,42 @@
+EasyExam V1.1 A1-1 development database read-only verification
+GeneratedAt: 2026-12-16 11:19:42
+Database: easyexam @ localhost:3306
+Queries are read-only; no demo rows were inserted/modified/deleted by A1-1 verification.
+Baseline row counts before migration: sys_user=3 subject=4 question=10 paper=4 paper_question=9 exam=44 exam_record=48 answer_record=220 announcement=1
+
+sys_user	3
+subject	4
+question	10
+paper	4
+paper_question	9
+exam	44
+exam_record	48
+answer_record	220
+announcement	1
+file_object	0
+answer_attachment	0
+11
+answer_record	answer_text	mediumtext	YES	NULL
+answer_record	answer_json	json	YES	NULL
+answer_record	grading_status	varchar(20)	NO	AUTO_GRADED
+answer_record	graded_by	bigint	YES	NULL
+answer_record	graded_at	datetime	YES	NULL
+answer_record	grader_comment	varchar(1000)	YES	NULL
+exam	manual_question_count	int	NO	0
+exam	manual_total_score	decimal(6,2)	NO	0.00
+exam_record	subjective_score	decimal(6,2)	NO	0.00
+exam_record	grading_status	varchar(20)	YES	NULL
+exam_record	release_status	varchar(20)	NO	PUBLISHED
+exam_record	released_at	datetime	YES	NULL
+exam_record	released_by	bigint	YES	NULL
+question	grading_mode	varchar(20)	NO	AUTO
+question	answer_config	json	YES	NULL
+answer_record	idx_answer_record_grading	exam_record_id,grading_status
+exam_record	idx_exam_record_grading	exam_id,grading_status
+exam_record	idx_exam_record_release	exam_id,release_status
+NULL	NOT_READY	2	NULL
+AUTO_COMPLETED	PUBLISHED	46	46
+AUTO	10
+AUTO_GRADED	220
+
+MYSQL_EXIT=0
