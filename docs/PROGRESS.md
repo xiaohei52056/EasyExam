@@ -606,6 +606,23 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 公网真实验证：`/api/health` UP；`/login` 引用新 JS 且资源 200；教师登录成功；临时创建停用课程 #105 后，新建题目返回 409“课程已停用，不能在该课程下新建或修改题目”、新建试卷返回 409“课程已停用，不能在该课程下新建或修改试卷”；临时课程已删除，无残留可见测试数据；考试 #106 只读核验为 `CLOSED`、`hasSnapshot=true`，未改动
 - [x] 文档：`docs/API_CONTRACT.md` 新增第 17 节课程停用业务约束；证据 `docs/evidence/teacher-polish/subject-guard-verification.json`
 - [ ] 考试关闭后的编辑/删除：本次未改动；当前仅草稿考试可编辑，系统无删除考试接口（保留答卷与成绩）
+
+### 增量整改：标准答案更正重算、人工阅卷导航过滤、考试复制草稿与安全删除（2026-12-17）
+
+状态：**PASS（后端全量测试、前端测试/构建、公网部署与真实接口验收通过）**
+
+- [x] 后端新增 `QuestionAnswerCorrectionService`、`PUT /api/questions/{id}/answer`：仅支持 `SINGLE` / `MULTIPLE` / `JUDGE`，只更新标准答案并同步 `exam.paper_snapshot` 与 `exam_record.paper_snapshot`，对已交卷/已发布记录重算自动题判分与全部成绩字段；保留原发布状态、人工评分与评语；进行中记录只更新快照不评分；课程停用 409、非本人 404、人工题/FILL 400
+- [x] 后端 `ExamService` 新增 `POST /api/exams/{id}/copy`：任意状态复制为新 `DRAFT`，不复制快照/发布信息/答卷/成绩，标题追加“（副本）”；停用课程拒绝复制
+- [x] 后端新增 `DELETE /api/exams/{id}`：拒绝 `PUBLISHED`（先关闭），仅允许无任何 `exam_record` 的 `DRAFT` / `CLOSED` 考试逻辑删除；有记录返回 409“该考试已有学生答卷或考试记录，不能删除”
+- [x] 前端题库 `QuestionView`：客观题行新增“更正答案”按钮与弹窗（展示题干/选项/当前答案、单选/多选/判断输入、二次确认与影响说明），调用 `correctQuestionAnswer` 并展示影响考试/答卷/重算/变化数量；`api/questions.js` 新增封装
+- [x] 前端人工阅卷 `GradingDetailView`：导航改为“人工阅卷导航”，仅展示 `SHORT` / `MEDIA` / `CODE`，保留原题号与人工题数量，默认选中首道人工题，全部自动题时显示空提示；自动题不再出现在导航
+- [x] 前端考试管理 `ExamView`：新增“复制草稿”与“删除”按钮，已发布考试禁用删除并提示先关闭；`api/exams.js` 新增 `copyExam` 与 `deleteExam`
+- [x] 测试：后端 `mvn package` **32 suites / 249 tests / 0 failures / 0 errors / 0 skipped PASS**（新增 `QuestionAnswerCorrectionServiceTest` 4 个测试与 `ExamServiceSnapshotTest` 3 个测试）；前端 `npm run test` **11 files / 91 tests PASS**；`npm run build` PASS（主 JS `index-xAL9tQLp.js` 1,819,653 bytes / gzip 584.44 kB；CSS `index-vEzgOOm7.css` 407,261 bytes）
+- [x] 部署：上传新 JAR（39,080,312 bytes）与新前端资源到 `/opt/easyexam`，重建 `easyexam-server` 容器 healthy；公网 `/` 与 `/api/health/db` 200，新 JS/CSS 已生效；容器内存约 mysql 131.5 MiB / server 225.5 MiB / web 11.5 MiB
+- [x] 公网真实验收（临时课程 106 / 题目 133 / 试卷 106 / 考试 107 / 记录 134）：学生答 B、初始标准答案 A → 交卷 0 分（wrong 1）；教师更正答案为 B 返回 `affectedExamCount=1, affectedRecordCount=1, regradedRecordCount=1, changedRecordCount=1`；教师详情与学生成绩均变为 totalScore 5、objectiveScore 5、correctCount 1、wrongCount 0，correctAnswer=B、isCorrect=true、score=5；关闭考试后删除返回 409“该考试已有学生答卷或考试记录，不能删除”；复制生成草稿 108（DRAFT，无快照，标题带“（副本）”）；删除草稿 108 返回 200，再查 404；验收临时数据已按精确 ID 清理，7 张表计数归零；学生详情响应不含标准答案
+- [x] 文档：`docs/API_CONTRACT.md` 新增第 18 节；证据 `docs/evidence/teacher-polish/answer-correction-copy-delete-verification.json`
+- [ ] 备注：`FILL` 填空题标准答案更正暂未支持（本次范围仅 `SINGLE` / `MULTIPLE` / `JUDGE`）；已发布/已关闭考试仍不可直接编辑，需复制为草稿后修改重新发布
+
 ## 下一步
 
 教师端工作台整改、已关闭考试重新开放能力与公网演示数据均已部署，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。

@@ -36,6 +36,8 @@ import com.easyexam.question.dto.QuestionOption;
 import com.easyexam.question.entity.Question;
 import com.easyexam.question.mapper.QuestionMapper;
 import com.easyexam.security.SecurityUtils;
+import com.easyexam.student.entity.ExamRecord;
+import com.easyexam.student.mapper.ExamRecordMapper;
 import com.easyexam.subject.entity.Subject;
 import com.easyexam.subject.mapper.SubjectMapper;
 
@@ -56,11 +58,12 @@ public class ExamService {
     private final SubjectMapper subjectMapper;
     private final ObjectMapper objectMapper;
     private final AnswerConfigValidator answerConfigValidator;
+    private final ExamRecordMapper examRecordMapper;
     private final Clock clock;
 
     public ExamService(ExamMapper examMapper, PaperMapper paperMapper, PaperQuestionMapper paperQuestionMapper,
             QuestionMapper questionMapper, SubjectMapper subjectMapper, ObjectMapper objectMapper,
-            AnswerConfigValidator answerConfigValidator, Clock clock) {
+            AnswerConfigValidator answerConfigValidator, ExamRecordMapper examRecordMapper, Clock clock) {
         this.examMapper = examMapper;
         this.paperMapper = paperMapper;
         this.paperQuestionMapper = paperQuestionMapper;
@@ -68,6 +71,7 @@ public class ExamService {
         this.subjectMapper = subjectMapper;
         this.objectMapper = objectMapper;
         this.answerConfigValidator = answerConfigValidator;
+        this.examRecordMapper = examRecordMapper;
         this.clock = clock;
     }
 
@@ -209,6 +213,65 @@ public class ExamService {
         exam.setStatus("CLOSED");
         examMapper.updateById(exam);
         return detail(id);
+    }
+
+    /**
+     * 复制任意本人考试为新的草稿考试：不复制试卷快照、答卷、成绩与发布时间，后续可修改并重新发布。
+     */
+    @Transactional
+    public ExamView copy(Long id) {
+        Exam source = getOwned(id);
+        Subject subject = getOwnedSubject(source.getSubjectId());
+        ensureSubjectActiveForEdit(subject);
+        Paper paper = getOwnedPaper(source.getPaperId());
+        ensurePaperUsable(paper);
+
+        Exam copy = new Exam();
+        copy.setPaperId(source.getPaperId());
+        copy.setSubjectId(source.getSubjectId());
+        copy.setTitle(copyTitle(source.getTitle()));
+        copy.setDescription(source.getDescription());
+        copy.setStartTime(source.getStartTime());
+        copy.setEndTime(source.getEndTime());
+        copy.setDurationMinutes(source.getDurationMinutes());
+        copy.setPaperSnapshot(null);
+        copy.setManualQuestionCount(0);
+        copy.setManualTotalScore(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP));
+        copy.setStatus("DRAFT");
+        copy.setPublisherId(SecurityUtils.currentUserId());
+        copy.setPublishedAt(null);
+        examMapper.insert(copy);
+        return toView(copy, paper, subject);
+    }
+
+    /**
+     * 仅允许删除没有任何考试记录的草稿或已关闭考试；已发布考试须先关闭，物理/逻辑删除由 MyBatis-Plus 逻辑删除接管。
+     */
+    @Transactional
+    public void delete(Long id) {
+        Exam exam = getOwned(id);
+        if ("PUBLISHED".equals(exam.getStatus())) {
+            throw new BusinessException(409, "已发布考试不能删除，请先关闭考试");
+        }
+        if (!"DRAFT".equals(exam.getStatus()) && !"CLOSED".equals(exam.getStatus())) {
+            throw new BusinessException(409, "当前考试状态不允许删除");
+        }
+        Long recordCount = examRecordMapper.selectCount(Wrappers.<ExamRecord>lambdaQuery()
+                .eq(ExamRecord::getExamId, id));
+        if (recordCount != null && recordCount > 0) {
+            throw new BusinessException(409, "该考试已有学生答卷或考试记录，不能删除");
+        }
+        examMapper.deleteById(id);
+    }
+
+    private String copyTitle(String sourceTitle) {
+        String base = StringUtils.hasText(sourceTitle) ? sourceTitle.trim() : "考试";
+        String suffix = "（副本）";
+        int maxBaseLength = 200 - suffix.length();
+        if (base.length() > maxBaseLength) {
+            base = base.substring(0, maxBaseLength);
+        }
+        return base + suffix;
     }
 
     private void ensureDraft(Exam exam) {

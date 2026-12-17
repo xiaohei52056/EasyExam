@@ -254,7 +254,7 @@ describe('GradingDetailView 逐题阅卷', () => {
     vi.restoreAllMocks()
   })
 
-  it('加载真实答卷、展示未评分空值语义，并支持七题型导航、MEDIA 附件与 CODE 只读复制', async () => {
+  it('加载真实答卷、展示未评分空值语义，且人工阅卷导航只展示人工题，支持 MEDIA 附件与 CODE 只读复制', async () => {
     gradeApi.getExamRecord.mockResolvedValue({ data: makeDetail() })
     const { wrapper } = await mountView()
     expect(gradeApi.getExamRecord).toHaveBeenCalledWith(10, 101)
@@ -268,7 +268,14 @@ describe('GradingDetailView 逐题阅卷', () => {
     expect(wrapper.find('[data-testid="ready-banner"]').exists()).toBe(false)
 
     const navButtons = wrapper.findAll('[data-testid^="nav-question-"]')
-    expect(navButtons).toHaveLength(5)
+    expect(navButtons).toHaveLength(3)
+    expect(wrapper.find('[data-testid="manual-nav-count"]').text()).toBe('共 3 题')
+    expect(wrapper.find('.nav-head').text()).toContain('人工阅卷导航')
+    expect(wrapper.find('[data-testid="nav-question-1"]').text()).toContain('1')
+    expect(wrapper.find('[data-testid="nav-question-2"]').text()).toContain('2')
+    expect(wrapper.find('[data-testid="nav-question-3"]').text()).toContain('3')
+    expect(wrapper.find('[data-testid="nav-question-4"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="nav-question-5"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="question-card"]').text()).toContain('Proxy 拦截')
     expect(wrapper.find('[data-testid="short-answer"]').text()).toContain('Proxy 拦截读写')
     expect(inputByTestId(wrapper, 'score-input').element.value).toBe('')
@@ -292,18 +299,17 @@ describe('GradingDetailView 逐题阅卷', () => {
     await settle()
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining('Math.max(...arr)'))
     expect(wrapper.find('[data-testid="copy-feedback"]').text()).toBe('代码已复制')
+  })
 
-    await wrapper.find('.nav-list [data-testid="nav-question-4"]').trigger('click')
-    await settle()
-    expect(wrapper.find('[data-testid="auto-readonly-notice"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="score-input"]').exists()).toBe(false)
-    expect(wrapper.find('[data-testid="auto-student-answer"]').text()).toBe('B')
-    expect(wrapper.find('[data-testid="auto-correct-answer"]').text()).toBe('A')
-
-    await wrapper.find('[data-testid="nav-question-5"]').trigger('click')
-    await settle()
-    expect(wrapper.find('[data-testid="auto-student-answer"]').text()).toContain('第1空：reactive')
-    expect(wrapper.find('[data-testid="score-panel"]').text()).toContain('自动阅卷题型，不支持人工修改')
+  it('当答卷全部是自动阅卷题时，人工阅卷导航为空而不是展示自动题', async () => {
+    const allAuto = makeDetail()
+    allAuto.questions = allAuto.questions.filter((item) => ['SINGLE', 'MULTIPLE', 'JUDGE', 'FILL'].includes(item.type))
+    gradeApi.getExamRecord.mockResolvedValue({ data: allAuto })
+    const { wrapper } = await mountView()
+    expect(wrapper.findAll('[data-testid^="nav-question-"]')).toHaveLength(0)
+    expect(wrapper.find('[data-testid="manual-nav-count"]').text()).toBe('共 0 题')
+    expect(wrapper.find('[data-testid="manual-nav-empty"]').exists()).toBe(true)
+    expect(wrapper.find('[data-testid="question-card"]').exists()).toBe(false)
   })
 
   it('评分成功以后端返回为准刷新状态；评分失败保留输入并展示错误', async () => {

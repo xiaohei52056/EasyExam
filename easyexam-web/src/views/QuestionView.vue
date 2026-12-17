@@ -52,6 +52,12 @@ const detailVisible = ref(false)
 const detailLoading = ref(false)
 const detailQuestion = ref(null)
 
+const answerDialogVisible = ref(false)
+const answerOpeningId = ref(null)
+const answerTarget = ref(null)
+const answerValue = ref('')
+const answerSaving = ref(false)
+
 const dialogTitle = computed(() => (dialogMode.value === 'create' ? '新增题目' : '编辑题目'))
 const isFormDirty = computed(() => (
   dialogVisible.value && JSON.stringify(form) !== initialSnapshot.value
@@ -198,6 +204,91 @@ async function openDetail(row) {
     ElMessage.error(parseQuestionApiError(error).general || error.message)
   } finally {
     detailLoading.value = false
+  }
+}
+
+function canCorrectAnswer(row) {
+  return ['SINGLE', 'MULTIPLE', 'JUDGE'].includes(row?.type)
+}
+
+async function openCorrectAnswer(row) {
+  if (answerOpeningId.value) {
+    return
+  }
+  answerOpeningId.value = row.id
+  try {
+    const body = await questionApi.getQuestion(row.id)
+    const detail = body.data
+    answerTarget.value = detail
+    if (detail.type === 'MULTIPLE') {
+      answerValue.value = String(detail.answer || '').split(/[,，\s]+/).filter(Boolean)
+    } else {
+      answerValue.value = detail.answer || ''
+    }
+    answerDialogVisible.value = true
+  } catch (error) {
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
+  } finally {
+    answerOpeningId.value = null
+  }
+}
+
+function normalizedNewAnswer() {
+  const target = answerTarget.value
+  if (!target) {
+    return ''
+  }
+  if (target.type === 'MULTIPLE' && Array.isArray(answerValue.value)) {
+    return [...new Set(answerValue.value)].sort().join(',')
+  }
+  return String(answerValue.value ?? '').trim()
+}
+
+async function submitCorrectAnswer() {
+  if (answerSaving.value || !answerTarget.value) {
+    return
+  }
+  const target = answerTarget.value
+  const answer = normalizedNewAnswer()
+  if (!answer) {
+    ElMessage.warning('请选择新的标准答案')
+    return
+  }
+  if (target.type === 'MULTIPLE' && answer.split(',').length < 2) {
+    ElMessage.warning('多选题至少需要 2 个正确选项')
+    return
+  }
+  if (answer === String(target.answer || '')) {
+    ElMessage.warning('新答案与当前标准答案相同')
+    return
+  }
+  try {
+    await ElMessageBox.confirm(
+      `将把标准答案由“${target.answer || '—'}”更正为“${answer}”。系统会同步更新已发布/已关闭考试快照，并自动重算所有相关答卷的自动评分与成绩（含已发布成绩）。确定继续吗？`,
+      '更正标准答案并重算成绩',
+      {
+        type: 'warning',
+        confirmButtonText: '确认更正并重算',
+        cancelButtonText: '取消'
+      }
+    )
+  } catch {
+    return
+  }
+  answerSaving.value = true
+  try {
+    const body = await questionApi.correctQuestionAnswer(target.id, { answer })
+    const result = body?.data || {}
+    answerDialogVisible.value = false
+    ElMessage.success(
+      `标准答案已更新：涉及 ${result.affectedExamCount ?? 0} 场考试、${result.affectedRecordCount ?? 0} 份答卷，`
+      + `已重算 ${result.regradedRecordCount ?? 0} 份，其中 ${result.changedRecordCount ?? 0} 份成绩发生变化`
+    )
+    await load()
+  } catch (error) {
+    ElMessage.error(parseQuestionApiError(error).general || error.message)
+  } finally {
+    answerSaving.value = false
   }
 }
 
@@ -472,7 +563,7 @@ onBeforeUnmount(() => {
             />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="164" fixed="right">
+        <el-table-column label="操作" width="236" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" data-testid="detail-question-button" @click="openDetail(row)">
               详情
@@ -485,6 +576,16 @@ onBeforeUnmount(() => {
               @click="openEdit(row)"
             >
               编辑
+            </el-button>
+            <el-button
+              v-if="canCorrectAnswer(row)"
+              link
+              type="warning"
+              :loading="answerOpeningId === row.id"
+              data-testid="correct-answer-button"
+              @click="openCorrectAnswer(row)"
+            >
+              更正答案
             </el-button>
             <el-button link type="danger" data-testid="delete-question-button" @click="remove(row)">
               删除
@@ -552,6 +653,84 @@ onBeforeUnmount(() => {
       </template>
     </el-dialog>
 
+    <el-dialog
+      v-model="answerDialogVisible"
+      title="更正标准答案并重算成绩"
+      width="640px"
+      destroy-on-close
+      :close-on-click-modal="false"
+    >
+      <template v-if="answerTarget">
+        <el-alert
+          type="warning"
+          :closable="false"
+          show-icon
+          class="answer-correct-alert"
+          title="只更新标准答案，不改题干、选项、解析与分值"
+          description="确认后会同步更新已发布/已关闭考试及各答卷的快照答案，并自动重算所有已交卷学生的自动评分、总分与成绩统计；已发布成绩会同步变化，人工阅卷评分不受影响。"
+        />
+        <div class="answer-correct-question">
+          <el-tag effect="plain">{{ getQuestionTypeLabel(answerTarget.type) }}</el-tag>
+          <span>{{ answerTarget.content }}</span>
+        </div>
+        <div v-if="answerTarget.options && answerTarget.options.length" class="answer-correct-options">
+          <div v-for="option in answerTarget.options" :key="option.key" class="answer-correct-option">
+            <strong>{{ option.key }}</strong>
+            <span>{{ option.text }}</span>
+          </div>
+        </div>
+        <p class="answer-correct-current">
+          当前标准答案：<strong>{{ answerTarget.answer || '—' }}</strong>
+        </p>
+        <div class="answer-correct-field">
+          <span class="answer-correct-label">新的标准答案</span>
+          <el-select
+            v-if="answerTarget.type === 'SINGLE'"
+            v-model="answerValue"
+            placeholder="请选择正确选项"
+            style="width: 100%"
+            data-testid="new-answer-select"
+          >
+            <el-option
+              v-for="option in answerTarget.options || []"
+              :key="option.key"
+              :label="`${option.key}. ${option.text}`"
+              :value="option.key"
+            />
+          </el-select>
+          <el-checkbox-group
+            v-else-if="answerTarget.type === 'MULTIPLE'"
+            v-model="answerValue"
+            data-testid="new-answer-multiple"
+          >
+            <el-checkbox
+              v-for="option in answerTarget.options || []"
+              :key="option.key"
+              :value="option.key"
+            >
+              {{ option.key }}. {{ option.text }}
+            </el-checkbox>
+          </el-checkbox-group>
+          <el-radio-group v-else-if="answerTarget.type === 'JUDGE'" v-model="answerValue" data-testid="new-answer-judge">
+            <el-radio-button value="T" data-testid="new-answer-judge-T">正确（T）</el-radio-button>
+            <el-radio-button value="F" data-testid="new-answer-judge-F">错误（F）</el-radio-button>
+          </el-radio-group>
+        </div>
+      </template>
+      <template #footer>
+        <el-button :disabled="answerSaving" @click="answerDialogVisible = false">取消</el-button>
+        <el-button
+          type="primary"
+          :loading="answerSaving"
+          :disabled="answerSaving"
+          data-testid="confirm-correct-answer-button"
+          @click="submitCorrectAnswer"
+        >
+          {{ answerSaving ? '重算中…' : '确认更正并重算' }}
+        </el-button>
+      </template>
+    </el-dialog>
+
     <QuestionDetailDialog
       v-model="detailVisible"
       :question="detailQuestion"
@@ -591,6 +770,63 @@ onBeforeUnmount(() => {
   font-size: 12px;
   line-height: 1.5;
   text-align: left;
+}
+
+.answer-correct-alert {
+  margin-bottom: 14px;
+}
+
+.answer-correct-question {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.answer-correct-options {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.answer-correct-option {
+  display: flex;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #eaecf0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.answer-correct-option strong {
+  color: #1f6feb;
+  min-width: 18px;
+}
+
+.answer-correct-current {
+  margin: 14px 0 8px;
+  color: #475467;
+  font-size: 13px;
+}
+
+.answer-correct-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.answer-correct-label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 @media (max-width: 720px) {

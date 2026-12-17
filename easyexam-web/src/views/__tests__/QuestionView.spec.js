@@ -13,6 +13,7 @@ vi.mock('../../api/questions', () => ({
   getQuestion: vi.fn(),
   updateQuestion: vi.fn(),
   updateQuestionStatus: vi.fn(),
+  correctQuestionAnswer: vi.fn(),
   deleteQuestion: vi.fn()
 }))
 
@@ -668,5 +669,51 @@ describe('QuestionView 错误处理与保护', () => {
     expect(ElMessageBox.confirm).toHaveBeenCalledTimes(1)
     expect(wrapper.find('.el-dialog__title').exists()).toBe(true)
     expect(inputByTestId(wrapper, 'content-input').element.value).toBe('未保存的修改')
+  })
+
+  it('客观题可更正标准答案，确认后调用专用接口并刷新列表', async () => {
+    questionApi.getQuestion.mockResolvedValue({
+      code: 200,
+      message: 'ok',
+      data: {
+        id: 1,
+        subjectId: 1,
+        type: 'SINGLE',
+        content: listRows[0].content,
+        options: listRows[0].options,
+        answer: 'A'
+      }
+    })
+    questionApi.correctQuestionAnswer.mockResolvedValue({
+      code: 200,
+      message: 'ok',
+      data: {
+        questionId: 1,
+        oldAnswer: 'A',
+        newAnswer: 'B',
+        affectedExamCount: 1,
+        affectedRecordCount: 3,
+        regradedRecordCount: 2,
+        changedRecordCount: 2
+      }
+    })
+    const { wrapper } = await mountView()
+    const buttons = wrapper.findAll('[data-testid="correct-answer-button"]')
+    expect(buttons).toHaveLength(3)
+    await buttons[0].trigger('click')
+    await settle()
+    expect(questionApi.getQuestion).toHaveBeenCalledWith(1)
+    expect(wrapper.find('.el-dialog__title').text()).toBe('更正标准答案并重算成绩')
+    expect(wrapper.text()).toContain('当前标准答案：A')
+    expect(wrapper.text()).toContain('已发布成绩会同步变化')
+
+    selectByTestId(wrapper, 'new-answer-select').vm.$emit('update:modelValue', 'B')
+    await settle()
+    await wrapper.find('[data-testid="confirm-correct-answer-button"]').trigger('click')
+    await settle()
+
+    expect(ElMessageBox.confirm).toHaveBeenCalled()
+    expect(questionApi.correctQuestionAnswer).toHaveBeenCalledWith(1, { answer: 'B' })
+    expect(questionApi.listQuestions).toHaveBeenCalledTimes(2)
   })
 })

@@ -1,5 +1,6 @@
 package com.easyexam.exam.controller;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -60,5 +61,16 @@ public class ExamController {
     @PostMapping("/{id}/close")
     public ApiResponse<ExamView> close(@PathVariable Long id) {
         return ApiResponse.ok(examService.close(id));
+    }
+
+    @PostMapping("/{id}/copy")
+    public ApiResponse<ExamView> copy(@PathVariable Long id) {
+        return ApiResponse.ok(examService.copy(id));
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<Void> delete(@PathVariable Long id) {
+        examService.delete(id);
+        return ApiResponse.ok(null);
     }
 }

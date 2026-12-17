@@ -60,6 +60,9 @@ const recordId = computed(() => {
 const hasContext = computed(() => Boolean(examId.value && recordId.value))
 
 const questions = computed(() => detail.value?.questions || [])
+const manualQuestions = computed(() => questions.value
+  .map((question, index) => ({ question, number: index + 1 }))
+  .filter(({ question }) => isManualQuestionType(question.type)))
 const selectedQuestion = computed(() => (
   questions.value.find((item) => item.questionId === selectedQuestionId.value) || null
 ))
@@ -147,8 +150,9 @@ async function loadDetail() {
     const body = await gradeApi.getExamRecord(examId.value, recordId.value)
     detail.value = body?.data || null
     const list = detail.value?.questions || []
+    const manualList = list.filter((item) => isManualQuestionType(item.type))
     const previousId = selectedQuestionId.value
-    const target = list.find((item) => item.questionId === previousId) || list[0] || null
+    const target = manualList.find((item) => item.questionId === previousId) || manualList[0] || null
     selectedQuestionId.value = target?.questionId ?? null
     syncFormFromQuestion(target)
   } catch (requestError) {
@@ -401,8 +405,8 @@ onMounted(loadDetail)
         <aside class="nav-panel">
           <el-card shadow="never" class="side-card">
             <div class="nav-head">
-              <h2>题目导航</h2>
-              <span class="muted">共 {{ questions.length }} 题</span>
+              <h2>人工阅卷导航</h2>
+              <span class="muted" data-testid="manual-nav-count">共 {{ manualQuestions.length }} 题</span>
             </div>
             <div class="student-mini">
               <div class="mini-name">{{ detail.studentName || '未知学生' }}</div>
@@ -410,22 +414,25 @@ onMounted(loadDetail)
               <div class="mini-progress">{{ progress.text }}</div>
             </div>
             <div class="nav-list" data-testid="question-nav">
+              <div v-if="manualQuestions.length === 0" class="nav-empty" data-testid="manual-nav-empty">
+                本场考试没有需要人工阅卷的题目
+              </div>
               <button
-                v-for="(question, index) in questions"
-                :key="question.questionId"
+                v-for="entry in manualQuestions"
+                :key="entry.question.questionId"
                 type="button"
                 class="nav-item"
-                :class="{ 'is-active': question.questionId === selectedQuestionId }"
+                :class="{ 'is-active': entry.question.questionId === selectedQuestionId }"
                 :disabled="saving"
-                :data-testid="`nav-question-${question.questionId}`"
-                @click="selectQuestion(question)"
+                :data-testid="`nav-question-${entry.question.questionId}`"
+                @click="selectQuestion(entry.question)"
               >
-                <span class="nav-index">{{ index + 1 }}</span>
+                <span class="nav-index">{{ entry.number }}</span>
                 <span class="nav-copy">
-                  <span class="nav-type">{{ getQuestionTypeLabel(question.type) }}</span>
-                  <span class="nav-state">{{ questionGradingState(question).label }}</span>
+                  <span class="nav-type">{{ getQuestionTypeLabel(entry.question.type) }}</span>
+                  <span class="nav-state">{{ questionGradingState(entry.question).label }}</span>
                 </span>
-                <span class="nav-arrow" aria-hidden="true">{{ question.questionId === selectedQuestionId ? '●' : '' }}</span>
+                <span class="nav-arrow" aria-hidden="true">{{ entry.question.questionId === selectedQuestionId ? '●' : '' }}</span>
               </button>
             </div>
           </el-card>
@@ -858,6 +865,16 @@ onMounted(loadDetail)
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+
+.nav-empty {
+  padding: 12px 10px;
+  border: 1px dashed #d0d5dd;
+  border-radius: 9px;
+  color: #667085;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .nav-item {

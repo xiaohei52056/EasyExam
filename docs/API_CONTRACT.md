@@ -929,3 +929,62 @@ DAY3-B 统计验收考试A 155315,李同学,100,100,5,0,0,已交卷,2026-12-12 1
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-17 | v0.9 | 课程停用真正生效：禁止在停用课程下新建/修改题目、试卷、考试及发布草稿考试；不改变既有表结构与已发布考试运行 |
+
+## 18. 标准答案更正重算、人工阅卷导航与考试复制/安全删除（2026-12-17）
+
+### 18.1 标准答案更正并重算
+
+`PUT /api/questions/{id}/answer`（权限：`TEACHER`，且题目属于当前教师）
+
+请求体：
+
+```json
+{ "answer": "B" }
+```
+
+- 仅支持 `SINGLE`、`MULTIPLE`、`JUDGE` 客观题；`FILL` 与人工题（`SHORT` / `MEDIA` / `CODE`）返回 HTTP 400。
+- 校验规则与新建题目一致：单选答案必须为选项之一；多选至少 2 个选项，统一去重排序为 `A,C`；判断统一为 `T` / `F`。
+- 课程停用返回 HTTP 409；题目不属于当前教师返回 HTTP 404。
+- 只更新 `question.answer`，不改题干、选项、解析、难度、分值，也不自动改变其他编辑行为（普通编辑仍不传播到旧快照）。
+- 同步重写该教师所有包含该题的 `exam.paper_snapshot` 与 `exam_record.paper_snapshot`（含 `IN_PROGRESS` 记录）。
+- 对已交卷记录（`SUBMITTED` / `TIMEOUT_SUBMITTED`）重算该题 `answer_record`（`isCorrect` / `score` / `GRADED_AUTO`），并按完整快照重算 `objectiveScore`、`subjectiveScore`、`totalScore`、`correctCount`、`wrongCount`、`unansweredCount`、`questionCount` 与阅卷状态；保留原 `status`、`releaseStatus`、`releasedAt`、`releasedBy`，已发布成绩同步更新分数但不改变发布状态；人工阅卷评分与评语不受影响。
+- `IN_PROGRESS` 记录只更新快照标准答案，不评分；后续交卷按新答案判卷。
+
+响应：
+
+```json
+{
+  "questionId": 133,
+  "oldAnswer": "A",
+  "newAnswer": "B",
+  "affectedExamCount": 1,
+  "affectedRecordCount": 1,
+  "regradedRecordCount": 1,
+  "changedRecordCount": 1
+}
+```
+
+### 18.2 考试复制为新草稿
+
+`POST /api/exams/{id}/copy`（权限：`TEACHER`，本人考试）
+
+- 任意状态（`DRAFT` / `PUBLISHED` / `CLOSED`）均可复制为新的 `DRAFT` 考试。
+- 复制 `paperId`、`subjectId`、`description`、`startTime`、`endTime`、`durationMinutes`；标题追加“（副本）”并截断至 200 字以内。
+- 不复制 `paper_snapshot`、`publishedAt`、答卷、成绩、阅卷记录；新草稿无快照，可编辑后重新发布。
+- 课程停用返回 HTTP 409（`课程已停用，不能在该课程下新建或修改考试`）。
+
+### 18.3 安全删除考试
+
+`DELETE /api/exams/{id}`（权限：`TEACHER`，本人考试）
+
+- `PUBLISHED` 考试拒绝删除（HTTP 409，须先关闭）。
+- 仅允许删除无任何学生答卷或考试记录（`exam_record`，含进行中记录）的考试，否则返回 HTTP 409：`该考试已有学生答卷或考试记录，不能删除`。
+- 删除为逻辑删除；不物理删除历史数据。
+
+### 18.4 人工阅卷导航
+
+`GradingDetailView` 的题目导航只展示人工阅卷题型（`SHORT` / `MEDIA` / `CODE`），自动评分题（`SINGLE` / `MULTIPLE` / `JUDGE` / `FILL`）不再出现在导航中；导航标题改为“人工阅卷导航”，计数为人工题数量，题号仍保留全卷原题号；默认选中首道人工题，全部为自动题时显示“本场考试没有需要人工阅卷的题目”。逐题内容与成绩详情仍可展示自动题标准答案。
+
+| 日期 | 版本 | 变更 |
+|---|---|---|
+| 2026-12-17 | v1.0 | 新增 `PUT /api/questions/{id}/answer` 客观题标准答案更正与全量重算、`POST /api/exams/{id}/copy` 复制草稿、`DELETE /api/exams/{id}` 无答卷安全删除；人工阅卷导航仅保留人工题；数据库无结构变更 |

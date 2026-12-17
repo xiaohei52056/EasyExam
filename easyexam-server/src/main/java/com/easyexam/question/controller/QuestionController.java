@@ -13,8 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.easyexam.common.ApiResponse;
 import com.easyexam.common.PageResult;
+import com.easyexam.question.dto.QuestionAnswerCorrectionRequest;
+import com.easyexam.question.dto.QuestionAnswerCorrectionResult;
 import com.easyexam.question.dto.QuestionRequest;
 import com.easyexam.question.dto.QuestionView;
+import com.easyexam.question.service.QuestionAnswerCorrectionService;
 import com.easyexam.question.service.QuestionService;
 
 import jakarta.validation.Valid;
@@ -24,9 +27,12 @@ import jakarta.validation.Valid;
 public class QuestionController {
 
     private final QuestionService questionService;
+    private final QuestionAnswerCorrectionService answerCorrectionService;
 
-    public QuestionController(QuestionService questionService) {
+    public QuestionController(QuestionService questionService,
+            QuestionAnswerCorrectionService answerCorrectionService) {
         this.questionService = questionService;
+        this.answerCorrectionService = answerCorrectionService;
     }
 
     @GetMapping
@@ -54,6 +60,12 @@ public class QuestionController {
     @PutMapping("/{id}")
     public ApiResponse<QuestionView> update(@PathVariable Long id, @Valid @RequestBody QuestionRequest request) {
         return ApiResponse.ok(questionService.update(id, request));
+    }
+
+    @PutMapping("/{id}/answer")
+    public ApiResponse<QuestionAnswerCorrectionResult> correctAnswer(@PathVariable Long id,
+            @Valid @RequestBody QuestionAnswerCorrectionRequest request) {
+        return ApiResponse.ok(answerCorrectionService.correctAnswer(id, request));
     }
 
     @PatchMapping("/{id}/status")

@@ -288,6 +288,56 @@ async function close(row) {
   }
 }
 
+async function copyExam(row) {
+  try {
+    await ElMessageBox.confirm(
+      `将以“${row.title}”的试卷、时间窗口和时长配置创建一份新的草稿考试，不携带原考试的答卷、成绩与快照，确定复制吗？`,
+      '复制为新草稿',
+      {
+        type: 'info',
+        confirmButtonText: '复制草稿',
+        cancelButtonText: '取消'
+      }
+    )
+  } catch {
+    return
+  }
+  try {
+    const body = await examApi.copyExam(row.id)
+    ElMessage.success(`已复制为新草稿：${body?.data?.title || '请到草稿中查看'}`)
+    await load()
+  } catch (error) {
+    ElMessage.error(error.message)
+  }
+}
+
+async function removeExam(row) {
+  try {
+    await ElMessageBox.confirm(
+      `删除“${row.title}”后无法恢复。仅没有任何学生答卷或考试记录的草稿、已关闭考试可以删除，确定删除吗？`,
+      '删除考试',
+      {
+        type: 'warning',
+        confirmButtonText: '删除',
+        cancelButtonText: '取消',
+        confirmButtonClass: 'el-button--danger'
+      }
+    )
+  } catch {
+    return
+  }
+  try {
+    await examApi.deleteExam(row.id)
+    ElMessage.success('考试已删除')
+    if (rows.value.length === 1 && query.page > 1) {
+      query.page -= 1
+    }
+    await load()
+  } catch (error) {
+    ElMessage.error(error.message)
+  }
+}
+
 function formatScore(value) {
   return Number(value || 0).toFixed(2)
 }
@@ -355,7 +405,7 @@ onMounted(async () => {
             <el-tag :type="statusTagTypes[row.status]" effect="plain">{{ statusLabels[row.status] || row.status }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="280">
+        <el-table-column label="操作" width="390">
           <template #default="{ row }">
             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
             <el-button link type="primary" @click="openGrades(row)">成绩</el-button>
@@ -368,6 +418,20 @@ onMounted(async () => {
               @click="publish(row)"
             >{{ row.status === 'CLOSED' ? '重新开放' : '发布' }}</el-button>
             <el-button link type="danger" :disabled="row.status !== 'PUBLISHED'" @click="close(row)">关闭</el-button>
+            <el-button
+              link
+              type="primary"
+              data-testid="copy-exam-button"
+              @click="copyExam(row)"
+            >复制草稿</el-button>
+            <el-button
+              link
+              type="danger"
+              data-testid="delete-exam-button"
+              :disabled="row.status === 'PUBLISHED'"
+              :title="row.status === 'PUBLISHED' ? '已发布考试请先关闭，再删除' : '仅无学生答卷或考试记录的草稿、已关闭考试可删除'"
+              @click="removeExam(row)"
+            >删除</el-button>
           </template>
         </el-table-column>
       </el-table>

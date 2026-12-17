@@ -43,6 +43,8 @@ import com.easyexam.question.dto.QuestionRequest;
 import com.easyexam.question.entity.Question;
 import com.easyexam.question.mapper.QuestionMapper;
 import com.easyexam.security.LoginUser;
+import com.easyexam.student.entity.ExamRecord;
+import com.easyexam.student.mapper.ExamRecordMapper;
 import com.easyexam.subject.entity.Subject;
 import com.easyexam.subject.mapper.SubjectMapper;
 
@@ -74,6 +76,9 @@ class ExamServiceSnapshotTest {
     @Mock
     private SubjectMapper subjectMapper;
 
+    @Mock
+    private ExamRecordMapper examRecordMapper;
+
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final Clock fixedClock = Clock.fixed(
             BASE_TIME.atZone(ZoneId.of("Asia/Shanghai")).toInstant(), ZoneId.of("Asia/Shanghai"));
@@ -88,7 +93,7 @@ class ExamServiceSnapshotTest {
     @BeforeEach
     void setUp() throws Exception {
         service = new ExamService(examMapper, paperMapper, paperQuestionMapper, questionMapper,
-                subjectMapper, objectMapper, new AnswerConfigValidator(objectMapper), fixedClock);
+                subjectMapper, objectMapper, new AnswerConfigValidator(objectMapper), examRecordMapper, fixedClock);
 
         subject = new Subject();
         subject.setId(SUBJECT_ID);
@@ -135,6 +140,7 @@ class ExamServiceSnapshotTest {
         when(examMapper.selectById(any())).thenReturn(exam);
         when(paperQuestionMapper.selectList(any())).thenReturn(relations);
         when(questionMapper.selectByIds(any())).thenReturn(questions);
+        when(examRecordMapper.selectCount(any())).thenReturn(0L);
 
         LoginUser teacher = new LoginUser(TEACHER_ID, "teacher01", "张老师", "TEACHER");
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
@@ -365,6 +371,67 @@ class ExamServiceSnapshotTest {
         ExamView reopened = service.publish(EXAM_ID);
         assertThat(reopened.status()).isEqualTo("PUBLISHED");
         assertThat(exam.getStatus()).isEqualTo("PUBLISHED");
+    }
+
+    @Test
+    void copyClosedExamCreatesFreshDraftWithoutSnapshotOrPublishedState() {
+        exam.setStatus("CLOSED");
+        exam.setPaperSnapshot("[{\"questionId\":1001}]");
+        exam.setPublishedAt(BASE_TIME.minusDays(1));
+        when(examMapper.insert(any(Exam.class))).thenReturn(1);
+
+        ExamView view = service.copy(EXAM_ID);
+
+        assertThat(view.status()).isEqualTo("DRAFT");
+        assertThat(view.title()).isEqualTo("Vue 3 期末考试（副本）");
+        assertThat(view.hasSnapshot()).isFalse();
+        assertThat(view.publishedAt()).isNull();
+        assertThat(view.manualQuestionCount()).isZero();
+        assertThat(view.manualTotalScore()).isEqualByComparingTo("0.00");
+        ArgumentCaptor<Exam> captor = ArgumentCaptor.forClass(Exam.class);
+        verify(examMapper).insert(captor.capture());
+        Exam saved = captor.getValue();
+        assertThat(saved.getStatus()).isEqualTo("DRAFT");
+        assertThat(saved.getPaperSnapshot()).isNull();
+        assertThat(saved.getPublishedAt()).isNull();
+        assertThat(saved.getPublisherId()).isEqualTo(TEACHER_ID);
+        assertThat(saved.getPaperId()).isEqualTo(PAPER_ID);
+        assertThat(saved.getStartTime()).isEqualTo(exam.getStartTime());
+        assertThat(saved.getEndTime()).isEqualTo(exam.getEndTime());
+    }
+
+    @Test
+    void copyDisabledSubjectExamIsRejected() {
+        exam.setStatus("CLOSED");
+        subject.setStatus(0);
+        assertThatThrownBy(() -> service.copy(EXAM_ID))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用");
+        verify(examMapper, never()).insert(any(Exam.class));
+    }
+
+    @Test
+    void deleteOnlyAllowsDraftOrClosedExamsWithoutRecords() {
+        exam.setStatus("PUBLISHED");
+        assertThatThrownBy(() -> service.delete(EXAM_ID))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("已发布考试不能删除");
+        verify(examMapper, never()).deleteById(any(Long.class));
+
+        exam.setStatus("CLOSED");
+        when(examRecordMapper.selectCount(any())).thenReturn(1L);
+        assertThatThrownBy(() -> service.delete(EXAM_ID))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("已有学生答卷");
+        verify(examMapper, never()).deleteById(any(Long.class));
+
+        when(examRecordMapper.selectCount(any())).thenReturn(0L);
+        service.delete(EXAM_ID);
+        verify(examMapper).deleteById(EXAM_ID);
+
+        exam.setStatus("DRAFT");
+        service.delete(EXAM_ID);
+        verify(examMapper, times(2)).deleteById(EXAM_ID);
     }
 
     private void addQuestion(Long id, String fixtureFile, BigDecimal score, int sortOrder,

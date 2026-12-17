@@ -23,3 +23,11 @@ export function publishExam(id) {
 export function closeExam(id) {
   return http.post(`/exams/${id}/close`)
 }
+
+export function copyExam(id) {
+  return http.post(`/exams/${id}/copy`)
+}
+
+export function deleteExam(id) {
+  return http.delete(`/exams/${id}`)
+}

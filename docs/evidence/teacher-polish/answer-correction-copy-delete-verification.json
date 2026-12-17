@@ -1,0 +1,119 @@
+{
+  "verifiedAt": "2026-12-17T20:30:00+08:00",
+  "change": "标准答案更正重算、人工阅卷导航过滤、考试复制草稿与安全删除",
+  "gitBase": "f55bdf5",
+  "backend": {
+    "mavenPackageExit": 0,
+    "suites": 32,
+    "tests": 249,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "jarBytes": 39080312
+  },
+  "frontend": {
+    "testFiles": 11,
+    "tests": 91,
+    "failures": 0,
+    "buildExit": 0,
+    "indexJs": "assets/index-xAL9tQLp.js",
+    "indexJsBytes": 1819653,
+    "indexCss": "assets/index-vEzgOOm7.css",
+    "indexCssBytes": 407261
+  },
+  "publicVerification": {
+    "baseUrl": "http://134.175.132.41",
+    "homeHttp": 200,
+    "homeReferencesNewJs": true,
+    "homeReferencesNewCss": true,
+    "healthDb": "UP",
+    "containers": {
+      "easyexam-mysql": "healthy, 131.5 MiB / 640 MiB",
+      "easyexam-server": "healthy, 225.5 MiB / 512 MiB",
+      "easyexam-web": "healthy, 11.5 MiB / 64 MiB"
+    },
+    "scenario": {
+      "tempIds": {
+        "subjectId": 106,
+        "questionId": 133,
+        "paperId": 106,
+        "examId": 107,
+        "recordId": 134,
+        "copiedExamId": 108
+      },
+      "studentDetailHasStandardAnswer": false,
+      "beforeCorrection": {
+        "http": 200,
+        "totalScore": 0.0,
+        "objectiveScore": 0.0,
+        "correctCount": 0,
+        "wrongCount": 1,
+        "correctAnswer": "A",
+        "isCorrect": false,
+        "score": 0.0
+      },
+      "correction": {
+        "http": 200,
+        "oldAnswer": "A",
+        "newAnswer": "B",
+        "affectedExamCount": 1,
+        "affectedRecordCount": 1,
+        "regradedRecordCount": 1,
+        "changedRecordCount": 1
+      },
+      "afterCorrectionTeacherDetail": {
+        "http": 200,
+        "totalScore": 5.0,
+        "objectiveScore": 5.0,
+        "correctCount": 1,
+        "wrongCount": 0,
+        "correctAnswer": "B",
+        "isCorrect": true,
+        "score": 5.0
+      },
+      "afterCorrectionStudentResult": {
+        "http": 200,
+        "totalScore": 5.0,
+        "objectiveScore": 5.0,
+        "correctCount": 1,
+        "wrongCount": 0
+      },
+      "deleteClosedExamWithRecord": {
+        "http": 409,
+        "message": "该考试已有学生答卷或考试记录，不能删除"
+      },
+      "copyClosedExam": {
+        "http": 200,
+        "id": 108,
+        "status": "DRAFT",
+        "title": "验收临时考试-20261217202751（副本）",
+        "paperId": 106,
+        "hasSnapshot": false
+      },
+      "deleteCopiedDraft": {
+        "http": 200,
+        "getAfterDeleteHttp": 404
+      }
+    },
+    "cleanup": {
+      "before": {
+        "exam": 2,
+        "examRecord": 1,
+        "answerRecord": 1,
+        "gradingAudit": 0,
+        "question": 1,
+        "paper": 1,
+        "subject": 1
+      },
+      "after": {
+        "exam": 0,
+        "examRecord": 0,
+        "answerRecord": 0,
+        "gradingAudit": 0,
+        "question": 0,
+        "paper": 0,
+        "subject": 0
+      }
+    }
+  }
+}
