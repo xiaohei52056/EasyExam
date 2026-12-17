@@ -243,10 +243,14 @@ async function save() {
 }
 
 async function publish(row) {
+  const reopening = row.status === 'CLOSED'
+  const confirmText = reopening
+    ? `重新开放后学生可以继续参加“${row.title}”，原有答卷和成绩保持不变，确定重新开放吗？`
+    : `发布后试卷内容将冻结，确定发布“${row.title}”吗？`
   try {
-    await ElMessageBox.confirm(`发布后试卷内容将冻结，确定发布“${row.title}”吗？`, '发布考试', {
+    await ElMessageBox.confirm(confirmText, reopening ? '重新开放考试' : '发布考试', {
       type: 'warning',
-      confirmButtonText: '发布',
+      confirmButtonText: reopening ? '重新开放' : '发布',
       cancelButtonText: '取消'
     })
   } catch {
@@ -254,7 +258,7 @@ async function publish(row) {
   }
   try {
     await examApi.publishExam(row.id)
-    ElMessage.success('考试已发布，试卷快照已冻结')
+    ElMessage.success(reopening ? '考试已重新开放' : '考试已发布，试卷快照已冻结')
     await load()
   } catch (error) {
     ElMessage.error(error.message)
@@ -347,12 +351,18 @@ onMounted(async () => {
             <el-tag :type="statusTagTypes[row.status]" effect="plain">{{ statusLabels[row.status] || row.status }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="260">
+        <el-table-column label="操作" width="280">
           <template #default="{ row }">
             <el-button link type="primary" @click="openDetail(row)">详情</el-button>
             <el-button link type="primary" @click="openGrades(row)">成绩</el-button>
             <el-button link type="primary" :disabled="row.status !== 'DRAFT'" @click="openEdit(row)">编辑</el-button>
-            <el-button link type="success" :disabled="row.status !== 'DRAFT'" @click="publish(row)">发布</el-button>
+            <el-button
+              link
+              type="success"
+              :disabled="row.status === 'PUBLISHED'"
+              :title="row.status === 'CLOSED' ? '重新开放已关闭的考试' : ''"
+              @click="publish(row)"
+            >{{ row.status === 'CLOSED' ? '重新开放' : '发布' }}</el-button>
             <el-button link type="danger" :disabled="row.status !== 'PUBLISHED'" @click="close(row)">关闭</el-button>
           </template>
         </el-table-column>

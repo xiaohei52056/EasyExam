@@ -147,8 +147,17 @@ public class ExamService {
         if ("PUBLISHED".equals(exam.getStatus())) {
             return detail(id);
         }
+        if ("CLOSED".equals(exam.getStatus())) {
+            if (!exam.getEndTime().isAfter(LocalDateTime.now(clock))) {
+                throw new BusinessException(400, "考试结束时间已过，不能重新开放，请新建考试");
+            }
+            // 重新开放已关闭考试：保留原试卷快照、发布时间、答卷与成绩，仅恢复考试状态
+            exam.setStatus("PUBLISHED");
+            examMapper.updateById(exam);
+            return detail(id);
+        }
         if (!"DRAFT".equals(exam.getStatus())) {
-            throw new BusinessException(409, "已关闭的考试不能重新发布");
+            throw new BusinessException(409, "当前考试状态不允许发布");
         }
         Paper paper = getOwnedPaper(exam.getPaperId());
         ensurePaperUsable(paper);

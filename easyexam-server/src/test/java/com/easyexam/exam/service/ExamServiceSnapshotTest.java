@@ -249,6 +249,38 @@ class ExamServiceSnapshotTest {
     }
 
     @Test
+    void closedExamCanReopenBeforeEndTimeAndKeepsFrozenSnapshot() {
+        service.publish(EXAM_ID);
+        String frozenSnapshot = exam.getPaperSnapshot();
+        LocalDateTime originalPublishedAt = exam.getPublishedAt();
+        exam.setStatus("CLOSED");
+        org.mockito.Mockito.clearInvocations(examMapper, paperMapper, paperQuestionMapper);
+
+        ExamView view = service.publish(EXAM_ID);
+
+        assertThat(view.status()).isEqualTo("PUBLISHED");
+        assertThat(exam.getStatus()).isEqualTo("PUBLISHED");
+        assertThat(exam.getPaperSnapshot()).isEqualTo(frozenSnapshot);
+        assertThat(exam.getPublishedAt()).isEqualTo(originalPublishedAt);
+        verify(examMapper, times(1)).updateById(exam);
+        verify(paperQuestionMapper, never()).selectList(any());
+        verify(paperMapper, never()).updateById(any(Paper.class));
+    }
+
+    @Test
+    void closedExamCannotReopenAfterEndTime() {
+        exam.setStatus("CLOSED");
+        exam.setEndTime(BASE_TIME.minusMinutes(1));
+
+        assertThatThrownBy(() -> service.publish(EXAM_ID))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("考试结束时间已过，不能重新开放")
+                .satisfies(exception -> assertThat(((BusinessException) exception).getCode()).isEqualTo(400));
+        assertThat(exam.getStatus()).isEqualTo("CLOSED");
+        verify(examMapper, never()).updateById(any(Exam.class));
+    }
+
+    @Test
     void historicalPublishedExamDetailDoesNotRewriteOldSnapshot() {
         String legacySnapshot = """
                 [{"questionId":101,"type":"SINGLE","content":"旧单选题","options":[{"key":"A","text":"a"},{"key":"B","text":"b"}],"answer":"A","analysis":"","difficulty":2,"score":5.0,"sortOrder":1},

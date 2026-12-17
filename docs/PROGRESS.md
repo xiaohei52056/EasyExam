@@ -581,6 +581,18 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 文档：`docs/TEACHER_POLISH_REPORT.md`、`docs/evidence/teacher-polish/public-verification.json`
 - [x] 结论说明：当前无 ADMIN 角色/管理员账号/用户管理页面，仅有 TEACHER 与 STUDENT 两种角色；如需管理员/用户管理应单独立项
 
+### 增量修复：已关闭考试支持重新开放（2026-12-17）
+
+状态：**PASS（公网已部署并验证，考试 #106 已恢复为已发布）**
+
+- [x] 原因：考试状态机原设计为 `DRAFT → PUBLISHED → CLOSED`，`CLOSED` 为终态；前端“发布”按钮仅对 `DRAFT` 启用，后端 `ExamService.publish` 对 `CLOSED` 返回 409“已关闭的考试不能重新发布”
+- [x] 后端：`POST /api/exams/{id}/publish` 对 `CLOSED` 考试在结束时间仍晚于当前服务端时间时重新开放为 `PUBLISHED`，保留原试卷快照、发布时间、答卷与成绩；已过结束时间返回 400“考试结束时间已过，不能重新开放，请新建考试”
+- [x] 前端：`ExamView.vue` 对已关闭考试显示“重新开放”按钮并增加独立确认文案；对已发布考试禁用“发布”，避免误解
+- [x] 测试：新增 `closedExamCanReopenBeforeEndTimeAndKeepsFrozenSnapshot`、`closedExamCannotReopenAfterEndTime`；后端 `mvn package` **PASS（全量测试，237+ 用例）**；前端 `npm run test` **11 files / 89 tests PASS**；`npm run build` PASS（主 JS `index-BUeQ74H5.js` 1,812.15 kB / gzip 582.67 kB）
+- [x] 部署：新 JAR 备份旧版到 `/opt/easyexam/backups/easyexam-server-before-reopen.jar`，重建 `easyexam-server` 容器 healthy；上传新前端 `index.html`/JS/CSS
+- [x] 公网复核：`POST /api/exams/106/publish` 返回 `status=PUBLISHED`，`publishedAt` 保持 `2026-12-14 19:10:50`；考试 #106 原有 5 条答卷记录（2 已发布 + 3 待阅卷/发布）不变；`/login` 引用新 `assets/index-BUeQ74H5.js` 且 200
+- [x] 文档：同步 `docs/API_CONTRACT.md` 考试状态规则
+
 ## 下一步
 
-教师端工作台整改与公网演示数据已部署完成，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。
+教师端工作台整改、已关闭考试重新开放能力与公网演示数据均已部署，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。
