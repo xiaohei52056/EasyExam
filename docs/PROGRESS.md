@@ -6,6 +6,13 @@
 
 状态：**PASS（前端 86 tests；后端 236 tests；真实 HTTP+MySQL 38/38；真实浏览器 36/36；等待负责人验收，不进入 A3-2）**
 
+**增量任务：腾讯云 Docker 部署已完成（公网入口 <http://134.175.132.41/>，无域名阶段使用 HTTP + IP）**
+
+- [x] 腾讯云 OpenCloudOS 9.6 安装 Docker CE 29.7.2 + Compose 5.4.0；`/opt/easyexam` 部署 MySQL 8.0 + Spring Boot + Nginx 三容器，全部 healthy、开机自启、内存上限合计 1.2 GiB、实际约 360 MiB
+- [x] 公网验收 PASS：`/`、`/login`、`/api/health`、`/api/health/db` 均 200；教师/学生真实登录与核心接口正常；公网仅开放 22/80（8080/3306 不暴露）
+- [x] 小程序 `apiBaseUrl` 改为 `http://134.175.132.41`，仅用于开发者工具联调（真机/上线仍需备案域名 + HTTPS）；静态检查 PASS
+- [x] 部署配置归档 `deploy/`、说明 `docs/DEPLOY_TENCENT_CLOUD.md`、证据 `docs/evidence/deploy/public-verification.json`
+
 - [x] 分支 `feature/v1.1-a2-student-exam`，开工基线 `1e50a32d115167b6861fa2c984c61d0bbdadcb62`（A3-0 审计提交，工作区 clean）
 - [x] 新增 `/grading` 人工阅卷工作台、`/grading/exams/:examId/records` 学生答卷管理、`/grading/records/:recordId` 逐题阅卷、`/grading/exams/:examId/publish` 成绩发布中心
 - [x] SHORT/MEDIA/CODE 逐题评分、评语、保存/修改、防重复提交；MEDIA 授权附件预览/播放/下载；CODE 只读文本/复制不执行；PUBLISHED 锁定
@@ -541,6 +548,22 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 非阻断遗留：前端 chunk 未拆包；GAP-01/03/04/05/06/07/08/09/10 的后端能力增强建议已登记在最终验收报告；A3-1 仅验证本地 headless Chrome，不含真机
 - [ ] A3-2（COS 生产对象存储适配）：按停止条件未开工，等待负责人验收与下一阶段指令
 
+### 增量任务：腾讯云 Docker 公网部署（2026-12-17）
+
+状态：**PASS（公网可访问；无域名，仅 HTTP + IP；小程序仅开发者工具联调）**
+
+- [x] 服务器：腾讯云 OpenCloudOS 9.6 x86_64、4 核 / 3.6 GiB 内存 / 40 GB 磁盘；公网 `134.175.132.41`，内网 `10.1.0.9`
+- [x] 安装 Docker CE 29.7.2（EPOL，`systemctl enable --now docker`）、Docker Compose 5.4.0；配置镜像加速 `https://mirror.ccs.tencentyun.com` 与全局日志轮转 10 MiB × 3
+- [x] 部署目录 `/opt/easyexam`：`mysql:8.0`（8.0.46）+ 自建 `easyexam-server:local`（eclipse-temurin:17-jre-jammy + 预构建 JAR）+ `nginx:1.27-alpine`；仅 Nginx 映射 80，后端 8080 / MySQL 3306 仅在 Docker 内部网络
+- [x] 资源控制：web 64 MiB / server 512 MiB（`-Xms96m -Xmx256m -XX:+UseSerialGC`、Tomcat 最大线程 32）/ mysql 640 MiB（buffer pool 96M、performance_schema=OFF、max_connections=40、skip-log-bin）；实测三容器约 360 MiB，整机可用约 2.6 GiB、磁盘可用 35 GB
+- [x] 数据库：官方镜像初始化自动按序执行 `01`～`07` 迁移脚本，创建 12 张表并写入演示数据（users 3、subjects 1、questions 5、papers 1、exams 1）；`easyexam_dev` 仅拥有 `easyexam.*` 权限；应用密钥在服务器 `/opt/easyexam/.env`（600），未入库
+- [x] 公网真实验收：`GET /`、`/login` 200；`/api/health` 200（UP，0.3.0-day2）；`/api/health/db` 200（MySQL 8.0.46，easyexam_dev@%）；教师 `teacher01` 登录成功（subjects 1/questions 5/papers 1/exams 1）；学生 `student01` 登录成功（visible exams 1）；静态资源 gzip + immutable 缓存；公网端口 22/80 开放、443/8080/3306 过滤
+- [x] 容错：重启 `server`、重建 `server`、重启 `mysql` 后容器均恢复 healthy，Nginx `/api/health` 与 `/api/health/db` 自动恢复 200
+- [x] 小程序：`easyexam-miniprogram/app.js` 的 `apiBaseUrl` 改为 `http://134.175.132.41`；`urlCheck=false`；`node scripts/check-miniprogram.js` PASS（32 JS / 22 JSON / 18 WXML / 19 WXSS，16 页面）；按约定仅用于开发者工具联调，真机/体验版/上线需备案域名 + HTTPS
+- [x] 部署文件归档：`deploy/compose.yaml`、`deploy/backend/Dockerfile`、`deploy/backend/healthcheck.sh`、`deploy/nginx/default.conf`、`deploy/.env.example`；说明 `docs/DEPLOY_TENCENT_CLOUD.md`；证据 `docs/evidence/deploy/public-verification.json`
+- [ ] 域名 + HTTPS + 小程序合法域名：等后续准备域名并完成 ICP 备案后实施
+- [ ] A3-2（COS 生产对象存储适配）：按停止条件未开工，等待负责人验收与下一阶段指令
+
 ## 下一步
 
-V1.1 A3-1 教师人工阅卷与成绩发布 UI 已完成并给出 **PASS** 结论，立即停止，等待负责人验收。未经再次授权，不进入 A3-2，不修改业务代码、数据库、配置或部署。
+等待负责人验收本轮腾讯云 Docker 部署；V1.1 A3-1 仍等待验收，未经再次授权不进入 A3-2。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机配置。

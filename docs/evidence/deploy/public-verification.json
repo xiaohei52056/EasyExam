@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-12-17T18:31:14+08:00",
+  "server": {
+    "publicIp": "134.175.132.41",
+    "privateIp": "10.1.0.9",
+    "os": "OpenCloudOS 9.6",
+    "arch": "x86_64",
+    "cpuCores": 4,
+    "memoryTotalMb": 3654,
+    "memoryUsedMb": 997,
+    "memoryAvailableMb": 2657,
+    "diskTotal": "40G",
+    "diskUsed": "5.7G",
+    "diskAvailable": "35G"
+  },
+  "docker": {
+    "version": "29.7.2",
+    "composeVersion": "5.4.0",
+    "serviceEnabled": true,
+    "serviceActive": true,
+    "registryMirror": "https://mirror.ccs.tencentyun.com",
+    "logDriver": "json-file (10m x 3)"
+  },
+  "containers": [
+    {"name": "easyexam-mysql", "image": "mysql:8.0", "version": "8.0.46", "state": "running", "health": "healthy", "restartPolicy": "unless-stopped", "memoryUsage": "146MiB / 640MiB", "pids": 41},
+    {"name": "easyexam-server", "image": "easyexam-server:local", "state": "running", "health": "healthy", "restartPolicy": "unless-stopped", "memoryUsage": "210.2MiB / 512MiB", "pids": 27},
+    {"name": "easyexam-web", "image": "nginx:1.27-alpine", "state": "running", "health": "healthy", "restartPolicy": "unless-stopped", "memoryUsage": "4.672MiB / 64MiB", "pids": 5}
+  ],
+  "ports": {
+    "publicOpen": [22, 80],
+    "publicClosedOrFiltered": [443, 8080, 3306],
+    "hostListeners": ["0.0.0.0:80", "[::]:80"]
+  },
+  "publicEndpoints": {
+    "root": {"method": "GET", "url": "http://134.175.132.41/", "httpStatus": 200, "bytes": 575},
+    "loginRoute": {"method": "GET", "url": "http://134.175.132.41/login", "httpStatus": 200, "bytes": 575},
+    "health": {"method": "GET", "url": "http://134.175.132.41/api/health", "httpStatus": 200, "status": "UP", "version": "0.3.0-day2"},
+    "healthDb": {"method": "GET", "url": "http://134.175.132.41/api/health/db", "httpStatus": 200, "db": "easyexam", "mysqlVersion": "8.0.46", "dbUser": "easyexam_dev@%", "status": "UP"},
+    "staticAsset": {"url": "http://134.175.132.41/assets/index-CLNW0Q_q.js", "httpStatus": 200, "contentEncoding": "gzip", "cacheControl": "public, max-age=2592000, immutable"}
+  },
+  "realLoginChecks": {
+    "teacher": {"username": "teacher01", "role": "TEACHER", "subjects": 1, "questions": 5, "papers": 1, "exams": 1},
+    "student": {"username": "student01", "role": "STUDENT", "visibleExams": 1}
+  },
+  "database": {
+    "tables": 12,
+    "users": 3,
+    "subjects": 1,
+    "questions": 5,
+    "papers": 1,
+    "exams": 1,
+    "gradingAuditTablePresent": true,
+    "migrationsExecuted": ["01_schema.sql", "02_seed.sql", "03_day1_migration.sql", "04_day2_migration.sql", "05_v11_question_types_and_grading.sql", "06_v11_file_storage.sql", "07_v11_manual_grading_audit.sql"],
+    "appUserGrants": ["USAGE ON *.*", "ALL PRIVILEGES ON easyexam.*"]
+  },
+  "resilienceChecks": {
+    "restartServerContainer": "PASS, /api/health 200",
+    "recreateServerContainer": "PASS, /api/health 200",
+    "restartMysqlContainer": "PASS, /api/health/db 200 after healthy"
+  },
+  "miniProgram": {
+    "apiBaseUrl": "http://134.175.132.41",
+    "urlCheck": false,
+    "staticCheck": "PASS (js=32, json=22, wxml=18, wxss=19, pages=16)",
+    "scope": "WeChat DevTools debugging only; real-device/trial/production requires ICP-filed domain + HTTPS"
+  }
+}

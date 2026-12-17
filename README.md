@@ -222,3 +222,12 @@ npm run build
 - Day 3-C：**PASS（Day 2 回归 29/30）**，CSV 导出 43/43 HTTP、21/21 页面下载；详见 `docs/DAY_3_C_IMPLEMENTATION_REPORT.md`。
 - Day 3-D：**PASS（Day 2 回归 29/30）**，学生历史答题详情 98/98 HTTP、10 步真实小程序运行、7 张截图；详见 `docs/DAY_3_D_IMPLEMENTATION_REPORT.md`、`docs/DAY_3_D_SECURITY_TEST_REPORT.md`、`docs/DAY_3_D_RUNTIME_ACCEPTANCE_REPORT.md`。
 - Day 3-D 真实证据：`docs/evidence/day3d-http.json`、`docs/evidence/day3d-ui.json`、`docs/evidence/day3d-review-*.json`、`docs/evidence/day3d-*.png`。
+
+## 11. 腾讯云 Docker 部署（2026-12-17）
+
+- 公网入口（无域名，HTTP + IP）：<http://134.175.132.41/>；后端同源 API：`http://134.175.132.41/api/`
+- 架构：Docker Compose 管理 `easyexam-mysql`（mysql:8.0）+ `easyexam-server`（JRE 17）+ `easyexam-web`（nginx:1.27-alpine），仅暴露 80，后端 8080 / MySQL 3306 不暴露公网；三容器内存上限合计 1.2 GiB，实测约 360 MiB
+- 部署配置模板：`deploy/compose.yaml`、`deploy/backend/`、`deploy/nginx/default.conf`、`deploy/.env.example`（真实密钥只在服务器 `/opt/easyexam/.env`，不入库）
+- 完整部署说明、运维命令、资源限制与后续域名/HTTPS/小程序升级步骤见 `docs/DEPLOY_TENCENT_CLOUD.md`
+- 验收摘要：`docs/evidence/deploy/public-verification.json`
+- 微信小程序当前 `apiBaseUrl` 指向 `http://134.175.132.41`，仅用于微信开发者工具“不校验合法域名”联调；真机/体验版/正式版需后续备案域名 + HTTPS。
