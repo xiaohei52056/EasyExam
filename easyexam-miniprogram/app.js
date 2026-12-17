@@ -1,6 +1,6 @@
 App({
   globalData: {
-    apiBaseUrl: 'http://127.0.0.1:8080',
+    apiBaseUrl: 'http://134.175.132.41',
     examListDirty: false
   },
 
