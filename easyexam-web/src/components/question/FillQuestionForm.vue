@@ -49,9 +49,9 @@ function handleRemoveAnswer(blankIndex, answerIndex) {
     <div class="config-block-head">
       <div>
         <h3>填空题配置</h3>
-        <p>对应 answerConfig v1：配置空位、每空可接受答案、大小写与空格规则；本阶段只保存题目配置，不涉及学生作答和最终自动判分。</p>
+        <p>设置空位、可接受答案以及判分规则。</p>
       </div>
-      <el-tag type="success" effect="dark" round>AUTO · 自动阅卷</el-tag>
+      <el-tag type="success" effect="dark" round>自动阅卷</el-tag>
     </div>
 
     <div class="form-grid two">
@@ -88,7 +88,7 @@ function handleRemoveAnswer(blankIndex, answerIndex) {
       <div class="field-label required">
         空位与可接受答案
         <span class="field-hint">
-          1–{{ MAX_FILL_BLANKS }} 个空，编号从 1 连续递增；删除或添加后自动整理编号；每空 1–{{ MAX_FILL_ANSWERS }} 个可接受答案，单个 ≤100 字符且不可重复
+          1–{{ MAX_FILL_BLANKS }} 个空，编号自动生成；每空 1–{{ MAX_FILL_ANSWERS }} 个可接受答案，单条最多 100 字符且不可重复
         </span>
       </div>
       <el-button
@@ -112,7 +112,6 @@ function handleRemoveAnswer(blankIndex, answerIndex) {
         <div class="blank-card-head">
           <div class="blank-title">
             <span class="blank-badge">第 {{ blankIndex + 1 }} 空</span>
-            <span class="mono subtle">no: {{ blankIndex + 1 }}（自动连续编号）</span>
           </div>
           <el-button
             link
@@ -191,11 +190,5 @@ function handleRemoveAnswer(blankIndex, answerIndex) {
         />
       </div>
     </div>
-
-    <p class="config-tip">
-      后端配置规则：<code>answerConfig.version=1</code>；<code>blanks[].no</code> 必须为 1、2… 连续编号；
-      每空 <code>acceptAnswers</code> 至少 1 项且不能重复；<code>ignoreCase</code> 默认为 true；
-      <code>scoring</code> 仅 ALL_OR_NOTHING / PER_BLANK；<code>whitespaceMode</code> 仅 TRIM_COLLAPSE / TRIM / EXACT。
-    </p>
   </div>
 </template>

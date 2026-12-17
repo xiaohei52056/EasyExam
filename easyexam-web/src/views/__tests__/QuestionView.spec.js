@@ -258,8 +258,10 @@ describe('QuestionView 列表、筛选与详情', () => {
     for (const label of ['单选题', '多选题', '判断题', '填空题', '简答题', '多媒体题', '编程题']) {
       expect(tableText).toContain(label)
     }
-    expect(tableText).toContain('AUTO · 自动阅卷')
-    expect(tableText).toContain('MANUAL · 人工阅卷')
+    expect(tableText).toContain('自动阅卷')
+    expect(tableText).toContain('人工阅卷')
+    expect(tableText).not.toMatch(/AUTO ·|MANUAL ·/)
+    expect(tableText).not.toMatch(/answerConfig|后端/)
     expect(tableText).toContain('Vue 与微信小程序开发')
     expect(tableText).toContain('隔离测试课程')
     expect(tableText).toContain('2026-12-16 10:00')
@@ -337,7 +339,7 @@ describe('QuestionView 列表、筛选与详情', () => {
     })
   })
 
-  it('点击详情调用真实 getQuestion，展示 CODE answerConfig 配置与人工阅卷标签', async () => {
+  it('点击详情调用真实 getQuestion，展示编程题配置与人工阅卷标签', async () => {
     questionApi.listQuestions.mockResolvedValue(wrap([listRows[6]]))
     questionApi.getQuestion.mockResolvedValue({ code: 200, message: 'ok', data: listRows[6] })
     const { wrapper } = await mountView()
@@ -345,14 +347,15 @@ describe('QuestionView 列表、筛选与详情', () => {
     await settle()
     expect(questionApi.getQuestion).toHaveBeenCalledWith(7)
     const detailText = wrapper.find('[data-testid="question-detail"]').text()
-    expect(detailText).toContain('编程题 · CODE')
-    expect(detailText).toContain('MANUAL · 人工阅卷')
-    expect(detailText).toContain('JAVA')
-    expect(detailText).toContain('PYTHON')
+    expect(detailText).toContain('编程题')
+    expect(detailText).toContain('人工阅卷')
+    expect(detailText).toContain('Java')
+    expect(detailText).toContain('Python')
+    expect(detailText).not.toMatch(/MANUAL|answerConfig|creatorId|version|编程题 · CODE|后端|不执行/)
     expect(wrapper.find('[data-testid="detail-code-starter"]').text()).toBe('SECRET_CODE_STARTER')
     expect(detailText).toContain('1 2')
     expect(detailText).toContain('SECRET_CODE_RUBRIC')
-    expect(detailText).toContain('不执行、不编译、不运行学生代码')
+    expect(detailText).toContain('编程题由教师人工阅卷。')
   })
 
   it('空列表展示友好空状态', async () => {
@@ -523,8 +526,8 @@ describe('QuestionView 创建与编辑', () => {
     expect(wrapper.find('[data-testid="code-form"]').exists()).toBe(true)
     expect(inputByTestId(wrapper, 'code-starter-input').element.value).toBe('SECRET_CODE_STARTER')
     expect(inputByTestId(wrapper, 'code-rubric-input').element.value).toBe('SECRET_CODE_RUBRIC')
-    expect(wrapper.find('[data-testid="code-languages"]').text()).toContain('JAVA')
-    expect(wrapper.find('[data-testid="code-languages"]').text()).toContain('PYTHON')
+    expect(wrapper.find('[data-testid="code-languages"]').text()).toContain('Java')
+    expect(wrapper.find('[data-testid="code-languages"]').text()).toContain('Python')
     const checkedLanguages = wrapper.findAll('[data-testid="code-languages"] input[type="checkbox"]:checked')
     expect(checkedLanguages).toHaveLength(2)
     const exampleInputs = findAllInputsByTestId(wrapper, 'code-example-input')

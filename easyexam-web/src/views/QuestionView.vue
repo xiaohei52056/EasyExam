@@ -264,7 +264,7 @@ async function submitCorrectAnswer() {
   }
   try {
     await ElMessageBox.confirm(
-      `将把标准答案由“${target.answer || '—'}”更正为“${answer}”。系统会同步更新已发布/已关闭考试快照，并自动重算所有相关答卷的自动评分与成绩（含已发布成绩）。确定继续吗？`,
+      `将把标准答案由“${target.answer || '—'}”更正为“${answer}”。系统会同步更新相关已发布/已关闭考试及学生答卷中的标准答案，并自动重算所有已交卷学生的自动评分与成绩（含已发布成绩）。确定继续吗？`,
       '更正标准答案并重算成绩',
       {
         type: 'warning',
@@ -353,7 +353,7 @@ async function save() {
   const validation = validateQuestionForm(form)
   if (!validation.valid) {
     formErrors.value = validation.errors
-    formServerMessage.value = '表单校验未通过，请检查标红字段后重试。'
+    formServerMessage.value = '表单校验未通过，请检查标红的输入项后重试。'
     ElMessage.warning('请先修正表单中的校验错误')
     return
   }
@@ -494,7 +494,7 @@ onBeforeUnmount(() => {
             <el-option
               v-for="item in QUESTION_TYPES"
               :key="item.code"
-              :label="`${item.label}（${item.code}）`"
+              :label="item.label"
               :value="item.code"
             />
           </el-select>
@@ -543,10 +543,10 @@ onBeforeUnmount(() => {
         <el-table-column label="分值" width="82" align="right">
           <template #default="{ row }">{{ formatScore(row.defaultScore) }} 分</template>
         </el-table-column>
-        <el-table-column label="阅卷模式" width="142">
+        <el-table-column label="阅卷方式" width="142">
           <template #default="{ row }">
             <el-tag :type="gradingMeta(rowGradingMode(row)).tagType" effect="plain" size="small">
-              {{ rowGradingMode(row) }} · {{ gradingMeta(rowGradingMode(row)).label }}
+              {{ gradingMeta(rowGradingMode(row)).label }}
             </el-tag>
           </template>
         </el-table-column>
@@ -636,7 +636,7 @@ onBeforeUnmount(() => {
       />
       <template #footer>
         <span class="dialog-footer-hint">
-          {{ saving ? '正在保存，请稍候…' : '保存前按当前题型校验；后端会再次校验必填项与 answerConfig 白名单' }}
+          {{ saving ? '正在保存，请稍候…' : '保存前请检查必填项与当前题型配置' }}
         </span>
         <el-button :disabled="saving" data-testid="cancel-question-button" @click="requestCloseForm">
           取消
@@ -667,7 +667,7 @@ onBeforeUnmount(() => {
           show-icon
           class="answer-correct-alert"
           title="只更新标准答案，不改题干、选项、解析与分值"
-          description="确认后会同步更新已发布/已关闭考试及各答卷的快照答案，并自动重算所有已交卷学生的自动评分、总分与成绩统计；已发布成绩会同步变化，人工阅卷评分不受影响。"
+          description="确认后会同步更新相关已发布/已关闭考试及学生答卷中的标准答案，并自动重算所有已交卷学生的自动评分、总分与成绩统计；已发布成绩会同步变化，人工阅卷评分不受影响。"
         />
         <div class="answer-correct-question">
           <el-tag effect="plain">{{ getQuestionTypeLabel(answerTarget.type) }}</el-tag>

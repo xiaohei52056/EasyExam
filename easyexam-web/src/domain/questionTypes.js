@@ -7,7 +7,7 @@ export const GRADING_MODE_META = Object.freeze({
   AUTO: {
     label: '自动阅卷',
     tagType: 'success',
-    description: '交卷后由后端按标准答案自动判分，题目配置不包含标准答案时无法发布考试。'
+    description: '交卷后按标准答案自动判分。'
   },
   MANUAL: {
     label: '人工阅卷',
@@ -65,7 +65,7 @@ export const FILL_SCORING_OPTIONS = Object.freeze([
   Object.freeze({
     value: 'ALL_OR_NOTHING',
     label: '全部正确才得分',
-    description: '所有空均匹配才得满分，否则 0 分（后端默认）。'
+    description: '所有空均答对才得满分，否则不得分。'
   }),
   Object.freeze({
     value: 'PER_BLANK',
@@ -78,17 +78,17 @@ export const FILL_WHITESPACE_OPTIONS = Object.freeze([
   Object.freeze({
     value: 'TRIM_COLLAPSE',
     label: '去除首尾空白并合并连续空格',
-    description: '默认规则：trim 后把连续空白折叠为一个半角空格。'
+    description: '忽略首尾空格，并将连续空格视为一个空格。'
   }),
   Object.freeze({
     value: 'TRIM',
     label: '仅去除首尾空白',
-    description: '保留答案中间的原始空白。'
+    description: '仅忽略首尾空格，保留答案中间的空白。'
   }),
   Object.freeze({
     value: 'EXACT',
     label: '保留原始空白',
-    description: '不做空白裁剪，仅按大小写等规则匹配。'
+    description: '不处理空白，按答案原样匹配。'
   })
 ])
 

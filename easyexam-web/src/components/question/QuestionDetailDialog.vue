@@ -63,7 +63,7 @@ function difficultyText(value) {
 
 function mediaKindText(kind) {
   const meta = MEDIA_KIND_MAP[kind]
-  return meta ? `${meta.label}（${meta.value}，≤${meta.globalMaxMb} MB）` : kind
+  return meta ? `${meta.label}（单文件最大 ${meta.globalMaxMb} MB）` : kind
 }
 
 function languageText(language) {
@@ -87,8 +87,8 @@ function close() {
     <div v-loading="loading" class="detail-body" data-testid="question-detail">
       <template v-if="question">
         <div class="detail-badges">
-          <el-tag class="type-tag" :class="`type-tag--${type}`" effect="plain">{{ typeLabel }} · {{ type }}</el-tag>
-          <el-tag :type="gradingMeta.tagType" effect="dark" round>{{ gradingMode }} · {{ gradingMeta.label }}</el-tag>
+          <el-tag class="type-tag" :class="`type-tag--${type}`" effect="plain">{{ typeLabel }}</el-tag>
+          <el-tag :type="gradingMeta.tagType" effect="dark" round>{{ gradingMeta.label }}</el-tag>
           <el-tag :type="question.status === 1 ? 'success' : 'info'" effect="plain">
             {{ question.status === 1 ? '启用' : '停用' }}
           </el-tag>
@@ -118,14 +118,10 @@ function close() {
             <span class="detail-meta-label">更新时间</span>
             <span>{{ formatDateTime(question.updatedAt) }}</span>
           </div>
-          <div class="detail-meta-item">
-            <span class="detail-meta-label">creatorId</span>
-            <span class="mono">{{ question.creatorId ?? '-' }}</span>
-          </div>
         </div>
 
         <section v-if="isLegacy" class="detail-section" data-testid="detail-legacy-config">
-          <h4>题目配置（旧三题型）</h4>
+          <h4>题目配置</h4>
           <template v-if="type !== 'JUDGE'">
             <div class="detail-options">
               <div
@@ -146,7 +142,7 @@ function close() {
         </section>
 
         <section v-else class="detail-section" data-testid="detail-answer-config">
-          <h4>{{ typeLabel }}配置（answerConfig · version {{ config.version ?? '-' }}）</h4>
+          <h4>{{ typeLabel }}配置</h4>
 
           <template v-if="type === 'FILL'">
             <div class="detail-info-grid">
@@ -244,12 +240,12 @@ function close() {
                   type="primary"
                   effect="plain"
                 >
-                  {{ languageText(language) }} · {{ language }}
+                  {{ languageText(language) }}
                 </el-tag>
               </div>
             </div>
             <div class="detail-field-block">
-              <span class="detail-meta-label">代码模板（仅文本展示，不执行）</span>
+              <span class="detail-meta-label">代码模板</span>
               <pre class="code-preview" data-testid="detail-code-starter">{{ config.starterCode || '（未配置代码模板）' }}</pre>
             </div>
             <div class="detail-field-block">
@@ -286,7 +282,7 @@ function close() {
               <span class="detail-meta-label">参考答案</span>
               <div class="detail-pre">{{ config.referenceAnswer }}</div>
             </div>
-            <p class="config-tip">编程题仅保存文本配置并人工阅卷，不执行、不编译、不运行学生代码。</p>
+            <p class="config-tip">编程题由教师人工阅卷。</p>
           </template>
         </section>
 

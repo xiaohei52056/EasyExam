@@ -39,16 +39,16 @@ const typeNoticeTitle = computed(() => (
 
 const typeNoticeDescription = computed(() => {
   if (props.mode === 'edit') {
-    return `原题型已填内容仍保留在本窗口内，但不会随本次保存提交；保存后该题将按 ${currentGradingMode.value} 规则保存为「${currentTypeLabel.value}」。切回原题型可恢复本次输入。`
+    return `原题型已填内容仍保留在本窗口内，但不会随本次保存提交；保存后该题将按新题型保存为「${currentTypeLabel.value}」。切回原题型可恢复本次输入。`
   }
-  return `配置区已切换为「${currentTypeLabel.value}」（${currentGradingMode.value} · ${currentModeMeta.value.label}）；已填写的其他题型内容仍保留在本窗口内，切回即可继续编辑。保存时仅提交当前题型配置。`
+  return `配置区已切换为「${currentTypeLabel.value}」；已填写的其他题型内容仍保留在本窗口内，切回即可继续编辑。保存时仅提交当前题型配置。`
 })
 
 const configSectionHint = computed(() => {
   if (currentMeta.value?.legacy) {
-    return '旧三题型沿用 V1.0 的 options / answer 字段，不发送 answerConfig；阅卷模式由题型自动决定。'
+    return '设置选项与标准答案，交卷后按标准答案自动判分。'
   }
-  return `新题型通过 answerConfig（version=1）配置；当前阅卷模式 ${currentGradingMode.value}（${currentModeMeta.value.label}），最终由后端校验。`
+  return `当前题型为${currentTypeLabel.value}，阅卷方式：${currentModeMeta.value.label}。`
 })
 </script>
 
@@ -72,8 +72,8 @@ const configSectionHint = computed(() => {
     <section class="form-section form-section--type">
       <div class="section-heading">
         <div>
-          <h2>题型与阅卷模式</h2>
-          <p>题型编码与后端完全一致；阅卷模式由题型规则决定，教师不能手动修改。</p>
+          <h2>题型与阅卷方式</h2>
+          <p>阅卷方式由题型自动确定，无需手动修改。</p>
         </div>
       </div>
 
@@ -93,9 +93,9 @@ const configSectionHint = computed(() => {
       </div>
 
       <div class="grading-strip" data-testid="grading-mode">
-        <span class="grading-strip-label">阅卷模式（由题型决定，不可修改）</span>
+        <span class="grading-strip-label">阅卷方式</span>
         <el-tag :type="currentModeMeta.tagType" effect="dark" round>
-          {{ currentGradingMode }} · {{ currentModeMeta.label }}
+          {{ currentModeMeta.label }}
         </el-tag>
         <span class="grading-strip-desc">{{ currentModeMeta.description }}</span>
       </div>
@@ -111,7 +111,7 @@ const configSectionHint = computed(() => {
         :description="typeNoticeDescription"
       />
       <p v-else class="type-switch-hint" data-testid="type-switch-hint">
-        切换题型会更换配置区；本窗口内已填写的各题型内容会保留，保存时仅提交当前题型配置。
+        切换题型会更换配置区，已填写的内容会保留，保存时仅提交当前题型配置。
       </p>
     </section>
 
@@ -119,7 +119,7 @@ const configSectionHint = computed(() => {
       <div class="section-heading">
         <div>
           <h2>基础信息</h2>
-          <p>带 <span class="required-star">*</span> 为必填项；字段错误会定位到具体输入项。</p>
+          <p>带 <span class="required-star">*</span> 为必填项。</p>
         </div>
       </div>
 
@@ -147,7 +147,7 @@ const configSectionHint = computed(() => {
         <div class="field-group">
           <div class="field-label required">
             题目分值
-            <span class="field-hint">对应后端 defaultScore，组卷时可覆盖</span>
+            <span class="field-hint">组卷时可单独调整</span>
           </div>
           <el-input-number
             v-model="form.defaultScore"
@@ -215,7 +215,7 @@ const configSectionHint = computed(() => {
           <p>{{ configSectionHint }}</p>
         </div>
         <el-tag :type="currentModeMeta.tagType" effect="plain" round>
-          {{ currentGradingMode }} · {{ currentModeMeta.label }}
+          {{ currentModeMeta.label }}
         </el-tag>
       </div>
       <FieldError field="answerConfig" :message="errors.answerConfig" />

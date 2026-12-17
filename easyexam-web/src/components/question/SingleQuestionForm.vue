@@ -17,15 +17,15 @@ function handleAddOption() {
     <div class="config-block-head">
       <div>
         <h3>单选题配置</h3>
-        <p>旧三题型接口语义保持不变：提交 options 与 answer，不提交 answerConfig。</p>
+        <p>设置选项和标准答案。</p>
       </div>
-      <el-tag type="success" effect="dark" round>AUTO · 自动阅卷</el-tag>
+      <el-tag type="success" effect="dark" round>自动阅卷</el-tag>
     </div>
 
     <div class="field-group">
       <div class="field-label required">
         选项
-        <span class="field-hint">2–8 个有效选项，选项标识 A–H 自动分配且不能重复</span>
+        <span class="field-hint">2–8 个选项，选项编号自动生成</span>
       </div>
       <FieldError field="options" :message="errors.options" />
       <div
@@ -73,7 +73,7 @@ function handleAddOption() {
         </el-radio>
       </el-radio-group>
       <FieldError field="answer" :message="errors.answer" />
-      <p class="inline-hint">标准答案必须对应一个有效选项；默认分值对应 defaultScore。</p>
+      <p class="inline-hint">请选择一个选项作为标准答案。</p>
     </div>
   </div>
 </template>

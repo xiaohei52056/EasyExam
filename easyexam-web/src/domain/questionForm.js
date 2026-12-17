@@ -494,14 +494,14 @@ function validateFill(form, errors) {
       seen.add(text)
     })
     if (typeof blank.ignoreCase !== 'boolean') {
-      setError(errors, `${base}.ignoreCase`, '忽略大小写配置必须是布尔值')
+      setError(errors, `${base}.ignoreCase`, '请选择是否忽略大小写')
     }
   })
   if (!FILL_SCORING_VALUES.includes(fill.scoring)) {
-    setError(errors, 'answerConfig.scoring', '计分方式只能是 ALL_OR_NOTHING 或 PER_BLANK')
+    setError(errors, 'answerConfig.scoring', '请选择有效的计分方式')
   }
   if (!FILL_WHITESPACE_VALUES.includes(fill.whitespaceMode)) {
-    setError(errors, 'answerConfig.whitespaceMode', '空格处理规则只能是 TRIM_COLLAPSE、TRIM 或 EXACT')
+    setError(errors, 'answerConfig.whitespaceMode', '请选择有效的空格处理规则')
   }
   return {
     version: 1,
@@ -602,7 +602,7 @@ function validateMedia(form, errors) {
   rawKinds.forEach((kind) => {
     const value = String(kind ?? '').trim().toUpperCase()
     if (!MEDIA_KIND_MAP[value]) {
-      setError(errors, 'answerConfig.allowedKinds', `不支持的附件类型：${value || '空值'}`)
+      setError(errors, 'answerConfig.allowedKinds', '包含不支持的附件类型')
       return
     }
     if (allowedKinds.includes(value)) {
@@ -622,11 +622,11 @@ function validateMedia(form, errors) {
   if (!Number.isInteger(maxFileSizeMb) || maxFileSizeMb < 1 || maxFileSizeMb > 20) {
     setError(errors, 'answerConfig.maxFileSizeMb', '单文件大小限制必须在 1-20 MB 之间')
   } else if (allowedKinds.length > 0 && maxFileSizeMb > globalLimit) {
-    setError(errors, 'answerConfig.maxFileSizeMb', `单文件大小限制不能超过允许附件类型的全局上限 ${globalLimit} MB`)
+    setError(errors, 'answerConfig.maxFileSizeMb', `单文件大小限制不能超过 ${globalLimit} MB`)
   }
 
   if (typeof media.textRequired !== 'boolean') {
-    setError(errors, 'answerConfig.textRequired', '是否需要文字说明配置必须是布尔值')
+    setError(errors, 'answerConfig.textRequired', '请选择是否需要文字说明')
   }
   const maxTextLength = Number(media.maxTextLength)
   if (!Number.isInteger(maxTextLength) || maxTextLength < 1 || maxTextLength > 1000) {

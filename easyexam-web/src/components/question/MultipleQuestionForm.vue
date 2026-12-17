@@ -17,15 +17,15 @@ function handleAddOption() {
     <div class="config-block-head">
       <div>
         <h3>多选题配置</h3>
-        <p>旧三题型接口语义保持不变：至少 2 个有效选项，至少选择 2 个正确选项；提交 options 与逗号分隔 answer。</p>
+        <p>设置选项和标准答案，至少选择 2 个正确选项。</p>
       </div>
-      <el-tag type="success" effect="dark" round>AUTO · 自动阅卷</el-tag>
+      <el-tag type="success" effect="dark" round>自动阅卷</el-tag>
     </div>
 
     <div class="field-group">
       <div class="field-label required">
         选项
-        <span class="field-hint">2–8 个有效选项，选项标识 A–H 自动分配且不能重复</span>
+        <span class="field-hint">2–8 个选项，选项编号自动生成</span>
       </div>
       <FieldError field="options" :message="errors.options" />
       <div
@@ -68,7 +68,7 @@ function handleAddOption() {
     <div class="field-group">
       <div class="field-label required">
         标准答案
-        <span class="field-hint">至少选择 2 个正确选项；选项集合完全一致才得满分</span>
+        <span class="field-hint">至少选择 2 个正确选项；全部选对才得分</span>
       </div>
       <el-checkbox-group v-model="form.answerMultiple" data-testid="multiple-answer">
         <el-checkbox v-for="option in form.options" :key="option.key" :value="option.key">

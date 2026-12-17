@@ -58,7 +58,7 @@ afterEach(() => {
 })
 
 describe('QuestionForm 七题型动态表单', () => {
-  it('渲染七种题型、按题型切换配置区与 AUTO/MANUAL，并提示配置变化', async () => {
+  it('渲染七种题型、按题型切换配置区与阅卷方式，并提示配置变化', async () => {
     const { wrapper, form } = mountForm()
     const typeGroupText = wrapper.find('[data-testid="question-type-group"]').text()
     expect(typeGroupText).toContain('单选题')
@@ -69,18 +69,19 @@ describe('QuestionForm 七题型动态表单', () => {
     expect(typeGroupText).toContain('多媒体题')
     expect(typeGroupText).toContain('编程题')
     expect(wrapper.find('[data-testid="single-form"]').exists()).toBe(true)
-    expect(wrapper.find('[data-testid="grading-mode"]').text()).toContain('AUTO · 自动阅卷')
+    expect(wrapper.find('[data-testid="grading-mode"]').text()).toContain('自动阅卷')
+    expect(wrapper.find('[data-testid="grading-mode"]').text()).not.toContain('AUTO')
     expect(wrapper.find('[data-testid="type-change-notice"]').exists()).toBe(false)
     expect(wrapper.find('[data-testid="type-switch-hint"]').text()).toContain('切换题型')
 
     const expected = [
-      ['SINGLE', 'single-form', 'AUTO'],
-      ['MULTIPLE', 'multiple-form', 'AUTO'],
-      ['JUDGE', 'judge-form', 'AUTO'],
-      ['FILL', 'fill-form', 'AUTO'],
-      ['SHORT', 'short-form', 'MANUAL'],
-      ['MEDIA', 'media-form', 'MANUAL'],
-      ['CODE', 'code-form', 'MANUAL']
+      ['SINGLE', 'single-form', '自动阅卷'],
+      ['MULTIPLE', 'multiple-form', '自动阅卷'],
+      ['JUDGE', 'judge-form', '自动阅卷'],
+      ['FILL', 'fill-form', '自动阅卷'],
+      ['SHORT', 'short-form', '人工阅卷'],
+      ['MEDIA', 'media-form', '人工阅卷'],
+      ['CODE', 'code-form', '人工阅卷']
     ]
 
     for (const [code, testId, mode] of expected) {
@@ -88,7 +89,10 @@ describe('QuestionForm 七题型动态表单', () => {
       await nextTick()
       expect(form.type).toBe(code)
       expect(wrapper.find(`[data-testid="${testId}"]`).exists()).toBe(true)
-      expect(wrapper.find('[data-testid="grading-mode"]').text()).toContain(mode)
+      const modeText = wrapper.find('[data-testid="grading-mode"]').text()
+      expect(modeText).toContain(mode)
+      expect(modeText).not.toMatch(/AUTO|MANUAL/)
+      expect(wrapper.text()).not.toMatch(/answerConfig|后端|旧三题型|v1|枚举|MediaKind/)
     }
     expect(wrapper.find('[data-testid="type-change-notice"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="type-change-notice"]').text()).toContain('题型已从「单选题」切换为「编程题」')
@@ -184,13 +188,13 @@ describe('FILL 填空题动态表单', () => {
 })
 
 describe('SHORT 简答题评分细则表单', () => {
-  it('支持多条评分项、评价点与分值，并明确显示 MANUAL', async () => {
+  it('支持多条评分项、评价点与分值，并显示人工阅卷', async () => {
     const form = reactive(createDefaultForm())
     form.type = 'SHORT'
     form.defaultScore = 10
     const { wrapper } = mountForm({ form })
-    expect(wrapper.text()).toContain('MANUAL')
     expect(wrapper.text()).toContain('人工阅卷')
+    expect(wrapper.text()).not.toMatch(/MANUAL|answerConfig|后端|v1/)
 
     await wrapper.find('[data-testid="add-rubric-item"]').trigger('click')
     expect(form.short.rubricItems).toHaveLength(1)
@@ -225,19 +229,19 @@ describe('SHORT 简答题评分细则表单', () => {
 })
 
 describe('MEDIA 多媒体题配置表单', () => {
-  it('展示后端支持的 IMAGE/AUDIO/VIDEO/DOC 类型与大小提示，不包含文件上传入口', async () => {
+  it('展示图片/音频/视频/文档类型与大小提示，不包含开发说明和文件上传入口', async () => {
     const form = reactive(createDefaultForm())
     form.type = 'MEDIA'
     const { wrapper } = mountForm({ form })
     const text = wrapper.text()
-    expect(text).toContain('IMAGE')
-    expect(text).toContain('AUDIO')
-    expect(text).toContain('VIDEO')
-    expect(text).toContain('DOC')
-    expect(text).not.toContain('DOCUMENT')
-    expect(text).toContain('全局上限 5 MB')
-    expect(text).toContain('全局上限 20 MB')
-    expect(text).toContain('MANUAL')
+    expect(text).toContain('图片')
+    expect(text).toContain('音频')
+    expect(text).toContain('视频')
+    expect(text).toContain('文档')
+    expect(text).toContain('单文件最大 5 MB')
+    expect(text).toContain('单文件最大 20 MB')
+    expect(text).toContain('人工阅卷')
+    expect(text).not.toMatch(/IMAGE|AUDIO|VIDEO|DOC|DOCUMENT|MANUAL|answerConfig|MediaKind|后端|联调|枚举|本阶段|API/)
     expect(wrapper.find('input[type="file"]').exists()).toBe(false)
     const uploadButtons = wrapper.findAll('button').filter((button) => /上传/.test(button.text()))
     expect(uploadButtons).toHaveLength(0)
@@ -279,17 +283,18 @@ describe('MEDIA 多媒体题配置表单', () => {
 })
 
 describe('CODE 编程题配置表单', () => {
-  it('支持五种语言选择、代码编辑风格模板、多组示例并明确不执行代码', async () => {
+  it('支持五种语言选择、代码编辑风格模板、多组示例并显示人工阅卷', async () => {
     const form = reactive(createDefaultForm())
     form.type = 'CODE'
     const { wrapper } = mountForm({ form })
-    expect(wrapper.text()).toContain('MANUAL')
+    expect(wrapper.text()).toContain('人工阅卷')
+    expect(wrapper.text()).not.toMatch(/MANUAL|answerConfig|后端|starterCode|executeCode/)
     expect(wrapper.find('textarea.code-textarea, .code-textarea textarea').exists()).toBe(true)
     const languageLabels = wrapper.find('[data-testid="code-languages"]').text()
-    expect(languageLabels).toContain('JAVA')
-    expect(languageLabels).toContain('PYTHON')
-    expect(languageLabels).toContain('CPP')
-    expect(languageLabels).toContain('JAVASCRIPT')
+    expect(languageLabels).toContain('Java')
+    expect(languageLabels).toContain('Python')
+    expect(languageLabels).toContain('C++')
+    expect(languageLabels).toContain('JavaScript')
 
     const pythonInput = wrapper.find('[data-language="PYTHON"] input[type="checkbox"]')
     await pythonInput.setValue(true)

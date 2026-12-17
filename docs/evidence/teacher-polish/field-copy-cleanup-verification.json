@@ -1,0 +1,74 @@
+{
+  "task": "教师端题库字段开发说明清理",
+  "verifiedAt": "2026-12-17T20:45:00+08:00",
+  "branch": "feature/teacher-workbench",
+  "baseCommit": "905e45e",
+  "scope": [
+    "七种题型表单（单选/多选/判断/填空/简答/多媒体/编程）",
+    "QuestionForm 题型与阅卷方式区域",
+    "题库列表与筛选",
+    "题目详情弹窗",
+    "题型元数据与前端表单校验提示"
+  ],
+  "removedDeveloperCopy": [
+    "answerConfig / version / V1.0 / 旧三题型 / 快照答案等内部术语",
+    "AUTO / MANUAL 原始枚举展示（改为自动阅卷/人工阅卷）",
+    "IMAGE / AUDIO / VIDEO / DOC 与 JAVA / PYTHON / CPP / JAVASCRIPT 原始枚举展示（改为中文/友好名称）",
+    "后端字段 instruction、MediaKind、白名单、全局上限、联调步骤等开发说明",
+    "creatorId 等技术字段展示",
+    "计分方式与空格规则校验中的内部枚举值提示"
+  ],
+  "verification": {
+    "visibleCopyGrep": {
+      "scope": "easyexam-web/src/components/question 与 QuestionView.vue",
+      "result": "无可见开发说明残留（仅保留内部字段绑定与代码注释）"
+    },
+    "frontendTests": {
+      "command": "npm test",
+      "filesPassed": 11,
+      "testsPassed": 91,
+      "testsFailed": 0
+    },
+    "frontendBuild": {
+      "command": "npm run build",
+      "result": "PASS",
+      "indexHtml": {
+        "file": "dist/index.html",
+        "bytes": 575,
+        "sha256": "c243550e88bc84b156a73f2d5089f483310cd8681e53eff886fe9628a66c176f"
+      },
+      "js": {
+        "file": "dist/assets/index-CSVextDt.js",
+        "bytes": 1816163,
+        "sha256": "db641abada4e5d1d52e329947b5fa35e1f8bf4df6f6a67d9049587e47494efeb"
+      },
+      "css": {
+        "file": "dist/assets/index-WyIAG896.css",
+        "bytes": 407261,
+        "sha256": "c4ae9bd594d259d5e54693c5189d2c4975cbb02d7a43d691a08795eaccb6edc1"
+      }
+    },
+    "publicDeployment": {
+      "baseUrl": "http://134.175.132.41/",
+      "backupDir": "/opt/easyexam/backups/web-20261217-2045",
+      "indexStatus": 200,
+      "jsStatus": 200,
+      "cssStatus": 200,
+      "indexReferencesNewAssets": true,
+      "remoteChecksumsMatchLocal": true,
+      "apiHealth": "UP",
+      "dbHealth": "UP (MySQL 8.0.46)",
+      "serverMemory": {
+        "totalMiB": 3654,
+        "usedMiB": 1039,
+        "availableMiB": 2615
+      },
+      "serverDisk": {
+        "rootSize": "40G",
+        "used": "6.0G",
+        "available": "34G"
+      }
+    }
+  },
+  "result": "PASS"
+}

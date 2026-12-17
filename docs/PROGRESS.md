@@ -623,6 +623,19 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 文档：`docs/API_CONTRACT.md` 新增第 18 节；证据 `docs/evidence/teacher-polish/answer-correction-copy-delete-verification.json`
 - [ ] 备注：`FILL` 填空题标准答案更正暂未支持（本次范围仅 `SINGLE` / `MULTIPLE` / `JUDGE`）；已发布/已关闭考试仍不可直接编辑，需复制为草稿后修改重新发布
 
+### 增量整改：教师端题库字段开发说明清理（2026-12-17）
+
+状态：**PASS（前端测试/构建、公网部署与健康检查通过）**
+
+- [x] 清理范围：七种题型表单（`Single/Multiple/Judge/Fill/Short/Media/CodeQuestionForm.vue`）、`QuestionForm.vue`、`QuestionDetailDialog.vue`、`QuestionView.vue`、`domain/questionTypes.js` 与 `domain/questionForm.js` 校验提示
+- [x] 去除 `answerConfig` / `version` / `V1.0` / `旧三题型` / `快照答案` / `后端字段 instruction` / `MediaKind` / 白名单 / 联调步骤 / 全局上限等开发说明；`AUTO`/`MANUAL` 与附件、编程语言原始枚举改为中文或友好名称；移除详情中的 `creatorId` 展示
+- [x] 保留必要说明：按题型给出简短填写提示（选项数量、答案要求、评分细则、作答说明、附件限制、代码模板与示例规则等），以及中文阅卷方式（自动阅卷/人工阅卷）
+- [x] 测试更新：`QuestionForm.spec.js`、`QuestionView.spec.js` 改为校验新文案，并新增“不包含开发说明”断言；`npm run test` **11 files / 91 tests PASS**
+- [x] 构建与部署：`npm run build` PASS（主 JS `index-CSVextDt.js` 1,816,163 bytes；CSS `index-WyIAG896.css` 407,261 bytes）；旧前端备份至 `/opt/easyexam/backups/web-20261217-2045`，上传新资源并清理旧哈希文件
+- [x] 公网复核：`/`、新 JS/CSS 均 200，`index.html` 已引用新资源，本地与服务器 SHA-256 一致；`/api/health` 与 `/api/health/db` 均 UP，服务器可用内存约 2.6 GiB、磁盘剩余 34 GB
+- [x] 证据：`docs/evidence/teacher-polish/field-copy-cleanup-verification.json`
+- [ ] 范围说明：本次清理题目表单/题库/题目详情；其他页面（成绩、阅卷、试卷、工作台）的页面级技术说明尚未改动，如需全站清理可继续安排
+
 ## 下一步
 
 教师端工作台整改、已关闭考试重新开放能力与公网演示数据均已部署，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。

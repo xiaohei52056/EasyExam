@@ -45,19 +45,19 @@ const scoreMismatch = computed(() => (
     <div class="config-block-head">
       <div>
         <h3>简答题配置</h3>
-        <p>对应 answerConfig v1：参考答案 ≤5000 字符，评分细则文本 ≤2000 字符，词数限制 0–5000（0 表示不限）。</p>
+        <p>设置参考答案、评分细则及作答字数要求。</p>
       </div>
-      <el-tag type="warning" effect="dark" round>MANUAL · 人工阅卷</el-tag>
+      <el-tag type="warning" effect="dark" round>人工阅卷</el-tag>
     </div>
 
     <div class="manual-notice">
-      简答题固定为人工阅卷（MANUAL），教师不能改为自动阅卷；评分细则在保存时会合并为后端 <code>answerConfig.rubric</code> 字符串。
+      简答题由教师人工阅卷，评分细则供教师阅卷时参考。
     </div>
 
     <div class="field-group">
       <div class="field-label">
         参考答案
-        <span class="field-hint">多行文本，≤5000 字符；参考答案与评分细则不能同时为空（后端规则）</span>
+        <span class="field-hint">最多 5000 字符；参考答案与评分细则至少填写一项</span>
       </div>
       <el-input
         v-model="form.short.referenceAnswer"
@@ -75,7 +75,7 @@ const scoreMismatch = computed(() => (
       <div class="rubric-head">
         <div class="field-label">
           评分细则
-          <span class="field-hint">支持多条评价点与对应分值；填写分值后，合计必须等于题目分值 {{ formatScore(form.defaultScore) }} 分</span>
+          <span class="field-hint">可按评价点拆分分值；填写分值后，合计需等于题目分值 {{ formatScore(form.defaultScore) }} 分</span>
         </div>
         <el-button size="small" data-testid="add-rubric-item" @click="addRubricItem(form)">
           + 添加评分项
@@ -90,7 +90,7 @@ const scoreMismatch = computed(() => (
             <span v-if="scoreMismatch">（合计不一致）</span>
           </template>
           <template v-else>
-            尚未拆分分值（按后端自由文本规则校验 ≤2000 字符）
+            尚未拆分分值（评分细则最多 2000 字符）
           </template>
         </template>
         <template v-else>
