@@ -564,6 +564,23 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [ ] 域名 + HTTPS + 小程序合法域名：等后续准备域名并完成 ICP 备案后实施
 - [ ] A3-2（COS 生产对象存储适配）：按停止条件未开工，等待负责人验收与下一阶段指令
 
+### 增量任务：教师端工作台整改与公网演示数据（2026-12-17）
+
+状态：**PASS（公网已部署并验证；教师端核心闭环可演示/内测，正式上线仍需域名 HTTPS、对象存储、安全加固等）**
+
+- [x] 分支 `feature/teacher-workbench`（基线 `e5bcc76`，未进入 A3-2）
+- [x] `DashboardView.vue` 重写为真实教学工作台：6 张业务指标卡、最近 5 场考试、阅卷待办（待阅卷/阅卷中/待发布）、6 个快捷入口、服务状态与刷新/重试；移除 Stage 0 / localhost / 本地开发文案
+- [x] `LoginView.vue` 移除本地脚本提示与本地开发页脚，改为正式教师端文案
+- [x] 新增 `DashboardView.spec.js`：覆盖指标、最近考试、阅卷待办、部分失败、核心全失败 3 组用例
+- [x] 前端验证：`npm run test` **11 files / 89 tests PASS**；`npm run build` PASS（2296 modules，主 JS 1,811.83 kB / gzip 582.55 kB）
+- [x] 新增演示数据生成器 `scripts/generate-teacher-demo-seed.mjs` 与 `database/08_teacher_demo_seed.sql`；新增 6 学生、4 课程、30 题、5 试卷、6 考试（1 草稿 + 5 已发布）、33 条考试记录（已发布/待发布/待阅卷/阅卷中/纯客观自动发布）
+- [x] 导入前已备份服务器数据库到 `/opt/easyexam/backups/easyexam_before_teacher_demo_20261217_191031.sql.gz`；导入后公网数据：users 9、subjects 5、questions 35、papers 6、exams 7、exam_records 34、answer_records 211、grading_audit 27；工作台待阅卷 5 人、阅卷中 2 人、待发布 1 人
+- [x] 后端统计修复：`GradeStatisticsCalculator.isAnswered` 兼容 `answer_text` 与 `answer_json`（FILL blanks / MEDIA attachmentKeys），新增单元测试；`mvn test` **31 suites / 237 tests / 0 failures / 0 errors**；重新打包并重建 `easyexam-server` 容器，公网 healthy
+- [x] 公网部署验证：`/`、`/login`、新 JS/CSS 均 200；`/api/health` UP（0.3.0-day2）；教师接口 5 课程 / 35 题 / 6 试卷 / 7 考试 / 5 场阅卷汇总；考试 #101 的 FILL 题已作答 6、答对 4
+- [x] 服务器资源：三容器 healthy，合计约 328 MiB（mysql 126.6 / server 196.2 / web 5.15），整机可用约 2.6 GiB、磁盘剩余 35 GB
+- [x] 文档：`docs/TEACHER_POLISH_REPORT.md`、`docs/evidence/teacher-polish/public-verification.json`
+- [x] 结论说明：当前无 ADMIN 角色/管理员账号/用户管理页面，仅有 TEACHER 与 STUDENT 两种角色；如需管理员/用户管理应单独立项
+
 ## 下一步
 
-等待负责人验收本轮腾讯云 Docker 部署；V1.1 A3-1 仍等待验收，未经再次授权不进入 A3-2。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机配置。
+教师端工作台整改与公网演示数据已部署完成，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。

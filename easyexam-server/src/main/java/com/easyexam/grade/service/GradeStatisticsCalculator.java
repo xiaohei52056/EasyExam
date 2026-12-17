@@ -18,6 +18,8 @@ import com.easyexam.grade.dto.QuestionStatistics;
 import com.easyexam.grade.dto.ScoreBucket;
 import com.easyexam.student.entity.AnswerRecord;
 import com.easyexam.student.entity.ExamRecord;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * 成绩统计纯计算器。输入已加载的考试快照、考试记录和答题记录，不访问数据库。
@@ -39,6 +41,12 @@ public class GradeStatisticsCalculator {
     private static final BigDecimal EXCELLENT_PERCENT = BigDecimal.valueOf(85);
     private static final BigDecimal PASS_RATIO = new BigDecimal("0.60");
     private static final BigDecimal EXCELLENT_RATIO = new BigDecimal("0.85");
+
+    private final ObjectMapper objectMapper;
+
+    public GradeStatisticsCalculator(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
 
     public ExamStatistics calculate(Long examId, String examTitle, List<PaperSnapshotItem> snapshot,
             List<ExamRecord> records, List<AnswerRecord> answers) {
@@ -181,7 +189,7 @@ public class GradeStatisticsCalculator {
                         AnswerRecord answer = answersByRecord
                                 .getOrDefault(recordId, Map.of())
                                 .get(item.questionId());
-                        if (answer == null || !StringUtils.hasText(answer.getAnswer())) {
+                        if (answer == null || !isAnswered(answer)) {
                             continue;
                         }
                         answeredCount++;
@@ -198,6 +206,40 @@ public class GradeStatisticsCalculator {
                             percent(correctCount, answeredCount));
                 })
                 .toList();
+    }
+
+    /**
+     * 兼容 V1.1 七题型：客观题文本、人工题长文本、填空题 blanks 与多媒体附件键都视为已作答。
+     */
+    private boolean isAnswered(AnswerRecord answer) {
+        if (StringUtils.hasText(answer.getAnswer()) || StringUtils.hasText(answer.getAnswerText())) {
+            return true;
+        }
+        String rawJson = answer.getAnswerJson();
+        if (!StringUtils.hasText(rawJson)) {
+            return false;
+        }
+        try {
+            JsonNode node = objectMapper.readTree(rawJson);
+            if (node == null || !node.isObject()) {
+                return false;
+            }
+            JsonNode blanks = node.get("blanks");
+            if (blanks != null && blanks.isArray()) {
+                for (JsonNode blank : blanks) {
+                    if (blank != null && blank.hasNonNull("value") && StringUtils.hasText(blank.get("value").asText())) {
+                        return true;
+                    }
+                }
+            }
+            JsonNode keys = node.get("attachmentKeys");
+            if (keys != null && keys.isArray() && keys.size() > 0) {
+                return true;
+            }
+        } catch (Exception ignored) {
+            return false;
+        }
+        return false;
     }
 
     private BigDecimal percent(int numerator, int denominator) {

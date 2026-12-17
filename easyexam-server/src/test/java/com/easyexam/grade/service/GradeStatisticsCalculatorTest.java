@@ -15,10 +15,11 @@ import com.easyexam.grade.dto.QuestionStatistics;
 import com.easyexam.grade.dto.ScoreBucket;
 import com.easyexam.student.entity.AnswerRecord;
 import com.easyexam.student.entity.ExamRecord;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 class GradeStatisticsCalculatorTest {
 
-    private final GradeStatisticsCalculator calculator = new GradeStatisticsCalculator();
+    private final GradeStatisticsCalculator calculator = new GradeStatisticsCalculator(new ObjectMapper());
 
     @Test
     void overviewUsesActualPaperTotalAndOnlyGradedRecords() {
@@ -175,6 +176,37 @@ class GradeStatisticsCalculatorTest {
         assertEquals(new BigDecimal("80.00"), stats.avgScore());
         assertEquals(new BigDecimal("100.00"), stats.passRate());
         assertEquals(new BigDecimal("0.00"), stats.excellentRate());
+    }
+
+    @Test
+    void v11QuestionTypesUseStructuredAnswersForAnsweredCount() {
+        List<PaperSnapshotItem> snapshot = List.of(
+                question(20L, "FILL", "30", 1),
+                question(21L, "SHORT", "30", 2),
+                question(22L, "MEDIA", "40", 3));
+        List<ExamRecord> records = List.of(record(1L, "SUBMITTED", "70"));
+        AnswerRecord fill = answer(1L, 20L, "", 1);
+        fill.setAnswerJson("{\"blanks\":[{\"no\":1,\"value\":\"Tomcat\"}]}");
+        AnswerRecord blankFill = answer(2L, 20L, "", 0);
+        blankFill.setAnswerJson("{\"blanks\":[{\"no\":1,\"value\":\"  \"}]}");
+        AnswerRecord sh = answer(1L, 21L, "", 0);
+        sh.setAnswerText("教师逐题评分并发布成绩");
+        AnswerRecord md = answer(1L, 22L, "", 1);
+        md.setAnswerJson("{\"attachmentKeys\":[\"f_demo\"]}");
+        AnswerRecord mdEmpty = answer(3L, 22L, "", 0);
+        mdEmpty.setAnswerJson("{\"attachmentKeys\":[]}");
+
+        ExamStatistics stats = calculator.calculate(6L, "V1.1 七题型统计", snapshot, records,
+                List.of(fill, blankFill, sh, md, mdEmpty));
+
+        assertEquals(1, stats.questions().get(0).answeredCount());
+        assertEquals(1, stats.questions().get(0).correctCount());
+        assertEquals(new BigDecimal("100.00"), stats.questions().get(0).correctRate());
+        assertEquals(1, stats.questions().get(1).answeredCount());
+        assertEquals(0, stats.questions().get(1).correctCount());
+        assertEquals(new BigDecimal("0.00"), stats.questions().get(1).correctRate());
+        assertEquals(1, stats.questions().get(2).answeredCount());
+        assertEquals(1, stats.questions().get(2).correctCount());
     }
 
     private ExamRecord record(long id, String status, String totalScore) {

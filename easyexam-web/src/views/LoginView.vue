@@ -93,10 +93,10 @@ async function submit() {
         </el-form>
 
         <div class="login-hint">
-          演示账号见本地 <span class="mono">scripts/.env.local</span>，不会写入 Git。
+          请使用教师账号登录；如需开通账号或重置密码，请联系课程负责人。
         </div>
       </el-card>
-      <div class="login-footnote">考易通 EasyExam · 本地开发环境</div>
+      <div class="login-footnote">考易通 EasyExam · 教师管理端</div>
     </div>
   </div>
 </template>

@@ -1,0 +1,78 @@
+{
+  "stage": "增量任务 / 教师端工作台整改与公网演示数据",
+  "executedAt": "2026-12-17T19:16:00+08:00",
+  "deployment": {
+    "baseUrl": "http://134.175.132.41",
+    "branch": "feature/teacher-workbench",
+    "baselineCommit": "e5bcc768f0e94c146521c209c5b21922aaf70443",
+    "containers": {
+      "easyexam-mysql": "healthy",
+      "easyexam-server": "healthy",
+      "easyexam-web": "healthy"
+    },
+    "resourceUsage": {
+      "mysql": "126.6MiB / 640MiB",
+      "server": "196.2MiB / 512MiB",
+      "web": "5.15MiB / 64MiB",
+      "hostAvailableMemory": "2625MiB",
+      "diskAvailable": "35G"
+    }
+  },
+  "frontend": {
+    "tests": { "files": 11, "passed": 89, "failed": 0 },
+    "build": {
+      "modules": 2296,
+      "js": "index-BEPq8ap2.js (1,811.83 kB / gzip 582.55 kB)",
+      "css": "index-0YgOB2gG.css (406.26 kB / gzip 56.63 kB)"
+    },
+    "bundleChecks": {
+      "containsWorkbenchTitle": true,
+      "containsStage0": false,
+      "containsLocalhost8080": false,
+      "containsOldLocalScriptHint": false,
+      "containsNewTeacherHint": true
+    },
+    "publicAssets": {
+      "/": 200,
+      "/login": 200,
+      "/assets/index-BEPq8ap2.js": 200,
+      "/assets/index-0YgOB2gG.css": 200
+    }
+  },
+  "backend": {
+    "tests": { "suites": 31, "tests": 237, "failures": 0, "errors": 0, "skipped": 0 },
+    "changes": [
+      "GradeStatisticsCalculator：统计已作答题目时兼容 V1.1 七题型的 answer_text / answer_json（FILL blanks、MEDIA attachmentKeys）"
+    ],
+    "publicHealth": { "status": "UP", "version": "0.3.0-day2" },
+    "statisticsSpotCheck": {
+      "examId": 101,
+      "avgScore": 68.83,
+      "fillQuestion": { "answeredCount": 6, "correctCount": 4, "correctRate": 66.67 },
+      "shortQuestion": { "answeredCount": 6, "correctCount": 0, "correctRate": 0.0 }
+    }
+  },
+  "demoData": {
+    "backupFile": "/opt/easyexam/backups/easyexam_before_teacher_demo_20261217_191031.sql.gz",
+    "seedScript": "database/08_teacher_demo_seed.sql",
+    "generator": "scripts/generate-teacher-demo-seed.mjs",
+    "counts": {
+      "users": 9,
+      "subjects": 5,
+      "questions": 35,
+      "papers": 6,
+      "exams": 7,
+      "examRecords": 34,
+      "answerRecords": 211,
+      "gradingAudit": 27
+    },
+    "recordStates": {
+      "published": 26,
+      "readyToRelease": 1,
+      "pendingManual": 5,
+      "grading": 2
+    },
+    "newStudents": ["student03", "student04", "student05", "student06", "student07", "student08"],
+    "newStudentPasswordPolicy": "复用 student01 的 BCrypt 哈希，不写入明文密码"
+  }
+}
