@@ -105,7 +105,7 @@ public class PaperService {
 
     @Transactional
     public PaperView create(PaperRequest request) {
-        getOwnedSubject(request.subjectId());
+        ensureSubjectActive(getOwnedSubject(request.subjectId()));
         NormalizedPaper normalized = normalize(request);
         Paper paper = new Paper();
         paper.setSubjectId(request.subjectId());
@@ -121,7 +121,9 @@ public class PaperService {
     public PaperView update(Long id, PaperRequest request) {
         Paper paper = getOwned(id);
         ensureEditable(paper, false);
-        getOwnedSubject(request.subjectId());
+        ensureSubjectActive(getOwnedSubject(paper.getSubjectId()));
+        Subject targetSubject = getOwnedSubject(request.subjectId());
+        ensureSubjectActive(targetSubject);
         NormalizedPaper normalized = normalize(request);
         apply(paper, normalized);
         paper.setSubjectId(request.subjectId());
@@ -175,6 +177,12 @@ public class PaperService {
             throw new BusinessException(404, "课程不存在");
         }
         return subject;
+    }
+
+    private void ensureSubjectActive(Subject subject) {
+        if (subject.getStatus() == null || subject.getStatus() != 1) {
+            throw new BusinessException(409, "课程已停用，不能在该课程下新建或修改试卷");
+        }
     }
 
     private NormalizedPaper normalize(PaperRequest request) {

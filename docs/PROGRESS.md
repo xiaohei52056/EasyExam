@@ -593,6 +593,19 @@ Day 3-F 同时修复 CSV 前导空白绕过公式注入防护的问题：`GradeC
 - [x] 公网复核：`POST /api/exams/106/publish` 返回 `status=PUBLISHED`，`publishedAt` 保持 `2026-12-14 19:10:50`；考试 #106 原有 5 条答卷记录（2 已发布 + 3 待阅卷/发布）不变；`/login` 引用新 `assets/index-BUeQ74H5.js` 且 200
 - [x] 文档：同步 `docs/API_CONTRACT.md` 考试状态规则
 
+### 增量整改：课程停用业务约束生效（2026-12-17）
+
+状态：**PASS（后端全量测试、前端测试/构建、公网部署与真实接口验证通过）**
+
+- [x] 背景：此前 `subject.status=0` 仅作为状态标记展示，题库、试卷、考试均未校验课程状态
+- [x] 后端：停用课程下禁止新建/修改题目（含启停题目状态、移动课程）、新建/修改试卷、新建/修改草稿考试、发布草稿考试，统一返回 HTTP 409 与明确中文提示；原课程或目标课程任一停用均拒绝
+- [x] 后端：不影响列表/详情/成绩统计等只读接口；已发布考试可继续运行、关闭；已关闭考试仍可在未过结束时间时重新开放；已发布/已关闭考试不受课程停用影响
+- [x] 前端：`SubjectView.vue` 停用开关增加确认提示与页面说明；`QuestionForm.vue`、`PaperView.vue` 课程下拉将停用课程标注“（已停用）”并禁用选择；`ExamView.vue` 新建考试禁用停用课程下的试卷；`QuestionView.vue`/`PaperView.vue` 新建时默认选择启用课程
+- [x] 测试：后端新增 3 个单测（`QuestionServiceTest`、`PaperServiceV11CompatibilityTest`、`ExamServiceSnapshotTest`）；`mvn package` PASS（31 suites / 242 tests / 0 failures / 0 errors）；前端 `npm run test` PASS（11 files / 89 tests）；`npm run build` PASS（主 JS `index-4kTQvnLZ.js` 1,812.95 kB / gzip 582.90 kB；CSS `index-CxkZNukl.css` 406.26 kB）
+- [x] 部署：旧 JAR 备份 `/opt/easyexam/backups/easyexam-server-before-subject-guard.jar`；上传新 JAR（39,065,360 bytes）与新前端资源，重建 `easyexam-server` 容器 healthy
+- [x] 公网真实验证：`/api/health` UP；`/login` 引用新 JS 且资源 200；教师登录成功；临时创建停用课程 #105 后，新建题目返回 409“课程已停用，不能在该课程下新建或修改题目”、新建试卷返回 409“课程已停用，不能在该课程下新建或修改试卷”；临时课程已删除，无残留可见测试数据；考试 #106 只读核验为 `CLOSED`、`hasSnapshot=true`，未改动
+- [x] 文档：`docs/API_CONTRACT.md` 新增第 17 节课程停用业务约束；证据 `docs/evidence/teacher-polish/subject-guard-verification.json`
+- [ ] 考试关闭后的编辑/删除：本次未改动；当前仅草稿考试可编辑，系统无删除考试接口（保留答卷与成绩）
 ## 下一步
 
 教师端工作台整改、已关闭考试重新开放能力与公网演示数据均已部署，等待负责人验收；V1.1 A3-2（COS 生产对象存储适配）按停止条件未开工。当前无域名，公网入口为 `http://134.175.132.41/`；有域名后再升级 HTTPS 与小程序真机/合法域名配置。管理员/用户管理能力待负责人确认是否立项。

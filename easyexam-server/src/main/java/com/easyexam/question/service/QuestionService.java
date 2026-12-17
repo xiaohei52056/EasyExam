@@ -109,7 +109,7 @@ public class QuestionService {
 
     @Transactional
     public QuestionView create(QuestionRequest request) {
-        getOwnedSubject(request.subjectId());
+        ensureSubjectActive(getOwnedSubject(request.subjectId()));
         NormalizedQuestion normalized = normalize(request);
         Question question = new Question();
         apply(question, request.subjectId(), normalized);
@@ -121,7 +121,8 @@ public class QuestionService {
     @Transactional
     public QuestionView update(Long id, QuestionRequest request) {
         Question question = getOwned(id);
-        getOwnedSubject(request.subjectId());
+        ensureSubjectActive(getOwnedSubject(question.getSubjectId()));
+        ensureSubjectActive(getOwnedSubject(request.subjectId()));
         NormalizedQuestion normalized = normalize(request);
         apply(question, request.subjectId(), normalized);
         questionMapper.updateById(question);
@@ -134,6 +135,7 @@ public class QuestionService {
             throw new BusinessException(400, "题目状态只能是 0 或 1");
         }
         Question question = getOwned(id);
+        ensureSubjectActive(getOwnedSubject(question.getSubjectId()));
         question.setStatus(status);
         questionMapper.updateById(question);
         return detail(id);
@@ -165,6 +167,12 @@ public class QuestionService {
             throw new BusinessException(404, "课程不存在");
         }
         return subject;
+    }
+
+    private void ensureSubjectActive(Subject subject) {
+        if (subject.getStatus() == null || subject.getStatus() != 1) {
+            throw new BusinessException(409, "课程已停用，不能在该课程下新建或修改题目");
+        }
     }
 
     private Map<Long, String> loadSubjectNames(List<Question> questions) {

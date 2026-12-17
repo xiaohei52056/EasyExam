@@ -1,0 +1,48 @@
+{
+  "verifiedAt": "2026-12-17T20:05:00+08:00",
+  "change": "课程停用业务约束",
+  "gitBase": "604bc1d",
+  "backend": {
+    "mavenPackageExit": 0,
+    "suites": 31,
+    "tests": 242,
+    "failures": 0,
+    "errors": 0,
+    "jarBytes": 39065360
+  },
+  "frontend": {
+    "testFiles": 11,
+    "tests": 89,
+    "failures": 0,
+    "buildExit": 0,
+    "indexJs": "assets/index-4kTQvnLZ.js",
+    "indexJsBytes": 1812955,
+    "indexCss": "assets/index-CxkZNukl.css",
+    "indexCssBytes": 406260
+  },
+  "publicVerification": {
+    "baseUrl": "http://134.175.132.41",
+    "health": "UP",
+    "loginPage": 200,
+    "loginReferencesNewJs": true,
+    "newJs": 200,
+    "teacherLogin": "PASS",
+    "tempDisabledSubjectCreatedId": 105,
+    "blockedQuestionCreate": {
+      "http": 409,
+      "message": "课程已停用，不能在该课程下新建或修改题目"
+    },
+    "blockedPaperCreate": {
+      "http": 409,
+      "message": "课程已停用，不能在该课程下新建或修改试卷"
+    },
+    "exam106": {
+      "http": 200,
+      "status": "CLOSED",
+      "hasSnapshot": true,
+      "note": "仅只读核验；该考试当前为关闭状态，未改动"
+    },
+    "tempSubjectDeletedHttp": 200,
+    "tempSubjectRemaining": 0
+  }
+}

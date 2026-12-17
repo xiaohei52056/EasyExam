@@ -117,6 +117,7 @@ public class ExamService {
     @Transactional
     public ExamView create(ExamRequest request) {
         Paper paper = getOwnedPaper(request.paperId());
+        ensureSubjectActiveForEdit(getOwnedSubject(paper.getSubjectId()));
         ensurePaperUsable(paper);
         validateTimes(request.startTime(), request.endTime(), request.durationMinutes(), false);
         Exam exam = new Exam();
@@ -133,7 +134,9 @@ public class ExamService {
     public ExamView update(Long id, ExamRequest request) {
         Exam exam = getOwned(id);
         ensureDraft(exam);
+        ensureSubjectActiveForEdit(getOwnedSubject(exam.getSubjectId()));
         Paper paper = getOwnedPaper(request.paperId());
+        ensureSubjectActiveForEdit(getOwnedSubject(paper.getSubjectId()));
         ensurePaperUsable(paper);
         validateTimes(request.startTime(), request.endTime(), request.durationMinutes(), false);
         apply(exam, request, paper);
@@ -159,6 +162,7 @@ public class ExamService {
         if (!"DRAFT".equals(exam.getStatus())) {
             throw new BusinessException(409, "当前考试状态不允许发布");
         }
+        ensureSubjectActiveForPublish(getOwnedSubject(exam.getSubjectId()));
         Paper paper = getOwnedPaper(exam.getPaperId());
         ensurePaperUsable(paper);
         validateTimes(exam.getStartTime(), exam.getEndTime(), exam.getDurationMinutes(), true);
@@ -326,6 +330,18 @@ public class ExamService {
             throw new BusinessException(404, "课程不存在");
         }
         return subject;
+    }
+
+    private void ensureSubjectActiveForEdit(Subject subject) {
+        if (subject.getStatus() == null || subject.getStatus() != 1) {
+            throw new BusinessException(409, "课程已停用，不能在该课程下新建或修改考试");
+        }
+    }
+
+    private void ensureSubjectActiveForPublish(Subject subject) {
+        if (subject.getStatus() == null || subject.getStatus() != 1) {
+            throw new BusinessException(409, "课程已停用，不能发布该课程下的考试，请先启用课程");
+        }
     }
 
     private Map<Long, Paper> loadPapers(List<Exam> exams) {

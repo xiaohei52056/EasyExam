@@ -1,7 +1,9 @@
 package com.easyexam.paper.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -25,6 +27,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import com.easyexam.common.BusinessException;
 import com.easyexam.paper.dto.PaperQuestionRequest;
 import com.easyexam.paper.dto.PaperQuestionView;
 import com.easyexam.paper.dto.PaperRequest;
@@ -205,6 +208,45 @@ class PaperServiceV11CompatibilityTest {
         assertThat(queried.questions()).hasSize(7);
         assertThat(queried.questions().get(4).type()).isEqualTo("SHORT");
         assertThat(queried.questions().get(6).type()).isEqualTo("CODE");
+    }
+
+    @Test
+    void disabledSubjectBlocksPaperCreateAndUpdateButKeepsDetailReadable() {
+        List<PaperQuestionRequest> items = questions.stream()
+                .map(question -> new PaperQuestionRequest(question.getId(), question.getDefaultScore()))
+                .toList();
+        PaperRequest request = new PaperRequest(SUBJECT_ID, "停用课程下的新试卷",
+                "不允许创建或修改", 60, items);
+        Paper draft = new Paper();
+        draft.setId(PAPER_ID);
+        draft.setSubjectId(SUBJECT_ID);
+        draft.setTitle("停用课程下的草稿试卷");
+        draft.setDescription("原有草稿");
+        draft.setTotalScore(new java.math.BigDecimal("52.00"));
+        draft.setQuestionCount(7);
+        draft.setDurationMinutes(60);
+        draft.setCreatorId(TEACHER_ID);
+        draft.setStatus("DRAFT");
+        paperStore.put(PAPER_ID, draft);
+        subject.setStatus(0);
+
+        assertThatThrownBy(() -> service.create(request))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用，不能在该课程下新建或修改试卷");
+        assertThatThrownBy(() -> service.update(PAPER_ID, request))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用，不能在该课程下新建或修改试卷");
+        verify(paperMapper, never()).insert(any(Paper.class));
+        verify(paperMapper, never()).updateById(any(Paper.class));
+
+        PaperView detail = service.detail(PAPER_ID);
+        assertThat(detail.id()).isEqualTo(PAPER_ID);
+        assertThat(detail.status()).isEqualTo("DRAFT");
+
+        subject.setStatus(1);
+        PaperView updated = service.update(PAPER_ID, request);
+        assertThat(updated.title()).isEqualTo("停用课程下的新试卷");
+        verify(paperMapper, times(1)).updateById(draft);
     }
 
     private QuestionRequest readFixture(String filename) throws Exception {

@@ -154,7 +154,8 @@ function openCreate() {
   dialogMode.value = 'create'
   editingId.value = null
   initialType.value = 'SINGLE'
-  form.subjectId = query.subjectId || subjects.value[0]?.id || null
+  const querySubject = subjects.value.find((item) => item.id === query.subjectId && item.status !== 0)
+  form.subjectId = querySubject?.id || subjects.value.find((item) => item.status !== 0)?.id || null
   initialSnapshot.value = snapshotForm()
   dialogVisible.value = true
 }

@@ -30,6 +30,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.easyexam.common.BusinessException;
+import com.easyexam.exam.dto.ExamRequest;
 import com.easyexam.exam.dto.ExamView;
 import com.easyexam.exam.entity.Exam;
 import com.easyexam.exam.mapper.ExamMapper;
@@ -335,6 +336,35 @@ class ExamServiceSnapshotTest {
         assertThat(paper.getStatus()).isEqualTo("DRAFT");
         verify(examMapper, never()).updateById(any(Exam.class));
         verify(paperMapper, never()).updateById(any(Paper.class));
+    }
+
+    @Test
+    void disabledSubjectBlocksDraftExamWriteAndPublishButKeepsExistingExamRunning() {
+        subject.setStatus(0);
+        ExamRequest request = new ExamRequest(PAPER_ID, "停用课程下的新考试", "",
+                BASE_TIME.plusMinutes(10), BASE_TIME.plusHours(2), 60);
+
+        assertThatThrownBy(() -> service.create(request))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用，不能在该课程下新建或修改考试")
+                .satisfies(exception -> assertThat(((BusinessException) exception).getCode()).isEqualTo(409));
+        assertThatThrownBy(() -> service.update(EXAM_ID, request))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用，不能在该课程下新建或修改考试")
+                .satisfies(exception -> assertThat(((BusinessException) exception).getCode()).isEqualTo(409));
+        assertThatThrownBy(() -> service.publish(EXAM_ID))
+                .isInstanceOf(BusinessException.class)
+                .hasMessageContaining("课程已停用，不能发布该课程下的考试")
+                .satisfies(exception -> assertThat(((BusinessException) exception).getCode()).isEqualTo(409));
+        verify(examMapper, never()).insert(any(Exam.class));
+        verify(examMapper, never()).updateById(any(Exam.class));
+
+        exam.setStatus("PUBLISHED");
+        ExamView closed = service.close(EXAM_ID);
+        assertThat(closed.status()).isEqualTo("CLOSED");
+        ExamView reopened = service.publish(EXAM_ID);
+        assertThat(reopened.status()).isEqualTo("PUBLISHED");
+        assertThat(exam.getStatus()).isEqualTo("PUBLISHED");
     }
 
     private void addQuestion(Long id, String fixtureFile, BigDecimal score, int sortOrder,

@@ -134,7 +134,8 @@ function handleSubjectChange() {
 async function openCreate() {
   dialogMode.value = 'create'
   resetForm()
-  form.subjectId = query.subjectId || subjects.value[0]?.id || null
+  const querySubject = subjects.value.find((item) => item.id === query.subjectId && item.status !== 0)
+  form.subjectId = querySubject?.id || subjects.value.find((item) => item.status !== 0)?.id || null
   await loadAvailableQuestions()
   dialogVisible.value = true
 }
@@ -357,7 +358,13 @@ onMounted(async () => {
       <el-form ref="formRef" :model="form" :rules="rules" label-width="92px">
         <el-form-item label="所属课程" prop="subjectId">
           <el-select v-model="form.subjectId" placeholder="请选择课程" style="width: 100%" @change="handleSubjectChange">
-            <el-option v-for="subject in subjects" :key="subject.id" :label="subject.name" :value="subject.id" />
+            <el-option
+              v-for="subject in subjects"
+              :key="subject.id"
+              :label="subject.status === 0 ? `${subject.name}（已停用）` : subject.name"
+              :value="subject.id"
+              :disabled="subject.status === 0"
+            />
           </el-select>
         </el-form-item>
         <el-form-item label="试卷标题" prop="title">

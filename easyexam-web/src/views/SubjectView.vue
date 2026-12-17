@@ -135,6 +135,21 @@ async function remove(row) {
 }
 
 async function toggleStatus(row, value) {
+  if (value === 0) {
+    try {
+      await ElMessageBox.confirm(
+        `停用“${row.name}”后，不能在该课程下新建或修改题目、试卷和考试，已发布考试不受影响。确定停用吗？`,
+        '停用课程',
+        {
+          type: 'warning',
+          confirmButtonText: '停用',
+          cancelButtonText: '取消'
+        }
+      )
+    } catch {
+      return
+    }
+  }
   try {
     await subjectApi.updateSubject(row.id, {
       name: row.name,
@@ -169,7 +184,7 @@ onMounted(load)
     <div class="page-heading">
       <div>
         <h1>课程管理</h1>
-        <p>维护教师负责的课程，课程下的题目、试卷和考试均以课程为归属。</p>
+        <p>维护教师负责的课程，课程下的题目、试卷和考试均以课程为归属；停用后不能在该课程下新建或修改题目、试卷和考试，已发布考试不受影响。</p>
       </div>
       <el-button type="primary" @click="openCreate">新增课程</el-button>
     </div>

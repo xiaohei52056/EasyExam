@@ -282,6 +282,30 @@ class QuestionServiceTest {
     }
 
     @Test
+    void disabledSubjectBlocksQuestionCreateUpdateAndStatusToggleButKeepsReadsAvailable() throws Exception {
+        QuestionRequest request = readFixture("single.json");
+        Question existing = seedQuestion(9L, QuestionType.JUDGE, "AUTO", null, List.of());
+        existing.setContent("旧判断题");
+        existing.setAnswer("T");
+        store.put(9L, existing);
+        subject.setStatus(0);
+
+        expectBusinessError(() -> service.create(request), "课程已停用，不能在该课程下新建或修改题目");
+        expectBusinessError(() -> service.update(9L, request), "课程已停用，不能在该课程下新建或修改题目");
+        expectBusinessError(() -> service.updateStatus(9L, 0), "课程已停用，不能在该课程下新建或修改题目");
+        assertThat(store).hasSize(1);
+
+        QuestionView detail = service.detail(9L);
+        assertThat(detail.id()).isEqualTo(9L);
+        assertThat(detail.type()).isEqualTo("JUDGE");
+
+        subject.setStatus(1);
+        QuestionView created = service.create(request);
+        assertThat(created.subjectId()).isEqualTo(SUBJECT_ID);
+        assertThat(store).hasSize(2);
+    }
+
+    @Test
     void listTypeFilterAcceptsAllSevenTypesAndRejectsUnknownType() {
         Page<Question> emptyPage = new Page<>(1, 10, 0);
         emptyPage.setRecords(List.of());

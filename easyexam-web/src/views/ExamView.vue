@@ -51,6 +51,10 @@ const rules = {
 
 const selectedPaper = computed(() => papers.value.find((paper) => paper.id === form.paperId) || null)
 
+function subjectDisabled(subjectId) {
+  return subjects.value.some((subject) => subject.id === subjectId && subject.status === 0)
+}
+
 function pad(value) {
   return String(value).padStart(2, '0')
 }
@@ -148,7 +152,7 @@ function handlePaperChange(paperId) {
 function openCreate() {
   dialogMode.value = 'create'
   resetForm()
-  const available = papers.value.find((paper) => paper.status !== 'CLOSED')
+  const available = papers.value.find((paper) => paper.status !== 'CLOSED' && !subjectDisabled(paper.subjectId))
   form.paperId = available?.id || null
   if (available) {
     form.title = `${available.title} 考试`
@@ -395,9 +399,9 @@ onMounted(async () => {
             <el-option
               v-for="paper in papers"
               :key="paper.id"
-              :label="`${paper.title}（${formatScore(paper.totalScore)} 分 / ${paper.questionCount} 题）`"
+              :label="`${paper.title}（${formatScore(paper.totalScore)} 分 / ${paper.questionCount} 题）${subjectDisabled(paper.subjectId) ? '【课程已停用】' : ''}`"
               :value="paper.id"
-              :disabled="paper.status === 'CLOSED'"
+              :disabled="paper.status === 'CLOSED' || subjectDisabled(paper.subjectId)"
             />
           </el-select>
         </el-form-item>

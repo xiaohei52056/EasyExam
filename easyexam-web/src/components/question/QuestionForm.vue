@@ -136,8 +136,9 @@ const configSectionHint = computed(() => {
             <el-option
               v-for="subject in subjects"
               :key="subject.id"
-              :label="subject.name"
+              :label="subject.status === 0 ? `${subject.name}（已停用）` : subject.name"
               :value="subject.id"
+              :disabled="subject.status === 0"
             />
           </el-select>
           <FieldError field="subjectId" :message="errors.subjectId" />
