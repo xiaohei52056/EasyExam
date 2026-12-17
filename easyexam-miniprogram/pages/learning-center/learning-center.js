@@ -199,7 +199,15 @@ Page({
     nav.navigateTo(this, 'history', '/pages/history/history')
   },
 
-  showBuilding() {
-    wx.showToast({ title: '功能建设中', icon: 'none' })
+  goCalendar() {
+    nav.navigateTo(this, 'calendar', '/pages/exam-calendar/exam-calendar')
+  },
+
+  goHall() {
+    wx.switchTab({ url: '/pages/hall/hall' })
+  },
+
+  goProfile() {
+    wx.switchTab({ url: '/pages/profile/profile' })
   }
 })

@@ -23,7 +23,7 @@
     <view class="resume-card-meta">
       <text wx:if="{{resumeExam.questionCount !== null}}">已保存 {{resumeExam.answeredCount}} / {{resumeExam.questionCount}} 题</text>
       <text wx:if="{{resumeExam.offline}}">当前网络不可用，点击进入后将重新连接并恢复</text>
-      <text wx:if="{{!resumeExam.offline}}">服务端答案优先 · 重新进入后恢复答题卡、标记与倒计时</text>
+      <text wx:if="{{!resumeExam.offline}}">进入后将恢复答题进度、标记与剩余时间</text>
     </view>
     <view class="resume-card-btn">继续考试 ›</view>
   </view>
@@ -91,7 +91,7 @@
       <view id="quick-learning" class="quick-card quick-learning" bindtap="goLearning">
         <view class="quick-accent"></view>
         <view class="quick-title">学习中心</view>
-        <view class="quick-desc">历史成绩与学习功能</view>
+        <view class="quick-desc">成绩记录与常用考试入口</view>
         <view class="quick-arrow">›</view>
       </view>
       <view id="quick-history" class="quick-card quick-history" bindtap="goHistory">

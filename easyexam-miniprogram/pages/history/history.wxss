@@ -67,3 +67,8 @@
   font-size: 23rpx;
   text-align: center;
 }
+
+.load-more-box {
+  padding: 20rpx 0;
+  text-align: center;
+}

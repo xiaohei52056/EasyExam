@@ -39,30 +39,33 @@
         <text class="label">角色</text>
         <text class="value">{{userView.roleLabel}}</text>
       </view>
-      <view class="row">
-        <text class="label">用户编号</text>
-        <text class="value">{{userView.userId}}</text>
-      </view>
     </view>
   </block>
 
   <view class="section-head">
-    <view class="section-title">个人与设置</view>
+    <view class="section-title">帮助与设置</view>
   </view>
   <view class="card profile-menu">
-    <view id="profile-edit" class="profile-menu-item" bindtap="showProfileBuilding">
+    <view id="profile-help" class="profile-menu-item" bindtap="showHelp">
       <view class="profile-menu-main">
-        <view class="profile-menu-title">个人资料</view>
-        <view class="profile-menu-desc">查看账号基础信息与资料维护</view>
+        <view class="profile-menu-title">使用帮助</view>
+        <view class="profile-menu-desc">登录、作答、交卷与成绩查看说明</view>
       </view>
-      <view class="badge state-done">功能建设中</view>
+      <view class="profile-menu-arrow">›</view>
     </view>
-    <view id="profile-settings" class="profile-menu-item" bindtap="showHelpBuilding">
+    <view id="profile-clear-cache" class="profile-menu-item" bindtap="clearLocalCache">
       <view class="profile-menu-main">
-        <view class="profile-menu-title">设置与帮助</view>
-        <view class="profile-menu-desc">使用说明与常见问题</view>
+        <view class="profile-menu-title">清除本地缓存</view>
+        <view class="profile-menu-desc">清理本机暂存的答题草稿和标记，不影响已保存答案</view>
       </view>
-      <view class="badge state-done">功能建设中</view>
+      <view class="profile-menu-arrow">›</view>
+    </view>
+    <view id="profile-about" class="profile-menu-item" bindtap="showAbout">
+      <view class="profile-menu-main">
+        <view class="profile-menu-title">关于考易通</view>
+        <view class="profile-menu-desc">查看学生端版本与用途说明</view>
+      </view>
+      <view class="profile-menu-arrow">›</view>
     </view>
   </view>
 

@@ -78,7 +78,7 @@
 
     <view wx:if="{{result.published}}" class="card tip-card">
       <view class="card-title">成绩说明</view>
-      <view class="muted">成绩由后端根据考试发布时冻结的试卷快照与教师评分计算并发布。</view>
+      <view class="muted">成绩由系统根据试卷与教师评分统一核算，教师发布后生效。</view>
       <view wx:if="{{result.isMixedPublished}}" class="muted">本场考试包含人工阅卷题，最终成绩已在教师完成阅卷并发布后生效。</view>
     </view>
     <view wx:else class="card tip-card">

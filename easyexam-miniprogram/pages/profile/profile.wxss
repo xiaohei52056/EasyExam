@@ -108,6 +108,13 @@
   word-break: break-word;
 }
 
+.profile-menu-arrow {
+  flex: none;
+  color: #98a2b3;
+  font-size: 36rpx;
+  line-height: 1;
+}
+
 .profile-logout {
   margin-top: 34rpx;
 }

@@ -117,7 +117,7 @@ function buildDetailStatus(view) {
   if (state === 'NOT_STARTED') {
     return {
       statusTitle: '尚未开始',
-      statusText: '开考时间：' + view.startText + '。请到开考时间后再进入确认页，是否可开始以服务端时间为准。',
+      statusText: '开考时间：' + view.startText + '。请到开考时间后再进入确认页，是否可开始以系统时间为准。',
       statusTone: 'wait',
       primaryAction: 'none',
       primaryLabel: '尚未开始',
@@ -139,10 +139,10 @@ function buildDetailStatus(view) {
     }
   }
   if (state === 'IN_PROGRESS') {
-    const remaining = view.remainingText ? '服务端返回剩余约 ' + view.remainingText + '，' : ''
+    const remaining = view.remainingText ? '当前剩余约 ' + view.remainingText + '，' : ''
     return {
       statusTitle: '考试进行中',
-      statusText: remaining + '答题截止：' + view.deadlineText + '。可继续作答，截止与超时均由服务端判定。',
+      statusText: remaining + '答题截止：' + view.deadlineText + '。可继续作答，截止后将自动交卷。',
       statusTone: 'progress',
       primaryAction: view.recordId !== null ? 'answer' : 'none',
       primaryLabel: view.recordId !== null ? '继续答题' : '答题记录异常',
@@ -155,7 +155,7 @@ function buildDetailStatus(view) {
     if (!view.resultStatusChecked && view.resultStatusError) {
       return {
         statusTitle: '已交卷',
-        statusText: '成绩开放状态暂无法确认（' + view.resultStatusError + '）。可进入结果页由后端按发布规则展示，或稍后刷新。',
+        statusText: '成绩开放状态暂无法确认（' + view.resultStatusError + '）。可进入结果页查看当前状态，或稍后刷新。',
         statusTone: 'done',
         primaryAction: view.recordId !== null ? 'result' : 'none',
         primaryLabel: view.recordId !== null ? '查看成绩状态' : '已交卷',
@@ -216,7 +216,7 @@ function buildDetailStatus(view) {
   }
   return {
     statusTitle: '当前不可参加',
-    statusText: '后端未返回可参加状态，请刷新考试状态或返回考试大厅。',
+    statusText: '暂未获取到可参加状态，请刷新考试状态或返回考试大厅。',
     statusTone: 'ended',
     primaryAction: 'none',
     primaryLabel: '不可参加',
@@ -255,7 +255,7 @@ function buildConfirmStatus(view) {
   if (state === 'IN_PROGRESS') {
     return {
       statusTitle: '考试进行中',
-      statusText: '已有进行中的答题记录，答题截止：' + view.deadlineText + '。点击继续答题将调用开始接口恢复原记录。',
+      statusText: '已有进行中的答题记录，答题截止：' + view.deadlineText + '。点击继续答题将恢复上次作答进度。',
       statusTone: 'progress',
       primaryAction: 'resume',
       primaryLabel: '继续答题',
@@ -292,7 +292,7 @@ function buildConfirmStatus(view) {
     if (view.isPublished) {
       return {
         statusTitle: '已交卷',
-        statusText: '本场考试已交卷，成绩已开放。继续作答不会创建新记录。',
+        statusText: '已交卷，成绩已开放，可查看结果与答题详情。',
         statusTone: 'done',
         primaryAction: view.recordId !== null ? 'result' : 'none',
         primaryLabel: view.recordId !== null ? '查看结果' : '已交卷',
@@ -329,7 +329,7 @@ function buildConfirmStatus(view) {
   }
   return {
     statusTitle: '当前不可参加',
-    statusText: '后端未返回允许参加的考试状态，请重新核对状态或返回考试大厅。',
+    statusText: '暂未获取到允许参加的考试状态，请重新核对状态或返回考试大厅。',
     statusTone: 'ended',
     primaryAction: 'none',
     primaryLabel: '不可参加',
@@ -425,7 +425,7 @@ function classifyStartError(error) {
       canRefresh: true,
       canBack: true,
       showResult: conflictKind === 'submitted' || conflictKind === 'timeout',
-      note: '该提示来自后端真实考试状态校验，本次未进入答题页。'
+      note: '当前考试状态暂不允许开始，本次未进入答题页。'
     }
   }
   if (status >= 500) {
@@ -437,7 +437,7 @@ function classifyStartError(error) {
       canRefresh: true,
       canBack: true,
       showResult: false,
-      note: '未收到后端成功响应，未进入答题页。可点击重试；后端对同一学生同一场考试只保留一份有效记录，重试不会重复创建。'
+      note: '未收到成功响应，未进入答题页。可点击重试；同一学生同一场考试只保留一份有效答卷，重试不会重复创建。'
     }
   }
   if (err.network || err.timeout) {
@@ -449,7 +449,7 @@ function classifyStartError(error) {
       canRefresh: true,
       canBack: true,
       showResult: false,
-      note: '未收到后端成功响应，未进入答题页，请勿视为已开始。可点击重试；后端会按同一场考试恢复已有记录，不会重复创建。'
+      note: '未收到成功响应，未进入答题页，请勿视为已开始。可点击重试；系统会恢复已有答卷，不会重复创建。'
     }
   }
   if (status === 400) {

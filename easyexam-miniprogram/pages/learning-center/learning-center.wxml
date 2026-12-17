@@ -1,11 +1,11 @@
 <view class="page page-tab learning-page">
   <view class="hero learning-hero">
     <view class="hero-title">学习中心</view>
-    <view class="hero-subtitle">查看历史成绩与答题详情，更多学习功能将陆续开放。</view>
+    <view class="hero-subtitle">查看历史成绩与答题详情，快速进入常用考试服务。</view>
   </view>
 
   <view class="section-head">
-    <view class="section-title">学习入口</view>
+    <view class="section-title">常用入口</view>
   </view>
   <view class="card learning-menu">
     <view id="learning-history" class="learning-item" bindtap="goHistory">
@@ -15,26 +15,26 @@
       </view>
       <view class="learning-arrow">›</view>
     </view>
-    <view id="learning-review" class="learning-item" bindtap="goHistory">
+    <view id="learning-calendar" class="learning-item" bindtap="goCalendar">
       <view class="learning-item-main">
-        <view class="learning-item-title">历史答题详情</view>
-        <view class="learning-item-desc">从成绩中心进入已发布成绩后查看逐题详情</view>
+        <view class="learning-item-title">考试日历</view>
+        <view class="learning-item-desc">按日期查看考试安排，提前做好复习计划</view>
       </view>
       <view class="learning-arrow">›</view>
     </view>
-    <view id="learning-wrong" class="learning-item is-placeholder" bindtap="showBuilding">
+    <view id="learning-hall" class="learning-item" bindtap="goHall">
       <view class="learning-item-main">
-        <view class="learning-item-title">错题本</view>
-        <view class="learning-item-desc">整理错题与复习计划</view>
+        <view class="learning-item-title">考试大厅</view>
+        <view class="learning-item-desc">查看可参加、进行中与即将开始的考试</view>
       </view>
-      <view class="badge state-done">功能建设中</view>
+      <view class="learning-arrow">›</view>
     </view>
-    <view id="learning-records" class="learning-item is-placeholder" bindtap="showBuilding">
+    <view id="learning-profile" class="learning-item" bindtap="goProfile">
       <view class="learning-item-main">
-        <view class="learning-item-title">学习记录</view>
-        <view class="learning-item-desc">记录学习时长与进度</view>
+        <view class="learning-item-title">个人中心</view>
+        <view class="learning-item-desc">查看账号信息、使用帮助与本地缓存管理</view>
       </view>
-      <view class="badge state-done">功能建设中</view>
+      <view class="learning-arrow">›</view>
     </view>
   </view>
 
@@ -83,7 +83,7 @@
     </view>
     <button wx:elif="{{loadingMore}}" class="btn btn-ghost btn-compact" disabled loading="{{true}}">正在加载更多...</button>
     <button wx:elif="{{hasMore}}" id="load-more" class="btn btn-secondary btn-compact" bindtap="loadMore">加载更多</button>
-    <view wx:else class="learning-hint">已加载全部 {{records.length}} 条成绩记录</view>
+    <view wx:else class="learning-hint">已显示全部 {{records.length}} 条成绩记录</view>
   </block>
 
   <view class="learning-hint">下拉刷新成绩记录</view>

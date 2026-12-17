@@ -2,7 +2,7 @@
   <view wx:if="{{loading}}" class="state-card">
     <view class="state-icon loading-dot">…</view>
     <view class="state-title">{{restorePhase || '正在恢复考试'}}</view>
-    <view class="state-desc">正在从服务器恢复你的作答记录、附件绑定与剩余时间…</view>
+    <view class="state-desc">正在恢复你的作答记录、附件与剩余时间…</view>
   </view>
 
   <view wx:elif="{{errorTitle}}" class="state-card">
@@ -153,7 +153,7 @@
                 cursor-spacing="28"
                 confirm-type="done"
               />
-              <view class="fill-row-foot">{{item.filled ? '已填写' : '未填写'}} · 保留原始空格与大小写</view>
+              <view class="fill-row-foot">{{item.filled ? '已填写' : '未填写'}} · 按题目规则判分，请认真填写</view>
             </view>
           </view>
         </view>
@@ -177,7 +177,7 @@
             disable-default-padding="{{true}}"
           />
           <view class="text-tip">{{current.shortTip}}</view>
-          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+          <view class="manual-note">本题由教师人工阅卷，成绩待教师评分后公布。</view>
         </view>
 
         <!-- MEDIA -->
@@ -235,8 +235,8 @@
             <button wx:if="{{current.canChooseFile}}" class="btn btn-secondary btn-compact attach-add-btn" bindtap="chooseMessageFiles" disabled="{{submitting || locked}}">{{current.chooseFileLabel}}</button>
           </view>
           <view wx:if="{{current.mediaNotice}}" class="inline-notice">{{current.mediaNotice}}</view>
-          <view class="text-tip">附件上传成功后仍需保存绑定；只有后端确认绑定后，答题卡才会计为已作答。未上传成功的文件不会计入答案。</view>
-          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+          <view class="text-tip">附件上传成功后，请确认状态显示为已保存；未上传成功的文件不会计入答案。</view>
+          <view class="manual-note">本题由教师人工阅卷，成绩待教师评分后公布。</view>
         </view>
 
         <!-- CODE -->
@@ -288,15 +288,15 @@
             show-confirm-bar="{{false}}"
             disable-default-padding="{{true}}"
           />
-          <view class="text-tip">仅提交代码文本，系统不会执行、编译或测试学生代码；交卷后由教师人工评分。</view>
-          <view class="manual-note">本题为人工阅卷，交卷后显示待阅卷状态，不展示自动判分结果。</view>
+          <view class="text-tip">只需提交代码文本，交卷后由教师人工评分。</view>
+          <view class="manual-note">本题由教师人工阅卷，成绩待教师评分后公布。</view>
         </view>
 
         <view class="question-footer">
           <view wx:if="{{current.saveState === 'error'}}" class="qf-error" bindtap="retrySave">保存失败：{{current.saveError || '请重试'}} · 点击重试</view>
           <view wx:elif="{{current.saveState === 'blocked'}}" class="qf-blocked">{{current.saveReason || '当前答案暂不可保存'}}</view>
           <view wx:elif="{{current.saveState === 'saving' || current.saveState === 'dirty'}}" class="qf-saving">{{current.saveReason || '正在保存...'}}</view>
-          <view wx:elif="{{current.saveState === 'idle' && current.savedAnswered}}" class="qf-saved">本题答案已保存到服务器</view>
+          <view wx:elif="{{current.saveState === 'idle' && current.savedAnswered}}" class="qf-saved">本题答案已保存</view>
           <view wx:else class="qf-idle">修改答案后将自动保存；切题时会立即提交未保存修改。</view>
         </view>
       </view>
@@ -309,7 +309,7 @@
 
       <view class="submit-zone">
         <button class="btn submit-btn" bindtap="manualSubmit" loading="{{submitting}}" disabled="{{submitting}}">{{submitting ? '正在交卷...' : '交卷'}}</button>
-        <view class="submit-hint">交卷前会核对已答/未答及未保存内容；交卷成功后答案锁定。含人工阅卷题时，成绩将在教师阅卷发布后显示。</view>
+        <view class="submit-hint">交卷前会核对已答/未答及未保存内容；交卷成功后答案锁定，不能修改。含人工阅卷题时，成绩将在教师阅卷发布后显示。</view>
       </view>
     </block>
   </block>
@@ -321,7 +321,7 @@
         <view>
           <view class="card-panel-title">答题卡</view>
           <view class="card-panel-sub">{{cardSubText}}</view>
-          <view wx:if="{{syncing}}" class="card-sync-note">正在同步服务器状态...</view>
+          <view wx:if="{{syncing}}" class="card-sync-note">正在同步答题状态...</view>
         </view>
         <view class="card-close" bindtap="toggleCard">×</view>
       </view>
@@ -353,7 +353,7 @@
           </view>
         </view>
       </scroll-view>
-      <view class="card-panel-foot">题号、颜色、符号与文字共同表示状态；当前题以“当前”标签高亮。已保存状态只来自服务端确认；已作答未保存表示本地有内容但尚未被服务器保存；⚑ 为本地过程标记，不影响答案、阅卷或交卷。点击题号立即跳转。</view>
+      <view class="card-panel-foot">题号、颜色和符号共同表示作答与保存状态；⚑ 仅为本地标记，不影响答案和成绩。点击题号可跳转。</view>
     </view>
   </view>
 </view>

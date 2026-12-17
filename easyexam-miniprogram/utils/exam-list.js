@@ -115,7 +115,7 @@ function decorateExam(item) {
     releaseStatus: raw.releaseStatus || '',
     gradingStatus: raw.gradingStatus || '',
     recordId,
-    recordIdText: recordId === null ? '' : '记录 #' + recordId,
+    recordIdText: '',
     action: actionInfo.action,
     actionLabel: actionInfo.actionLabel,
     searchSource
@@ -194,32 +194,34 @@ function buildScopeNote(loadedCount, total) {
   const loaded = Math.max(0, Number(loadedCount) || 0)
   const safeTotal = normalizeTotal(total, loaded)
   if (loaded === 0) {
-    return '暂无可展示的已加载考试数据。'
+    return '暂无考试安排。'
   }
   if (loaded >= safeTotal) {
-    return '已加载全部 ' + safeTotal + ' 场考试 · 分类与搜索仅基于这些真实考试数据。'
+    return '共 ' + safeTotal + ' 场考试。'
   }
-  return '当前展示已加载的 ' + loaded + ' 场考试（共 ' + safeTotal + ' 场）· 分类与搜索仅基于已加载数据，不代表全部考试。'
+  return '当前显示最近 ' + loaded + ' 场考试（共 ' + safeTotal + ' 场），加载更多可查看后续考试。'
 }
 
 function buildSearchScope(loadedCount, total, keyword) {
   const loaded = Math.max(0, Number(loadedCount) || 0)
   const safeTotal = normalizeTotal(total, loaded)
   if (loaded === 0) {
-    return '暂无可搜索的已加载考试。'
+    return '暂无可搜索的考试。'
   }
   const query = String(keyword || '').trim()
+  const range = '当前显示的 ' + loaded + ' 场考试' +
+    (loaded < safeTotal ? '（共 ' + safeTotal + ' 场，可加载更多扩大范围）' : '（共 ' + safeTotal + ' 场）')
   if (query) {
-    return '搜索范围：当前已加载的 ' + loaded + ' 场考试（共 ' + safeTotal + ' 场），按考试名称/课程/试卷匹配，不代表全部考试。'
+    return '搜索范围：' + range + '，按考试名称 / 课程 / 试卷匹配。'
   }
-  return '搜索范围：仅当前已加载的 ' + loaded + ' 场考试（共 ' + safeTotal + ' 场）。'
+  return '搜索范围：' + range + '。'
 }
 
 function buildListSummary(loadedCount, total, filteredCount, category, keyword) {
   const loaded = Math.max(0, Number(loadedCount) || 0)
   const safeTotal = normalizeTotal(total, loaded)
   const filtered = Math.max(0, Number(filteredCount) || 0)
-  return '已加载 ' + loaded + '/' + safeTotal + ' 场 · ' + categoryLabel(category) + ' ' + filtered + ' 场'
+  return '已显示 ' + loaded + '/' + safeTotal + ' 场 · ' + categoryLabel(category) + ' ' + filtered + ' 场'
 }
 
 function hasMorePages(loadedCount, total) {

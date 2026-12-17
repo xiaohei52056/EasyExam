@@ -1,23 +1,87 @@
 <view class="page page-tab messages-page">
   <view class="hero messages-hero">
-    <view class="hero-title">消息中心</view>
-    <view class="hero-subtitle">教师通知、考试公告与系统消息会集中显示在这里。</view>
+    <view class="hero-title">考试提醒</view>
+    <view class="hero-subtitle">根据你的考试安排与成绩记录，汇总需要关注的动态。</view>
   </view>
 
-  <view class="section-head">
-    <view class="section-title">全部消息</view>
-  </view>
+  <state-view wx:if="{{loading}}" state="loading" title="正在加载提醒" description="正在汇总考试安排与成绩通知" />
+  <state-view
+    wx:elif="{{error}}"
+    state="error"
+    title="提醒加载失败"
+    description="{{error}}"
+    show-retry="{{true}}"
+    bind:retry="onRetry"
+  />
 
-  <view wx:if="{{messages.length > 0}}" class="message-list">
-    <view wx:for="{{messages}}" wx:key="id" class="card message-item">
-      <view class="message-item-head">
-        <view class="message-item-title">{{item.title}}</view>
-        <view class="message-item-time">{{item.timeText}}</view>
-      </view>
-      <view class="message-item-digest">{{item.digest}}</view>
+  <block wx:else>
+    <view wx:if="{{partialError}}" class="inline-error">
+      <view class="inline-error-text">{{partialError}}</view>
+      <view class="inline-error-btn" bindtap="onRetry">重新加载</view>
     </view>
-  </view>
-  <state-view wx:else state="empty" title="暂无消息" description="当前版本暂未开放通知与公告功能，后续消息会显示在这里。" />
 
-  <view class="messages-note">消息列表接入位置已保留，将在后端提供真实消息接口后启用。</view>
+    <view wx:if="{{!hasAny}}" class="messages-empty">
+      <state-view state="empty" title="暂无提醒" description="有新的考试安排或成绩发布时，会显示在这里。" />
+    </view>
+
+    <block wx:else>
+      <view class="section-head">
+        <view class="section-title">考试提醒</view>
+        <view wx:if="{{examReminders.length > 0}}" class="section-sub">{{examReminders.length}} 条</view>
+      </view>
+      <view wx:if="{{examReminders.length === 0}}" class="card empty-tip-card">
+        <view class="muted">暂无进行中、可参加或即将开始的考试。</view>
+      </view>
+      <view wx:else>
+        <view
+          wx:for="{{examReminders}}"
+          wx:key="id"
+          class="card message-item"
+          data-action="{{item.action}}"
+          data-id="{{item.targetId}}"
+          bindtap="openReminder"
+        >
+          <view class="message-item-head">
+            <view class="message-item-title">{{item.title}}</view>
+            <view class="message-item-time">{{item.timeText}}</view>
+          </view>
+          <view class="message-item-digest">{{item.digest}}</view>
+          <view class="message-item-foot">
+            <text class="badge {{item.kindClass}}">{{item.kindLabel}}</text>
+            <text class="message-item-link">查看详情 ›</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view class="section-title">成绩通知</view>
+        <view wx:if="{{scoreNotices.length > 0}}" class="section-sub">{{scoreNotices.length}} 条</view>
+      </view>
+      <view wx:if="{{scoreNotices.length === 0}}" class="card empty-tip-card">
+        <view class="muted">暂无成绩发布动态，交卷并等待教师发布后会显示在这里。</view>
+      </view>
+      <view wx:else>
+        <view
+          wx:for="{{scoreNotices}}"
+          wx:key="id"
+          class="card message-item"
+          data-action="{{item.action}}"
+          data-id="{{item.targetId}}"
+          bindtap="openReminder"
+        >
+          <view class="message-item-head">
+            <view class="message-item-title">{{item.title}}</view>
+            <view class="message-item-time">{{item.timeText}}</view>
+          </view>
+          <view class="message-item-digest">{{item.digest}}</view>
+          <view class="message-item-foot">
+            <text class="badge {{item.kindClass}}">{{item.kindLabel}}</text>
+            <text class="message-item-link">查看 ›</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="messages-note">提醒根据你的考试时间与成绩状态自动汇总，不会发送系统推送。</view>
+  </block>
 </view>

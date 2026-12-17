@@ -23,7 +23,7 @@
   </view>
 
   <view class="hint">
-    <view>本地演示账号：student01</view>
-    <view>密码只保存在项目本地 scripts/.env.local，不在页面展示。</view>
+    <view>请使用教师发放的学生账号登录。</view>
+    <view>如忘记密码或无法登录，请联系任课教师。</view>
   </view>
 </view>

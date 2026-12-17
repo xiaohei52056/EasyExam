@@ -778,7 +778,7 @@ test('review: CODE 保留代码换行缩进、语言与人工得分评语，不�
   assertEqual(code.manual.comment, '实现正确。')
   assertEqual(code.hasAnalysis, true)
   const wxml = readMp('pages/review/review.wxml')
-  assert(wxml.indexOf('不执行、不编译') >= 0)
+  assert(wxml.indexOf('由教师人工评阅') >= 0)
   assert(wxml.indexOf('eval(') === -1)
 })
 
@@ -1671,7 +1671,7 @@ test('static: 新页面已注册、无新增后端接口、无未授权公共 UR
   const reviewPos = reviewWxml.indexOf('wx:elif="{{review}}"')
   assert(blockedPos > 0 && reviewPos > blockedPos, '阻断页必须位于 review 渲染之前')
   assert(reviewWxml.indexOf('/api/files/') === -1, 'WXML 不得直接绑定未鉴权文件 URL')
-  assert(reviewWxml.indexOf('不执行、不编译') >= 0)
+  assert(reviewWxml.indexOf('由教师人工评阅') >= 0)
 
   const resultWxml = readMp('pages/result/result.wxml')
   const resultUnpublishedStart = resultWxml.indexOf('<view wx:else class="card">')

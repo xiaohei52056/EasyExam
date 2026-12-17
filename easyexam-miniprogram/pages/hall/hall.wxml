@@ -23,5 +23,5 @@
     bind:opencategory="onOpenCategory"
   />
 
-  <view class="hint">下拉刷新将重新加载第一页；分类、搜索和概览仅基于已加载的真实考试数据。</view>
+  <view class="hint">下拉可刷新考试列表；分类、搜索和概览基于当前显示的考试。</view>
 </view>

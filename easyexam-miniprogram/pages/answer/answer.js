@@ -364,9 +364,9 @@ Page({
               }
             }
           })
-          this.showRestoreNotice('已恢复考试：服务端已保存 ' + answered + ' 题，本地未保存草稿 ' + restoredDraftCount + ' 题待同步')
+          this.showRestoreNotice('已恢复考试：已保存 ' + answered + ' 题，本地未保存草稿 ' + restoredDraftCount + ' 题待同步')
         } else {
-          this.showRestoreNotice('已恢复考试进度与剩余时间（服务端已保存 ' + answered + ' 题）')
+          this.showRestoreNotice('已恢复考试进度与剩余时间（已保存 ' + answered + ' 题）')
         }
       })
       .catch((error) => {
@@ -554,7 +554,7 @@ Page({
       locked: true,
       syncing: false,
       errorTitle: '考试记录不存在',
-      error: '该考试记录不存在或已失效，已保留本地临时数据以外不覆盖服务端，请安全返回考试大厅。'
+      error: '该考试记录不存在或已失效，无法继续作答，请返回考试大厅。'
     })
   },
 
@@ -1614,7 +1614,7 @@ Page({
     return new Promise((resolve) => {
       wx.showModal({
         title: '仍有答案未保存',
-        content: '部分答案因网络或校验原因尚未保存成功，继续交卷将只提交后端已保存的答案。确认仍要交卷？',
+        content: '部分答案因网络或校验原因尚未保存成功，继续交卷将只提交已保存成功的答案。确认仍要交卷？',
         confirmText: '仍要交卷',
         cancelText: '返回检查',
         success: (res) => resolve(!!res.confirm),
@@ -1691,8 +1691,8 @@ Page({
     const title = uncertain ? '交卷结果未确认' : '交卷失败'
     const detail = (error && (error.businessMessage || error.message)) || '网络异常'
     const content = uncertain
-      ? '网络异常，暂时无法确认交卷是否成功。点击“重试交卷”会按后端幂等规则安全重试，不会重复评分。'
-      : '未能确认交卷成功（' + detail + '）。后端记录仍可查询，点击“重试交卷”会按幂等规则安全重试。'
+      ? '网络异常，暂时无法确认交卷是否成功。点击“重试交卷”可安全重试，不会重复评分。'
+      : '未能确认交卷成功（' + detail + '）。点击“重试交卷”可安全重试，不会重复评分。'
     wx.showModal({
       title,
       content,

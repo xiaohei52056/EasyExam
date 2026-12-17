@@ -1,7 +1,7 @@
 {
   "stage": "V1.1 / A2-4",
-  "startedAt": "2026-12-16T12:55:07.701Z",
-  "finishedAt": "2026-12-16T12:55:09.609Z",
+  "startedAt": "2026-12-17T13:20:28.439Z",
+  "finishedAt": "2026-12-17T13:20:30.823Z",
   "node": "v22.23.2",
   "total": 49,
   "passed": 49,
@@ -12,12 +12,12 @@
     {
       "name": "score: 状态A 纯客观题已发布视图模型",
       "status": "PASS",
-      "durationMs": 7
+      "durationMs": 12
     },
     {
       "name": "score: 状态B 待阅卷不暴露任何分数（含后端异常带分数防御）",
       "status": "PASS",
-      "durationMs": 3
+      "durationMs": 4
     },
     {
       "name": "score: 部分人工题已评分 GRADING 不暴露分数",
@@ -27,22 +27,22 @@
     {
       "name": "score: 状态C READY 未发布仅显示待发布且无分数",
       "status": "PASS",
-      "durationMs": 4
+      "durationMs": 5
     },
     {
       "name": "score: 状态D 混合已发布展示真实总分/满分",
       "status": "PASS",
-      "durationMs": 4
+      "durationMs": 8
     },
     {
       "name": "score: PUBLISHED 但分数缺失时保守按未开放，不显示 0 分",
       "status": "PASS",
-      "durationMs": 3
+      "durationMs": 6
     },
     {
       "name": "score: 成绩详情展示后端总分与分项，不在前端求和",
       "status": "PASS",
-      "durationMs": 6
+      "durationMs": 4
     },
     {
       "name": "score: 纯客观成绩详情不展示人工题得分行",
@@ -52,42 +52,42 @@
     {
       "name": "score: 未发布成绩详情无总分/分项/满分",
       "status": "PASS",
-      "durationMs": 4
+      "durationMs": 6
     },
     {
       "name": "score: 成绩列表装饰：未发布 null 不转 0，已发布显示真实分数",
       "status": "PASS",
-      "durationMs": 3
+      "durationMs": 8
     },
     {
       "name": "review: 七题型视图模型完整且字段白名单安全",
       "status": "PASS",
-      "durationMs": 11
+      "durationMs": 15
     },
     {
       "name": "review: SINGLE/MULTIPLE/JUDGE 选项标记与答案格式化",
       "status": "PASS",
-      "durationMs": 6
+      "durationMs": 14
     },
     {
       "name": "review: FILL 逐空对应、标准答案与空白显示",
       "status": "PASS",
-      "durationMs": 7
+      "durationMs": 15
     },
     {
       "name": "review: SHORT 保留换行与人工得分/评语",
       "status": "PASS",
-      "durationMs": 3
+      "durationMs": 16
     },
     {
       "name": "review: MEDIA 展示文字、绑定附件元数据与人工评分",
       "status": "PASS",
-      "durationMs": 3
+      "durationMs": 6
     },
     {
       "name": "review: CODE 保留代码换行缩进、语言与人工得分评语，不执行",
       "status": "PASS",
-      "durationMs": 6
+      "durationMs": 13
     },
     {
       "name": "review: 缺失评语/解析时不伪造内容",
@@ -97,162 +97,162 @@
     {
       "name": "page result: 状态A加载、满分补充、按钮防重与返回",
       "status": "PASS",
-      "durationMs": 55
+      "durationMs": 114
     },
     {
       "name": "page result: 重新进入 onShow 重新请求后端并覆盖旧状态",
       "status": "PASS",
-      "durationMs": 44
+      "durationMs": 116
     },
     {
       "name": "page result: 状态B 不调用 examDetail、无分数、禁止进入详情",
       "status": "PASS",
-      "durationMs": 32
+      "durationMs": 64
     },
     {
       "name": "page result: 状态C 待发布无分数无答案入口",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 65
     },
     {
       "name": "page result: 状态D 混合已发布展示总分/满分",
       "status": "PASS",
-      "durationMs": 37
+      "durationMs": 74
     },
     {
       "name": "page result: 403/404/409/网络错误与缺少参数受控",
       "status": "PASS",
-      "durationMs": 216
+      "durationMs": 295
     },
     {
       "name": "page result: 401 通过真实 request 清理会话并跳登录",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 52
     },
     {
       "name": "page score-detail: 已发布混合成绩完整展示与导航",
       "status": "PASS",
-      "durationMs": 60
+      "durationMs": 67
     },
     {
       "name": "page score-detail: 纯客观已发布隐藏人工题得分",
       "status": "PASS",
-      "durationMs": 41
+      "durationMs": 62
     },
     {
       "name": "page score-detail: 未发布三状态无分数/分项且不调用 examDetail",
       "status": "PASS",
-      "durationMs": 121
+      "durationMs": 120
     },
     {
       "name": "page score-detail: 404/409/网络错误与重试",
       "status": "PASS",
-      "durationMs": 179
+      "durationMs": 163
     },
     {
       "name": "page score-detail: 401 通过真实 request 跳登录",
       "status": "PASS",
-      "durationMs": 41
+      "durationMs": 47
     },
     {
       "name": "page learning-center: 分页加载、去重、加载更多与结束",
       "status": "PASS",
-      "durationMs": 50
+      "durationMs": 55
     },
     {
       "name": "page learning-center: 下拉刷新重新请求并替换数据",
       "status": "PASS",
-      "durationMs": 30
+      "durationMs": 38
     },
     {
       "name": "page learning-center: 下拉刷新失败保留旧数据并提示",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 45
     },
     {
       "name": "page learning-center: 空列表、首屏网络错误与重试恢复",
       "status": "PASS",
-      "durationMs": 41
+      "durationMs": 40
     },
     {
       "name": "page learning-center: 加载更多失败保留已加载数据并可重试",
       "status": "PASS",
-      "durationMs": 39
+      "durationMs": 40
     },
     {
       "name": "page learning-center: 点击已发布进成绩详情、未发布进结果页，连点防重",
       "status": "PASS",
-      "durationMs": 38
+      "durationMs": 40
     },
     {
       "name": "page learning-center: 重新进入 onShow 重新请求并重置分页",
       "status": "PASS",
-      "durationMs": 27
+      "durationMs": 41
     },
     {
       "name": "page learning-center: 401 通过真实 request 跳登录",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 37
     },
     {
       "name": "page review: 七题型成功加载与重新进入刷新",
       "status": "PASS",
-      "durationMs": 43
+      "durationMs": 48
     },
     {
       "name": "page review: 409 清空旧 review，阻断页不渲染任何旧答案",
       "status": "PASS",
-      "durationMs": 42
+      "durationMs": 50
     },
     {
       "name": "page review: 后端异常返回未发布数据时前端二次门禁整页阻断",
       "status": "PASS",
-      "durationMs": 40
+      "durationMs": 43
     },
     {
       "name": "page review: 409 尚未交卷保留后端消息并阻断",
       "status": "PASS",
-      "durationMs": 43
+      "durationMs": 38
     },
     {
       "name": "page review: 404/403/网络错误与重试恢复",
       "status": "PASS",
-      "durationMs": 192
+      "durationMs": 170
     },
     {
       "name": "page review: 401 通过真实 request 跳登录",
       "status": "PASS",
-      "durationMs": 48
+      "durationMs": 43
     },
     {
       "name": "page review: MEDIA 附件鉴权下载成功、显示临时路径并支持打开",
       "status": "PASS",
-      "durationMs": 50
+      "durationMs": 38
     },
     {
       "name": "page review: 附件下载连点防重",
       "status": "PASS",
-      "durationMs": 47
+      "durationMs": 43
     },
     {
       "name": "page review: 附件下载失败显示明确提示并可重试成功",
       "status": "PASS",
-      "durationMs": 42
+      "durationMs": 50
     },
     {
       "name": "page review: 附件实际鉴权下载封装（Header/状态码/401/URL 编码）",
       "status": "PASS",
-      "durationMs": 19
+      "durationMs": 25
     },
     {
       "name": "page review: 返回按钮防重与路径正确",
       "status": "PASS",
-      "durationMs": 38
+      "durationMs": 102
     },
     {
       "name": "static: 新页面已注册、无新增后端接口、无未授权公共 URL/代码执行",
       "status": "PASS",
-      "durationMs": 4
+      "durationMs": 9
     }
   ]
 }

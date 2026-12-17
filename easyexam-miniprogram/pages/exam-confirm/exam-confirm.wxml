@@ -1,5 +1,5 @@
 <view class="page confirm-page">
-  <state-view wx:if="{{loading}}" state="loading" title="正在加载考试确认信息" description="正在获取真实考试状态" />
+  <state-view wx:if="{{loading}}" state="loading" title="正在加载考试确认信息" description="正在获取考试状态" />
   <block wx:elif="{{error}}">
     <state-view
       state="error"
@@ -41,14 +41,14 @@
       <view class="row"><text class="label">题目数量</text><text class="value">{{exam.questionCountText}}</text></view>
       <view class="row"><text class="label">试卷总分</text><text class="value">{{exam.totalScoreText}}</text></view>
       <view wx:if="{{exam.hasDeadline}}" class="row"><text class="label">答题截止</text><text class="value">{{exam.deadlineText}}</text></view>
-      <view class="row"><text class="label">服务端时间</text><text class="value">{{exam.serverText}}</text></view>
+      <view class="row"><text class="label">当前时间</text><text class="value">{{exam.serverText}}</text></view>
     </view>
 
     <view class="card rules-card">
       <view class="card-title">考试须知</view>
       <view class="rule-item">
         <text class="rule-dot">•</text>
-        <text class="rule-text">是否允许开始、是否超时均由后端按服务端时间校验，前端提示不替代后端校验。</text>
+        <text class="rule-text">是否允许开始、是否超时以系统时间为准；页面提示仅供核对。</text>
       </view>
       <view class="rule-item">
         <text class="rule-dot">•</text>
@@ -60,18 +60,18 @@
       </view>
       <view class="rule-item">
         <text class="rule-dot">•</text>
-        <text class="rule-text">作答答案保存在服务端；交卷或超时后答卷锁定，不能再次修改。</text>
+        <text class="rule-text">作答答案会自动保存；交卷或超时后答卷锁定，不能再次修改。</text>
       </view>
       <view class="rule-item">
         <text class="rule-dot">•</text>
-        <text class="rule-text">成绩由后端计算，尚未开放时不会展示分数；含人工阅卷题时需待阅卷与发布。</text>
+        <text class="rule-text">成绩由系统统一核算，教师发布后开放；含人工阅卷题时需待阅卷完成。</text>
       </view>
     </view>
 
     <view class="card notice-card">
-      <view class="card-title">重要操作提示</view>
-      <view class="muted notice-text">点击下方按钮才会调用后端开始接口，并使用后端返回的考试记录编号进入答题页，不会在前端自行生成记录。</view>
-      <view class="muted notice-text">连续点击只会触发一次有效开始；若网络异常导致结果不确定，不要视为已开始，可点击“重试开始考试”，后端会按同一场考试恢复已有记录，不会重复创建。</view>
+      <view class="card-title">开始前提示</view>
+      <view class="muted notice-text">点击“确认并开始考试”后，将进入答题页并从开始时间起计算答题时长。</view>
+      <view class="muted notice-text">如网络异常导致结果不确定，可点击“重试开始考试”；系统会恢复你的同一份答卷，不会重复创建。</view>
     </view>
 
     <view wx:if="{{submitError}}" class="card submit-error-card">
@@ -103,6 +103,6 @@
       >{{exam.secondaryLabel}}</button>
     </view>
 
-    <view class="hint">开始考试后请留意服务端返回的答题截止时间；最终状态以服务端为准。</view>
+    <view class="hint">开始考试后请留意答题截止时间，超过截止时间将自动交卷。</view>
   </block>
 </view>

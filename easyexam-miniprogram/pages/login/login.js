@@ -3,7 +3,7 @@ const auth = require('../../utils/auth')
 
 Page({
   data: {
-    username: 'student01',
+    username: '',
     password: '',
     loading: false,
     error: ''

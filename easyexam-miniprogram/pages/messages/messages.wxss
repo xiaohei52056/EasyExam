@@ -47,3 +47,24 @@
   text-align: center;
   word-break: break-word;
 }
+
+.message-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16rpx;
+}
+
+.message-item-link {
+  color: #1f6feb;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.empty-tip-card {
+  padding: 24rpx 26rpx;
+}
+
+.messages-empty {
+  margin-top: 24rpx;
+}

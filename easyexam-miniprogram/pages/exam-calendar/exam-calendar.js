@@ -76,8 +76,8 @@ Page({
 
         const partial = total > exams.length
         const scopeNote = partial
-          ? '当前仅加载最近 ' + exams.length + ' 场考试（共 ' + total + ' 场），未加载的考试不会显示在日历中。'
-          : '已加载全部 ' + exams.length + ' 场考试。'
+          ? '当前显示最近 ' + exams.length + ' 场考试（共 ' + total + ' 场），更早的考试请到考试大厅查看。'
+          : '共 ' + exams.length + ' 场考试。'
         const picked = calendar.pickDefaultMonth(exams, new Date())
         const firstDate = calendar.firstMarkedDateInMonth(this._markedMap, picked.year, picked.month)
 

@@ -64,13 +64,13 @@
       </view>
     </view>
 
-    <view wx:if="{{review.dataIncomplete}}" class="alert">
-      题目数据不完整：概览显示 {{review.questionCountText}} 题，当前可展示 {{review.questions.length}} 题。
+    <view class="alert">
+      题目信息暂不完整：共 {{review.questionCountText}} 题，当前可显示 {{review.questions.length}} 题。
     </view>
 
     <view wx:if="{{review.questions.length === 0}}" class="card empty">
       <view class="card-title">暂无可展示的题目</view>
-      <view class="muted">本场考试的试卷快照没有题目数据。</view>
+      <view class="muted">本场考试暂无可查看的题目。</view>
     </view>
 
     <view wx:else>
@@ -183,7 +183,7 @@
             <text class="language-tag">{{q.codeLanguageLabel}}</text>
           </view>
           <view class="code-block">{{q.codeText}}</view>
-          <view class="code-note">仅展示提交的代码文本，不执行、不编译。</view>
+          <view class="code-note">提交的代码由教师人工评阅。</view>
           <view class="answer-row">
             <text class="answer-label">参考答案</text>
             <text class="answer-value">{{q.correctAnswerText}}</text>

@@ -219,8 +219,8 @@ Page({
           : '暂无历史记录',
         summary: buildSummary(exams),
         scopeNote: exams.length > 0
-          ? '基于已加载的最近 ' + exams.length + ' 场考试'
-          : '当前暂无已加载的考试'
+          ? '数据统计基于最近 ' + exams.length + ' 场考试'
+          : '当前暂无考试安排'
       })
     }).catch((error) => {
       if (this._loadSeq !== seq) {

@@ -85,7 +85,7 @@
 
       <view class="card tip-card">
         <view class="card-title">成绩说明</view>
-        <view class="muted">总分与分项成绩均由后端计算并发布，本页面仅展示后端返回的真实结果。</view>
+        <view class="muted">总分与分项成绩由系统统一核算，教师发布后生效。</view>
         <view wx:if="{{detail.isMixedPublished}}" class="muted">本场考试含人工阅卷题，主观题由教师评分后计入总分。</view>
       </view>
 

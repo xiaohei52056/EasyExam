@@ -2,7 +2,7 @@
   <view class="hero category-hero">
     <view class="hero-kicker">考试分类</view>
     <view class="hero-title">{{title}}</view>
-    <view class="hero-subtitle">分类结果来自真实考试列表，仅基于当前已加载范围筛选，并明确标注数据口径。</view>
+    <view class="hero-subtitle">按考试状态筛选并搜索考试。</view>
     <view class="hall-actions">
       <view class="pill" bindtap="goHall">返回考试大厅</view>
       <view class="pill" bindtap="refreshList">刷新列表</view>
@@ -17,5 +17,5 @@
     show-search="{{true}}"
   />
 
-  <view class="hint">下拉刷新将重新加载第一页；分类与搜索不代表全部考试数据。</view>
+  <view class="hint">下拉可刷新考试列表，点击“加载更多”查看后续考试。</view>
 </view>

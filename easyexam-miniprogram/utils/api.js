@@ -100,7 +100,7 @@ function uploadFile(filePath, kind) {
           resolve(body)
           return
         }
-        const err = new Error(body.message || ('文件上传失败（HTTP ' + statusCode + '）'))
+        const err = new Error(body.message || '文件上传失败，请稍后重试')
         err.statusCode = statusCode
         err.code = body.code
         err.businessMessage = body.message || ''
@@ -136,7 +136,7 @@ function downloadMessage(statusCode) {
   if (statusCode >= 500) {
     return '附件下载失败，请稍后重试'
   }
-  return '附件下载失败（HTTP ' + statusCode + '）'
+  return '附件下载失败，请稍后重试'
 }
 
 function downloadFile(fileKey) {

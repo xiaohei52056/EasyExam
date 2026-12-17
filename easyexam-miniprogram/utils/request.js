@@ -21,7 +21,7 @@ function fallbackMessage(statusCode) {
   if (statusCode >= 500) {
     return '服务器开小差了，请稍后重试'
   }
-  return '请求失败（HTTP ' + statusCode + '）'
+  return '请求失败，请稍后重试'
 }
 
 function buildHttpError(res) {

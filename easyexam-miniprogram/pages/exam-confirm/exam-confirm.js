@@ -223,7 +223,7 @@ Page({
         this._submitLock = false
         const info = examFlow.classifyStartError({
           statusCode: 502,
-          message: '开始接口未返回有效考试记录编号，未进入答题页，请重新核对考试状态。'
+          message: '未能获取到有效的考试记录，未进入答题页，请重新核对考试状态。'
         })
         info.kind = 'invalid_response'
         info.title = '开始结果异常'
@@ -246,7 +246,7 @@ Page({
           this._submitLock = false
           const info = examFlow.classifyStartError({
             network: true,
-            message: '开始请求已返回成功，但页面跳转失败，未进入答题页。请重试，后端会恢复同一份考试记录。'
+            message: '开始请求已返回成功，但页面跳转失败，未进入答题页。请重试，系统会恢复同一份考试记录。'
           })
           info.kind = 'redirect_failed'
           info.title = '页面跳转失败'
