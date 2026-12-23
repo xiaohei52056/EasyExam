@@ -1,45 +1,12 @@
 <view class="page page-tab learning-page">
   <view class="hero learning-hero">
     <view class="hero-title">学习中心</view>
-    <view class="hero-subtitle">查看历史成绩与答题详情，快速进入常用考试服务。</view>
+    <view class="hero-subtitle">查看历史成绩、阅卷进度与答题详情。</view>
+    <view class="hero-chip learning-hero-chip">仅展示本人已交卷记录</view>
   </view>
 
   <view class="section-head">
-    <view class="section-title">常用入口</view>
-  </view>
-  <view class="card learning-menu">
-    <view id="learning-history" class="learning-item" bindtap="goHistory">
-      <view class="learning-item-main">
-        <view class="learning-item-title">历史考试成绩</view>
-        <view class="learning-item-desc">查看每场考试的成绩、状态与交卷时间</view>
-      </view>
-      <view class="learning-arrow">›</view>
-    </view>
-    <view id="learning-calendar" class="learning-item" bindtap="goCalendar">
-      <view class="learning-item-main">
-        <view class="learning-item-title">考试日历</view>
-        <view class="learning-item-desc">按日期查看考试安排，提前做好复习计划</view>
-      </view>
-      <view class="learning-arrow">›</view>
-    </view>
-    <view id="learning-hall" class="learning-item" bindtap="goHall">
-      <view class="learning-item-main">
-        <view class="learning-item-title">考试大厅</view>
-        <view class="learning-item-desc">查看可参加、进行中与即将开始的考试</view>
-      </view>
-      <view class="learning-arrow">›</view>
-    </view>
-    <view id="learning-profile" class="learning-item" bindtap="goProfile">
-      <view class="learning-item-main">
-        <view class="learning-item-title">个人中心</view>
-        <view class="learning-item-desc">查看账号信息、使用帮助与本地缓存管理</view>
-      </view>
-      <view class="learning-arrow">›</view>
-    </view>
-  </view>
-
-  <view class="section-head">
-    <view class="section-title">成绩中心</view>
+    <view class="section-title">成绩记录</view>
     <view wx:if="{{!loading && !error && records.length > 0}}" class="section-sub">共 {{total}} 条</view>
   </view>
 
@@ -86,5 +53,5 @@
     <view wx:else class="learning-hint">已显示全部 {{records.length}} 条成绩记录</view>
   </block>
 
-  <view class="learning-hint">下拉刷新成绩记录</view>
+  <view class="learning-hint">成绩发布后可查看成绩详情与答题详情；下拉可刷新记录。</view>
 </view>

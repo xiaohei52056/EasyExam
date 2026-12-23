@@ -3,13 +3,12 @@
     <view class="hall-top">
       <view class="hall-hello">
         <view class="hero-title">考试大厅</view>
-        <view class="hero-subtitle">{{displayName}}，发现考试、核对信息，再开始答题。</view>
+        <view class="hero-subtitle">{{displayName}}，发现可参加的考试，查看日程并开始答题。</view>
       </view>
     </view>
     <view class="hall-actions">
-      <view class="pill" bindtap="goHistory">历史考试</view>
-      <view class="pill" bindtap="goCalendar">考试日历</view>
-      <view class="pill" bindtap="refreshExams">刷新列表</view>
+      <view id="hall-go-calendar" class="pill" bindtap="goCalendar">考试日历</view>
+      <view id="hall-refresh" class="pill" bindtap="refreshExams">刷新列表</view>
     </view>
   </view>
 
@@ -23,5 +22,5 @@
     bind:opencategory="onOpenCategory"
   />
 
-  <view class="hint">下拉可刷新考试列表；分类、搜索和概览基于当前显示的考试。</view>
+  <view class="hint">下拉刷新考试列表；支持按分类、关键词查找考试，成绩记录请前往学习中心查看。</view>
 </view>

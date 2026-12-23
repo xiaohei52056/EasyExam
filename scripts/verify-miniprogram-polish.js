@@ -2,7 +2,7 @@
  * 小程序学生端体验完善验证脚本
  * 运行：node scripts/verify-miniprogram-polish.js
  *
- * 覆盖：消息提醒聚合与异常处理、历史成绩分页与异常、学习中心真实入口、
+ * 覆盖：消息提醒聚合与异常处理、历史成绩分页与异常、首页/考试/学习中心职责去重、
  * 我的页面帮助/清缓存/关于/退出、以及学生可见文案与占位入口清理。
  */
 const fs = require('fs')
@@ -162,17 +162,46 @@ record('静态：登录页移除默认演示账号与本地环境提示', () => 
   assert.ok(wxml.indexOf('联系任课教师') >= 0)
 })
 
-record('静态：学习中心与我的页面无假入口/用户编号，消息页支持下拉刷新', () => {
+record('静态：首页、考试、学习中心职责清晰且无重复入口', () => {
+  const homeWxml = readMp('pages/home/home.wxml')
+  const homeJs = readMp('pages/home/home.js')
+  const hallWxml = readMp('pages/hall/hall.wxml')
+  const hallJs = readMp('pages/hall/hall.js')
   const learningJs = readMp('pages/learning-center/learning-center.js')
   const learningWxml = readMp('pages/learning-center/learning-center.wxml')
-  const profileJs = readMp('pages/profile/profile.js')
-  const profileWxml = readMp('pages/profile/profile.wxml')
+
+  // 首页：仅个人概览、继续考试与两个主行动按钮，不放考试列表/四宫格/其它 Tab 功能。
+  assert.ok(homeWxml.indexOf('bindtap="goHall"') >= 0 && homeWxml.indexOf('bindtap="goLearning"') >= 0)
+  ;['goHistory', 'goCalendar', 'goProfile', 'recent-exam', 'quick-grid', 'quick-history', '常用入口', '最近考试'].forEach((term) => {
+    assert.ok(homeWxml.indexOf(term) === -1, '首页仍含重复入口/列表：' + term)
+  })
+  assert.ok(homeWxml.indexOf('我的待办') >= 0 && homeWxml.indexOf('resumeExam') >= 0)
+  ;['goHistory', 'goCalendar', 'goProfile'].forEach((handler) => {
+    assert.ok(homeJs.indexOf(handler + '(') === -1, '首页仍保留重复处理方法：' + handler)
+  })
+
+  // 考试 Tab：只负责发现与参加考试，保留考试日历，不再放历史成绩入口。
+  assert.ok(hallWxml.indexOf('bindtap="goCalendar"') >= 0)
+  assert.ok(hallWxml.indexOf('考试日历') >= 0)
+  assert.ok(hallWxml.indexOf('goHistory') === -1 && hallWxml.indexOf('历史考试') === -1)
+  assert.ok(hallJs.indexOf('goHistory') === -1)
+
+  // 学习中心：只保留成绩记录与答题详情入口，移除常用入口四宫格及重复功能。
   assert.ok(learningJs.indexOf('showBuilding') === -1)
   assert.ok(learningWxml.indexOf('错题本') === -1)
   assert.ok(learningWxml.indexOf('学习记录') === -1)
-  ;['goHistory', 'goCalendar', 'goHall', 'goProfile'].forEach((handler) => {
-    assert.ok(learningWxml.indexOf('bindtap="' + handler + '"') >= 0, '缺少学习入口 ' + handler)
+  ;['goHistory', 'goCalendar', 'goHall', 'goProfile', '常用入口', '考试日历', '考试大厅', '个人中心'].forEach((term) => {
+    assert.ok(learningWxml.indexOf(term) === -1, '学习中心仍含重复入口：' + term)
+    if (term.indexOf('go') === 0) {
+      assert.ok(learningJs.indexOf(term + '(') === -1, '学习中心仍保留重复处理方法：' + term)
+    }
   })
+  assert.ok(learningWxml.indexOf('成绩记录') >= 0 && learningWxml.indexOf('openRecord') >= 0)
+})
+
+record('静态：我的页面无假入口/用户编号，消息页支持下拉刷新', () => {
+  const profileJs = readMp('pages/profile/profile.js')
+  const profileWxml = readMp('pages/profile/profile.wxml')
   assert.ok(profileJs.indexOf('showProfileBuilding') === -1)
   assert.ok(profileJs.indexOf('showHelpBuilding') === -1)
   assert.ok(profileWxml.indexOf('用户编号') === -1)
@@ -440,15 +469,65 @@ async function testLearningCenter() {
   assert.strictEqual(page.data.loading, false)
   assert.strictEqual(page.data.records.length, 2)
   assert.strictEqual(page.data.hasMore, false)
-  assert.strictEqual(page.data.user.username, 'student01')
-
-  page.goHistory()
-  page.goCalendar()
-  page.goHall()
-  page.goProfile()
-  assert.deepStrictEqual(ctx.calls.navigateTo, ['/pages/history/history', '/pages/exam-calendar/exam-calendar'])
-  assert.deepStrictEqual(ctx.calls.switchTab, ['/pages/hall/hall', '/pages/profile/profile'])
+  assert.ok(!Object.prototype.hasOwnProperty.call(page.data, 'user'))
+  ;['goHistory', 'goCalendar', 'goHall', 'goProfile'].forEach((handler) => {
+    assert.strictEqual(typeof page[handler], 'undefined', '学习中心不应再提供 ' + handler)
+  })
+  page.openRecord({ currentTarget: { dataset: { id: 11 } } })
+  page.openRecord({ currentTarget: { dataset: { id: 12 } } })
+  assert.deepStrictEqual(ctx.calls.navigateTo, [
+    '/pages/score-detail/score-detail?recordId=11',
+    '/pages/result/result?recordId=12'
+  ])
+  assert.deepStrictEqual(ctx.calls.switchTab, [])
   await flushTimes(1)
+}
+
+async function testHome() {
+  const ctx = createCtx({ route: 'pages/home/home' })
+  const calls = { me: 0, exams: [], history: [] }
+  const page = loadPage(ctx, 'pages/home/home.js', {
+    getMe: () => {
+      calls.me += 1
+      return Promise.resolve({ code: 0, data: { id: 2, username: 'student01', realName: '李同学', role: 'STUDENT' } })
+    },
+    listExams: (p, s) => {
+      calls.exams.push([p, s])
+      return Promise.resolve({ code: 0, data: { total: 5, records: makeExams() } })
+    },
+    history: (p, s) => {
+      calls.history.push([p, s])
+      return Promise.resolve({ code: 0, data: { total: 3, records: makeHistory() } })
+    }
+  })
+  page.onLoad()
+  await page.onShow()
+  assert.strictEqual(calls.me, 1)
+  assert.deepStrictEqual(calls.exams, [[1, 20]])
+  assert.deepStrictEqual(calls.history, [[1, 30]])
+  assert.strictEqual(page.data.loading, false)
+  assert.strictEqual(page.data.error, '')
+  assert.strictEqual(page.data.displayName, '李同学')
+  assert.deepStrictEqual(page.data.summary, { availableCount: 1, inProgressCount: 1, pendingScoreCount: 2 })
+  assert.strictEqual(page.data.examsTotal, 5)
+  assert.strictEqual(page.data.historyTotal, 3)
+  assert.ok(!Object.prototype.hasOwnProperty.call(page.data, 'recentExams'))
+  ;['goHistory', 'goCalendar', 'goProfile'].forEach((handler) => {
+    assert.strictEqual(typeof page[handler], 'undefined', '首页不应再提供 ' + handler)
+  })
+  page.goHall()
+  page.goLearning()
+  assert.deepStrictEqual(ctx.calls.switchTab, ['/pages/hall/hall', '/pages/learning-center/learning-center'])
+}
+
+async function testHallExclusiveActions() {
+  const ctx = createCtx({ route: 'pages/hall/hall' })
+  const page = loadPage(ctx, 'pages/hall/hall.js')
+  assert.strictEqual(typeof page.goHistory, 'undefined')
+  assert.strictEqual(typeof page.goCalendar, 'function')
+  page.goCalendar()
+  assert.deepStrictEqual(ctx.calls.navigateTo, ['/pages/exam-calendar/exam-calendar'])
+  assert.deepStrictEqual(ctx.calls.switchTab, [])
 }
 
 async function testProfile() {
@@ -512,7 +591,9 @@ async function main() {
   recordAsync('消息：单接口失败部分展示、全部失败错误态与 401 静默', testMessagesPartialFailure)
   recordAsync('历史考试：分页、加载更多、去重边界、刷新保留数据与错误重试', testHistory)
   recordAsync('历史考试：首屏失败错误态与重试恢复', testHistoryErrorAndRetry)
-  recordAsync('学习中心：真实入口与历史成绩分页参数', testLearningCenter)
+  recordAsync('学习中心：仅展示真实成绩记录与跳转详情，无重复入口', testLearningCenter)
+  recordAsync('首页：个人待办概览与继续考试，入口仅引导考试大厅/学习中心', testHome)
+  recordAsync('考试大厅：仅保留考试日历入口，已移除历史考试入口', testHallExclusiveActions)
   recordAsync('我的：真实字段、使用帮助、清除本地缓存、关于与退出', testProfile)
 
   for (const item of queued) {

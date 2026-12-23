@@ -2,52 +2,14 @@
   padding-bottom: 34rpx;
 }
 
-.learning-menu {
-  padding: 4rpx 26rpx;
-}
-
-.learning-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18rpx;
-  padding: 26rpx 0;
-  border-bottom: 1rpx solid #f2f4f7;
-}
-
-.learning-item:last-child {
-  border-bottom: none;
-}
-
-.learning-item-main {
-  min-width: 0;
-  flex: 1;
-}
-
-.learning-item-title {
-  color: #101828;
-  font-size: 29rpx;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-.learning-item-desc {
-  margin-top: 6rpx;
-  color: #667085;
-  font-size: 24rpx;
-  line-height: 1.55;
-  word-break: break-word;
-}
-
-.learning-arrow {
-  flex: none;
-  color: #98a2b3;
-  font-size: 36rpx;
-  line-height: 1;
-}
-
-.learning-item.is-placeholder .learning-item-title {
-  color: #475467;
+.learning-hero-chip {
+  display: inline-block;
+  margin-top: 18rpx;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 22rpx;
+  line-height: 1.4;
 }
 
 .learning-record-card {

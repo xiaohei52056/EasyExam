@@ -1,11 +1,11 @@
 {
   "phase": "V1.1/A2-5",
   "context": {
-    "startedAt": "2026-12-16T15:05:15.759Z",
+    "startedAt": "2026-12-23T01:14:58.823Z",
     "node": "v22.23.2",
     "note": "前端自动化使用 mock wx/Page 与 mock API；真实 HTTP、Maven 与微信开发者工具 UI 证据见同目录其他文件。"
   },
-  "finishedAt": "2026-12-16T15:05:21.258Z",
+  "finishedAt": "2026-12-23T01:15:03.093Z",
   "total": 26,
   "passed": 26,
   "failed": 0,

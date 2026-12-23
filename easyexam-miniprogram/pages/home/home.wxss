@@ -2,11 +2,24 @@
   padding: 36rpx 32rpx 34rpx;
 }
 
-.home-hero-top {
+.home-hero-main {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
   gap: 20rpx;
+}
+
+.home-avatar {
+  flex: none;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 2rpx solid rgba(255, 255, 255, 0.42);
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 80rpx;
+  text-align: center;
 }
 
 .home-hello {
@@ -23,17 +36,6 @@
 .home-name {
   margin-top: 8rpx;
   font-size: 42rpx;
-}
-
-.home-profile-entry {
-  flex: none;
-  padding: 0 22rpx;
-  height: 56rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.42);
-  border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.14);
-  font-size: 24rpx;
-  line-height: 56rpx;
 }
 
 .home-identity {
@@ -63,8 +65,8 @@
   margin-top: 18rpx;
 }
 
-.overview-card {
-  padding: 28rpx 24rpx 22rpx;
+.home-todo-card {
+  padding: 28rpx 24rpx 26rpx;
 }
 
 .overview-grid {
@@ -97,158 +99,43 @@
   line-height: 1.4;
 }
 
-.overview-scope {
+.home-todo-note {
   margin-top: 22rpx;
   padding-top: 16rpx;
   border-top: 1rpx solid #f2f4f7;
   color: #98a2b3;
-  font-size: 22rpx;
-  line-height: 1.55;
-  text-align: center;
-  word-break: break-word;
-}
-
-.home-inline-empty {
-  padding: 34rpx 26rpx;
-  text-align: center;
-}
-
-.recent-exam-card {
-  padding: 24rpx 24rpx 22rpx;
-}
-
-.recent-exam-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16rpx;
-}
-
-.recent-exam-title {
-  flex: 1;
-  min-width: 0;
-  color: #101828;
-  font-size: 30rpx;
-  font-weight: 700;
-  line-height: 1.45;
-  word-break: break-word;
-}
-
-.recent-exam-sub {
-  margin-top: 8rpx;
-  color: #667085;
-  font-size: 24rpx;
-  line-height: 1.55;
-  word-break: break-word;
-}
-
-.recent-score-row {
-  margin-top: 12rpx;
-}
-
-.recent-exam-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  margin-top: 16rpx;
-}
-
-.exam-chip {
-  padding: 6rpx 16rpx;
-  border-radius: 12rpx;
-  color: #0b3d91;
-  background: #f3f7ff;
   font-size: 23rpx;
-  font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.55;
+  text-align: center;
 }
 
-.recent-exam-foot {
+.home-actions {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
   gap: 16rpx;
-  margin-top: 18rpx;
+  margin-top: 24rpx;
 }
 
-.recent-exam-time {
+.home-action-btn {
   flex: 1;
   min-width: 0;
-  color: #98a2b3;
-  font-size: 22rpx;
-  line-height: 1.5;
-  word-break: break-word;
+  height: 82rpx;
+  border-radius: 18rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 82rpx;
+  text-align: center;
 }
 
-.recent-exam-enter {
-  flex: none;
-  color: #1f6feb;
-  font-size: 25rpx;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.quick-grid {
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0 -8rpx;
-}
-
-.quick-card {
-  position: relative;
-  box-sizing: border-box;
-  width: calc(50% - 16rpx);
-  min-height: 168rpx;
-  margin: 8rpx;
-  padding: 24rpx 22rpx;
-  border-radius: 22rpx;
-  background: #ffffff;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.06);
-}
-
-.quick-accent {
-  width: 38rpx;
-  height: 6rpx;
-  margin-bottom: 16rpx;
-  border-radius: 999rpx;
+.home-action-primary {
   background: #1f6feb;
+  color: #ffffff;
+  box-shadow: 0 10rpx 22rpx rgba(31, 111, 235, 0.24);
 }
 
-.quick-history .quick-accent {
-  background: #12b76a;
-}
-
-.quick-calendar .quick-accent {
-  background: #f79009;
-}
-
-.quick-profile .quick-accent {
-  background: #7a5af8;
-}
-
-.quick-title {
-  color: #101828;
-  font-size: 29rpx;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.quick-desc {
-  margin-top: 8rpx;
-  padding-right: 26rpx;
-  color: #667085;
-  font-size: 23rpx;
-  line-height: 1.5;
-  word-break: break-word;
-}
-
-.quick-arrow {
-  position: absolute;
-  right: 20rpx;
-  bottom: 16rpx;
-  color: #98a2b3;
-  font-size: 34rpx;
-  line-height: 1;
+.home-action-secondary {
+  border: 2rpx solid #d5e2fb;
+  background: #f5f8ff;
+  color: #0b3d91;
 }
 
 .home-hint {
@@ -258,7 +145,8 @@
   line-height: 1.5;
   text-align: center;
 }
-/* ---------- A2-5 重启恢复入口 ---------- */
+
+/* ---------- 重启恢复入口 ---------- */
 .resume-card {
   margin-top: 20rpx;
   padding: 24rpx;

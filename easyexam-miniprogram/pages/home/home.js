@@ -20,31 +20,16 @@ function greetingText(now) {
   return '晚上好'
 }
 
-function decorateExam(item) {
-  const scoreState = format.examScoreState(item)
-  return {
-    examId: item.examId,
-    title: item.title || '未命名考试',
-    state: item.state,
-    stateLabel: format.stateLabel(item.state),
-    stateClass: format.stateClass(item.state),
-    subjectPaperText: (item.subjectName || '-') + ' · ' + (item.paperTitle || '-'),
-    questionCount: item.questionCount,
-    totalScore: item.totalScore,
-    durationMinutes: item.durationMinutes,
-    startText: format.formatTime(item.startTime),
-    endText: format.formatTime(item.endTime),
-    timeText: format.formatTime(item.startTime) + ' 至 ' + format.formatTime(item.endTime),
-    scoreStateText: scoreState ? scoreState.text : '',
-    scoreStateClass: scoreState ? scoreState.className : ''
-  }
+function isPublishedScore(item) {
+  return !!item && item.releaseStatus === 'PUBLISHED' && item.totalScore !== null && item.totalScore !== undefined
 }
 
-function buildSummary(exams) {
+function buildSummary(exams, historyRecords) {
+  const publishedCount = historyRecords.filter(isPublishedScore).length
   return {
     availableCount: exams.filter((item) => item.state === 'AVAILABLE').length,
     inProgressCount: exams.filter((item) => item.state === 'IN_PROGRESS').length,
-    submittedCount: exams.filter((item) => item.state === 'SUBMITTED').length
+    pendingScoreCount: historyRecords.length - publishedCount
   }
 }
 
@@ -62,7 +47,6 @@ function userView(user) {
 Page({
   data: {
     greeting: '',
-    user: {},
     displayName: '同学',
     avatarText: '同',
     roleLabel: '学生',
@@ -70,16 +54,13 @@ Page({
     loading: true,
     hasLoaded: false,
     error: '',
-    recentExams: [],
     examsTotal: 0,
     historyTotal: 0,
-    historySummaryText: '暂无历史记录',
     summary: {
       availableCount: 0,
       inProgressCount: 0,
-      submittedCount: 0
+      pendingScoreCount: 0
     },
-    scopeNote: '',
     resumeExam: null
   },
 
@@ -170,7 +151,6 @@ Page({
   applyUser(user) {
     const view = userView(user)
     this.setData({
-      user: user || {},
       displayName: view.displayName,
       avatarText: view.avatarText,
       roleLabel: view.roleLabel,
@@ -194,33 +174,26 @@ Page({
       const user = responses[0].data || {}
       const examsPage = responses[1].data || {}
       const historyPage = responses[2].data || {}
-      const rawExams = examsPage.records || []
-      const historyRecords = historyPage.records || []
-      const exams = rawExams.map(decorateExam)
-      const recentExams = exams.slice(0, 4)
-      const examsTotal = Number(examsPage.total)
-      const historyTotal = Number(historyPage.total)
+      const rawExams = Array.isArray(examsPage.records) ? examsPage.records : []
+      const historyRecords = Array.isArray(historyPage.records) ? historyPage.records : []
+      const examsTotalValue = Number(examsPage.total)
+      const historyTotalValue = Number(historyPage.total)
+      const examsTotal = Number.isFinite(examsTotalValue) ? examsTotalValue : rawExams.length
+      const historyTotal = Number.isFinite(historyTotalValue) ? historyTotalValue : historyRecords.length
 
       auth.setUser(user)
+      const view = userView(user)
       this.setData({
         loading: false,
         hasLoaded: true,
         error: '',
-        user,
-        displayName: userView(user).displayName,
-        avatarText: userView(user).avatarText,
-        roleLabel: userView(user).roleLabel,
-        username: userView(user).username,
-        recentExams,
-        examsTotal: isNaN(examsTotal) ? exams.length : examsTotal,
-        historyTotal: isNaN(historyTotal) ? historyRecords.length : historyTotal,
-        historySummaryText: (isNaN(historyTotal) ? historyRecords.length : historyTotal) > 0
-          ? '共 ' + (isNaN(historyTotal) ? historyRecords.length : historyTotal) + ' 条历史记录'
-          : '暂无历史记录',
-        summary: buildSummary(exams),
-        scopeNote: exams.length > 0
-          ? '数据统计基于最近 ' + exams.length + ' 场考试'
-          : '当前暂无考试安排'
+        displayName: view.displayName,
+        avatarText: view.avatarText,
+        roleLabel: view.roleLabel,
+        username: view.username,
+        examsTotal,
+        historyTotal,
+        summary: buildSummary(rawExams, historyRecords)
       })
     }).catch((error) => {
       if (this._loadSeq !== seq) {
@@ -241,31 +214,11 @@ Page({
     this.loadData()
   },
 
-  openExam(event) {
-    const examId = event.currentTarget.dataset.id
-    if (!examId) {
-      return
-    }
-    wx.navigateTo({ url: '/pages/detail/detail?examId=' + examId })
-  },
-
   goHall() {
     wx.switchTab({ url: '/pages/hall/hall' })
   },
 
   goLearning() {
     wx.switchTab({ url: '/pages/learning-center/learning-center' })
-  },
-
-  goHistory() {
-    wx.navigateTo({ url: '/pages/history/history' })
-  },
-
-  goCalendar() {
-    wx.navigateTo({ url: '/pages/exam-calendar/exam-calendar' })
-  },
-
-  goProfile() {
-    wx.switchTab({ url: '/pages/profile/profile' })
   }
 })

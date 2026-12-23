@@ -40,8 +40,7 @@ Page({
     total: 0,
     hasMore: false,
     loadingMore: false,
-    loadMoreError: '',
-    user: {}
+    loadMoreError: ''
   },
 
   onLoad() {
@@ -54,7 +53,6 @@ Page({
     if (!auth.requireLogin()) {
       return
     }
-    this.setData({ user: auth.getUser() || {} })
     return this.loadFirst({ keepData: false })
   },
 
@@ -193,21 +191,5 @@ Page({
       ? '/pages/score-detail/score-detail?recordId=' + encodeURIComponent(item.recordId)
       : '/pages/result/result?recordId=' + encodeURIComponent(item.recordId)
     nav.navigateTo(this, 'record-' + item.recordId, url)
-  },
-
-  goHistory() {
-    nav.navigateTo(this, 'history', '/pages/history/history')
-  },
-
-  goCalendar() {
-    nav.navigateTo(this, 'calendar', '/pages/exam-calendar/exam-calendar')
-  },
-
-  goHall() {
-    wx.switchTab({ url: '/pages/hall/hall' })
-  },
-
-  goProfile() {
-    wx.switchTab({ url: '/pages/profile/profile' })
   }
 })

@@ -81,10 +81,6 @@ Page({
     return browser.refresh()
   },
 
-  goHistory() {
-    wx.navigateTo({ url: '/pages/history/history' })
-  },
-
   goCalendar() {
     wx.navigateTo({ url: '/pages/exam-calendar/exam-calendar' })
   }
